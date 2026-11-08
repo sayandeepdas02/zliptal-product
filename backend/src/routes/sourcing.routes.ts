@@ -26,7 +26,7 @@ import {
   sendCampaignSchema,
   testCampaignSchema,
   draftCampaignSchema,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const sourcingRouter = Router();
 

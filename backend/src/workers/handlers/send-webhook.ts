@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { webhookEndpointRepository, webhookDeliveryRepository } from '../../repositories/webhook-endpoint.repository';
-import { signPayload } from '../../services/webhook-endpoint.service';
+import { webhookEndpointRepository, webhookDeliveryRepository } from '../../../../web/server/repositories/webhook-endpoint.repository';
+import { signPayload } from '../../../../web/server/services/webhook-endpoint.service';
 import type { JobHandler } from './index';
 
 export const sendWebhookHandler: JobHandler = async (payload, ctx) => {

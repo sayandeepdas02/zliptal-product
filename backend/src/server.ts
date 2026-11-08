@@ -1,8 +1,8 @@
 import { createApp } from './app';
-import { connectDatabase, registerShutdown } from './config/db';
-import { config } from './config/env';
-import { registerEventSubscribers } from './events/subscribers';
-import { logger } from './utils/logger';
+import { connectDatabase, registerShutdown } from '../../web/server/config/db';
+import { config } from '../../web/server/config/env';
+import { registerEventSubscribers } from '../../web/server/events/subscribers';
+import { logger } from '../../web/server/utils/logger';
 
 async function main() {
   await connectDatabase();

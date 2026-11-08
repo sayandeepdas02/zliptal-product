@@ -1,11 +1,11 @@
-import { connectDatabase, disconnectDatabase } from '../config/db';
-import '../models'; // register all models
-import { WorkspaceModel } from '../models/workspace.model';
-import { AccountModel } from '../models/account.model';
-import { WorkspaceMemberModel } from '../models/workspace-member.model';
-import { AccountMemberModel } from '../models/account-member.model';
-import { PLAN_CREDIT_ALLOWANCE, type WorkspacePlan } from '../shared';
-import { logger } from '../utils/logger';
+import { connectDatabase, disconnectDatabase } from '../../../web/server/config/db';
+import '../../../web/server/models'; // register all models
+import { WorkspaceModel } from '../../../web/server/models/workspace.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { WorkspaceMemberModel } from '../../../web/server/models/workspace-member.model';
+import { AccountMemberModel } from '../../../web/server/models/account-member.model';
+import { PLAN_CREDIT_ALLOWANCE, type WorkspacePlan } from '../../../web/lib/shared';
+import { logger } from '../../../web/server/utils/logger';
 
 /**
  * One-off migration for the account tier: gives every existing workspace its own

@@ -1,4 +1,4 @@
-import { referralService } from '../../services/referral.service';
+import { referralService } from '../../../../web/server/services/referral.service';
 import type { JobHandler } from './index';
 
 export const linkReferralApplicationHandler: JobHandler = async (payload) => {

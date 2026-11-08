@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
-import { WorkspaceModel } from '../../src/models/workspace.model';
-import { AccountModel } from '../../src/models/account.model';
-import { ApplicationModel } from '../../src/models/application.model';
-import { JobQueueModel } from '../../src/models/job-queue.model';
-import { screeningService } from '../../src/services/screening.service';
-import { jobQueue } from '../../src/queue/job-queue';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { WorkspaceModel } from '../../../web/server/models/workspace.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { ApplicationModel } from '../../../web/server/models/application.model';
+import { JobQueueModel } from '../../../web/server/models/job-queue.model';
+import { screeningService } from '../../../web/server/services/screening.service';
+import { jobQueue } from '../../../web/server/queue/job-queue';
 import { activateSubscription } from './helpers/activate-subscription';
-import { PLAN_CREDIT_ALLOWANCE, PLAN_SCREENING_QUOTA } from '../../src/shared';
+import { PLAN_CREDIT_ALLOWANCE, PLAN_SCREENING_QUOTA } from '../../../web/lib/shared';
 
 const app = createApp();
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'latin1');

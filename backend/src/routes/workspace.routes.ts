@@ -10,7 +10,7 @@ import {
   inviteMemberSchema,
   updateMemberRoleSchema,
   onboardingSchema,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const workspaceRouter = Router();
 

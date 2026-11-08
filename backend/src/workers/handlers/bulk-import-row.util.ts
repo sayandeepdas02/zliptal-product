@@ -1,6 +1,6 @@
 import Papa from 'papaparse';
-import { EMPLOYMENT_TYPES, WORK_MODES } from '../../shared';
-import type { BulkImportColumnMapping, BulkImportEntityType } from '../../shared';
+import { EMPLOYMENT_TYPES, WORK_MODES } from '../../../../web/lib/shared';
+import type { BulkImportColumnMapping, BulkImportEntityType } from '../../../../web/lib/shared';
 
 /** Shared CSV parsing/mapping/validation used by both the validate and process bulk-import workers. */
 

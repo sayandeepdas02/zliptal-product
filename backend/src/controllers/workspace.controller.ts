@@ -1,13 +1,13 @@
 import { asyncHandler, ok, created, noContent } from '../utils/http';
-import { badRequest } from '../utils/errors';
-import { workspaceService } from '../services/workspace.service';
+import { badRequest } from '../../../web/server/utils/errors';
+import { workspaceService } from '../../../web/server/services/workspace.service';
 import type {
   CreateWorkspaceInput,
   UpdateWorkspaceInput,
   InviteMemberInput,
   UpdateMemberRoleInput,
   OnboardingInput,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const workspaceInviteController = {
   list: asyncHandler(async (req, res) => {

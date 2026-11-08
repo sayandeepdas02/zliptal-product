@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/node';
-import { connectDatabase } from '../config/db';
-import { config } from '../config/env';
-import { logger } from '../utils/logger';
+import { connectDatabase } from '../../../web/server/config/db';
+import { config } from '../../../web/server/config/env';
+import { logger } from '../../../web/server/utils/logger';
 import { startWorker, stopWorker } from './runner';
 
 if (config.observability?.sentryDsn && !config.isTest) {

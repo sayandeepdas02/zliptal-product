@@ -1,7 +1,7 @@
 import { asyncHandler, ok, created } from '../utils/http';
-import { gdprService } from '../services/gdpr.service';
-import { gdprRequestRepository } from '../repositories/gdpr-request.repository';
-import type { CreateGdprRequestInput } from '../shared';
+import { gdprService } from '../../../web/server/services/gdpr.service';
+import { gdprRequestRepository } from '../../../web/server/repositories/gdpr-request.repository';
+import type { CreateGdprRequestInput } from '../../../web/lib/shared';
 
 export const gdprController = {
   create: asyncHandler(async (req, res) => {

@@ -9,7 +9,7 @@ import {
 } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { offerController } from '../controllers/offer.controller';
-import { createOfferSchema } from '../shared';
+import { createOfferSchema } from '../../../web/lib/shared';
 
 export const offerRouter = Router();
 const guard = [

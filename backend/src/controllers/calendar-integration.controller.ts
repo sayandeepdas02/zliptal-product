@@ -1,8 +1,8 @@
-import type { OrganizerAvailabilityQuery } from '../shared';
+import type { OrganizerAvailabilityQuery } from '../../../web/lib/shared';
 import { asyncHandler, ok } from '../utils/http';
-import { calendarConnectionService } from '../services/calendar-connection.service';
-import { config } from '../config/env';
-import { logger } from '../utils/logger';
+import { calendarConnectionService } from '../../../web/server/services/calendar-connection.service';
+import { config } from '../../../web/server/config/env';
+import { logger } from '../../../web/server/utils/logger';
 
 export const calendarIntegrationController = {
   connect: asyncHandler(async (req, res) => {

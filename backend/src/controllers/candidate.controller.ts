@@ -1,6 +1,6 @@
 import { asyncHandler, ok, requestOrigin, requestDisposition } from '../utils/http';
-import { candidateService } from '../services/candidate.service';
-import type { CandidateListQuery } from '../shared';
+import { candidateService } from '../../../web/server/services/candidate.service';
+import type { CandidateListQuery } from '../../../web/lib/shared';
 
 export const candidateController = {
   list: asyncHandler(async (req, res) => {

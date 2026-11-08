@@ -1,6 +1,6 @@
 import { asyncHandler, ok } from '../utils/http';
-import { analyticsService } from '../services/analytics.service';
-import type { CohortComparisonQuery } from '../shared';
+import { analyticsService } from '../../../web/server/services/analytics.service';
+import type { CohortComparisonQuery } from '../../../web/lib/shared';
 
 export const analyticsController = {
   get: asyncHandler(async (req, res) => {

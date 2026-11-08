@@ -1,13 +1,13 @@
-import { connectDatabase, disconnectDatabase } from '../config/db';
-import '../models'; // register all models
-import { UserModel } from '../models/user.model';
-import { WorkspaceModel, type WorkspaceDoc } from '../models/workspace.model';
-import { WorkspaceMemberModel } from '../models/workspace-member.model';
-import { AccountModel } from '../models/account.model';
-import { AccountMemberModel } from '../models/account-member.model';
-import { PLAN_CREDIT_ALLOWANCE, WORKSPACE_PLANS, BILLING_CYCLES } from '../shared';
-import type { WorkspacePlan, BillingCycle } from '../shared';
-import { logger } from '../utils/logger';
+import { connectDatabase, disconnectDatabase } from '../../../web/server/config/db';
+import '../../../web/server/models'; // register all models
+import { UserModel } from '../../../web/server/models/user.model';
+import { WorkspaceModel, type WorkspaceDoc } from '../../../web/server/models/workspace.model';
+import { WorkspaceMemberModel } from '../../../web/server/models/workspace-member.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { AccountMemberModel } from '../../../web/server/models/account-member.model';
+import { PLAN_CREDIT_ALLOWANCE, WORKSPACE_PLANS, BILLING_CYCLES } from '../../../web/lib/shared';
+import type { WorkspacePlan, BillingCycle } from '../../../web/lib/shared';
+import { logger } from '../../../web/server/utils/logger';
 
 /**
  * Admin script: comp/grant a subscription plan to an account (e.g. an internal

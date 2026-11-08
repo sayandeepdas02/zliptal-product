@@ -7,13 +7,13 @@ import pinoHttp from 'pino-http';
 import { requestId } from './middleware/request-id';
 import { errorHandler, notFoundHandler } from './middleware/error-handler';
 import { generalLimiter } from './middleware/rate-limit';
-import { mockStorageRouter } from './integrations';
+import { mockStorageRouter } from './middleware/mock-storage-router';
 import { apiRouter } from './routes';
 import { billingController } from './controllers/billing.controller';
 import { clerkWebhookController } from './controllers/clerk-webhook.controller';
-import { config } from './config/env';
+import { config } from '../../web/server/config/env';
 import { pingRedis } from './config/redis';
-import { logger } from './utils/logger';
+import { logger } from '../../web/server/utils/logger';
 
 if (config.observability?.sentryDsn && !config.isTest) {
   Sentry.init({

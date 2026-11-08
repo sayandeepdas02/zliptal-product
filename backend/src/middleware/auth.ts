@@ -1,17 +1,17 @@
 import type { RequestHandler } from 'express';
-import type { Role, FeatureFlag, WorkspacePlan, BillingSubscriptionStatus } from '../shared';
-import { ROLE_RANK, planIncludesFeature, ACTIVE_BILLING_STATUSES } from '../shared';
+import type { Role, FeatureFlag, WorkspacePlan, BillingSubscriptionStatus } from '../../../web/lib/shared';
+import { ROLE_RANK, planIncludesFeature, ACTIVE_BILLING_STATUSES } from '../../../web/lib/shared';
 import * as Sentry from '@sentry/node';
-import { authService } from '../services/auth.service';
-import { memberRepository } from '../repositories/member.repository';
-import { workspaceRepository } from '../repositories/workspace.repository';
-import { accountRepository } from '../repositories/account.repository';
-import { jobRepository } from '../repositories/job.repository';
-import { applicationRepository } from '../repositories/application.repository';
+import { authService } from '../../../web/server/services/auth.service';
+import { memberRepository } from '../../../web/server/repositories/member.repository';
+import { workspaceRepository } from '../../../web/server/repositories/workspace.repository';
+import { accountRepository } from '../../../web/server/repositories/account.repository';
+import { jobRepository } from '../../../web/server/repositories/job.repository';
+import { applicationRepository } from '../../../web/server/repositories/application.repository';
 import { getTokenVerifier } from '../auth';
-import { config } from '../config/env';
-import { unauthorized, forbidden, planUpgradeRequired, subscriptionRequired, notFound } from '../utils/errors';
-import { isJobAccessible } from '../utils/job-access';
+import { config } from '../../../web/server/config/env';
+import { unauthorized, forbidden, planUpgradeRequired, subscriptionRequired, notFound } from '../../../web/server/utils/errors';
+import { isJobAccessible } from '../../../web/server/utils/job-access';
 
 /**
  * Local/dev-only escape hatch (AUTH_BYPASS_ENABLED=true). Never a supported

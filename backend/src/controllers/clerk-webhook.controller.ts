@@ -1,10 +1,10 @@
 import type { Request as ExpressRequest } from 'express';
 import { verifyWebhook } from '@clerk/backend/webhooks';
 import { asyncHandler, ok } from '../utils/http';
-import { config } from '../config/env';
-import { clerkSyncService } from '../services/clerk-sync.service';
-import { badRequest } from '../utils/errors';
-import { logger } from '../utils/logger';
+import { config } from '../../../web/server/config/env';
+import { clerkSyncService } from '../../../web/server/services/clerk-sync.service';
+import { badRequest } from '../../../web/server/utils/errors';
+import { logger } from '../../../web/server/utils/logger';
 
 /** Builds a Fetch API `Request` from the raw Express request — `verifyWebhook` reads standard headers/body. */
 function toFetchRequest(req: ExpressRequest): Request {

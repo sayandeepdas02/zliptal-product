@@ -1,9 +1,9 @@
-import { getAvScanProvider } from '../../integrations/av-scan';
-import { getStorageProvider } from '../../integrations';
-import { candidateRepository } from '../../repositories/candidate.repository';
-import { eventBus } from '../../events/event-bus';
-import { jobQueue } from '../../queue/job-queue';
-import { auditService } from '../../services/audit.service';
+import { getAvScanProvider } from '../../../../web/server/integrations/av-scan';
+import { getStorageProvider } from '../../../../web/server/integrations';
+import { candidateRepository } from '../../../../web/server/repositories/candidate.repository';
+import { eventBus } from '../../../../web/server/events/event-bus';
+import { jobQueue } from '../../../../web/server/queue/job-queue';
+import { auditService } from '../../../../web/server/services/audit.service';
 import type { JobHandler } from './index';
 
 export const scanResumeHandler: JobHandler = async (payload, ctx) => {

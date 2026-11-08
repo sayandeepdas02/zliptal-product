@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
-import { ApplicationModel } from '../../src/models/application.model';
-import { mockOutbox } from '../../src/integrations';
-import { claimNextJob, completeJob } from '../../src/queue/job-queue';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { ApplicationModel } from '../../../web/server/models/application.model';
+import { mockOutbox } from '../../../web/server/integrations';
+import { claimNextJob, completeJob } from '../../../web/server/queue/job-queue';
 import { sendEmailHandler } from '../../src/workers/handlers/send-email';
-import { logger } from '../../src/utils/logger';
+import { logger } from '../../../web/server/utils/logger';
 import { activateSubscription } from './helpers/activate-subscription';
 
 const app = createApp();

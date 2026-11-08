@@ -1,6 +1,6 @@
 import { asyncHandler, ok, created, noContent } from '../utils/http';
-import { labelService } from '../services/label.service';
-import type { CreateLabelInput, UpdateLabelInput, SetApplicationLabelsInput } from '../shared';
+import { labelService } from '../../../web/server/services/label.service';
+import type { CreateLabelInput, UpdateLabelInput, SetApplicationLabelsInput } from '../../../web/lib/shared';
 
 export const labelController = {
   list: asyncHandler(async (req, res) => {

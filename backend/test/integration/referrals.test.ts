@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
-import { ApplicationModel } from '../../src/models/application.model';
-import { referralRepository } from '../../src/repositories/referral.repository';
-import { mockOutbox } from '../../src/integrations';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { ApplicationModel } from '../../../web/server/models/application.model';
+import { referralRepository } from '../../../web/server/repositories/referral.repository';
+import { mockOutbox } from '../../../web/server/integrations';
 import { processOnce } from '../../src/workers/runner';
 import { activateSubscription } from './helpers/activate-subscription';
 

@@ -1,5 +1,5 @@
 import type { Response, Request, NextFunction, RequestHandler } from 'express';
-import { config } from '../config/env';
+import { config } from '../../../web/server/config/env';
 
 /**
  * The externally-reachable origin for this request. Prefers an operator-set

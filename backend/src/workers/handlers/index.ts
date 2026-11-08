@@ -1,5 +1,5 @@
-import type { JobQueueType } from '../../shared';
-import type { Logger } from '../../utils/logger';
+import type { JobQueueType } from '../../../../web/lib/shared';
+import type { Logger } from '../../../../web/server/utils/logger';
 
 export interface JobContext {
   jobId: string;

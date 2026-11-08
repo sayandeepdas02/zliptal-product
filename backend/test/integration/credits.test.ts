@@ -1,16 +1,16 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
-import { WorkspaceModel } from '../../src/models/workspace.model';
-import { AccountModel } from '../../src/models/account.model';
-import { billingService } from '../../src/services/billing.service';
-import { creditsService } from '../../src/services/credits.service';
-import { mockCompleteCreditPackCheckout } from '../../src/integrations/dodo';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { WorkspaceModel } from '../../../web/server/models/workspace.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { billingService } from '../../../web/server/services/billing.service';
+import { creditsService } from '../../../web/server/services/credits.service';
+import { mockCompleteCreditPackCheckout } from '../../../web/server/integrations/dodo';
 import { activateSubscription } from './helpers/activate-subscription';
-import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../src/shared';
-import { WorkspaceMemberModel } from '../../src/models/workspace-member.model';
-import { CreditTransactionModel } from '../../src/models/credit-transaction.model';
+import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../../web/lib/shared';
+import { WorkspaceMemberModel } from '../../../web/server/models/workspace-member.model';
+import { CreditTransactionModel } from '../../../web/server/models/credit-transaction.model';
 
 const app = createApp();
 

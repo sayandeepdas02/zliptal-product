@@ -1,6 +1,6 @@
-import { connectDatabase, disconnectDatabase, mongoose } from '../config/db';
-import '../models'; // register all models
-import { logger } from '../utils/logger';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import '../../../web/server/models'; // register all models
+import { logger } from '../../../web/server/utils/logger';
 
 /**
  * "Migration" for MongoDB = ensure every model's indexes exist (spec §121).

@@ -2,11 +2,11 @@ import {
   sourcingRecipientRepository,
   sourcingCampaignRepository,
   sourcingSuppressionRepository,
-} from '../../repositories/sourcing.repository';
-import { getEmailProvider } from '../../integrations';
-import { renderTemplate, outreachHtml } from '../../utils/merge-tags';
-import { sourcingService, sourcingUnsubscribeUrl, sourcingOpenPixelUrl, contactMergeContext } from '../../services/sourcing.service';
-import { config } from '../../config/env';
+} from '../../../../web/server/repositories/sourcing.repository';
+import { getEmailProvider } from '../../../../web/server/integrations';
+import { renderTemplate, outreachHtml } from '../../../../web/server/utils/merge-tags';
+import { sourcingService, sourcingUnsubscribeUrl, sourcingOpenPixelUrl, contactMergeContext } from '../../../../web/server/services/sourcing.service';
+import { config } from '../../../../web/server/config/env';
 import { isFinalAttempt, type JobHandler } from './index';
 
 /**

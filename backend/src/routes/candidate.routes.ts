@@ -20,7 +20,7 @@ import {
   bulkActionSchema,
   setApplicationLabelsSchema,
   sendMessageSchema,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const candidateRouter = Router();
 

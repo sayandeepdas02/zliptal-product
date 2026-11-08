@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { config } from '../config/env';
-import { unauthorized } from '../utils/errors';
+import { config } from '../../../web/server/config/env';
+import { unauthorized } from '../../../web/server/utils/errors';
 import type { AuthTokenVerifier, VerifiedIdentity } from './token-verifier';
 
 interface TestClaims {

@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
-import { ApplicationModel } from '../../src/models/application.model';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { ApplicationModel } from '../../../web/server/models/application.model';
 import { activateSubscription } from './helpers/activate-subscription';
 
 const app = createApp();

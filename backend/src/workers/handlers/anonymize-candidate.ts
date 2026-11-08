@@ -1,10 +1,10 @@
-import { candidateRepository } from '../../repositories/candidate.repository';
-import { gdprRequestRepository } from '../../repositories/gdpr-request.repository';
-import { ApplicationModel } from '../../models/application.model';
-import { MessageModel } from '../../models/message.model';
-import { getStorageProvider } from '../../integrations';
-import { eventBus } from '../../events/event-bus';
-import { auditService } from '../../services/audit.service';
+import { candidateRepository } from '../../../../web/server/repositories/candidate.repository';
+import { gdprRequestRepository } from '../../../../web/server/repositories/gdpr-request.repository';
+import { ApplicationModel } from '../../../../web/server/models/application.model';
+import { MessageModel } from '../../../../web/server/models/message.model';
+import { getStorageProvider } from '../../../../web/server/integrations';
+import { eventBus } from '../../../../web/server/events/event-bus';
+import { auditService } from '../../../../web/server/services/audit.service';
 import type { JobHandler } from './index';
 
 /**

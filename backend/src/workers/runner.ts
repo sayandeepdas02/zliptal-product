@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import * as Sentry from '@sentry/node';
-import type { JobQueueType } from '../shared';
-import { claimNextJob, completeJob, failJob, recoverStuckJobs } from '../queue/job-queue';
-import { config } from '../config/env';
-import { logger } from '../utils/logger';
+import type { JobQueueType } from '../../../web/lib/shared';
+import { claimNextJob, completeJob, failJob, recoverStuckJobs } from '../../../web/server/queue/job-queue';
+import { config } from '../../../web/server/config/env';
+import { logger } from '../../../web/server/utils/logger';
 import { handlers } from './handlers';
 
 const workerId = `worker-${crypto.randomBytes(4).toString('hex')}`;

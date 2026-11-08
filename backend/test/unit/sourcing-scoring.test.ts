@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { scoreContact } from '../../src/services/sourcing.scoring';
-import { emptySourcingCriteria } from '../../src/shared';
+import { scoreContact } from '../../../web/server/services/sourcing.scoring';
+import { emptySourcingCriteria } from '../../../web/lib/shared';
 
 describe('sourcing scoreContact — skills-weight guard', () => {
   it('excludes the skills dimension entirely (does not count it as a miss) when the person has no skills data at all', () => {
