@@ -1,6 +1,6 @@
 import { config } from '../../../web/server/config/env';
 import { unauthorized } from '../../../web/server/utils/errors';
-import type { AuthTokenVerifier, VerifiedIdentity } from './token-verifier';
+import type { AuthTokenVerifier, VerifiedIdentity } from '../../../web/server/types/token-verifier';
 import { TestTokenVerifier } from './test-verifier';
 import { SupabaseVerifier } from './supabase-verifier';
 import { ClerkVerifier } from './clerk-verifier';
@@ -38,4 +38,4 @@ export function getTokenVerifier(): AuthTokenVerifier {
   return instance;
 }
 export { mintTestToken } from './test-verifier';
-export type { AuthTokenVerifier, VerifiedIdentity } from './token-verifier';
+export type { AuthTokenVerifier, VerifiedIdentity } from '../../../web/server/types/token-verifier';
