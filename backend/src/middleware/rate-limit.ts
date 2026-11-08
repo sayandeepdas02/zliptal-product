@@ -1,7 +1,7 @@
 import rateLimit from 'express-rate-limit';
 import { RedisStore } from 'rate-limit-redis';
 import type { RequestHandler } from 'express';
-import { config } from '../config/env';
+import { config } from '../../../web/server/config/env';
 import { getRedisClient } from '../config/redis';
 
 function buildStore(prefix: string): RedisStore | undefined {

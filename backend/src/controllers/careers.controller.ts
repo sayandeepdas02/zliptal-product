@@ -1,7 +1,7 @@
 import { asyncHandler, ok } from '../utils/http';
-import { careersService } from '../services/careers.service';
-import { careersSlugSchema, setCareersSlugSchema, type UpdateCareersInput } from '../shared';
-import { badRequest } from '../utils/errors';
+import { careersService } from '../../../web/server/services/careers.service';
+import { careersSlugSchema, setCareersSlugSchema, type UpdateCareersInput } from '../../../web/lib/shared';
+import { badRequest } from '../../../web/server/utils/errors';
 
 export const careersController = {
   get: asyncHandler(async (req, res) => {

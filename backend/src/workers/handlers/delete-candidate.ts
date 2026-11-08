@@ -1,12 +1,12 @@
-import { candidateRepository } from '../../repositories/candidate.repository';
-import { gdprRequestRepository } from '../../repositories/gdpr-request.repository';
-import { CandidateModel } from '../../models/candidate.model';
-import { ApplicationModel } from '../../models/application.model';
-import { MessageModel } from '../../models/message.model';
-import { ScreeningResultModel } from '../../models/screening-result.model';
-import { getStorageProvider } from '../../integrations';
-import { eventBus } from '../../events/event-bus';
-import { auditService } from '../../services/audit.service';
+import { candidateRepository } from '../../../../web/server/repositories/candidate.repository';
+import { gdprRequestRepository } from '../../../../web/server/repositories/gdpr-request.repository';
+import { CandidateModel } from '../../../../web/server/models/candidate.model';
+import { ApplicationModel } from '../../../../web/server/models/application.model';
+import { MessageModel } from '../../../../web/server/models/message.model';
+import { ScreeningResultModel } from '../../../../web/server/models/screening-result.model';
+import { getStorageProvider } from '../../../../web/server/integrations';
+import { eventBus } from '../../../../web/server/events/event-bus';
+import { auditService } from '../../../../web/server/services/audit.service';
 import type { JobHandler } from './index';
 
 /**

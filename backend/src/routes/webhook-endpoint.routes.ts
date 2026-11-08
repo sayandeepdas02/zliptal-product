@@ -8,7 +8,7 @@ import {
 } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { webhookEndpointController } from '../controllers/webhook-endpoint.controller';
-import { createWebhookEndpointSchema, updateWebhookEndpointSchema } from '../shared';
+import { createWebhookEndpointSchema, updateWebhookEndpointSchema } from '../../../web/lib/shared';
 
 export const webhookEndpointRouter = Router();
 

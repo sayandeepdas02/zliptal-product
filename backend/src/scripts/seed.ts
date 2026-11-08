@@ -1,19 +1,19 @@
-import { connectDatabase, disconnectDatabase, mongoose } from '../config/db';
-import { DEFAULT_FORM_FIELDS, PLAN_CREDIT_ALLOWANCE } from '../shared';
-import { UserModel } from '../models/user.model';
-import { AccountModel } from '../models/account.model';
-import { AccountMemberModel } from '../models/account-member.model';
-import { WorkspaceModel } from '../models/workspace.model';
-import { WorkspaceMemberModel } from '../models/workspace-member.model';
-import { JobModel } from '../models/job.model';
-import { ApplicationFormModel } from '../models/application-form.model';
-import { CandidateModel } from '../models/candidate.model';
-import { ApplicationModel } from '../models/application.model';
-import { EventModel } from '../models/event.model';
-import { computeScreeningScore } from '../services/scoring.engine';
-import { shortId } from '../utils/ids';
-import { slugify } from '../utils/slug';
-import { logger } from '../utils/logger';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
+import { DEFAULT_FORM_FIELDS, PLAN_CREDIT_ALLOWANCE } from '../../../web/lib/shared';
+import { UserModel } from '../../../web/server/models/user.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { AccountMemberModel } from '../../../web/server/models/account-member.model';
+import { WorkspaceModel } from '../../../web/server/models/workspace.model';
+import { WorkspaceMemberModel } from '../../../web/server/models/workspace-member.model';
+import { JobModel } from '../../../web/server/models/job.model';
+import { ApplicationFormModel } from '../../../web/server/models/application-form.model';
+import { CandidateModel } from '../../../web/server/models/candidate.model';
+import { ApplicationModel } from '../../../web/server/models/application.model';
+import { EventModel } from '../../../web/server/models/event.model';
+import { computeScreeningScore } from '../../../web/server/services/scoring.engine';
+import { shortId } from '../../../web/server/utils/ids';
+import { slugify } from '../../../web/server/utils/slug';
+import { logger } from '../../../web/server/utils/logger';
 
 async function wipe() {
   const collections = [

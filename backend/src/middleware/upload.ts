@@ -1,5 +1,5 @@
 import multer from 'multer';
-import { unsupportedMediaType } from '../utils/errors';
+import { unsupportedMediaType } from '../../../web/server/utils/errors';
 
 const ALLOWED_MIME = new Set([
   'application/pdf',

@@ -1,6 +1,6 @@
 import type { RequestHandler } from 'express';
 import type { ZodTypeAny, infer as ZInfer } from 'zod';
-import { validationError } from '../utils/errors';
+import { validationError } from '../../../web/server/utils/errors';
 
 type Part = 'body' | 'query' | 'params';
 

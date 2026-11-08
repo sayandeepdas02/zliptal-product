@@ -7,7 +7,7 @@ import {
   PLAN_CREDIT_ALLOWANCE,
   creditsFor,
   type CreditAction,
-} from '../../src/shared';
+} from '../../../web/lib/shared';
 
 const actions = Object.keys(CREDIT_CATALOG) as CreditAction[];
 

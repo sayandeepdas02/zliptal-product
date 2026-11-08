@@ -2,9 +2,9 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { ZodError } from 'zod';
 import mongoose from 'mongoose';
 import multer from 'multer';
-import { AppError } from '../utils/errors';
-import { logger } from '../utils/logger';
-import { config } from '../config/env';
+import { AppError } from '../../../web/server/utils/errors';
+import { logger } from '../../../web/server/utils/logger';
+import { config } from '../../../web/server/config/env';
 
 /** 404 for unmatched routes. */
 export const notFoundHandler: RequestHandler = (_req, res) => {

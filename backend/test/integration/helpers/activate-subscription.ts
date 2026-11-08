@@ -1,6 +1,6 @@
-import { WorkspaceModel } from '../../../src/models/workspace.model';
-import { AccountModel } from '../../../src/models/account.model';
-import { PLAN_CREDIT_ALLOWANCE, type WorkspacePlan } from '../../../src/shared';
+import { WorkspaceModel } from '../../../../web/server/models/workspace.model';
+import { AccountModel } from '../../../../web/server/models/account.model';
+import { PLAN_CREDIT_ALLOWANCE, type WorkspacePlan } from '../../../../web/lib/shared';
 
 /**
  * Test-only shortcut: Zliptal is paid-only, so every product route is gated

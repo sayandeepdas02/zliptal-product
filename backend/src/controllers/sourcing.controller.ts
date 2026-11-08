@@ -1,6 +1,6 @@
 import { asyncHandler, ok, created, noContent } from '../utils/http';
-import { config } from '../config/env';
-import { sourcingService } from '../services/sourcing.service';
+import { config } from '../../../web/server/config/env';
+import { sourcingService } from '../../../web/server/services/sourcing.service';
 import type {
   SourcingSearchInput,
   SourcingParseInput,
@@ -16,7 +16,7 @@ import type {
   SendCampaignInput,
   TestCampaignInput,
   DraftCampaignInput,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const sourcingController = {
   /** Free: prompt → editable criteria (no PDL spend). */

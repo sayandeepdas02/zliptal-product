@@ -1,10 +1,10 @@
 import Papa from 'papaparse';
-import type { BulkImportColumnMapping, BulkImportEntityType, EmploymentType, WorkMode } from '../../shared';
-import { bulkImportRepository } from '../../repositories/bulk-import.repository';
-import { jobRepository } from '../../repositories/job.repository';
-import { getStorageProvider } from '../../integrations';
-import { candidateService } from '../../services/candidate.service';
-import { jobService } from '../../services/job.service';
+import type { BulkImportColumnMapping, BulkImportEntityType, EmploymentType, WorkMode } from '../../../../web/lib/shared';
+import { bulkImportRepository } from '../../../../web/server/repositories/bulk-import.repository';
+import { jobRepository } from '../../../../web/server/repositories/job.repository';
+import { getStorageProvider } from '../../../../web/server/integrations';
+import { candidateService } from '../../../../web/server/services/candidate.service';
+import { jobService } from '../../../../web/server/services/job.service';
 import { parseCsv, applyMapping, validateRow } from './bulk-import-row.util';
 import type { JobHandler } from './index';
 

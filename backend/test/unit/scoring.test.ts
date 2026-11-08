@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeScreeningScore } from '../../src/services/scoring.engine';
+import { computeScreeningScore } from '../../../web/server/services/scoring.engine';
 
 const baseJob = {
   requiredSkills: ['Node.js', 'PostgreSQL'],

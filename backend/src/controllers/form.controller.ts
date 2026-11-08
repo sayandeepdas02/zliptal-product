@@ -1,6 +1,6 @@
 import { asyncHandler, ok } from '../utils/http';
-import { formService } from '../services/form.service';
-import type { UpsertFormInput } from '../shared';
+import { formService } from '../../../web/server/services/form.service';
+import type { UpsertFormInput } from '../../../web/lib/shared';
 
 export const formController = {
   get: asyncHandler(async (req, res) => {

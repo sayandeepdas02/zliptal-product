@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { organizerAvailabilityQuerySchema } from '../shared';
+import { organizerAvailabilityQuerySchema } from '../../../web/lib/shared';
 import { authenticate, resolveWorkspace, requireWorkspace, requireActiveSubscription } from '../middleware/auth';
 import { validateQuery } from '../middleware/validate';
 import { calendarIntegrationController } from '../controllers/calendar-integration.controller';

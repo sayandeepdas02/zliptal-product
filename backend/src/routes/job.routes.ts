@@ -23,7 +23,7 @@ import {
   setLinkedInPostedSchema,
   upsertFormSchema,
   upsertPipelineStagesSchema,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const jobRouter = Router();
 

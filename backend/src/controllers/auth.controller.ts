@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { asyncHandler, ok } from '../utils/http';
-import { authService } from '../services/auth.service';
+import { authService } from '../../../web/server/services/auth.service';
 import { mintTestToken } from '../auth';
-import { config } from '../config/env';
-import { notFound } from '../utils/errors';
-import type { UpdateProfileInput } from '../shared';
+import { config } from '../../../web/server/config/env';
+import { notFound } from '../../../web/server/utils/errors';
+import type { UpdateProfileInput } from '../../../web/lib/shared';
 
 export const authController = {
   me: asyncHandler(async (req, res) => {

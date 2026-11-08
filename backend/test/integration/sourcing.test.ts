@@ -1,23 +1,23 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
 import { createApp } from '../../src/app';
-import { connectDatabase, disconnectDatabase, mongoose } from '../../src/config/db';
+import { connectDatabase, disconnectDatabase, mongoose } from '../../../web/server/config/db';
 import { activateSubscription } from './helpers/activate-subscription';
-import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../src/shared';
-import { mockOutbox, getEmailProvider } from '../../src/integrations';
-import { logger } from '../../src/utils/logger';
+import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../../web/lib/shared';
+import { mockOutbox, getEmailProvider } from '../../../web/server/integrations';
+import { logger } from '../../../web/server/utils/logger';
 import { sendSourcingCampaignHandler } from '../../src/workers/handlers/send-sourcing-campaign';
 import { sendSourcingEmailHandler } from '../../src/workers/handlers/send-sourcing-email';
-import { SourcingCampaignRecipientModel } from '../../src/models/sourcing-campaign-recipient.model';
-import { SourcingCampaignModel } from '../../src/models/sourcing-campaign.model';
-import { OutreachDailyUsageModel } from '../../src/models/outreach-daily-usage.model';
-import { CreditTransactionModel } from '../../src/models/credit-transaction.model';
-import { getPeopleSourcingProvider } from '../../src/integrations';
-import { JobQueueModel } from '../../src/models/job-queue.model';
-import { jobQueue } from '../../src/queue/job-queue';
-import { WorkspaceModel } from '../../src/models/workspace.model';
-import { AccountModel } from '../../src/models/account.model';
-import { PLAN_DAILY_OUTREACH_CAP } from '../../src/shared';
+import { SourcingCampaignRecipientModel } from '../../../web/server/models/sourcing-campaign-recipient.model';
+import { SourcingCampaignModel } from '../../../web/server/models/sourcing-campaign.model';
+import { OutreachDailyUsageModel } from '../../../web/server/models/outreach-daily-usage.model';
+import { CreditTransactionModel } from '../../../web/server/models/credit-transaction.model';
+import { getPeopleSourcingProvider } from '../../../web/server/integrations';
+import { JobQueueModel } from '../../../web/server/models/job-queue.model';
+import { jobQueue } from '../../../web/server/queue/job-queue';
+import { WorkspaceModel } from '../../../web/server/models/workspace.model';
+import { AccountModel } from '../../../web/server/models/account.model';
+import { PLAN_DAILY_OUTREACH_CAP } from '../../../web/lib/shared';
 
 const jobCtx = { jobId: 'test', attempts: 1, logger } as any;
 

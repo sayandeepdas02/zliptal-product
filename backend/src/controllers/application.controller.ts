@@ -1,14 +1,14 @@
 import { asyncHandler, ok, created, requestOrigin, requestDisposition } from '../utils/http';
-import { candidateService } from '../services/candidate.service';
-import { stageService } from '../services/stage.service';
-import { screeningService } from '../services/screening.service';
-import { ApplicationModel } from '../models/application.model';
-import { isJobAccessible } from '../utils/job-access';
+import { candidateService } from '../../../web/server/services/candidate.service';
+import { stageService } from '../../../web/server/services/stage.service';
+import { screeningService } from '../../../web/server/services/screening.service';
+import { ApplicationModel } from '../../../web/server/models/application.model';
+import { isJobAccessible } from '../../../web/server/utils/job-access';
 import type {
   StageChangeInput,
   RejectApplicationInput,
   BulkActionInput,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 function actor(req: any) {
   return { userId: req.auth.user.id, label: req.auth.user.name };

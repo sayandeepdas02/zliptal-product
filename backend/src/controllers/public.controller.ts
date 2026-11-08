@@ -1,7 +1,7 @@
 import { asyncHandler, ok, created } from '../utils/http';
-import { applicationService } from '../services/application.service';
-import { workspaceService } from '../services/workspace.service';
-import { publicApplicationSchema } from '../shared';
+import { applicationService } from '../../../web/server/services/application.service';
+import { workspaceService } from '../../../web/server/services/workspace.service';
+import { publicApplicationSchema } from '../../../web/lib/shared';
 
 export const publicController = {
   getInvite: asyncHandler(async (req, res) => {

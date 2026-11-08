@@ -10,7 +10,7 @@ import { validateBody } from '../middleware/validate';
 import { avatarUpload, coverImageUpload } from '../middleware/upload';
 import { uploadLimiter } from '../middleware/rate-limit';
 import { careersController } from '../controllers/careers.controller';
-import { updateCareersSchema } from '../shared';
+import { updateCareersSchema } from '../../../web/lib/shared';
 
 export const careersRouter = Router();
 const guard = [authenticate, resolveWorkspace, requireWorkspace, requireActiveSubscription];

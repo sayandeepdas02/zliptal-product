@@ -18,8 +18,8 @@ vi.mock('openai', () => ({
   },
 }));
 
-import { OpenRouterProvider } from '../../src/integrations/ai/openrouter';
-import { getAIProvider } from '../../src/integrations/ai';
+import { OpenRouterProvider } from '../../../web/server/integrations/ai/openrouter';
+import { getAIProvider } from '../../../web/server/integrations/ai';
 
 const reply = (json: object) => ({ choices: [{ message: { content: JSON.stringify(json) } }] });
 

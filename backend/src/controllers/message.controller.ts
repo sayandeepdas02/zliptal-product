@@ -1,6 +1,6 @@
 import { asyncHandler, ok, created } from '../utils/http';
-import { messageService } from '../services/message.service';
-import type { SendMessageInput } from '../shared';
+import { messageService } from '../../../web/server/services/message.service';
+import type { SendMessageInput } from '../../../web/lib/shared';
 
 export const messageController = {
   list: asyncHandler(async (req, res) => {

@@ -8,7 +8,7 @@ import {
 } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { labelController } from '../controllers/label.controller';
-import { createLabelSchema, updateLabelSchema } from '../shared';
+import { createLabelSchema, updateLabelSchema } from '../../../web/lib/shared';
 
 export const labelRouter = Router();
 

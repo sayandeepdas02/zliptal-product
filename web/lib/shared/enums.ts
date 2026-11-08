@@ -44,7 +44,9 @@ export type BillingSubscriptionStatus = (typeof BILLING_SUBSCRIPTION_STATUSES)[n
 /**
  * Statuses that keep product access unlocked: `active` obviously, plus
  * `past_due`/`on_hold` which are Dodo's dunning grace period — a card retry in
- * progress must not immediately cut off a paying customer.
+ * progress must not immediately cut off a paying customer (see
+ * SubscriptionActiveWebhookEvent.Data.past_due_ends_at in the SDK: the
+ * subscription only moves to `cancelled` once that grace period actually ends).
  */
 export const ACTIVE_BILLING_STATUSES: readonly BillingSubscriptionStatus[] = [
   'active',
@@ -203,8 +205,8 @@ export type SeniorityLevel = (typeof SENIORITY_LEVELS)[number];
 export const SOURCING_SEARCH_STATUSES = ['DRAFT', 'READY', 'RUNNING', 'COMPLETED', 'FAILED'] as const;
 export type SourcingSearchStatus = (typeof SOURCING_SEARCH_STATUSES)[number];
 
-/** Where a sourced contact's data originates. */
-export const SOURCING_PROVIDERS = ['PDL', 'MANUAL', 'MOCK'] as const;
+/** Where a sourced contact's data originates. 'PDL' kept for historical records — new live contacts are 'MONID' (Apollo + PDL backfill, brokered through Monid). */
+export const SOURCING_PROVIDERS = ['PDL', 'MONID', 'MANUAL', 'MOCK'] as const;
 export type SourcingProviderName = (typeof SOURCING_PROVIDERS)[number];
 
 /** Lifecycle of an outreach campaign to a sourcing list. */

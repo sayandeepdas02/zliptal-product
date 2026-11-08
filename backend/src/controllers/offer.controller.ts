@@ -1,6 +1,6 @@
 import { asyncHandler, ok, created } from '../utils/http';
-import { offerService } from '../services/offer.service';
-import type { CreateOfferInput } from '../shared';
+import { offerService } from '../../../web/server/services/offer.service';
+import type { CreateOfferInput } from '../../../web/lib/shared';
 
 function actor(req: any) {
   return { userId: req.auth.user.id, label: req.auth.user.name };

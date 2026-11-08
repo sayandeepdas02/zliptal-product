@@ -1,4 +1,4 @@
-import { getEmailProvider } from '../../integrations';
+import { getEmailProvider } from '../../../../web/server/integrations';
 import type { JobHandler } from './index';
 
 export const sendEmailHandler: JobHandler = async (payload, ctx) => {

@@ -8,7 +8,7 @@ import { offerController } from '../controllers/offer.controller';
 import { applicationUpload } from '../middleware/upload';
 import { publicApplyLimiter, uploadLimiter } from '../middleware/rate-limit';
 import { validateBody } from '../middleware/validate';
-import { offerDecisionSchema } from '../shared';
+import { offerDecisionSchema } from '../../../web/lib/shared';
 
 /** Candidate-facing endpoints — no auth, clearly isolated (spec §60, §77). */
 export const publicRouter = Router();

@@ -1,6 +1,6 @@
-import type { CreateCheckoutInput, CreateCreditPackCheckoutInput } from '../shared';
+import type { CreateCheckoutInput, CreateCreditPackCheckoutInput } from '../../../web/lib/shared';
 import { asyncHandler, ok } from '../utils/http';
-import { billingService } from '../services/billing.service';
+import { billingService } from '../../../web/server/services/billing.service';
 
 export const billingController = {
   createCheckout: asyncHandler(async (req, res) => {

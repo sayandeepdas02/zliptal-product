@@ -1,7 +1,5 @@
 import { z } from 'zod';
-import {
-  CANDIDATE_SOURCES,
-} from '../enums';
+import { CANDIDATE_SOURCES } from '../enums';
 import { paginationQuerySchema } from '../common';
 import type { FileRef } from '../common';
 import type { ApplicationDto, ScreeningResultDto } from './application';

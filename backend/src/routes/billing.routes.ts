@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate, resolveWorkspace, requireWorkspace, requireRole } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { billingController } from '../controllers/billing.controller';
-import { createCheckoutSchema, createCreditPackCheckoutSchema } from '../shared';
+import { createCheckoutSchema, createCreditPackCheckoutSchema } from '../../../web/lib/shared';
 
 export const billingRouter = Router();
 

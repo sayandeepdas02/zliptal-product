@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ok } from '../utils/http';
-import { config } from '../config/env';
+import { config } from '../../../web/server/config/env';
 
 export const metaRouter = Router();
 

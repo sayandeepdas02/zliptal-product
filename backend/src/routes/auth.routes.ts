@@ -3,7 +3,7 @@ import { authenticate } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { authLimiter } from '../middleware/rate-limit';
 import { authController } from '../controllers/auth.controller';
-import { updateProfileSchema } from '../shared';
+import { updateProfileSchema } from '../../../web/lib/shared';
 
 export const authRouter = Router();
 

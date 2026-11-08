@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate, resolveWorkspace, requireWorkspace, requireRole, requireActiveSubscription } from '../middleware/auth';
 import { validateQuery } from '../middleware/validate';
 import { analyticsController } from '../controllers/analytics.controller';
-import { cohortComparisonQuerySchema } from '../shared';
+import { cohortComparisonQuerySchema } from '../../../web/lib/shared';
 
 export const analyticsRouter = Router();
 

@@ -1,15 +1,15 @@
 import crypto from 'node:crypto';
-import type { WorkspacePlan } from '../../shared';
-import { PLAN_DAILY_OUTREACH_CAP } from '../../shared';
+import type { WorkspacePlan } from '../../../../web/lib/shared';
+import { PLAN_DAILY_OUTREACH_CAP } from '../../../../web/lib/shared';
 import {
   sourcingCampaignRepository,
   sourcingRecipientRepository,
   outreachUsageRepository,
   utcDay,
-} from '../../repositories/sourcing.repository';
-import { accountRepository } from '../../repositories/account.repository';
-import { jobQueue } from '../../queue/job-queue';
-import { sourcingService } from '../../services/sourcing.service';
+} from '../../../../web/server/repositories/sourcing.repository';
+import { accountRepository } from '../../../../web/server/repositories/account.repository';
+import { jobQueue } from '../../../../web/server/queue/job-queue';
+import { sourcingService } from '../../../../web/server/services/sourcing.service';
 import type { JobHandler } from './index';
 
 /** Start of the next UTC day (plus a minute of slack), when a new day's cap opens. */

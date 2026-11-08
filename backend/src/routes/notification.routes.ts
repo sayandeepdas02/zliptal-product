@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate, resolveWorkspace, requireWorkspace, requireActiveSubscription } from '../middleware/auth';
 import { asyncHandler, ok } from '../utils/http';
-import { notificationService } from '../services/notification.service';
+import { notificationService } from '../../../web/server/services/notification.service';
 
 export const notificationRouter = Router();
 

@@ -1,6 +1,6 @@
-import type { BulkImportColumnMapping, BulkImportEntityType } from '../../shared';
-import { bulkImportRepository } from '../../repositories/bulk-import.repository';
-import { getStorageProvider } from '../../integrations';
+import type { BulkImportColumnMapping, BulkImportEntityType } from '../../../../web/lib/shared';
+import { bulkImportRepository } from '../../../../web/server/repositories/bulk-import.repository';
+import { getStorageProvider } from '../../../../web/server/integrations';
 import { parseCsv, applyMapping, validateRow } from './bulk-import-row.util';
 import type { JobHandler } from './index';
 

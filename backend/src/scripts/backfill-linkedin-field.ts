@@ -1,9 +1,9 @@
-import { connectDatabase, disconnectDatabase } from '../config/db';
-import '../models'; // register all models
-import { ApplicationFormModel } from '../models/application-form.model';
-import { DEFAULT_FORM_FIELDS } from '../shared';
-import { shortId } from '../utils/ids';
-import { logger } from '../utils/logger';
+import { connectDatabase, disconnectDatabase } from '../../../web/server/config/db';
+import '../../../web/server/models'; // register all models
+import { ApplicationFormModel } from '../../../web/server/models/application-form.model';
+import { DEFAULT_FORM_FIELDS } from '../../../web/lib/shared';
+import { shortId } from '../../../web/server/utils/ids';
+import { logger } from '../../../web/server/utils/logger';
 
 /**
  * One-off backfill: appends the "linkedinUrl" default field to any

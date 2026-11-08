@@ -1,6 +1,6 @@
 import Redis from 'ioredis';
-import { config } from './env';
-import { logger } from '../utils/logger';
+import { config } from '../../../web/server/config/env';
+import { logger } from '../../../web/server/utils/logger';
 
 let client: Redis | null = null;
 

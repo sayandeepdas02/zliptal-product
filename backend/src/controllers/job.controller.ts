@@ -1,6 +1,6 @@
-import { screeningService } from '../services/screening.service';
+import { screeningService } from '../../../web/server/services/screening.service';
 import { asyncHandler, ok, created } from '../utils/http';
-import { jobService } from '../services/job.service';
+import { jobService } from '../../../web/server/services/job.service';
 import type {
   CreateJobInput,
   UpdateJobInput,
@@ -10,7 +10,7 @@ import type {
   JobStatusInput,
   UpsertPipelineStagesInput,
   SetLinkedInPostedInput,
-} from '../shared';
+} from '../../../web/lib/shared';
 
 export const jobController = {
   create: asyncHandler(async (req, res) => {

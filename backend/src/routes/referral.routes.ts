@@ -10,7 +10,7 @@ import {
 } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { referralController } from '../controllers/referral.controller';
-import { createReferralSchema, updateReferralRewardSchema } from '../shared';
+import { createReferralSchema, updateReferralRewardSchema } from '../../../web/lib/shared';
 
 export const referralRouter = Router();
 

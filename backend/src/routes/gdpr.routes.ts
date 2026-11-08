@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate, resolveWorkspace, requireWorkspace, requireRole, requireActiveSubscription } from '../middleware/auth';
 import { validateBody } from '../middleware/validate';
 import { gdprController } from '../controllers/gdpr.controller';
-import { createGdprRequestSchema } from '../shared';
+import { createGdprRequestSchema } from '../../../web/lib/shared';
 
 export const gdprRouter = Router();
 
