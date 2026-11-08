@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { config } from '../../../web/server/config/env';
 import { unauthorized } from '../../../web/server/utils/errors';
-import type { AuthTokenVerifier, VerifiedIdentity } from './token-verifier';
+import type { AuthTokenVerifier, VerifiedIdentity } from '../../../web/server/types/token-verifier';
 
 interface SupabaseClaims {
   sub: string;

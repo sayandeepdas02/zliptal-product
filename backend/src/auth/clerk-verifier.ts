@@ -1,7 +1,7 @@
 import { createClerkClient, verifyToken } from '@clerk/backend';
 import { config } from '../../../web/server/config/env';
 import { unauthorized } from '../../../web/server/utils/errors';
-import type { AuthTokenVerifier, VerifiedIdentity } from './token-verifier';
+import type { AuthTokenVerifier, VerifiedIdentity } from '../../../web/server/types/token-verifier';
 
 /**
  * Verifies a Clerk-issued session token via `@clerk/backend`. Mirrors

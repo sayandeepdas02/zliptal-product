@@ -1,5 +1,5 @@
 import type { SessionDto, UpdateProfileInput } from '../../lib/shared';
-import type { VerifiedIdentity } from '../../../backend/src/auth';
+import type { VerifiedIdentity } from '../types/token-verifier';
 import type { AuthUser } from '../types/auth-context';
 import { userRepository } from '../repositories/user.repository';
 import { memberRepository } from '../repositories/member.repository';
