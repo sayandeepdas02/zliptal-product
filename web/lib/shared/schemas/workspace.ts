@@ -45,6 +45,12 @@ export type WorkspaceDto = {
   /** The owning account bought the one-time Lifetime plan (plan is MAX). */
   lifetime: boolean;
   role: Role; // current user's role in this workspace
+  /**
+   * True when the current user owns the billing account this workspace belongs
+   * to. Plan, subscription and credits are per account, so only the account
+   * owner can check out, top up credits or open the billing portal.
+   */
+  isAccountOwner: boolean;
   createdAt: string;
 };
 

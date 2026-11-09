@@ -22,8 +22,10 @@ const PAID_PLANS: Array<'PRO' | 'MAX'> = ['PRO', 'MAX'];
  */
 export default function PricingPage() {
   const { currentWorkspace } = useWorkspace();
-  const isOwner = currentWorkspace.role === 'owner';
-  const canManage = isOwner || currentWorkspace.role === 'admin';
+  // Plan + credits are per account (shared by every workspace in it): only the
+  // account owner can pay. Workspace owners/admins can still see billing.
+  const isAccountOwner = currentWorkspace.isAccountOwner;
+  const canManage = isAccountOwner || currentWorkspace.role === 'owner' || currentWorkspace.role === 'admin';
   const { data: status } = useBillingStatus();
   const currentPlan = status?.plan ?? currentWorkspace.plan;
   const [yearly, setYearly] = useState(false);
@@ -89,7 +91,7 @@ export default function PricingPage() {
           }
         />
 
-        {isOwner ? (
+        {isAccountOwner ? (
           <>
             <BillingSwitch yearly={yearly} onChange={setYearly} className="mt-10" />
             <div className="mt-10 grid w-full grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-5">
@@ -126,7 +128,7 @@ export default function PricingPage() {
             </div>
           </>
         ) : (
-          <p className={cn('mt-10 text-lp-gray-700', TYPE.body)}>Only the workspace owner can change the plan.</p>
+          <p className={cn('mt-10 text-lp-gray-700', TYPE.body)}>Only the account owner can change the plan.</p>
         )}
       </section>
 
@@ -142,9 +144,9 @@ export default function PricingPage() {
          * even columns from lg (a 736px content area), the 5/7 split from xl.
          */}
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-12">
-          {canManage && <CurrentPlanCard className="xl:col-span-5" />}
-          <CreditsCard id="credits" canManage={canManage} className="xl:col-span-7" />
-          {canManage && <TopUpCard className="xl:col-span-7" />}
+          {canManage && <CurrentPlanCard canManageBilling={isAccountOwner} className="xl:col-span-5" />}
+          <CreditsCard id="credits" canManage={isAccountOwner} className="xl:col-span-7" />
+          {isAccountOwner && <TopUpCard className="xl:col-span-7" />}
           <CreditCostsCard className="xl:col-span-5" />
           {canManage && <CreditUsageCard className="lg:col-span-2 xl:col-span-12" />}
         </div>

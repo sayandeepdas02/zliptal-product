@@ -61,7 +61,7 @@ export const workspaceController = {
   },
 
   get: async (c: HandlerContext) => {
-    const ws = await workspaceService.getById(c.auth.workspaceId!, c.auth.role!);
+    const ws = await workspaceService.getById(c.auth.workspaceId!, c.auth.role!, c.auth.user.id);
     return (ws);
   },
 
@@ -82,7 +82,7 @@ export const workspaceController = {
       buffer: file.buffer,
       originalname: file.originalname,
       mimetype: file.mimetype,
-    });
+    }, c.auth.user.id);
     return (ws);
   },
 

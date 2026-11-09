@@ -3,6 +3,7 @@ import type { VerifiedIdentity } from '../types/token-verifier';
 import type { AuthUser } from '../types/auth-context';
 import { userRepository } from '../repositories/user.repository';
 import { memberRepository } from '../repositories/member.repository';
+import { accountRepository } from '../repositories/account.repository';
 import { workspaceRepository } from '../repositories/workspace.repository';
 import { toUserDto } from '../serializers/user.serializer';
 import { toWorkspaceDto } from '../serializers/workspace.serializer';
@@ -77,9 +78,18 @@ export const authService = {
       memberships.map((m) => String(m.workspaceId)),
     );
     const roleByWs = new Map(memberships.map((m) => [String(m.workspaceId), m.role as Role]));
+    const ownerByAccount = await accountRepository.ownersByAccountIds(
+      workspaces.filter((w) => w.accountId).map((w) => String(w.accountId)),
+    );
 
     const workspaceDtos = workspaces
-      .map((w) => toWorkspaceDto(w, roleByWs.get(String(w._id)) ?? 'viewer'))
+      .map((w) =>
+        toWorkspaceDto(
+          w,
+          roleByWs.get(String(w._id)) ?? 'viewer',
+          w.accountId != null && ownerByAccount.get(String(w.accountId)) === userId,
+        ),
+      )
       .sort((a, b) => a.name.localeCompare(b.name));
 
     return {

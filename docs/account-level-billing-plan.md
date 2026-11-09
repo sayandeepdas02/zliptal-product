@@ -137,14 +137,12 @@ Also update `backfill-accounts.ts` and `grant-plan.ts` so a workspace without an
 
 ### PR 3 — Make it hard to regress (P1/P2)
 
-1. **Unique index on `Account.ownerUserId`** (replace the plain index), after PR 2 has run. Then simplify `findOrCreateForOwner` to rely on it (catch E11000, re-read).
-2. **Outreach cap per account (item 4):** add `accountId` to `OutreachDailyUsage`, key the unique index on `(accountId, day)`, and have `reserveUpTo` / release take the account id (the sender already loads the account at [send-sourcing-campaign.ts:51](../web/server/queue/handlers/send-sourcing-campaign.ts)). Counters expire after 3 days, so no data migration: deploy, and the old `(workspaceId, day)` rows age out. Test: two workspaces on one account cannot exceed the plan's daily cap together.
-3. **Clerk sync (items 5, 6):**
-   - On membership delete, remove the `AccountMember` only if the user has no remaining `WorkspaceMember` in any workspace of that account.
-   - Stop writing `Account.clerkOrgId` (remove `claimClerkOrgIdByWorkspaceSlug` call). Keep the field readable, drop the unique index in a later cleanup PR once nothing reads it.
-4. **Invite acceptance (item 7):** upsert an `AccountMember` for the accepting user (role from the invite) so account membership matches reality.
-5. **Billing authority (item 8, D4):** a small `requireAccountOwner` guard that resolves the workspace's account and checks `AccountMember.role === 'owner'`; apply it to `checkout`, `credits/checkout` and `portal`. `GET billing` and credits stay readable by workspace admins.
-6. **Clean-up:** remove the deprecated `Workspace.billing` subdocument once confirmed unread; update the comment on `AccountMember` (membership is "people in any of the account's workspaces"); document the Account/Workspace model in [docs/architecture.md](architecture.md).
+1. **Unique index on `Account.ownerUserId`**, partial on `mergedIntoAccountId: null` so tombstones are exempt (`ownerUserId_live_unique`). `findOrCreateForOwner` and the self-heal catch E11000 and return the winner; the post-insert dedupe stays for environments where `db:indexes` hasn't run yet. **Build it only after `consolidate:accounts` has run and every skipped owner has been resolved by hand**, or `npm run db:indexes` fails on the remaining duplicates.
+2. **Outreach cap per account:** `OutreachDailyUsage` is keyed `(accountId, day)` (partial unique on `accountId` being set, so pre-move rows don't block the build; they expire within 3 days). Rows still carry the opening `workspaceId`, so the legacy `(workspaceId, day)` unique index can't reject anything before `db:indexes` drops it.
+3. **Clerk sync:** membership deletion removes the `AccountMember` only if the user has no remaining `WorkspaceMember` in the account's workspaces (never the account owner). The Clerk org is no longer mirrored onto `Account.clerkOrgId` (the field and its index stay readable for now).
+4. **Invites and removals:** accepting an invite adds an `AccountMember` (existing role untouched); removing a member in-app applies the same last-workspace rule as Clerk.
+5. **Billing authority (D4):** an `'accountOwner'` guard (`Account.ownerUserId === caller`) runs after the existing role guard on `checkout`, `credits/checkout` and `portal` (keeping the role guard satisfies the route-parity contract). `WorkspaceDto.isAccountOwner` drives the UI: plan picker, top-up card, "Manage billing", the out-of-credits modal and the subscription gate.
+6. **Docs:** the Account/Workspace model is in [architecture.md](architecture.md). `Workspace.billing` stays: the self-heal still seeds new accounts from it.
 
 ---
 

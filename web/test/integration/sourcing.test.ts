@@ -410,20 +410,22 @@ describe('Talent Sourcing (integration)', () => {
 
     // One send left today: pressing Send succeeds; the cap is checked at dispatch.
     const day = new Date().toISOString().slice(0, 10);
-    await OutreachDailyUsageModel.create({ workspaceId, day, count: PLAN_DAILY_OUTREACH_CAP.MAX - 1 });
+    const accountId = (await WorkspaceModel.findById(workspaceId).select('accountId').lean())!.accountId;
+    await OutreachDailyUsageModel.deleteMany({ accountId });
+    await OutreachDailyUsageModel.create({ accountId, workspaceId, day, count: PLAN_DAILY_OUTREACH_CAP.MAX - 1 });
     const sent = await ws(request(app).post(`/api/v1/sourcing/campaigns/${campaignId}/send`).send({}) as any);
     expect(sent.status).toBe(200);
 
     await sendSourcingCampaignHandler({ campaignId, workspaceId }, jobCtx);
     const recs = await SourcingCampaignRecipientModel.find({ campaignId }).lean();
     expect(recs.filter((r) => r.dispatchedAt).length).toBe(1); // only today's remaining allowance
-    expect((await OutreachDailyUsageModel.findOne({ workspaceId, day }).lean())!.count).toBe(PLAN_DAILY_OUTREACH_CAP.MAX);
+    expect((await OutreachDailyUsageModel.findOne({ accountId, day }).lean())!.count).toBe(PLAN_DAILY_OUTREACH_CAP.MAX);
     const cont = await JobQueueModel.findOne({ type: 'SEND_SOURCING_CAMPAIGN', 'payload.campaignId': campaignId, runAt: { $gt: new Date() } }).lean();
     expect(cont).toBeTruthy(); // the rest continues when the next UTC day opens
     expect((await SourcingCampaignModel.findById(campaignId).lean())!.status).toBe('SENDING');
 
     // Next day: the continuation dispatches the deferred recipient and finishes.
-    await OutreachDailyUsageModel.deleteMany({ workspaceId });
+    await OutreachDailyUsageModel.deleteMany({ accountId });
     await sendSourcingCampaignHandler(cont!.payload as any, jobCtx);
     expect((await SourcingCampaignRecipientModel.find({ campaignId, dispatchedAt: null }).lean()).length).toBe(0);
     expect((await SourcingCampaignModel.findById(campaignId).lean())!.status).toBe('SENT');
@@ -440,6 +442,8 @@ describe('Talent Sourcing (integration)', () => {
     const mk = async (name: string) =>
       (await ws(request(app).post('/api/v1/sourcing/campaigns').send({ name, listId: list.body.data.id, subject: 'Hi', body: 'Hi {{firstName}}' }) as any)).body.data.id as string;
     const day = new Date().toISOString().slice(0, 10);
+    const accountId = (await WorkspaceModel.findById(workspaceId).select('accountId').lean())!.accountId;
+    await OutreachDailyUsageModel.deleteMany({ accountId });
 
     // Fan-out fails mid-queueing, then the job retries: the day's counter must not double.
     const campaignId = await mk('Retry');
@@ -455,9 +459,9 @@ describe('Talent Sourcing (integration)', () => {
     } finally {
       spy.mockRestore();
     }
-    expect((await OutreachDailyUsageModel.findOne({ workspaceId, day }).lean())!.count).toBe(three.length);
+    expect((await OutreachDailyUsageModel.findOne({ accountId, day }).lean())!.count).toBe(three.length);
     await sendSourcingCampaignHandler({ campaignId, workspaceId }, jobCtx); // the retry
-    expect((await OutreachDailyUsageModel.findOne({ workspaceId, day }).lean())!.count).toBe(three.length);
+    expect((await OutreachDailyUsageModel.findOne({ accountId, day }).lean())!.count).toBe(three.length);
     expect(await JobQueueModel.countDocuments({ type: 'SEND_SOURCING_EMAIL', 'payload.recipientId': { $in: (await SourcingCampaignRecipientModel.find({ campaignId }).lean()).map((r) => String(r._id)) } })).toBe(three.length);
     expect((await SourcingCampaignModel.findById(campaignId).lean())!.status).toBe('SENT');
 

@@ -46,7 +46,7 @@ export function OutOfCreditsModal({ open, onOpenChange, needed, available, canBu
               ? lifetime
                 ? 'Buy a top-up pack to keep going. Credits never expire.'
                 : 'Buy a top-up pack (credits never expire), or upgrade to Max for a larger monthly allowance.'
-              : 'Ask a workspace owner or admin to buy a top-up pack.'}
+              : 'Ask the account owner to buy a top-up pack.'}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

@@ -31,7 +31,8 @@ export function CreditsProvider({ children }: { children: React.ReactNode }) {
     [queryClient],
   );
 
-  const canBuy = currentWorkspace.role === 'owner' || currentWorkspace.role === 'admin';
+  // Credits belong to the account, so only its owner can buy more.
+  const canBuy = currentWorkspace.isAccountOwner;
   const value = useMemo(() => handle, [handle]);
 
   return (

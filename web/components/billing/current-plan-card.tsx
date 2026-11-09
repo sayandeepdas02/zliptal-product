@@ -34,9 +34,10 @@ function priceLine(status: BillingStatusDto): string {
 /**
  * The account's plan, its status, price and renewal date, with a way into the
  * billing provider's portal. Owners and admins only (billing status is
- * admin-gated), so the parent decides whether to render it.
+ * admin-gated), so the parent decides whether to render it. The portal link is
+ * for the account owner only (`canManageBilling`).
  */
-export function CurrentPlanCard({ className }: { className?: string }) {
+export function CurrentPlanCard({ className, canManageBilling }: { className?: string; canManageBilling: boolean }) {
   const { data: status, isLoading } = useBillingStatus();
   const createPortal = useCreatePortalSession();
 
@@ -58,6 +59,7 @@ export function CurrentPlanCard({ className }: { className?: string }) {
         icon={Crown}
         title="Current plan"
         aside={
+          canManageBilling &&
           status?.hasBillingAccount && (
             <button
               type="button"

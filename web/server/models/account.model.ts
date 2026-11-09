@@ -80,7 +80,14 @@ const accountSchema = new Schema(
 // Partial (not sparse) so multiple accounts with clerkOrgId === null never
 // collide — only real string org ids are indexed for uniqueness.
 accountSchema.index({ clerkOrgId: 1 }, { unique: true, partialFilterExpression: { clerkOrgId: { $type: 'string' } } });
-accountSchema.index({ ownerUserId: 1 });
+// One live account per owner (a person signs up once; all their workspaces share
+// it). Merged-away duplicates (mergedIntoAccountId set) are exempt. Build it with
+// `npm run db:indexes` only after consolidate:accounts has merged legacy duplicates
+// — including any owner it skipped — or the build fails on them.
+accountSchema.index(
+  { ownerUserId: 1 },
+  { unique: true, name: 'ownerUserId_live_unique', partialFilterExpression: { mergedIntoAccountId: null } },
+);
 
 export type AccountDoc = InferSchemaType<typeof accountSchema>;
 export const AccountModel =

@@ -37,21 +37,47 @@ export const accountRepository = {
    * workspace must never mint a second account — billing, plan and credits belong
    * to the account, and a workspace is just a folder inside it.
    *
-   * Race-safe without a unique index (that lands once legacy duplicates are merged):
-   * after inserting, re-read the owner's accounts and, if a concurrent call also
-   * created one, keep the oldest and discard ours (it is brand new and empty).
+   * Race-safe: the unique `ownerUserId_live_unique` index rejects a concurrent
+   * second insert (we then return the winner). Until that index has been built
+   * in an environment, a post-insert re-read does the same job — if a concurrent
+   * call also created one, keep the oldest and discard ours (brand new, empty).
    */
   findOrCreateForOwner: async (userId: string, name: string) => {
-    const existing = await AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
+    const live = () => AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
+    const existing = await live();
     if (existing) return existing;
 
-    const created = await AccountModel.create({ name, ownerUserId: userId as unknown as AccountDoc['ownerUserId'] });
-    const oldest = await AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
+    let created;
+    try {
+      created = await AccountModel.create({ name, ownerUserId: userId as unknown as AccountDoc['ownerUserId'] });
+    } catch (err) {
+      if ((err as { code?: number }).code === 11000) {
+        const winner = await live();
+        if (winner) return winner;
+      }
+      throw err;
+    }
+    const oldest = await live();
     if (oldest && !oldest._id.equals(created._id)) {
       await AccountModel.deleteOne({ _id: created._id });
       return oldest;
     }
     return created;
+  },
+
+  /** Map accountId → ownerUserId for the given accounts (for the workspace list's isAccountOwner flag). */
+  ownersByAccountIds: async (accountIds: string[]): Promise<Map<string, string>> => {
+    if (accountIds.length === 0) return new Map();
+    const rows = await AccountModel.find({ _id: { $in: accountIds } }).select('ownerUserId').lean();
+    return new Map(rows.map((a) => [String(a._id), String(a.ownerUserId)]));
+  },
+
+  /** Whether `userId` owns the billing account of the workspace (false if it has none yet). */
+  isOwnerOfWorkspaceAccount: async (workspaceId: string, userId: string): Promise<boolean> => {
+    const ws = await WorkspaceModel.findById(workspaceId).select('accountId').lean();
+    if (!ws?.accountId) return false;
+    const account = await AccountModel.findById(ws.accountId).select('ownerUserId').lean();
+    return account != null && String(account.ownerUserId) === userId;
   },
 
   /** Resolve the account that owns a workspace (the billing/entitlement authority for that tenant). */
@@ -92,24 +118,34 @@ export const accountRepository = {
     const plan = ((ws.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan;
     const allowance = PLAN_CREDIT_ALLOWANCE[plan] ?? 0;
 
-    const account = await AccountModel.create({
-      name: ws.name,
-      ownerUserId: ws.createdBy,
-      plan,
-      billing: ws.billing ?? {},
-      credits: {
-        allowanceRemaining: allowance,
-        allowancePerPeriod: allowance,
-        // A yearly plan's period end is a year away but the allowance resets monthly.
-        periodResetAt:
-          ws.billing?.billingCycle === 'ANNUAL'
-            ? new Date(new Date().setMonth(new Date().getMonth() + 1))
-            : ws.billing?.currentPeriodEnd
-              ? new Date(ws.billing.currentPeriodEnd)
-              : null,
-        purchasedBalance: 0,
-      },
-    });
+    let account;
+    try {
+      account = await AccountModel.create({
+        name: ws.name,
+        ownerUserId: ws.createdBy,
+        plan,
+        billing: ws.billing ?? {},
+        credits: {
+          allowanceRemaining: allowance,
+          allowancePerPeriod: allowance,
+          // A yearly plan's period end is a year away but the allowance resets monthly.
+          periodResetAt:
+            ws.billing?.billingCycle === 'ANNUAL'
+              ? new Date(new Date().setMonth(new Date().getMonth() + 1))
+              : ws.billing?.currentPeriodEnd
+                ? new Date(ws.billing.currentPeriodEnd)
+                : null,
+          purchasedBalance: 0,
+        },
+      });
+    } catch (err) {
+      // The creator's account appeared concurrently (unique owner index) — join it.
+      if ((err as { code?: number }).code === 11000) {
+        const winner = await AccountModel.findOne({ ownerUserId: ws.createdBy, mergedIntoAccountId: null });
+        if (winner) return linkWorkspace(String(winner._id));
+      }
+      throw err;
+    }
 
     // Copy the workspace's members onto the account BEFORE linking the workspace,
     // so no caller ever observes a linked account with incomplete membership. On
@@ -156,21 +192,6 @@ export const accountRepository = {
     }
 
     return account;
-  },
-
-  /**
-   * Atomically set clerkOrgId on the account that owns the workspace matched by
-   * slug — but only if that account hasn't been linked to a Clerk org yet. Used
-   * by the Clerk sync to associate an org with an account (best-effort).
-   */
-  claimClerkOrgIdByWorkspaceSlug: async (slug: string, clerkOrgId: string) => {
-    const ws = await WorkspaceModel.findOne({ slug }).select('accountId').lean();
-    if (!ws?.accountId) return null;
-    return AccountModel.findOneAndUpdate(
-      { _id: ws.accountId, clerkOrgId: null },
-      { clerkOrgId },
-      { new: true },
-    );
   },
 
   applySubscription: (accountId: string, input: ApplySubscriptionInput) => {
