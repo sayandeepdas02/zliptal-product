@@ -70,6 +70,8 @@ const envSchema = z.object({
   STORAGE_ACCESS_KEY: z.string().optional().default(''),
   STORAGE_SECRET_KEY: z.string().optional().default(''),
   STORAGE_PUBLIC_URL: z.string().optional().default(''),
+  /** Optional second bucket for assets that must be publicly readable (logos, careers avatars/covers). Keeps resumes in the private bucket. */
+  STORAGE_PUBLIC_BUCKET: z.string().optional().default(''),
 
   /**
    * Google Calendar OAuth (for the "Schedule interview" feature). Blank ->
@@ -201,6 +203,7 @@ function buildConfig() {
         accessKey: e.STORAGE_ACCESS_KEY,
         secretKey: e.STORAGE_SECRET_KEY,
         publicUrl: e.STORAGE_PUBLIC_URL,
+        publicBucket: e.STORAGE_PUBLIC_BUCKET,
       },
       calendar: {
         clientId: e.GOOGLE_CLIENT_ID,

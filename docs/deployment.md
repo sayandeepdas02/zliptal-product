@@ -14,10 +14,17 @@ See [`.env.production.example`](../.env.production.example). Server-only variabl
 - Network Access must allow Vercel (Vercel's Atlas integration, or `0.0.0.0/0` with a strong password).
 - Run `npm run db:indexes` once against the production URI after each deploy that adds an index: `autoIndex` is off in production.
 
-## Object storage (R2 / S3)
-Candidates upload files straight to the bucket. Configure:
-- **CORS** on the bucket: allow `PUT` (and `GET`/`HEAD`) from `https://<your-domain>` and `https://www.<your-domain>`, header `Content-Type`.
-- **Lifecycle rule:** delete objects under the `pending/` prefix after 1 day (uploads that were never submitted).
+## Object storage (Cloudflare R2 / S3)
+Use **two buckets**: a private one (`STORAGE_BUCKET`) for resumes and candidate files, and an optional public one (`STORAGE_PUBLIC_BUCKET`, served at `STORAGE_PUBLIC_URL`) for logos and careers images. Keeping resumes in a bucket with no public access means candidate data is only reachable through short-lived signed URLs.
+
+Candidates upload files straight to the private bucket. On that bucket configure:
+- **CORS** (R2: bucket → Settings → CORS policy):
+  ```json
+  [{ "AllowedOrigins": ["https://<your-domain>", "https://www.<your-domain>"], "AllowedMethods": ["PUT", "GET", "HEAD"], "AllowedHeaders": ["Content-Type"], "MaxAgeSeconds": 3600 }]
+  ```
+- **Lifecycle rule** (bucket → Settings → Object lifecycle rules): delete objects with prefix `pending/` after 1 day (uploads that were never submitted).
+
+R2 values: `STORAGE_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com`, `STORAGE_REGION=auto`, and an API token with Object Read & Write on both buckets for `STORAGE_ACCESS_KEY` / `STORAGE_SECRET_KEY`.
 
 ## Background jobs
 Jobs run right after the request that enqueued them. `web/vercel.json` also defines a Vercel **Schedule** (beta; every 15 minutes on Hobby) that calls `/api/internal/queue/drain` as a safety net for retries and delayed jobs. Set `CRON_SECRET` (any long random string); Vercel sends it as a Bearer token. Schedules run on production deployments only. On Vercel Pro you can change the schedule to every minute.
