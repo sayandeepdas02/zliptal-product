@@ -88,9 +88,6 @@ export function LifetimeCard({
             <span aria-hidden className={cn(TYPE.h2, GOLD_TEXT)}>
               ${LIFETIME_PRICE}
             </span>
-            <span aria-hidden className={cn(TYPE.per, GOLD_TEXT)}>
-              /lifetime
-            </span>
           </p>
         </div>
 
