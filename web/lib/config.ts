@@ -1,6 +1,7 @@
 /** Public (browser-safe) configuration derived from NEXT_PUBLIC_* env vars. */
 export const publicConfig = {
-  apiUrl: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000',
+  /** The API is served by this same Next.js app, so requests are always same-origin (`/api/v1/...`). */
+  apiUrl: '',
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
   appName: process.env.NEXT_PUBLIC_APP_NAME ?? 'Zliptal AI',
   allowTestTokens: (process.env.NEXT_PUBLIC_AUTH_ALLOW_TEST_TOKENS ?? 'true') === 'true',

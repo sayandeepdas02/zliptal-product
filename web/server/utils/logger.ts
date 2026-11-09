@@ -2,7 +2,9 @@ import pino from 'pino';
 import { config } from '../config/env';
 
 /**
- * Structured logger. Pretty in dev, JSON in prod, silent in tests.
+ * Structured logger: JSON lines on stdout (Vercel collects them), silent in tests.
+ * No `pino-pretty` transport: it spawns a worker thread, which does not survive Next.js bundling.
+ * Pipe through `npx pino-pretty` locally if you want readable output.
  * Never log secrets, tokens, or full candidate PII / resume content (spec §64).
  */
 export const logger = pino({
@@ -21,10 +23,6 @@ export const logger = pino({
     ],
     remove: true,
   },
-  transport:
-    config.isDev
-      ? { target: 'pino-pretty', options: { colorize: true, translateTime: 'HH:MM:ss' } }
-      : undefined,
 });
 
 export type Logger = typeof logger;

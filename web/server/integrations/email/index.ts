@@ -9,7 +9,11 @@ let instance: EmailProvider | null = null;
 function create(): EmailProvider {
   if (config.providers.mockAll) return new MockEmailProvider();
   const key = config.providers.email.resendApiKey;
-  if (!key) return new MockEmailProvider();
+  if (!key) {
+    // Never silently drop email in production.
+    if (config.isProd) throw new Error('Email is not configured (set RESEND_API_KEY and EMAIL_FROM)');
+    return new MockEmailProvider();
+  }
   return new ResendEmailProvider(key);
 }
 

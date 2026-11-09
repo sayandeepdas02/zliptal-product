@@ -1,54 +1,45 @@
+import 'server-only';
+import { connection } from 'next/server';
 import type { PublicJobDto, FormQuestion, PublicCareersDto, PublicCareersJob } from '@/lib/shared';
-import { publicConfig } from './config';
+import { connectDatabase } from '@/server/db/connect';
+import { applicationService } from '@/server/services/application.service';
+import { referralService } from '@/server/services/referral.service';
+import { careersService } from '@/server/services/careers.service';
+
+/*
+ * Server-side reads for the public pages (job apply, careers, referral links, sitemap). The API now
+ * runs inside this app, so these call the services directly instead of going over HTTP. Each helper
+ * opts the page into dynamic rendering (`connection()`), like the old `cache: 'no-store'` fetches, and
+ * returns null/empty on any failure so a database hiccup never breaks a page or the build.
+ */
 
 export interface PublicJobPayload {
   job: PublicJobDto;
   questions: FormQuestion[];
 }
 
-/** Server-side fetch of a public job (no auth). Returns null on 404. */
-export async function fetchPublicJob(
-  workspaceSlug: string,
-  jobSlug: string,
-): Promise<PublicJobPayload | null> {
+async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
+  await connection();
   try {
-    const res = await fetch(
-      `${publicConfig.apiUrl}/api/v1/public/jobs/${encodeURIComponent(workspaceSlug)}/${encodeURIComponent(jobSlug)}`,
-      { cache: 'no-store' },
-    );
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.success ? (json.data as PublicJobPayload) : null;
+    await connectDatabase();
+    return await fn();
   } catch {
     return null;
   }
 }
 
-/** Server-side resolve of a `/r/:code` referral link. Returns null on 404 (unknown/removed code). */
-export async function fetchReferralTarget(code: string): Promise<{ workspaceSlug: string; jobSlug: string } | null> {
-  try {
-    const res = await fetch(`${publicConfig.apiUrl}/api/v1/public/referrals/${encodeURIComponent(code)}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.success ? (json.data as { workspaceSlug: string; jobSlug: string }) : null;
-  } catch {
-    return null;
-  }
+/** Public job (no auth). Returns null when it does not exist or is not published. */
+export function fetchPublicJob(workspaceSlug: string, jobSlug: string): Promise<PublicJobPayload | null> {
+  return safe(() => applicationService.getPublicJob(workspaceSlug, jobSlug));
 }
 
-export async function fetchPublicCareers(slug: string, previewToken?: string): Promise<PublicCareersDto | null> {
-  try {
-    const url = new URL(`${publicConfig.apiUrl}/api/v1/public/careers/${encodeURIComponent(slug)}`);
-    if (previewToken) url.searchParams.set('preview', previewToken);
-    const res = await fetch(url.toString(), { cache: 'no-store' });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.success ? (json.data as PublicCareersDto) : null;
-  } catch {
-    return null;
-  }
+/** Resolves a `/r/:code` referral link. Returns null for an unknown or removed code. */
+export function fetchReferralTarget(code: string): Promise<{ workspaceSlug: string; jobSlug: string } | null> {
+  return safe(() => referralService.resolvePublic(code));
+}
+
+export function fetchPublicCareers(slug: string, previewToken?: string): Promise<PublicCareersDto | null> {
+  return safe(() => careersService.getPublicCareers(slug, previewToken) as Promise<PublicCareersDto>);
 }
 
 export interface PublicCareersJobs {
@@ -58,15 +49,12 @@ export interface PublicCareersJobs {
   accentColor: string | null;
 }
 
+
 export async function fetchPublicCareersJobs(slug: string): Promise<PublicCareersJobs | null> {
-  try {
-    const res = await fetch(`${publicConfig.apiUrl}/api/v1/public/careers/${encodeURIComponent(slug)}/jobs`, { cache: 'no-store' });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.success ? (json.data as PublicCareersJobs) : null;
-  } catch {
-    return null;
-  }
+  return safe(async () => {
+    const data = await careersService.getPublicCareers(slug);
+    return { company: data.company, heading: data.jobs.heading, openings: data.openings, accentColor: data.accentColor } as PublicCareersJobs;
+  });
 }
 
 export interface SitemapEntries {
@@ -77,13 +65,6 @@ export interface SitemapEntries {
 /** Every published careers/job URL, for `app/sitemap.ts`. Empty result on any failure — never blocks the build. */
 export async function fetchSitemapEntries(): Promise<SitemapEntries> {
   const empty: SitemapEntries = { careers: [], jobs: [] };
-  try {
-    const res = await fetch(`${publicConfig.apiUrl}/api/v1/public/sitemap-entries`, { cache: 'no-store' });
-    if (!res.ok) return empty;
-    const json = await res.json();
-    return json?.success ? (json.data as SitemapEntries) : empty;
-  } catch {
-    return empty;
-  }
+  const entries = await safe(() => careersService.getSitemapEntries());
+  return (entries as SitemapEntries | null) ?? empty;
 }
-

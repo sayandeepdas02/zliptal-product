@@ -25,6 +25,9 @@ function createCompensation(): CompensationProvider {
   if (config.providers.mockAll) return new MockCompensationProvider();
   const key = config.providers.sourcing.apiKey;
   if (!key) {
+    if (config.isProd && config.features.TALENT_SOURCING) {
+      throw new Error('MONID_API_KEY is required in production when TALENT_SOURCING is enabled');
+    }
     logger.warn('MONID_API_KEY not set; using mock compensation provider');
     return new MockCompensationProvider();
   }

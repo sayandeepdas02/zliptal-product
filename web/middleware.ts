@@ -85,6 +85,12 @@ const CRAWLER_USER_AGENT =
   /bot|crawl|spider|slurp|facebookexternalhit|embedly|whatsapp|pinterest|skypeuripreview|google-inspectiontool|lighthouse|duckduckgo|yandex|baidu/i;
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  // The API authenticates itself (Bearer token in the route kernel) and must answer with JSON errors,
+  // never a Clerk redirect. Same for the internal queue endpoint and local mock-storage files.
+  const { pathname } = req.nextUrl;
+  if (pathname.startsWith('/api/') || pathname.startsWith('/files/') || pathname === '/health') {
+    return NextResponse.next();
+  }
   const crawler = CRAWLER_USER_AGENT.test(req.headers.get('user-agent') ?? '');
   // Crawlers also skip it on the other public pages (careers, job applications, sign-in),
   // so a shared job link previews and Google gets the noindex tag on the auth pages.
