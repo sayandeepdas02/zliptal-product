@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 description: The terms that apply when you create a Zliptal account or use Zliptal to hire.
-updated: '2026-09-28'
+updated: '2026-11-09'
 ---
 
 These Terms of Service ("Terms") are an agreement between you and Zliptal ("we", "us") and apply when you create an account on zliptal.in or use Zliptal. If you use Zliptal for a company, you accept these Terms on its behalf and confirm that you are allowed to do so. In these Terms, "you" means you and that company.
@@ -21,14 +21,15 @@ Zliptal is hiring software. It lets you publish jobs and a careers page, collect
 
 ## 3. Plans, credits and payment
 
-- **Plans.** Paid plans (Pro and Max) are billed monthly or yearly, in advance, at the prices shown on our [pricing section](/#pricing) when you subscribe. Prices are in US dollars and may exclude taxes, which are added at checkout where they apply.
+- **Plans.** Pro and Max are subscriptions billed monthly or yearly, in advance, at the prices shown on our [pricing section](/#pricing) when you subscribe. Lifetime is a one-time purchase (see below). Prices are in US dollars and may exclude taxes, which are added at checkout where they apply.
 - **Payment partner.** Payments are processed by Dodo Payments, which acts as our merchant of record. Dodo Payments' own terms also apply to your purchase.
-- **Renewal.** Subscriptions renew automatically at the end of each billing period until you cancel. You can cancel at any time from the Upgrade page in your dashboard. Cancelling stops the next renewal, and you keep access until the end of the period you have paid for.
+- **Renewal.** Pro and Max subscriptions renew automatically at the end of each billing period until you cancel. You can cancel at any time from the Upgrade page in your dashboard. Cancelling stops the next renewal, and you keep access until the end of the period you have paid for.
 - **Changes to prices.** We may change prices for future billing periods. We will tell you before a change affects you, and you can cancel before it takes effect.
 - **AI credits.** Paid plans include a monthly allowance of AI credits (250 on Pro, 500 on Max). The allowance resets each month and unused allowance does not carry over. You can buy extra credits in top-up packs. Purchased credits do not expire while your account is open. Credits have no cash value and cannot be transferred or exchanged for money.
 - **Included AI screening.** Each plan includes a number of AI-screened applicants per month (300 on Pro, 750 on Max). After that, each screening uses one credit. If you have no credits left, new applications are still accepted and wait to be scored.
 - **Fair use.** Outreach emails are limited per day (200 on Pro, 1,000 on Max) to protect email deliverability for everyone.
-- **Refunds.** Our [Refund Policy](/refund-policy) explains when payments are refunded.
+- **Lifetime plan.** Lifetime is a single payment, not a subscription, so it never renews and is never charged again. It gives the account everything included in Max for as long as we operate Zliptal, including 750 AI-screened applicants per month and the Max outreach limit. It comes with 10,000 AI credits, granted once; they work like purchased credits and do not expire while your account is open. Lifetime does not include a monthly credit allowance, and you can buy top-up packs at any time. If you buy Lifetime while you have a Pro or Max subscription, we stop that subscription from renewing; its current period is not refunded. Lifetime is offered as a launch offer and we may stop selling it at any time; that does not affect accounts that already bought it.
+- **Refunds.** Our [Refund Policy](/refund-policy) explains when payments are refunded. Lifetime purchases are non-refundable.
 
 ## 4. Your data and your candidates' data
 

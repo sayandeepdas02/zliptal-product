@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { slugifyHeading, type Faq, type Heading, type Post, type PostMeta } from './blog-types';
-import { PLAN_PRICING } from './pricing';
+import { LIFETIME_PRICE, PLAN_PRICING } from './pricing';
 import { toPlainDescription } from './seo';
 
 export type { Faq, Heading, Post, PostMeta } from './blog-types';
@@ -101,7 +101,7 @@ export function extractFaqs(markdown: string): Faq[] {
  * an old price. Write every price in a post this way.
  */
 function fillPrices(markdown: string): string {
-  return markdown.replace(/\{\{price:(pro|max):(monthly|annual)\}\}/g, (_, plan: string, cycle: 'monthly' | 'annual') => {
+  return markdown.replace(/\{\{price:lifetime\}\}/g, `$${LIFETIME_PRICE}`).replace(/\{\{price:(pro|max):(monthly|annual)\}\}/g, (_, plan: string, cycle: 'monthly' | 'annual') => {
     return `$${PLAN_PRICING[plan.toUpperCase() as 'PRO' | 'MAX'][cycle]}`;
   });
 }
