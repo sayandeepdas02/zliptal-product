@@ -1,0 +1,3565 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.get"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/advanced/cohort",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateQuery",
+        "schema": "cohortComparisonQuerySchema"
+      }
+    ],
+    "controller": "analyticsController.getCohortComparison"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/advanced/job-fill-rates",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getJobFillRates"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/advanced/leaderboard",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getLeaderboard"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/advanced/rejection-reasons",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getRejectionDistribution"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/advanced/source-quality",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getSourceQuality"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/offer-metrics",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getOfferMetrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/pipeline-health",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getPipelineHealth"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/analytics/stage-dwell-times",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "analyticsController.getStageDwellTimes"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/applications/:applicationId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      }
+    ],
+    "controller": "applicationController.getDetail"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/applications/:applicationId/answers/:questionId/file-url",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      }
+    ],
+    "controller": "applicationController.getAnswerFileUrl"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/hire",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "applicationController.hire"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/applications/:applicationId/labels",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "setApplicationLabelsSchema"
+      }
+    ],
+    "controller": "labelController.setApplicationLabels"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/applications/:applicationId/messages",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      }
+    ],
+    "controller": "messageController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/messages",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "sendMessageSchema"
+      }
+    ],
+    "controller": "messageController.send"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/applications/:applicationId/offers",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "OFFER_MANAGEMENT"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "offerController.listForApplication"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/offers",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "OFFER_MANAGEMENT"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createOfferSchema"
+      }
+    ],
+    "controller": "offerController.create"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/reject",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "rejectApplicationSchema"
+      }
+    ],
+    "controller": "applicationController.reject"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/rescreen",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      }
+    ],
+    "controller": "applicationController.rescreen"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/shortlist",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "applicationController.shortlist"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/:applicationId/stage",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "stageChangeSchema"
+      }
+    ],
+    "controller": "applicationController.moveStage"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/applications/:applicationId/timeline",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireApplicationJobAccess"
+      }
+    ],
+    "controller": "applicationController.getTimeline"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/applications/bulk-action",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "bulkActionSchema"
+      }
+    ],
+    "controller": "applicationController.bulkAction"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "guards": [
+      {
+        "kind": "authenticate"
+      }
+    ],
+    "controller": "authController.me"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/auth/profile",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateProfileSchema"
+      }
+    ],
+    "controller": "authController.updateProfile"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/test-token",
+    "guards": [
+      {
+        "kind": "rateLimit",
+        "name": "authLimiter"
+      }
+    ],
+    "controller": "authController.createTestToken"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/bulk-imports",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "bulkImportController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/bulk-imports",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "uploadLimiter"
+      },
+      {
+        "kind": "upload",
+        "name": "bulkImportUpload"
+      }
+    ],
+    "controller": "bulkImportController.create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/bulk-imports/:importId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "bulkImportController.getStatus"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/bulk-imports/:importId/commit",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "bulkImportController.commit"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/bulk-imports/:importId/mapping",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "bulkImportColumnMappingSchema"
+      }
+    ],
+    "controller": "bulkImportController.submitMapping"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/candidates",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateQuery",
+        "schema": "candidateListQuerySchema"
+      }
+    ],
+    "controller": "candidateController.list"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/candidates/:candidateId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "candidateController.getProfile"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/candidates/:candidateId/gdpr-requests",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createGdprRequestSchema"
+      }
+    ],
+    "controller": "gdprController.create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/candidates/:candidateId/resume-url",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "candidateController.getResumeUrl"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/careers",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "careersController.get"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/careers",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateCareersSchema"
+      }
+    ],
+    "controller": "careersController.update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/careers/avatar",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "uploadLimiter"
+      },
+      {
+        "kind": "upload",
+        "name": "avatarUpload"
+      }
+    ],
+    "controller": "careersController.uploadAvatar"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/careers/cover-image",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "upload",
+        "name": "coverImageUpload"
+      }
+    ],
+    "controller": "careersController.uploadCoverImage"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/careers/preview-token",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "careersController.generatePreview"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/careers/slug",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "careersController.setSlug"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/careers/slug-available",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "careersController.slugAvailable"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/gdpr-requests",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "gdprController.list"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/integrations/google-calendar",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "calendarIntegrationController.disconnect"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/integrations/google-calendar/availability",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateQuery",
+        "schema": "organizerAvailabilityQuerySchema"
+      }
+    ],
+    "controller": "calendarIntegrationController.availability"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/integrations/google-calendar/callback",
+    "guards": [],
+    "controller": "calendarIntegrationController.callback"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/integrations/google-calendar/connect",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "calendarIntegrationController.connect"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/integrations/google-calendar/status",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "calendarIntegrationController.status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/invites/:token/accept",
+    "guards": [
+      {
+        "kind": "authenticate"
+      }
+    ],
+    "controller": "workspaceInviteController.accept"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateQuery",
+        "schema": "jobListQuerySchema"
+      }
+    ],
+    "controller": "jobController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createJobSchema"
+      }
+    ],
+    "controller": "jobController.create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      }
+    ],
+    "controller": "jobController.get"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/jobs/:jobId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateJobSchema"
+      }
+    ],
+    "controller": "jobController.update"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/jobs/:jobId/access",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateJobAccessSchema"
+      }
+    ],
+    "controller": "jobController.updateAccess"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId/analytics",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      }
+    ],
+    "controller": "analyticsController.getForJob"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId/analytics/benchmark",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "ADVANCED_ANALYTICS"
+      }
+    ],
+    "controller": "analyticsController.getFunnelBenchmark"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/:jobId/clone",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "jobController.clone"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId/form",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      }
+    ],
+    "controller": "formController.get"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/jobs/:jobId/form",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "upsertFormSchema"
+      }
+    ],
+    "controller": "formController.update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/:jobId/linkedin-posted",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "setLinkedInPostedSchema"
+      }
+    ],
+    "controller": "jobController.setLinkedInPosted"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/:jobId/publish",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "jobController.publish"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId/screen-pending",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      }
+    ],
+    "controller": "jobController.screenPendingCount"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/:jobId/screen-pending",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      }
+    ],
+    "controller": "jobController.screenPending"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId/stages",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      }
+    ],
+    "controller": "jobController.getStages"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/jobs/:jobId/stages",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "upsertPipelineStagesSchema"
+      }
+    ],
+    "controller": "jobController.updateStages"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/:jobId/status",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireJobAccess"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "jobStatusSchema"
+      }
+    ],
+    "controller": "jobController.setStatus"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/jobs/generate-description",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "generateJdSchema"
+      }
+    ],
+    "controller": "jobController.generateDescription"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/meta",
+    "guards": [],
+    "controller": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/notifications",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/notifications/:id/read",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/notifications/read-all",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/offers/:offerId/rescind",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "OFFER_MANAGEMENT"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "offerController.rescind"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/offers/:offerId/send",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "OFFER_MANAGEMENT"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "offerController.send"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/careers/:slug",
+    "guards": [],
+    "controller": "careersController.publicGet"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/careers/:slug/jobs",
+    "guards": [],
+    "controller": "careersController.publicJobs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/invites/:token",
+    "guards": [],
+    "controller": "publicController.getInvite"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/jobs/:workspaceSlug/:jobSlug",
+    "guards": [],
+    "controller": "publicController.getJob"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/public/jobs/:workspaceSlug/:jobSlug/apply",
+    "guards": [
+      {
+        "kind": "rateLimit",
+        "name": "publicApplyLimiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "uploadLimiter"
+      },
+      {
+        "kind": "upload",
+        "name": "applicationUpload"
+      }
+    ],
+    "controller": "publicController.apply"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/offers/:token",
+    "guards": [],
+    "controller": "offerController.getByToken"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/public/offers/:token/respond",
+    "guards": [
+      {
+        "kind": "rateLimit",
+        "name": "publicApplyLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "offerDecisionSchema"
+      }
+    ],
+    "controller": "offerController.respond"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/referrals/:code",
+    "guards": [],
+    "controller": "referralController.resolvePublic"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/sitemap-entries",
+    "guards": [],
+    "controller": "careersController.publicSitemapEntries"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/sourcing/open/:token",
+    "guards": [],
+    "controller": "sourcingController.trackOpen"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/public/sourcing/unsubscribe/:token",
+    "guards": [],
+    "controller": "sourcingController.unsubscribe"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/referrals",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createReferralSchema"
+      }
+    ],
+    "controller": "referralController.create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/referrals/my",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "REFERRALS"
+      }
+    ],
+    "controller": "referralController.listMine"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.listCampaigns"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createCampaignSchema"
+      }
+    ],
+    "controller": "sourcingController.createCampaign"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "sourcingController.deleteCampaign"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.getCampaign"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateCampaignSchema"
+      }
+    ],
+    "controller": "sourcingController.updateCampaign"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/recipients",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.listRecipients"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/send",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "sendCampaignSchema"
+      }
+    ],
+    "controller": "sourcingController.sendCampaign"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/test",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "testEmailLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "testCampaignSchema"
+      }
+    ],
+    "controller": "sourcingController.testCampaign"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/draft",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "draftCampaignSchema"
+      }
+    ],
+    "controller": "sourcingController.draftEmail"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "validateQuery",
+        "schema": "sourcingContactListQuerySchema"
+      }
+    ],
+    "controller": "sourcingController.listContacts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts/:contactId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.getContact"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts/:contactId/compensation",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.getCompensation"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/compensation/unlock",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      }
+    ],
+    "controller": "sourcingController.unlockCompensation"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/convert",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "convertContactSchema"
+      }
+    ],
+    "controller": "sourcingController.convertContact"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/enrich",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      }
+    ],
+    "controller": "sourcingController.enrichContact"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/export",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "exportContactsSchema"
+      }
+    ],
+    "controller": "sourcingController.exportContacts"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.listLists"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/lists",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createListSchema"
+      }
+    ],
+    "controller": "sourcingController.createList"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "sourcingController.deleteList"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.getList"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateListSchema"
+      }
+    ],
+    "controller": "sourcingController.updateList"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists/:listId/contacts",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.listMembers"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/lists/:listId/contacts",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "addToListSchema"
+      }
+    ],
+    "controller": "sourcingController.addToList"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/lists/:listId/contacts/:contactId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "sourcingController.removeFromList"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/parse",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "sourcingParseInputSchema"
+      }
+    ],
+    "controller": "sourcingController.parse"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/search",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "sourcingSearchInputSchema"
+      }
+    ],
+    "controller": "sourcingController.search"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/searches",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.listSearches"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/searches/:searchId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      }
+    ],
+    "controller": "sourcingController.getSearch"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/searches/:searchId/criteria",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateSearchCriteriaSchema"
+      }
+    ],
+    "controller": "sourcingController.updateCriteria"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/searches/:searchId/more",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "TALENT_SOURCING"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "aiLimiter"
+      }
+    ],
+    "controller": "sourcingController.loadMore"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "webhookEndpointController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createWebhookEndpointSchema"
+      }
+    ],
+    "controller": "webhookEndpointController.create"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/webhook-endpoints/:endpointId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "webhookEndpointController.remove"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/webhook-endpoints/:endpointId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateWebhookEndpointSchema"
+      }
+    ],
+    "controller": "webhookEndpointController.update"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/webhook-endpoints/:endpointId/deliveries",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "webhookEndpointController.deliveries"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/:endpointId/rotate-secret",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "webhookEndpointController.rotateSecret"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/webhook-endpoints/:endpointId/test",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "webhookEndpointController.sendTest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/webhooks/inbound-email/:secret",
+    "guards": [],
+    "controller": "messageController.inboundWebhook"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/webhooks/sourcing-email/:secret",
+    "guards": [],
+    "controller": "sourcingController.emailWebhook"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces",
+    "guards": [
+      {
+        "kind": "authenticate"
+      }
+    ],
+    "controller": "workspaceController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createWorkspaceSchema"
+      }
+    ],
+    "controller": "workspaceController.create"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      }
+    ],
+    "controller": "workspaceController.get"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/workspaces/:workspaceId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateWorkspaceSchema"
+      }
+    ],
+    "controller": "workspaceController.update"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/billing",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "billingController.getStatus"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/billing/checkout",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "owner"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createCheckoutSchema"
+      }
+    ],
+    "controller": "billingController.createCheckout"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/billing/credits/checkout",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createCreditPackCheckoutSchema"
+      }
+    ],
+    "controller": "billingController.createCreditPackCheckout"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/billing/credits/history",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "billingController.creditHistory"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/billing/portal",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "owner"
+      }
+    ],
+    "controller": "billingController.createPortalSession"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/credits",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      }
+    ],
+    "controller": "billingController.getCredits"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/invites",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      }
+    ],
+    "controller": "workspaceInviteController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/invites",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "inviteMemberSchema"
+      }
+    ],
+    "controller": "workspaceInviteController.create"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/workspaces/:workspaceId/invites/:inviteId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "workspaceInviteController.revoke"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/invites/:inviteId/resend",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "workspaceInviteController.resend"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/labels",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      }
+    ],
+    "controller": "labelController.list"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/labels",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "createLabelSchema"
+      }
+    ],
+    "controller": "labelController.create"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/workspaces/:workspaceId/labels/:labelId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      }
+    ],
+    "controller": "labelController.remove"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/workspaces/:workspaceId/labels/:labelId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "recruiter"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateLabelSchema"
+      }
+    ],
+    "controller": "labelController.update"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/:workspaceId/logo",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "rateLimit",
+        "name": "uploadLimiter"
+      },
+      {
+        "kind": "upload",
+        "name": "logoUpload"
+      }
+    ],
+    "controller": "workspaceController.uploadLogo"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/members",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      }
+    ],
+    "controller": "workspaceController.listMembers"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/workspaces/:workspaceId/members/:memberId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "workspaceController.removeMember"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/workspaces/:workspaceId/members/:memberId",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateMemberRoleSchema"
+      }
+    ],
+    "controller": "workspaceController.updateMemberRole"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/:workspaceId/referrals",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      }
+    ],
+    "controller": "referralController.listForWorkspace"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/workspaces/:workspaceId/referrals/:referralId/reward",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "resolveWorkspace"
+      },
+      {
+        "kind": "requireWorkspace"
+      },
+      {
+        "kind": "requireActiveSubscription"
+      },
+      {
+        "kind": "requireFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requirePlanFeature",
+        "arg": "REFERRALS"
+      },
+      {
+        "kind": "requireRole",
+        "arg": "admin"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "updateReferralRewardSchema"
+      }
+    ],
+    "controller": "referralController.updateReward"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/onboarding",
+    "guards": [
+      {
+        "kind": "authenticate"
+      },
+      {
+        "kind": "validateBody",
+        "schema": "onboardingSchema"
+      }
+    ],
+    "controller": "workspaceController.onboard"
+  }
+]
