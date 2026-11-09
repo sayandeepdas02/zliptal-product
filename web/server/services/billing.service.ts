@@ -128,6 +128,15 @@ export const billingService = {
       payload: event.raw,
     });
 
+    // Only subscription lifecycle events and a successful payment may change an account. Everything else
+    // Dodo can send (payment.failed/processing, refunds, disputes, credit.*, …) is recorded above and ignored:
+    // their `status` would otherwise read as a cancelled/failed subscription (downgrading a paying account to
+    // FREE) or, for credit-pack payments, grant credits for a payment that did not succeed.
+    if (!(event.type.startsWith('subscription.') || event.type === 'payment.succeeded')) {
+      logger.info({ eventId: event.id, type: event.type }, 'billing webhook type not handled — recorded only');
+      return;
+    }
+
     if (!event.accountId) {
       logger.warn(
         { eventId: event.id, type: event.type },

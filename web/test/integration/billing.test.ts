@@ -244,3 +244,24 @@ describe('billing (integration, mock Dodo)', () => {
     expect(status.body.data.billingCycle).toBe('ANNUAL');
   });
 });
+
+describe('billing webhook event allowlist', () => {
+  it('records but ignores events that must not change an account (e.g. payment.failed with a credit-pack tag)', async () => {
+    const { billingService } = await import('../../server/services/billing.service');
+    const { AccountModel } = await import('../../server/models/account.model');
+    const { CreditTransactionModel } = await import('../../server/models/credit-transaction.model');
+    const account = await AccountModel.create({ name: 'Allowlist Co', ownerUserId: new mongoose.Types.ObjectId() } as any);
+    const accountId = String(account._id);
+    const base = {
+      accountId, plan: null, billingCycle: null, customerId: 'cus_1', subscriptionId: null,
+      currentPeriodEnd: null, cancelAtPeriodEnd: false, raw: {},
+    } as any;
+
+    await billingService.applyWebhookEvent({ ...base, id: 'evt_failed_pack', type: 'payment.failed', status: 'failed', creditPack: { packId: 'pack_250', credits: 250 } });
+    expect(await CreditTransactionModel.countDocuments({ accountId: account._id })).toBe(0);
+
+    await billingService.applyWebhookEvent({ ...base, id: 'evt_refund', type: 'refund.succeeded', status: 'cancelled', creditPack: null });
+    const fresh = await AccountModel.findById(account._id).lean();
+    expect(fresh!.billing?.subscriptionStatus ?? 'none').not.toBe('cancelled');
+  });
+});
