@@ -31,8 +31,8 @@ export const LIFETIME_PRICE = LIFETIME_OFFER.priceUsd;
 /** Launch-offer line under the Lifetime price. Marketing copy; nothing enforces the cap. */
 export const LIFETIME_TAGLINE = `Only for the ${LIFETIME_OFFER.spotsLabel}`;
 
-/** "10,000 AI credits, never expire" — the Lifetime grant is one-time, not monthly. */
-export const LIFETIME_CREDITS_LABEL = `${LIFETIME_OFFER.credits.toLocaleString('en-US')} AI credits, never expire`;
+/** "10,000 AI credits" — the Lifetime grant, given once (not monthly). */
+export const LIFETIME_CREDITS_LABEL = `${LIFETIME_OFFER.credits.toLocaleString('en-US')} AI credits`;
 
 /** What Lifetime includes. It builds on Max, so it opens with "Everything in Max". */
 export function lifetimeFeatures(): string[] {
