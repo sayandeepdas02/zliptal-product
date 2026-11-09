@@ -112,7 +112,7 @@ export function LifetimeCard({
         )}
       />
       <p className={cn('relative px-[30px] pb-[28px] text-white', TYPE.pill, TEXT_SHADOW)}>
-        One-time payment · non-refundable
+        Pay once and use for lifetime
       </p>
     </CardShell>
   );
