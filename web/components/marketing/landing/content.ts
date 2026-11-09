@@ -113,7 +113,7 @@ export const FAQ = {
     },
     {
       q: 'What are AI credits?',
-      a: 'Credits power AI actions like talent sourcing and outreach drafts. Pro includes 250 a month, Max 500.',
+      a: 'Credits power AI actions like talent sourcing and outreach drafts. Pro includes 250 a month, Max 500, including on yearly plans.',
     },
     {
       q: 'Is my data secure?',

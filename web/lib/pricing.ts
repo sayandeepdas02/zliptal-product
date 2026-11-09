@@ -38,24 +38,36 @@ export const PLAN_TAGLINE: Record<'PRO' | 'MAX', string> = {
 };
 
 /**
+ * The AI credit line for a plan + billing cycle. Credits are granted monthly on every plan, yearly
+ * included, so the yearly view shows the twelve-month total ("3,000 AI credits per year").
+ */
+export function creditsLabel(plan: 'PRO' | 'MAX', cycle: BillingCycle): string {
+  const monthly = PLAN_CREDIT_ALLOWANCE[plan];
+  return cycle === 'ANNUAL'
+    ? `${(monthly * 12).toLocaleString('en-US')} AI credits per year`
+    : `${monthly.toLocaleString('en-US')} AI credits per month`;
+}
+
+/**
  * What each plan includes, as listed on every pricing surface. Max builds on
  * Pro, so its list opens with "Everything in Pro" and adds only what's new.
  */
-export const PLAN_FEATURES: Record<'PRO' | 'MAX', string[]> = {
-  PRO: [
-    'Job board',
-    'Applicant Tracking System (ATS)',
-    'Custom Careers Page',
-    'Analytics',
-    `${PLAN_CREDIT_ALLOWANCE.PRO} AI Credits`,
-    'Unlimited Team Members',
-    'Unlimited Candidates',
-  ],
-  MAX: [
-    'Everything in Pro',
-    'Talent Sourcing (TalentGPT / Outbound)',
-    'Candidate Referrals',
-    `${PLAN_CREDIT_ALLOWANCE.MAX} AI Credits`,
-    'Priority support',
-  ],
-};
+export function planFeatures(plan: 'PRO' | 'MAX', cycle: BillingCycle = 'MONTHLY'): string[] {
+  return plan === 'PRO'
+    ? [
+        'Job board',
+        'Applicant Tracking System (ATS)',
+        'Custom Careers Page',
+        'Analytics',
+        creditsLabel('PRO', cycle),
+        'Unlimited Team Members',
+        'Unlimited Candidates',
+      ]
+    : [
+        'Everything in Pro',
+        'Talent Sourcing (TalentGPT / Outbound)',
+        'Candidate Referrals',
+        creditsLabel('MAX', cycle),
+        'Priority support',
+      ];
+}

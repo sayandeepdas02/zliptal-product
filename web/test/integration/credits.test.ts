@@ -131,6 +131,34 @@ describe('AI credits (integration)', () => {
     expect(balance.allowanceRemaining).toBe(PLAN_CREDIT_ALLOWANCE.MAX);
     expect(new Date(balance.periodResetAt!).getTime()).toBeGreaterThan(Date.now());
   });
+  it('anchors a yearly plan\'s allowance reset one month out, not at the yearly period end', async () => {
+    const accountId = await freshAccount('annual', 'PRO');
+    const yearEnd = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString();
+    await creditsService.grantPlanAllowance(accountId, 'PRO', yearEnd, `test-annual-${accountId}`, 'ANNUAL');
+
+    const balance = await creditsService.getBalance(accountId);
+    const resetAt = new Date(balance.periodResetAt!).getTime();
+    expect(resetAt).toBeGreaterThan(Date.now());
+    expect(resetAt).toBeLessThan(Date.now() + 32 * 24 * 3600 * 1000);
+
+    // Spend some, let the month elapse: the allowance refills (monthly), the next reset is again a month out.
+    await AccountModel.findByIdAndUpdate(accountId, {
+      'credits.allowanceRemaining': 5,
+      'credits.periodResetAt': new Date(Date.now() - 60 * 1000),
+    });
+    const refilled = await creditsService.getBalance(accountId);
+    expect(refilled.allowanceRemaining).toBe(PLAN_CREDIT_ALLOWANCE.PRO);
+    expect(new Date(refilled.periodResetAt!).getTime()).toBeLessThan(Date.now() + 32 * 24 * 3600 * 1000);
+  });
+
+  it('keeps a monthly plan\'s reset at its billing period end', async () => {
+    const accountId = await freshAccount('monthly', 'PRO');
+    const periodEnd = new Date(Date.now() + 20 * 24 * 3600 * 1000);
+    await creditsService.grantPlanAllowance(accountId, 'PRO', periodEnd.toISOString(), `test-monthly-${accountId}`, 'MONTHLY');
+    const balance = await creditsService.getBalance(accountId);
+    expect(new Date(balance.periodResetAt!).getTime()).toBe(periodEnd.getTime());
+  });
+
   it('keeps a ledger row for every keyless charge and refund', async () => {
     const accountId = await freshAccount('ledger', 'PRO');
     const a = await creditsService.charge(accountId, 'JD_GENERATION', 1);
