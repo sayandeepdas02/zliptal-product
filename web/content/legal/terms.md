@@ -17,7 +17,7 @@ Zliptal is hiring software. It lets you publish jobs and a careers page, collect
 - You must be at least 18 and able to enter into a binding contract.
 - Give us accurate information and keep it up to date.
 - Keep your sign-in details secure. You are responsible for everything that happens under your account and for the members you invite to your workspace.
-- Tell us straight away at [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in) if you think your account has been accessed without permission.
+- Tell us straight away at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com) if you think your account has been accessed without permission.
 
 ## 3. Plans, credits and payment
 
@@ -98,4 +98,4 @@ These Terms, together with the Privacy Policy, Cookie Policy and Refund Policy, 
 
 ## 15. Contact
 
-Questions about these Terms? Email [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in).
+Questions about these Terms? Email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).

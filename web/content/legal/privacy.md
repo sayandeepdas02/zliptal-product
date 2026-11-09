@@ -1,12 +1,12 @@
 ---
 title: Privacy Policy
 description: What personal data Zliptal collects, why we use it, who we share it with, and the choices and rights you have.
-updated: '2026-09-28'
+updated: '2026-11-09'
 ---
 
 This Privacy Policy explains how Zliptal ("we", "us") handles personal data when you visit zliptal.in, create an account, or apply for a job through a careers page or application form that runs on Zliptal.
 
-If you have a question about this policy or want to exercise a right described below, email us at [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in).
+If you have a question about this policy or want to exercise a right described below, email us at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).
 
 ## Our role
 
@@ -41,7 +41,7 @@ While the company reviews your application, Zliptal also stores the company's no
 
 ### When a company uses Talent Sourcing
 
-Customers on the Max plan can search for potential candidates who have not applied. For this we obtain professional profile information from third-party data providers (People Data Labs, Apollo and Levels.fyi, accessed through the data broker Monid). This can include name, job title, employer, location, skills, work history, education, public profile links, work or personal email address, phone number and compensation estimates. Customers can email these contacts through Zliptal. Every outreach email includes an unsubscribe link, and anyone who unsubscribes is added to a suppression list so the workspace cannot email them again. Outreach emails contain a small image that tells the sender whether the email was opened.
+Customers on the Max plan can search for potential candidates who have not applied. For this we obtain professional profile information from third-party data providers (accessed through a data broker). This can include name, job title, employer, location, skills, work history, education, public profile links, work or personal email address, phone number and compensation estimates. Customers can email these contacts through Zliptal. Every outreach email includes an unsubscribe link, and anyone who unsubscribes is added to a suppression list so the workspace cannot email them again. Outreach emails contain a small image that tells the sender whether the email was opened.
 
 ### When you visit our website
 
@@ -51,7 +51,7 @@ Our marketing pages do not use advertising or analytics cookies. We set cookies 
 
 Zliptal uses AI to read résumés and to score each applicant against the job's requirements, producing a score, a short summary, strengths and concerns. We also use AI to turn search prompts into filters and to help draft outreach emails.
 
-- To do this, we send the relevant résumé text, application details and job description to our AI provider, Anthropic, which processes it to return a result. Under its commercial terms, Anthropic does not use this data to train its models.
+- To do this, we send the relevant résumé text, application details and job description to our AI provider, which processes it to return a result. Under its commercial terms, our AI provider does not use this data to train its models.
 - AI scores are a tool for the hiring team. Zliptal does not reject or advance candidates on its own. A person at the hiring company decides what happens to every application.
 - AI can make mistakes. Customers are responsible for reviewing results and for using them in line with the employment and anti-discrimination laws that apply to them.
 
@@ -76,22 +76,16 @@ If you connect Google Calendar, Zliptal uses the access you grant only to check 
 
 ## Who we share data with
 
-We share personal data only with the service providers that help us run Zliptal, under contracts that limit how they can use it:
+We share personal data only with the service providers that help us run Zliptal, under contracts that limit how they can use it. These providers fall into the following categories:
 
-| Provider | What they do for us |
-| --- | --- |
-| Clerk | Sign-in and account security |
-| Vercel | Hosting for our website and web app |
-| Render | Hosting for our servers and background jobs |
-| MongoDB Atlas | Database |
-| Cloudflare R2 or Amazon S3 | Storage for résumés, uploads and logos |
-| Anthropic | AI résumé parsing, screening and drafting |
-| Resend | Sending email |
-| Dodo Payments | Payments, invoicing and tax as our merchant of record |
-| PostHog | Product analytics |
-| Sentry | Error monitoring |
-| Google | Calendar integration, only if you connect it |
-| Monid (People Data Labs, Apollo, Levels.fyi) | Talent Sourcing profile data |
+- authentication and account security;
+- hosting, database and file storage;
+- AI processing, as described above;
+- email delivery;
+- payments, invoicing and tax, handled by Dodo Payments as our merchant of record;
+- product analytics and error monitoring;
+- Google, for the calendar integration, only if you connect it;
+- third-party professional data providers, for Talent Sourcing.
 
 We also share data:
 
@@ -123,7 +117,7 @@ Depending on where you live, you may have the right to:
 - nominate another person to exercise your rights if you die or become incapacitated (under India's DPDP Act);
 - complain to a data protection authority, such as the Data Protection Board of India or your local supervisory authority in the EU or UK.
 
-To use any of these rights, email [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in). If your request is about a job application or a recruiting email, we will pass it to the hiring company and help it respond. We may need to confirm your identity first. We aim to respond within 30 days.
+To use any of these rights, email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com). If your request is about a job application or a recruiting email, we will pass it to the hiring company and help it respond. We may need to confirm your identity first. We aim to respond within 30 days.
 
 ## Security
 
@@ -139,4 +133,4 @@ We may update this policy as Zliptal changes. When we do, we will change the "la
 
 ## Grievance Officer and contact
 
-If you have a concern or complaint about how your personal data is handled, contact our Grievance Officer at [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in). We will acknowledge your complaint within 24 hours and aim to resolve it within 15 days.
+If you have a concern or complaint about how your personal data is handled, contact our Grievance Officer at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com). We will acknowledge your complaint within 24 hours and aim to resolve it within 15 days.

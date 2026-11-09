@@ -39,7 +39,7 @@ We will refund you in full if:
 
 ## How to ask for a refund
 
-Email [sayandeep@zliptal.in](mailto:sayandeep@zliptal.in) within 30 days of the charge, with the email address on your account and the date and amount of the charge. We will reply within 5 business days. Approved refunds are returned to the original payment method through Dodo Payments and usually arrive within 5 to 10 business days, depending on your bank.
+Email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com) within 30 days of the charge, with the email address on your account and the date and amount of the charge. We will reply within 5 business days. Approved refunds are returned to the original payment method through Dodo Payments and usually arrive within 5 to 10 business days, depending on your bank.
 
 ## Your legal rights
 

@@ -169,7 +169,7 @@ export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
 ];
 
 /** The address for support, privacy and refund requests (also listed on the legal pages). */
-export const CONTACT_EMAIL = 'sayandeep@zliptal.in';
+export const CONTACT_EMAIL = 'reachshayandeep@gmail.com';
 
 /** Legal pages, each backed by a markdown file in `content/legal`. */
 export const LEGAL_LINKS: NavLinkItem[] = [
