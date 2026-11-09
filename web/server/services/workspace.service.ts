@@ -99,6 +99,7 @@ export const workspaceService = {
       // Denormalized cache of the account's plan — a new workspace under a paid
       // account is on that plan from the start.
       plan: ((account.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan,
+      lifetime: Boolean(account.billing?.lifetime?.purchasedAt),
     });
     await memberRepository.create({ workspaceId: ws._id, userId: userId as any, role: 'owner' });
     await accountMemberRepository.upsert(String(account._id), String(userId), 'owner');

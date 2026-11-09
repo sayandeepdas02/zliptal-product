@@ -5,7 +5,7 @@ import { UserModel } from '../server/models/user.model';
 import { WorkspaceModel, type WorkspaceDoc } from '../server/models/workspace.model';
 import { WorkspaceMemberModel } from '../server/models/workspace-member.model';
 import { AccountModel } from '../server/models/account.model';
-import { AccountMemberModel } from '../server/models/account-member.model';
+import { accountRepository } from '../server/repositories/account.repository';
 import { PLAN_CREDIT_ALLOWANCE, WORKSPACE_PLANS, BILLING_CYCLES } from '../lib/shared';
 import type { WorkspacePlan, BillingCycle } from '../lib/shared';
 import { logger } from '../server/utils/logger';
@@ -13,9 +13,10 @@ import { logger } from '../server/utils/logger';
 /**
  * Admin script: comp/grant a subscription plan to an account (e.g. an internal
  * test account), bypassing checkout. Sets the account's plan to an ACTIVE
- * subscription with the plan's monthly AI-credit allowance. Self-provisions the
- * account if the workspace doesn't have one yet, so it's safe to run before or
- * after `backfill:accounts`. Idempotent — re-running just reasserts the state.
+ * subscription with the plan's monthly AI-credit allowance. The plan applies to
+ * the whole account, i.e. every workspace that shares it. If the workspace has no
+ * account yet it is linked to its owner's (or one is provisioned), so it's safe to
+ * run before or after `backfill:accounts`. Idempotent — re-running just reasserts the state.
  *
  * Because there is no real Dodo subscription behind a comped account, the
  * subscription never auto-renews or lapses (status stays `active` until changed),
@@ -50,7 +51,9 @@ async function resolveWorkspace(): Promise<WorkspaceDoc & { _id: unknown }> {
     const memberships = await WorkspaceMemberModel.find({ userId: user._id }).lean();
     const workspaces = await WorkspaceModel.find({ _id: { $in: memberships.map((m) => m.workspaceId) } });
     if (workspaces.length === 0) throw new Error(`User "${email}" has no workspaces`);
-    if (workspaces.length > 1) {
+    // All of a user's own workspaces share one account, so any of them resolves it.
+    const accountIds = new Set(workspaces.map((w) => String(w.accountId ?? w._id)));
+    if (workspaces.length > 1 && accountIds.size > 1) {
       const list = workspaces.map((w) => `${w.name} (--workspace ${w.slug})`).join(', ');
       throw new Error(`User "${email}" belongs to ${workspaces.length} workspaces: ${list}. Re-run with --workspace <slug>.`);
     }
@@ -107,52 +110,30 @@ async function main() {
     return;
   }
 
-  let account = ws.accountId ? await AccountModel.findById(ws.accountId) : null;
+  // Resolve the workspace's account, linking it to the owner's existing account
+  // (or provisioning one) if it has none yet — same path as the runtime self-heal.
+  const account = await accountRepository.ensureForWorkspace(String(ws._id));
+  if (!account) throw new Error(`Could not resolve an account for workspace "${ws.slug}"`);
 
-  if (!account) {
-    // No account yet (pre-migration) — provision one for this workspace, then
-    // copy its members over (same shape as backfill-accounts).
-    account = await AccountModel.create({
-      name: ws.name,
-      ownerUserId: ws.createdBy,
-      clerkOrgId: ws.clerkOrgId ?? null,
-      plan,
-      billing,
-      credits: { ...credits, purchasedBalance: 0 },
-    });
-    await WorkspaceModel.updateOne({ _id: ws._id }, { $set: { accountId: account._id } });
-
-    const members = await WorkspaceMemberModel.find({ workspaceId: ws._id }).lean();
-    for (const m of members) {
-      // eslint-disable-next-line no-await-in-loop
-      await AccountMemberModel.updateOne(
-        { accountId: account._id, userId: m.userId },
-        { $setOnInsert: { accountId: account._id, userId: m.userId }, $set: { role: m.role, clerkMembershipId: m.clerkMembershipId ?? null } },
-        { upsert: true },
-      );
-    }
-    logger.info({ accountId: String(account._id) }, 'provisioned account for workspace');
-  } else {
-    await AccountModel.updateOne(
-      { _id: account._id },
-      {
-        $set: {
-          plan,
-          'billing.subscriptionStatus': billing.subscriptionStatus,
-          'billing.billingCycle': billing.billingCycle,
-          'billing.currentPeriodEnd': billing.currentPeriodEnd,
-          'billing.cancelAtPeriodEnd': billing.cancelAtPeriodEnd,
-          'billing.customerId': billing.customerId,
-          'billing.subscriptionId': billing.subscriptionId,
-          'credits.allowanceRemaining': credits.allowanceRemaining,
-          'credits.allowancePerPeriod': credits.allowancePerPeriod,
-          'credits.periodResetAt': credits.periodResetAt,
-          // A comped plan replaces a Lifetime purchase (use scripts/lifetime.ts to grant/revoke that).
-          'billing.lifetime': null,
-        },
+  await AccountModel.updateOne(
+    { _id: account._id },
+    {
+      $set: {
+        plan,
+        'billing.subscriptionStatus': billing.subscriptionStatus,
+        'billing.billingCycle': billing.billingCycle,
+        'billing.currentPeriodEnd': billing.currentPeriodEnd,
+        'billing.cancelAtPeriodEnd': billing.cancelAtPeriodEnd,
+        'billing.customerId': billing.customerId,
+        'billing.subscriptionId': billing.subscriptionId,
+        'credits.allowanceRemaining': credits.allowanceRemaining,
+        'credits.allowancePerPeriod': credits.allowancePerPeriod,
+        'credits.periodResetAt': credits.periodResetAt,
+        // A comped plan replaces a Lifetime purchase (use scripts/lifetime.ts to grant/revoke that).
+        'billing.lifetime': null,
       },
-    );
-  }
+    },
+  );
 
   // Refresh the denormalized plan cache on every workspace under the account.
   await WorkspaceModel.updateMany({ accountId: account._id }, { $set: { plan, lifetime: false } });

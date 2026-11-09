@@ -116,22 +116,22 @@ Per D2, add an explicit check in `create`: if the caller is a member of other wo
 
 ### PR 2 — Repair existing data (P0)
 
-New script `web/scripts/consolidate-accounts.ts` (run with `--dry-run` first; idempotent; logs a report). Group accounts by `ownerUserId`; for each user with more than one account:
+Implemented as `web/server/migrations/consolidate-accounts.ts`, run with `npm run consolidate:accounts` (dry run by default; `-- --apply` writes). Idempotent; logs a report. Groups non-merged accounts by `ownerUserId`; for each user with more than one:
 
-1. **Pick the survivor**: the account with an active paid subscription (highest plan, then latest `currentPeriodEnd`); otherwise the oldest account.
-2. **Safety stop (D5):** if more than one account in the group has an active paid subscription, skip the group and list it in the report for manual handling. Do not touch it.
-3. For each other ("loser") account, in a transaction where the deployment supports it (Atlas does), otherwise in this order so a crash is resumable:
-   - add `loser.credits.purchasedBalance` to the survivor via `$inc`, and write a ledger row `reason: 'ADJUSTMENT'` on the survivor with `idempotencyKey: merge-<loserId>-<survivorId>` and `meta: { mergedFrom }`. (Add `ADJUSTMENT` to `CREDIT_TRANSACTION_REASONS` if it is not there.)
-   - `WorkspaceModel.updateMany({ accountId: loser }, { accountId: survivor, plan: survivor.plan })`
-   - `AccountMemberModel`: union into the survivor (role = highest of the two), then delete the loser's rows.
-   - re-point `CreditTransactionModel` and `BillingEventModel` rows from loser to survivor (keeps the audit trail, keeps the ledger queryable under one account).
-   - delete the loser account (or set `mergedInto` and keep it, if we want a reversible migration; I recommend deleting after the report is reviewed, because empty rows invite confusion).
-4. Recompute nothing on the survivor beyond the purchased balance: its allowance, period and screening usage are already correct.
-5. Output a summary: users scanned, accounts merged, purchased credits moved, groups skipped for manual review.
+1. **Pick the survivor**: the one account with *live* billing (a subscription that exists and is not none/cancelled/expired/failed); otherwise the oldest account.
+2. **Safety stop (D5):** more than one live subscription → skip the group and report it for manual handling. Nothing is touched.
+3. For each other ("loser") account, in an order that makes a crashed run resumable by simply re-running:
+   - move its workspaces to the survivor and set their `plan` to the survivor's;
+   - union `AccountMember`s into the survivor (higher role wins), delete the loser's;
+   - re-point its `credit_transactions` and `billing_events` to the survivor (a late refund of a pre-merge charge lands on the survivor);
+   - add its purchased credits to the survivor with a guarded `$inc` that also records the loser in `survivor.mergedFromAccountIds` (so a re-run never adds them twice), plus a `MERGE` ledger row;
+   - finally zero the loser and tombstone it (`mergedIntoAccountId`). Tombstones are kept, not deleted, so late webhooks can be redirected.
+4. **Late webhooks** for a tombstoned account: a credit-pack payment always goes to the survivor; a subscription event goes to the survivor only if the survivor has no live subscription of its own (or it is the same one). Otherwise it is recorded and ignored, so a late `expired` for a dead duplicate can't downgrade the survivor.
+5. Output: owners scanned, merged, skipped, accounts merged, workspaces moved, purchased credits moved.
 
-Run order in prod: dry run → review the skipped list → real run → spot check a couple of users in the UI (plan, balance, workspaces all agree).
+Run order in prod: dry run → review the skipped list → `--apply` → spot check a couple of users in the UI (plan, balance, workspaces all agree).
 
-Also update `backfill-accounts.ts` and `grant-plan.ts` so a workspace without an account links to its creator's account instead of creating a 1:1 one (reuse `findOrCreateForOwner`). `seed.ts` is fine.
+Also update `backfill-accounts.ts` and `grant-plan.ts` so a workspace without an account links to its creator's account instead of creating a 1:1 one (both now go through `ensureForWorkspace`). `seed.ts` is fine.
 
 **Acceptance:** after the run, `accounts` per `ownerUserId` is 1 (except skipped groups); every workspace's `plan` equals its account's `plan`.
 

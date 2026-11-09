@@ -11,6 +11,36 @@ import { jobQueue } from '../queue/job-queue';
 import { config } from '../config/env';
 import { badRequest, conflict, notFound } from '../utils/errors';
 import { logger } from '../utils/logger';
+import { hasLiveBilling } from '../utils/billing-status';
+
+/**
+ * The account a webhook should apply to. Normally the one in the event's
+ * metadata; but if that account was a duplicate folded into its owner's
+ * account (consolidate-accounts), the event goes to the survivor:
+ *  - a credit-pack or Lifetime payment always follows (the customer paid for it);
+ *  - a subscription event follows only if the survivor has no live subscription
+ *    of its own, or it is that same subscription. Otherwise a late event for the
+ *    duplicate's old subscription (e.g. `expired`) would downgrade the
+ *    survivor's real one — so it is recorded and ignored.
+ */
+async function resolveWebhookAccountId(event: BillingWebhookEvent): Promise<string | null> {
+  const accountId = event.accountId!;
+  const account = await accountRepository.findById(accountId);
+  if (!account?.mergedIntoAccountId) return accountId;
+
+  const survivorId = String(account.mergedIntoAccountId);
+  if (event.creditPack || event.lifetime) return survivorId;
+
+  const survivor = await accountRepository.findById(survivorId);
+  if (survivor && hasLiveBilling(survivor) && survivor.billing?.subscriptionId !== event.subscriptionId) {
+    logger.warn(
+      { eventId: event.id, type: event.type, mergedAccountId: accountId, survivorId },
+      'billing webhook for a merged account whose survivor has its own subscription — recorded, not applied',
+    );
+    return null;
+  }
+  return survivorId;
+}
 
 export const billingService = {
   /**
@@ -163,10 +193,13 @@ export const billingService = {
       return;
     }
 
+    const accountId = await resolveWebhookAccountId(event);
+    if (!accountId) return;
+
     // One-time credit-pack purchase — grant credits, no plan/subscription change.
     if (event.creditPack) {
       await creditsService.grantPurchase(
-        event.accountId,
+        accountId,
         event.creditPack.credits,
         `dodo-pack-${event.id}`,
         { packId: event.creditPack.packId, eventId: event.id },
@@ -175,7 +208,7 @@ export const billingService = {
     }
 
     if (event.lifetime) {
-      await applyLifetimePurchase(event.accountId, event, event.lifetime.paymentId);
+      await applyLifetimePurchase(accountId, event, event.lifetime.paymentId);
       return;
     }
 
@@ -183,9 +216,9 @@ export const billingService = {
     // before (its renewal, or its cancellation taking effect) must never change the plan,
     // status or allowance — only note the old subscription's state.
     if (event.subscriptionId || event.status) {
-      const existing = await accountRepository.findById(event.accountId);
+      const existing = await accountRepository.findById(accountId);
       if (existing && isLifetime(existing)) {
-        await accountRepository.noteSubscriptionOnLifetime(event.accountId, {
+        await accountRepository.noteSubscriptionOnLifetime(accountId, {
           subscriptionId: event.subscriptionId ?? existing.billing?.subscriptionId ?? null,
           cancelAtPeriodEnd: event.cancelAtPeriodEnd,
         });
@@ -198,11 +231,11 @@ export const billingService = {
       // active, plus Dodo's past_due/on_hold dunning grace period — access
       // stays unlocked, so keep (or set) the paid plan. Never downgrade a paid
       // plan on a renewal event that happens to omit plan metadata.
-      const account = await accountRepository.findById(event.accountId);
+      const account = await accountRepository.findById(accountId);
       const currentPlan = (account?.plan as WorkspacePlan) ?? 'FREE';
       const nextPlan: WorkspacePlan = event.plan ?? (currentPlan !== 'FREE' ? currentPlan : 'PRO');
 
-      await accountRepository.applySubscription(event.accountId, {
+      await accountRepository.applySubscription(accountId, {
         plan: nextPlan,
         billingCycle: event.billingCycle ?? undefined,
         customerId: event.customerId,
@@ -211,7 +244,7 @@ export const billingService = {
         currentPeriodEnd: event.currentPeriodEnd,
         cancelAtPeriodEnd: event.cancelAtPeriodEnd,
       });
-      await workspaceRepository.setPlanForAccount(event.accountId, nextPlan);
+      await workspaceRepository.setPlanForAccount(accountId, nextPlan);
       // Refill the monthly allowance only when something entitles a refill: a new
       // billing period (renewal), a plan change, or (re)activation. A routine
       // same-period event (payment update, past_due/on_hold dunning) must not
@@ -223,7 +256,7 @@ export const billingService = {
       const wasActive = prevStatus != null && ACTIVE_BILLING_STATUSES.includes(prevStatus);
       if (isNewPeriod || !wasActive || nextPlan !== currentPlan) {
         const cycle = event.billingCycle ?? ((account?.billing?.billingCycle as BillingCycle | undefined) ?? null);
-        await creditsService.grantPlanAllowance(event.accountId, nextPlan, event.currentPeriodEnd, `dodo-grant-${event.id}`, cycle);
+        await creditsService.grantPlanAllowance(accountId, nextPlan, event.currentPeriodEnd, `dodo-grant-${event.id}`, cycle);
       }
       return;
     }
@@ -235,7 +268,7 @@ export const billingService = {
       event.status === 'expired' ||
       event.status === 'failed'
     ) {
-      await accountRepository.applySubscription(event.accountId, {
+      await accountRepository.applySubscription(accountId, {
         plan: 'FREE',
         customerId: event.customerId,
         subscriptionId: event.subscriptionId,
@@ -243,10 +276,10 @@ export const billingService = {
         currentPeriodEnd: event.currentPeriodEnd,
         cancelAtPeriodEnd: event.cancelAtPeriodEnd,
       });
-      await workspaceRepository.setPlanForAccount(event.accountId, 'FREE');
+      await workspaceRepository.setPlanForAccount(accountId, 'FREE');
       // Drop the monthly allowance to the free tier (0). Purchased top-ups are
       // untouched — they never expire.
-      await creditsService.grantPlanAllowance(event.accountId, 'FREE', event.currentPeriodEnd, `dodo-grant-${event.id}`);
+      await creditsService.grantPlanAllowance(accountId, 'FREE', event.currentPeriodEnd, `dodo-grant-${event.id}`);
       return;
     }
 
