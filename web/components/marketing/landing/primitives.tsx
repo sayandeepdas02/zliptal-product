@@ -120,6 +120,17 @@ export function SectionHeader({
 
 const GRADIENT = 'bg-[linear-gradient(180deg,#3787ff_0%,#0d6eff_100%)]';
 
+/**
+ * The Lifetime card's polished gold: metallic bands (bright highlight, warm gold, deeper
+ * gold, highlight again) at an angle, like light across a foil ticket.
+ */
+const GOLD_GRADIENT =
+  'bg-lp-gold-500 bg-[linear-gradient(135deg,#b8820f_0%,#e2a91f_16%,#ffcf3d_30%,#e8ae22_44%,#c48a12_60%,#eab52a_76%,#ffd24a_86%,#c99019_100%)]';
+
+/** Gold text (the white inner panel's price and labels): the same metal, clipped to the glyphs. */
+const GOLD_TEXT =
+  'bg-[linear-gradient(135deg,#9a6a08_0%,#c8921c_40%,#a77408_65%,#7d5304_100%)] bg-clip-text text-transparent';
+
 const BUTTON_TONES = {
   gradient: `${GRADIENT} text-white focus-visible:ring-2 focus-visible:ring-lp-blue-400 focus-visible:ring-offset-2`,
   // On the hero's sky the blue gradient disappears, so the CTA turns white, lifted by a soft sky-toned shadow.
@@ -166,4 +177,4 @@ export function IconTile({ children }: { children: React.ReactNode }) {
   );
 }
 
-export { GRADIENT };
+export { GRADIENT, GOLD_GRADIENT, GOLD_TEXT };

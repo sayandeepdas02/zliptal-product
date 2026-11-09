@@ -21,6 +21,14 @@ export interface CreditPackCheckoutInput {
   cancelUrl: string;
 }
 
+/** The one-time Lifetime purchase (not a subscription). */
+export interface LifetimeCheckoutInput {
+  accountId: string;
+  customerEmail: string;
+  successUrl: string;
+  cancelUrl: string;
+}
+
 export interface CheckoutSessionResult {
   sessionId: string;
   url: string;
@@ -63,6 +71,11 @@ export interface BillingWebhookEvent {
   cancelAtPeriodEnd: boolean;
   /** Set for a one-time credit-pack purchase: how many credits to grant. Null for subscription events. */
   creditPack: { packId: string; credits: number } | null;
+  /**
+   * Set for a completed one-time Lifetime purchase. Null/absent for every other event
+   * (optional so events queued before this field existed still parse).
+   */
+  lifetime?: { paymentId: string | null } | null;
   raw: unknown;
 }
 
@@ -72,6 +85,10 @@ export interface BillingProvider {
   createCheckoutSession(input: CheckoutSessionInput): Promise<CheckoutSessionResult>;
   /** One-time checkout for a credit top-up pack (not a subscription). */
   createCreditPackCheckout(input: CreditPackCheckoutInput): Promise<CheckoutSessionResult>;
+  /** One-time checkout for the Lifetime plan. */
+  createLifetimeCheckout(input: LifetimeCheckoutInput): Promise<CheckoutSessionResult>;
+  /** Stop a subscription from renewing (it stays active until its next billing date). */
+  cancelSubscriptionAtPeriodEnd(subscriptionId: string): Promise<void>;
   createPortalSession(input: PortalSessionInput): Promise<PortalSessionResult>;
   /**
    * Verifies the webhook signature and parses the payload in one step — real

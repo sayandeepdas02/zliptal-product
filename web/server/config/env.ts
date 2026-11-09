@@ -60,6 +60,8 @@ const envSchema = z.object({
   /** Dodo product/price id billed for the MAX plan, annual cycle ($299/yr). */
   DODO_MAX_PRODUCT_ID_ANNUAL: z.string().optional().default(''),
   /** One-time Dodo product ids for AI-credit top-up packs (250/$60, 500/$90, 1000/$150). */
+  /** One-time Lifetime plan ($399, everything in Max + 10,000 credits). */
+  DODO_LIFETIME_PRODUCT_ID: z.string().optional().default(''),
   DODO_CREDITS_250_PRODUCT_ID: z.string().optional().default(''),
   DODO_CREDITS_500_PRODUCT_ID: z.string().optional().default(''),
   DODO_CREDITS_1000_PRODUCT_ID: z.string().optional().default(''),
@@ -189,6 +191,7 @@ function buildConfig() {
         proProductIdAnnual: e.DODO_PRO_PRODUCT_ID_ANNUAL,
         maxProductId: e.DODO_MAX_PRODUCT_ID,
         maxProductIdAnnual: e.DODO_MAX_PRODUCT_ID_ANNUAL,
+        lifetimeProductId: e.DODO_LIFETIME_PRODUCT_ID,
         /** One-time credit-pack product ids, keyed by CREDIT_PACKS id. */
         creditPackProductIds: {
           pack_250: e.DODO_CREDITS_250_PRODUCT_ID,

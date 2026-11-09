@@ -42,6 +42,8 @@ export type WorkspaceDto = {
   slug: string;
   logoUrl?: string | null;
   plan: WorkspacePlan;
+  /** The owning account bought the one-time Lifetime plan (plan is MAX). */
+  lifetime: boolean;
   role: Role; // current user's role in this workspace
   createdAt: string;
 };

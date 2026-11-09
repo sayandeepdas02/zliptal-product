@@ -7,7 +7,13 @@ import { WorkspaceModel } from '../../server/models/workspace.model';
 import { AccountModel } from '../../server/models/account.model';
 import { BillingEventModel } from '../../server/models/billing-event.model';
 import { billingService } from '../../server/services/billing.service';
-import { mockCompleteCheckout, mockCancelSubscription } from '../../server/integrations/dodo';
+import {
+  mockCompleteCheckout,
+  mockCancelSubscription,
+  mockCompleteLifetimeCheckout,
+  mockCancelledAtPeriodEnd,
+} from '../../server/integrations/dodo';
+import { LIFETIME_OFFER } from '../../lib/shared';
 
 const app = createTestApp();
 
@@ -263,5 +269,150 @@ describe('billing webhook event allowlist', () => {
     await billingService.applyWebhookEvent({ ...base, id: 'evt_refund', type: 'refund.succeeded', status: 'cancelled', creditPack: null });
     const fresh = await AccountModel.findById(account._id).lean();
     expect(fresh!.billing?.subscriptionStatus ?? 'none').not.toBe('cancelled');
+  });
+});
+
+describe('Lifetime plan (one-time purchase)', () => {
+  async function onboardOwner(tag: string) {
+    const token = await tokenFor(`${tag}@test.com`, 'Lifetime Owner');
+    const onboard = await request(app)
+      .post('/api/v1/workspaces/onboarding')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ name: 'Lifetime Owner', company: `${tag}co` });
+    const workspaceId = onboard.body.data.id as string;
+    const ws = (r: request.Test) => r.set('Authorization', `Bearer ${token}`).set('X-Workspace-Id', workspaceId);
+    return { token, workspaceId, ws };
+  }
+
+  async function buyLifetime(workspaceId: string, ws: (r: request.Test) => request.Test) {
+    const checkout = await ws(request(app).post(`/api/v1/workspaces/${workspaceId}/billing/lifetime/checkout`) as any);
+    expect(checkout.status).toBe(200);
+    const sessionId = new URL(checkout.body.data.url).searchParams.get('mockLifetimeSession')!;
+    expect(sessionId).toBeTruthy();
+    const event = mockCompleteLifetimeCheckout(sessionId);
+    await billingService.applyWebhookEvent(event);
+    return event;
+  }
+
+  it('turns a free account into Max forever with 10,000 never-expiring credits', async () => {
+    const { workspaceId, ws } = await onboardOwner('lifetime-free');
+    const event = await buyLifetime(workspaceId, ws);
+
+    const status = await ws(request(app).get(`/api/v1/workspaces/${workspaceId}/billing`) as any);
+    expect(status.body.data.plan).toBe('MAX');
+    expect(status.body.data.lifetime).toBe(true);
+    expect(status.body.data.subscriptionStatus).toBe('active');
+    expect(status.body.data.billingCycle).toBeNull();
+    expect(status.body.data.currentPeriodEnd).toBeNull();
+    expect(status.body.data.credits.purchasedBalance).toBe(LIFETIME_OFFER.credits);
+    expect(status.body.data.credits.allowancePerPeriod).toBe(0);
+    expect(status.body.data.credits.screeningQuota).toBe(750);
+    // The monthly anchor exists so the screening quota still resets.
+    expect(status.body.data.credits.periodResetAt).not.toBeNull();
+
+    // The workspace cache carries the badge.
+    const wsDoc = await WorkspaceModel.findById(workspaceId).lean();
+    expect(wsDoc!.plan).toBe('MAX');
+    expect(wsDoc!.lifetime).toBe(true);
+
+    // The paid-only product gate is open (403 SUBSCRIPTION_REQUIRED before).
+    const jobs = await ws(request(app).post('/api/v1/jobs').send({ title: 'Lifetime Role' }) as any);
+    expect(jobs.status).toBe(201);
+
+    // Replaying the same webhook changes nothing.
+    await billingService.applyWebhookEvent(event);
+    const replay = await ws(request(app).get(`/api/v1/workspaces/${workspaceId}/billing`) as any);
+    expect(replay.body.data.credits.purchasedBalance).toBe(LIFETIME_OFFER.credits);
+  });
+
+  it('refuses a second Lifetime checkout and any subscription checkout once owned', async () => {
+    const { workspaceId, ws } = await onboardOwner('lifetime-conflict');
+    await buyLifetime(workspaceId, ws);
+
+    const again = await ws(request(app).post(`/api/v1/workspaces/${workspaceId}/billing/lifetime/checkout`) as any);
+    expect(again.status).toBe(409);
+    const sub = await ws(request(app).post(`/api/v1/workspaces/${workspaceId}/billing/checkout`).send({ plan: 'PRO' }) as any);
+    expect(sub.status).toBe(409);
+  });
+
+  it('only lets the owner start a Lifetime checkout', async () => {
+    const { workspaceId, token } = await onboardOwner('lifetime-roles');
+    await request(app)
+      .post(`/api/v1/workspaces/${workspaceId}/members`)
+      .set('Authorization', `Bearer ${token}`)
+      .set('X-Workspace-Id', workspaceId)
+      .send({ email: 'lifetime-admin@test.com', role: 'admin' });
+    const adminToken = await tokenFor('lifetime-admin@test.com');
+    const res = await request(app)
+      .post(`/api/v1/workspaces/${workspaceId}/billing/lifetime/checkout`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .set('X-Workspace-Id', workspaceId);
+    expect(res.status).toBe(403);
+  });
+
+  it('stops an existing subscription from renewing, and its later events never touch Lifetime', async () => {
+    const { workspaceId, ws } = await onboardOwner('lifetime-upgrade');
+    const accountId = await accountIdForWorkspace(workspaceId);
+
+    // Start on Max monthly, spend nothing.
+    const checkout = await ws(request(app).post(`/api/v1/workspaces/${workspaceId}/billing/checkout`).send({ plan: 'MAX' }) as any);
+    const subSession = new URL(checkout.body.data.url).searchParams.get('mockCheckoutSession')!;
+    const subEvent = mockCompleteCheckout(subSession);
+    await billingService.applyWebhookEvent(subEvent);
+
+    await buyLifetime(workspaceId, ws);
+    expect(mockCancelledAtPeriodEnd).toContain(subEvent.subscriptionId);
+
+    const afterBuy = await AccountModel.findById(accountId).lean();
+    expect(afterBuy!.billing?.cancelAtPeriodEnd).toBe(true);
+    // This month's unspent Max allowance stays until the reset; Lifetime credits sit on top.
+    expect(afterBuy!.credits?.allowanceRemaining).toBe(500);
+    expect(afterBuy!.credits?.purchasedBalance).toBe(LIFETIME_OFFER.credits);
+
+    // A late renewal of the old subscription grants nothing and keeps Lifetime.
+    await billingService.applyWebhookEvent({
+      ...subEvent,
+      id: `${subEvent.id}-renew`,
+      type: 'subscription.renewed',
+      currentPeriodEnd: new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString(),
+    });
+    // The old subscription finally ends: still Lifetime, still MAX, still active.
+    await billingService.applyWebhookEvent(mockCancelSubscription(accountId));
+
+    const status = await ws(request(app).get(`/api/v1/workspaces/${workspaceId}/billing`) as any);
+    expect(status.body.data.plan).toBe('MAX');
+    expect(status.body.data.lifetime).toBe(true);
+    expect(status.body.data.subscriptionStatus).toBe('active');
+    expect(status.body.data.currentPeriodEnd).toBeNull();
+    expect(status.body.data.credits.allowancePerPeriod).toBe(0);
+    expect(status.body.data.credits.allowanceRemaining).toBe(500);
+  });
+
+  it('resets the screening quota monthly but grants no monthly credits', async () => {
+    const { workspaceId, ws } = await onboardOwner('lifetime-reset');
+    await buyLifetime(workspaceId, ws);
+    const accountId = await accountIdForWorkspace(workspaceId);
+
+    await AccountModel.findByIdAndUpdate(accountId, {
+      'credits.screeningsUsed': 120,
+      'credits.periodResetAt': new Date(Date.now() - 60 * 1000),
+    });
+    const status = await ws(request(app).get(`/api/v1/workspaces/${workspaceId}/billing`) as any);
+    expect(status.body.data.credits.screeningsUsed).toBe(0);
+    expect(status.body.data.credits.allowanceRemaining).toBe(0);
+    expect(status.body.data.credits.purchasedBalance).toBe(LIFETIME_OFFER.credits);
+    expect(new Date(status.body.data.credits.periodResetAt).getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('ignores a lifetime tag on anything but a successful payment', async () => {
+    const account = await AccountModel.create({ name: 'Tagged Co', ownerUserId: new mongoose.Types.ObjectId() } as any);
+    await billingService.applyWebhookEvent({
+      id: 'evt_lifetime_failed', type: 'payment.failed', accountId: String(account._id), plan: null, billingCycle: null,
+      customerId: 'cus_x', subscriptionId: null, status: null, currentPeriodEnd: null, cancelAtPeriodEnd: false,
+      creditPack: null, lifetime: null, raw: {},
+    });
+    const fresh = await AccountModel.findById(account._id).lean();
+    expect(fresh!.billing?.lifetime ?? null).toBeNull();
+    expect(fresh!.plan).toBe('FREE');
   });
 });

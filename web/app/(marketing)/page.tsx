@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { publicConfig } from '@/lib/config';
 import { DEFAULT_SHARE_IMAGE, faqJsonLd, jsonLdScript } from '@/lib/seo';
-import { PLAN_PRICING } from '@/lib/pricing';
+import { LIFETIME_PRICE, PLAN_PRICING } from '@/lib/pricing';
 import { FOUNDER } from '@/lib/founder';
 import { Hero } from '@/components/marketing/landing/hero';
 import { ProductSection } from '@/components/marketing/landing/product-section';
@@ -26,13 +26,14 @@ const softwareJsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'AI Native Hiring Platform. AI-native applicant tracking for founders and hiring managers.',
   featureList: PRODUCT.cards.map((card) => card.title),
-  // The plans' monthly prices, from lib/pricing, so search results can't show a stale price.
+  // Prices from lib/pricing (monthly plans plus the one-time Lifetime), so search results can't show a stale price.
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
     lowPrice: PLAN_PRICING.PRO.monthly,
-    highPrice: PLAN_PRICING.MAX.monthly,
-    offerCount: 2,
+    // Lifetime ($399 once) is the highest single price.
+    highPrice: LIFETIME_PRICE,
+    offerCount: 3,
     url: `${publicConfig.appUrl}/pricing`,
   },
 };

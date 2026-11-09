@@ -1,5 +1,5 @@
 import type { WorkspacePlan, BillingCycle } from '@/lib/shared';
-import { PLAN_CREDIT_ALLOWANCE } from '@/lib/shared';
+import { PLAN_CREDIT_ALLOWANCE, LIFETIME_OFFER } from '@/lib/shared';
 
 /** Human labels for each plan. */
 export const PLAN_LABELS: Record<WorkspacePlan, string> = {
@@ -23,6 +23,35 @@ export function annualDiscount(plan: 'PRO' | 'MAX'): number {
 /** The best annual saving across plans, for the billing-cycle toggle ("Save up to 58%"). */
 export function maxAnnualDiscount(): number {
   return Math.max(annualDiscount('PRO'), annualDiscount('MAX'));
+}
+
+/** The one-time Lifetime price (USD). Fixed: the Monthly/Yearly switch never changes it. */
+export const LIFETIME_PRICE = LIFETIME_OFFER.priceUsd;
+
+/** Launch-offer line under the Lifetime price. Marketing copy; nothing enforces the cap. */
+export const LIFETIME_TAGLINE = `Only for the ${LIFETIME_OFFER.spotsLabel}`;
+
+/** "10,000 AI credits" — the Lifetime grant, given once (not monthly). */
+export const LIFETIME_CREDITS_LABEL = `${LIFETIME_OFFER.credits.toLocaleString('en-US')} AI credits`;
+
+/** What Lifetime includes. It builds on Max, so it opens with "Everything in Max". */
+export function lifetimeFeatures(): string[] {
+  return [
+    'Everything in Max',
+    LIFETIME_CREDITS_LABEL,
+    'First access to new features',
+    'Pay once and use for lifetime',
+  ];
+}
+
+/** Tooltips on Lifetime feature lines, keyed by the line's text. */
+export const LIFETIME_FEATURE_INFO: Record<string, string> = {
+  'Everything in Max': 'Has all features and Most Recommended Plan',
+};
+
+/** A plan's display name, aware of Lifetime (which is the MAX plan bought once). */
+export function planLabel(status: { plan: WorkspacePlan; lifetime?: boolean | null }): string {
+  return status.lifetime ? 'Lifetime' : PLAN_LABELS[status.plan];
 }
 
 /** Compact price label for a plan + cycle, e.g. "$39/mo" or "$199/yr". */

@@ -21,6 +21,14 @@ export function useCreateCheckout() {
   });
 }
 
+/** Start the one-time Lifetime checkout (owners only). */
+export function useCreateLifetimeCheckout() {
+  const { currentWorkspace } = useWorkspace();
+  return useMutation({
+    mutationFn: () => api.post<{ url: string }>(`/api/v1/workspaces/${currentWorkspace.id}/billing/lifetime/checkout`),
+  });
+}
+
 export function useCreatePortalSession() {
   const { currentWorkspace } = useWorkspace();
   return useMutation({

@@ -6,6 +6,7 @@ interface WorkspaceLike {
   slug: string;
   logoUrl?: string | null;
   plan: string;
+  lifetime?: boolean | null;
   createdAt?: Date;
 }
 
@@ -16,6 +17,7 @@ export function toWorkspaceDto(w: WorkspaceLike, role: Role): WorkspaceDto {
     slug: w.slug,
     logoUrl: w.logoUrl ?? null,
     plan: (w.plan as WorkspacePlan) ?? 'FREE',
+    lifetime: Boolean(w.lifetime),
     role,
     createdAt: (w.createdAt ?? new Date()).toISOString(),
   };

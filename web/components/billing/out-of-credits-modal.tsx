@@ -20,13 +20,15 @@ interface OutOfCreditsModalProps {
   available?: number;
   /** Owners/admins can buy packs; everyone else is told to ask one. */
   canBuy?: boolean;
+  /** Lifetime accounts already have everything in Max, so don't suggest upgrading. */
+  lifetime?: boolean;
 }
 
 /**
  * Shown when a paid action fails with INSUFFICIENT_CREDITS. Mounted once by
  * CreditsProvider — trigger it via useCreditErrorHandler(), not directly.
  */
-export function OutOfCreditsModal({ open, onOpenChange, needed, available, canBuy = true }: OutOfCreditsModalProps) {
+export function OutOfCreditsModal({ open, onOpenChange, needed, available, canBuy = true, lifetime = false }: OutOfCreditsModalProps) {
   const shortBy = needed != null && available != null ? Math.max(0, needed - available) : null;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -41,7 +43,9 @@ export function OutOfCreditsModal({ open, onOpenChange, needed, available, canBu
               ? `This action needs ${needed.toLocaleString()} credits and your account has ${available.toLocaleString()}${shortBy ? ` (${shortBy.toLocaleString()} short)` : ''}. `
               : 'Your account doesn\u2019t have enough AI credits for this action. '}
             {canBuy
-              ? 'Buy a top-up pack (credits never expire), or upgrade to Max for a larger monthly allowance.'
+              ? lifetime
+                ? 'Buy a top-up pack to keep going. Credits never expire.'
+                : 'Buy a top-up pack (credits never expire), or upgrade to Max for a larger monthly allowance.'
               : 'Ask a workspace owner or admin to buy a top-up pack.'}
           </DialogDescription>
         </DialogHeader>

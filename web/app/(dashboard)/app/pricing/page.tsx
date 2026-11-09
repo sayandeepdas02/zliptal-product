@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useWorkspace } from '@/components/providers/workspace-provider';
-import { useBillingStatus, useCreateCheckout } from '@/hooks/use-billing';
+import { useBillingStatus, useCreateCheckout, useCreateLifetimeCheckout } from '@/hooks/use-billing';
 import { PLAN_LABELS } from '@/lib/pricing';
 import { landingFonts } from '@/components/marketing/landing/fonts';
 import { SectionHeader, TYPE } from '@/components/marketing/landing/primitives';
-import { BillingSwitch, PlanCard } from '@/components/marketing/landing/pricing-section';
+import { BillingSwitch, LifetimeCard, PlanCard } from '@/components/marketing/landing/pricing-section';
 import { PRICING_COPY } from '@/components/marketing/landing/content';
 import { CurrentPlanCard } from '@/components/billing/current-plan-card';
 import { CreditCostsCard, CreditsCard, TopUpCard } from '@/components/billing/credits-card';
@@ -27,8 +27,10 @@ export default function PricingPage() {
   const { data: status } = useBillingStatus();
   const currentPlan = status?.plan ?? currentWorkspace.plan;
   const [yearly, setYearly] = useState(false);
-  const [pendingPlan, setPendingPlan] = useState<'PRO' | 'MAX' | null>(null);
+  const lifetime = status?.lifetime ?? currentWorkspace.lifetime;
+  const [pendingPlan, setPendingPlan] = useState<'PRO' | 'MAX' | 'LIFETIME' | null>(null);
   const checkout = useCreateCheckout();
+  const lifetimeCheckout = useCreateLifetimeCheckout();
 
   // One-time toast for the ?checkout=success|credits_success|cancel redirect back from Dodo.
   const handledRedirect = useRef(false);
@@ -38,6 +40,7 @@ export default function PricingPage() {
     const params = new URLSearchParams(window.location.search);
     const checkoutParam = params.get('checkout');
     if (checkoutParam === 'success') toast.success('Subscription active — welcome aboard');
+    else if (checkoutParam === 'lifetime_success') toast.success('Lifetime unlocked. Your 10,000 AI credits arrive in a moment');
     else if (checkoutParam === 'credits_success') toast.success('Credits added to your account');
     else if (checkoutParam === 'cancel') toast.error('Checkout canceled');
     if (checkoutParam) {
@@ -51,6 +54,17 @@ export default function PricingPage() {
     setPendingPlan(plan);
     try {
       const { url } = await checkout.mutateAsync({ plan, billingCycle: yearly ? 'ANNUAL' : 'MONTHLY' });
+      window.location.href = url;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not start checkout');
+      setPendingPlan(null);
+    }
+  };
+
+  const startLifetimeCheckout = async () => {
+    setPendingPlan('LIFETIME');
+    try {
+      const { url } = await lifetimeCheckout.mutateAsync();
       window.location.href = url;
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Could not start checkout');
@@ -80,7 +94,7 @@ export default function PricingPage() {
             <BillingSwitch yearly={yearly} onChange={setYearly} className="mt-10" />
             <div className="mt-10 grid w-full grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-5">
               {PAID_PLANS.map((plan) => {
-                const isCurrent = currentPlan === plan;
+                const isCurrent = !lifetime && currentPlan === plan;
                 return (
                   <PlanCard
                     key={plan}
@@ -88,21 +102,31 @@ export default function PricingPage() {
                     yearly={yearly}
                     reveal={false}
                     action={{
-                      label: isCurrent
-                        ? 'Current plan'
-                        : pendingPlan === plan
-                          ? 'Redirecting…'
-                          : `Choose ${PLAN_LABELS[plan]}`,
+                      label: lifetime
+                        ? 'Included in Lifetime'
+                        : isCurrent
+                          ? 'Current plan'
+                          : pendingPlan === plan
+                            ? 'Redirecting…'
+                            : `Choose ${PLAN_LABELS[plan]}`,
                       onClick: () => startCheckout(plan),
-                      disabled: isCurrent || pendingPlan !== null,
+                      disabled: lifetime || isCurrent || pendingPlan !== null,
                     }}
                   />
                 );
               })}
+              <LifetimeCard
+                reveal={false}
+                action={{
+                  label: lifetime ? 'Current plan' : pendingPlan === 'LIFETIME' ? 'Redirecting…' : 'Get Lifetime',
+                  onClick: startLifetimeCheckout,
+                  disabled: lifetime || pendingPlan !== null,
+                }}
+              />
             </div>
           </>
         ) : (
-          <p className={cn('mt-10 text-lp-gray-700', TYPE.body)}>Only the workspace owner can start a subscription.</p>
+          <p className={cn('mt-10 text-lp-gray-700', TYPE.body)}>Only the workspace owner can change the plan.</p>
         )}
       </section>
 

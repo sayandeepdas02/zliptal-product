@@ -130,6 +130,19 @@ export const creditsService = {
     });
   },
 
+  /**
+   * Lifetime accounts get no monthly credit allowance, only a monthly reset of the screening
+   * quota. Keeps a still-future reset anchor (the current month's leftover allowance stays
+   * until then); otherwise anchors one month out.
+   */
+  async setLifetimeAllowance(accountId: string): Promise<void> {
+    const account = await creditsRepo.findAccount(accountId);
+    if (!account) return;
+    const current = account.credits?.periodResetAt ? new Date(account.credits.periodResetAt) : null;
+    const resetAt = current && current.getTime() > Date.now() ? current : nextMonthlyReset(new Date());
+    await creditsRepo.setLifetimeAllowance(accountId, resetAt);
+  },
+
   /** Grant purchased (never-expiring) credits from a top-up pack. Idempotent per event key. */
   async grantPurchase(
     accountId: string,

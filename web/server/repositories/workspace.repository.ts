@@ -22,8 +22,11 @@ export const workspaceRepository = {
   findByAccountId: (accountId: string) => WorkspaceModel.find({ accountId }),
 
   /** Refresh the denormalized plan cache on every workspace under an account. */
-  setPlanForAccount: (accountId: string, plan: string) =>
-    WorkspaceModel.updateMany({ accountId }, { $set: { plan } }),
+  setPlanForAccount: (accountId: string, plan: string, opts: { lifetime?: boolean } = {}) =>
+    WorkspaceModel.updateMany(
+      { accountId },
+      { $set: opts.lifetime === undefined ? { plan } : { plan, lifetime: opts.lifetime } },
+    ),
 
   /** Atomically set clerkOrgId on a workspace matched by slug, only if it hasn't been claimed yet. */
   claimBySlug: (slug: string, clerkOrgId: string) =>

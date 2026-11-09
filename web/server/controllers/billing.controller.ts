@@ -15,6 +15,10 @@ export const billingController = {
     return (result);
   },
 
+  createLifetimeCheckout: async (c: HandlerContext) => {
+    return await billingService.createLifetimeCheckout(c.auth.workspaceId!, c.auth.user.id);
+  },
+
   getCredits: async (c: HandlerContext) => {
     return (await billingService.getCredits(c.auth.workspaceId!));
   },

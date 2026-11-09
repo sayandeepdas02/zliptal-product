@@ -3,7 +3,8 @@
 import { ArrowUpRight, CalendarDays, Check, Crown, Loader2 } from 'lucide-react';
 import { PLAN_CREDIT_ALLOWANCE, PLAN_SCREENING_QUOTA, type BillingStatusDto, type BillingSubscriptionStatus } from '@/lib/shared';
 import { useBillingStatus, useCreatePortalSession } from '@/hooks/use-billing';
-import { PLAN_LABELS, PLAN_PRICING } from '@/lib/pricing';
+import { LIFETIME_PRICE, PLAN_PRICING, planLabel } from '@/lib/pricing';
+import { LIFETIME_OFFER } from '@/lib/shared';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from '@/components/ui/sonner';
 import { cn } from '@/lib/utils';
@@ -24,6 +25,7 @@ const NEEDS_PAYMENT: BillingSubscriptionStatus[] = ['on_hold', 'past_due', 'fail
 const ENDING: BillingSubscriptionStatus[] = ['cancelled', 'expired'];
 
 function priceLine(status: BillingStatusDto): string {
+  if (status.lifetime) return `$${LIFETIME_PRICE} paid once · never renews`;
   if (status.plan === 'FREE' || !status.billingCycle) return 'No active subscription';
   const { monthly, annual } = PLAN_PRICING[status.plan];
   return status.billingCycle === 'ANNUAL' ? `$${annual} per year, billed yearly` : `$${monthly} per month, billed monthly`;
@@ -83,9 +85,13 @@ export function CurrentPlanCard({ className }: { className?: string }) {
         <div className="mt-6 flex flex-1 flex-col">
           <div className="flex flex-wrap items-center gap-2.5">
             <p className={cn(FIGURE, 'text-[34px]')}>
-              {PLAN_LABELS[status.plan]}
+              {planLabel(status)}
             </p>
-            {paid && chip && (
+            {status.lifetime ? (
+              <Chip tone="gold" dot>
+                Owned for life
+              </Chip>
+            ) : paid && chip && (
               <Chip tone={chip.tone} dot>
                 {chip.label}
               </Chip>
@@ -93,7 +99,26 @@ export function CurrentPlanCard({ className }: { className?: string }) {
           </div>
           <p className="mt-2.5 font-inter text-[15px] text-lp-gray-700">{priceLine(status)}</p>
 
-          {paid && (
+          {status.lifetime && (
+            <div className="mt-6">
+              <p className="font-inter text-[12px] font-medium text-lp-gray-500">Included</p>
+              <ul className="mt-2.5 space-y-2 font-inter text-[14px] text-lp-gray-700">
+                {[
+                  [LIFETIME_OFFER.credits, 'AI credits, one-time, never expire'],
+                  [PLAN_SCREENING_QUOTA[status.plan], 'applicant screenings every month'],
+                ].map(([n, what]) => (
+                  <li key={what} className="flex items-center gap-2">
+                    <Check aria-hidden className="size-4 shrink-0 text-lp-gold-500" strokeWidth={2.5} />
+                    <span>
+                      <span className="font-medium tabular-nums text-black">{n.toLocaleString()}</span> {what}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {paid && !status.lifetime && (
             <div className="mt-6">
               <p className="font-inter text-[12px] font-medium text-lp-gray-500">Included every month</p>
               <ul className="mt-2.5 space-y-2 font-inter text-[14px] text-lp-gray-700">
@@ -112,14 +137,14 @@ export function CurrentPlanCard({ className }: { className?: string }) {
             </div>
           )}
 
-          {paid && NEEDS_PAYMENT.includes(status.subscriptionStatus) && (
+          {paid && !status.lifetime && NEEDS_PAYMENT.includes(status.subscriptionStatus) && (
             <p className="mt-4 rounded-xl bg-red-50 px-3.5 py-2.5 font-inter text-[13px] leading-5 text-red-700">
               Your last payment didn&apos;t go through. Update your card in Manage billing to keep your plan.
             </p>
           )}
 
           {/* Pinned to the card's foot, level with the credits card beside it. */}
-          {paid && status.currentPeriodEnd && (
+          {paid && !status.lifetime && status.currentPeriodEnd && (
             <div className="mt-auto pt-6">
               <p className="flex items-center gap-2 border-t border-lp-gray-100 pt-4 font-inter text-[13px] text-lp-gray-600">
                 <CalendarDays aria-hidden className="size-4 text-lp-gray-400" />

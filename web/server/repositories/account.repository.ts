@@ -168,4 +168,51 @@ export const accountRepository = {
     if (input.billingCycle) set['billing.billingCycle'] = input.billingCycle;
     return AccountModel.findByIdAndUpdate(accountId, set, { new: true });
   },
+
+  /**
+   * Record a subscription event on a Lifetime account: keep the old subscription's id and
+   * cancel flag for reference, but never touch plan, status, cycle or period.
+   */
+  noteSubscriptionOnLifetime: (accountId: string, input: { subscriptionId: string | null; cancelAtPeriodEnd: boolean }) =>
+    AccountModel.findByIdAndUpdate(
+      accountId,
+      { $set: { 'billing.subscriptionId': input.subscriptionId, 'billing.cancelAtPeriodEnd': input.cancelAtPeriodEnd } },
+      { new: true },
+    ),
+
+  /**
+   * Switch an account to the one-time Lifetime plan: MAX, active, no cycle, no period end.
+   * Keeps any existing subscriptionId (so the caller can cancel it) and customerId.
+   */
+  applyLifetime: (accountId: string, input: { paymentId: string | null; customerId: string | null }) => {
+    const set: Record<string, unknown> = {
+      plan: 'MAX',
+      'billing.subscriptionStatus': 'active',
+      'billing.billingCycle': null,
+      'billing.currentPeriodEnd': null,
+      'billing.cancelAtPeriodEnd': false,
+      'billing.lifetime': { purchasedAt: new Date(), paymentId: input.paymentId },
+    };
+    return AccountModel.findOneAndUpdate(
+      { _id: accountId },
+      // customerId only fills a gap — an existing Dodo customer stays the billing contact.
+      [{ $set: { ...set, 'billing.customerId': { $ifNull: ['$billing.customerId', input.customerId] } } }],
+      { new: true },
+    );
+  },
+
+  /** Ops: undo a Lifetime purchase (chargeback / manual revoke) — back to FREE. */
+  revokeLifetime: (accountId: string) =>
+    AccountModel.findByIdAndUpdate(
+      accountId,
+      {
+        $set: {
+          plan: 'FREE',
+          'billing.subscriptionStatus': 'cancelled',
+          'billing.lifetime': null,
+          'billing.currentPeriodEnd': null,
+        },
+      },
+      { new: true },
+    ),
 };

@@ -1,5 +1,5 @@
 import type { WorkspacePlan, BillingStatusDto, BillingSubscriptionStatus, BillingCycle } from '../../lib/shared';
-import { PLAN_FEATURES, ACTIVE_BILLING_STATUSES, findCreditPack } from '../../lib/shared';
+import { PLAN_FEATURES, ACTIVE_BILLING_STATUSES, LIFETIME_OFFER, findCreditPack } from '../../lib/shared';
 import { getBillingProvider } from '../integrations';
 import type { BillingWebhookEvent } from '../integrations/dodo/types';
 import { accountRepository } from '../repositories/account.repository';
@@ -9,7 +9,7 @@ import { billingRepository } from '../repositories/billing.repository';
 import { creditsService } from './credits.service';
 import { jobQueue } from '../queue/job-queue';
 import { config } from '../config/env';
-import { badRequest, notFound } from '../utils/errors';
+import { badRequest, conflict, notFound } from '../utils/errors';
 import { logger } from '../utils/logger';
 
 export const billingService = {
@@ -26,6 +26,7 @@ export const billingService = {
   ): Promise<{ url: string }> {
     const account = await accountRepository.ensureForWorkspace(workspaceId);
     if (!account) throw notFound('Billing account not found for this workspace');
+    if (isLifetime(account)) throw conflict('This account already owns Lifetime, which includes everything in Max.');
     const user = await userRepository.findById(userId);
     if (!user) throw notFound('User not found');
 
@@ -35,6 +36,23 @@ export const billingService = {
       billingCycle,
       customerEmail: user.email,
       successUrl: `${config.publicAppUrl}/app/pricing?checkout=success`,
+      cancelUrl: `${config.publicAppUrl}/app/pricing?checkout=cancel`,
+    });
+    return { url: session.url };
+  },
+
+  /** One-time checkout for the Lifetime plan ($399 once, everything in Max, 10,000 credits). */
+  async createLifetimeCheckout(workspaceId: string, userId: string): Promise<{ url: string }> {
+    const account = await accountRepository.ensureForWorkspace(workspaceId);
+    if (!account) throw notFound('Billing account not found for this workspace');
+    if (isLifetime(account)) throw conflict('This account already owns Lifetime.');
+    const user = await userRepository.findById(userId);
+    if (!user) throw notFound('User not found');
+
+    const session = await getBillingProvider().createLifetimeCheckout({
+      accountId: String(account._id),
+      customerEmail: user.email,
+      successUrl: `${config.publicAppUrl}/app/pricing?checkout=lifetime_success`,
       cancelUrl: `${config.publicAppUrl}/app/pricing?checkout=cancel`,
     });
     return { url: session.url };
@@ -156,6 +174,26 @@ export const billingService = {
       return;
     }
 
+    if (event.lifetime) {
+      await applyLifetimePurchase(event.accountId, event, event.lifetime.paymentId);
+      return;
+    }
+
+    // A Lifetime account is MAX + active forever. Events about a subscription it had
+    // before (its renewal, or its cancellation taking effect) must never change the plan,
+    // status or allowance — only note the old subscription's state.
+    if (event.subscriptionId || event.status) {
+      const existing = await accountRepository.findById(event.accountId);
+      if (existing && isLifetime(existing)) {
+        await accountRepository.noteSubscriptionOnLifetime(event.accountId, {
+          subscriptionId: event.subscriptionId ?? existing.billing?.subscriptionId ?? null,
+          cancelAtPeriodEnd: event.cancelAtPeriodEnd,
+        });
+        logger.info({ eventId: event.id, type: event.type }, 'billing webhook on a Lifetime account: plan unchanged');
+        return;
+      }
+    }
+
     if (event.status && ACTIVE_BILLING_STATUSES.includes(event.status)) {
       // active, plus Dodo's past_due/on_hold dunning grace period — access
       // stays unlocked, so keep (or set) the paid plan. Never downgrade a paid
@@ -236,6 +274,54 @@ export const billingService = {
       hasBillingAccount: Boolean(account.billing?.customerId),
       enabledFeatures,
       credits,
+      lifetime: isLifetime(account),
     };
   },
 };
+
+type AccountLike = { billing?: { lifetime?: { purchasedAt?: Date | null } | null } | null };
+
+/** Whether the account owns the one-time Lifetime plan. */
+export function isLifetime(account: AccountLike | null | undefined): boolean {
+  return Boolean(account?.billing?.lifetime?.purchasedAt);
+}
+
+/**
+ * Apply a successful Lifetime payment: MAX + active forever, 10,000 never-expiring credits,
+ * no monthly allowance (the screening quota still resets monthly), and stop any subscription
+ * the account had from renewing. Idempotent: the event id is already deduped upstream and
+ * the credit grant has its own ledger key.
+ */
+async function applyLifetimePurchase(accountId: string, event: BillingWebhookEvent, paymentId: string | null): Promise<void> {
+  const before = await accountRepository.findById(accountId);
+  if (!before) {
+    logger.warn({ eventId: event.id, accountId }, 'lifetime purchase for unknown account');
+    return;
+  }
+  const oldSubscriptionId = before.billing?.subscriptionId ?? null;
+  const hadLiveSubscription =
+    Boolean(oldSubscriptionId) &&
+    !String(oldSubscriptionId).startsWith('comp_') &&
+    ACTIVE_BILLING_STATUSES.includes((before.billing?.subscriptionStatus as BillingSubscriptionStatus) ?? 'none') &&
+    !before.billing?.cancelAtPeriodEnd;
+
+  await accountRepository.applyLifetime(accountId, { paymentId, customerId: event.customerId });
+  await workspaceRepository.setPlanForAccount(accountId, LIFETIME_OFFER.plan, { lifetime: true });
+  await creditsService.grantPurchase(accountId, LIFETIME_OFFER.credits, `dodo-lifetime-${event.id}`, {
+    lifetime: true,
+    paymentId,
+    eventId: event.id,
+  });
+  await creditsService.setLifetimeAllowance(accountId);
+
+  if (hadLiveSubscription && oldSubscriptionId) {
+    try {
+      await getBillingProvider().cancelSubscriptionAtPeriodEnd(oldSubscriptionId);
+      await accountRepository.noteSubscriptionOnLifetime(accountId, { subscriptionId: oldSubscriptionId, cancelAtPeriodEnd: true });
+    } catch (err) {
+      // Never fail the purchase over this; the owner can still cancel in the billing portal.
+      logger.error({ err, accountId, subscriptionId: oldSubscriptionId }, 'lifetime: could not stop the old subscription from renewing');
+    }
+  }
+  logger.info({ eventId: event.id, accountId }, 'lifetime plan applied');
+}

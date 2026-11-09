@@ -34,6 +34,8 @@ const workspaceSchema = new Schema(
      * without an extra account lookup. Never gate on this — gate on the account.
      */
     plan: { type: String, enum: WORKSPACE_PLANS, default: 'FREE' },
+    /** Denormalized read-cache of Account.billing.lifetime (for the plan badge). Never gate on this. */
+    lifetime: { type: Boolean, default: false },
     /** @deprecated Moved to Account.billing. Kept during transition only; not read. */
     billing: { type: billingSchema, default: () => ({}) },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },

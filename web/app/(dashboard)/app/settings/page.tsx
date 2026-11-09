@@ -106,7 +106,7 @@ export default function GeneralSettingsPage() {
         <div className="flex items-center gap-3 pt-1 text-sm text-muted-foreground">
           <span>Plan:</span>
           <span className="font-medium capitalize text-foreground">
-            {currentWorkspace.plan.toLowerCase()}
+            {currentWorkspace.lifetime ? 'lifetime' : currentWorkspace.plan.toLowerCase()}
           </span>
         </div>
         {canEdit && (

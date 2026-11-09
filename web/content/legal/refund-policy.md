@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
-description: How cancellations, refunds and AI credits work for Zliptal subscriptions and top-up packs.
-updated: '2026-09-28'
+description: How cancellations, refunds and AI credits work for Zliptal subscriptions, the Lifetime plan and top-up packs.
+updated: '2026-11-09'
 ---
 
 This Refund Policy explains how cancellations and refunds work for purchases from Zliptal ("we", "us"). It is part of our [Terms of Service](/terms).
@@ -13,6 +13,13 @@ Payments are processed by Dodo Payments, our merchant of record, so your receipt
 - **Cancel anytime.** You can cancel a monthly or yearly subscription at any time from the Upgrade page in your dashboard. Cancelling stops the next renewal.
 - **Access until the end of the period.** After you cancel, you keep full access to your plan until the end of the billing period you have already paid for. Your plan then moves to the free tier.
 - **No refunds for partial periods.** Subscription payments, including yearly payments and renewals, are not refundable, and we do not give refunds or credits for unused time, for downgrading, or for cancelling part-way through a period.
+
+## Lifetime plan
+
+- **Non-refundable.** Lifetime is a one-time payment and is **not refundable**, in whole or in part, once purchased.
+- **Nothing to cancel.** Lifetime never renews, so there is no future charge to cancel.
+- **Lifetime credits.** The 10,000 AI credits included with Lifetime have no cash value and cannot be refunded or exchanged for money. They do not expire while your account is open.
+- **Switching from a subscription.** If you buy Lifetime while on Pro or Max, we stop that subscription from renewing. The period you already paid for is not refunded.
 
 ## AI credit top-up packs
 

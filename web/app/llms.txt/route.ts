@@ -1,7 +1,7 @@
 import { publicConfig } from '@/lib/config';
 import { getAllPosts } from '@/lib/blog';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
-import { PLAN_PRICING } from '@/lib/pricing';
+import { LIFETIME_PRICE, PLAN_PRICING } from '@/lib/pricing';
 import { CONTACT_EMAIL } from '@/components/marketing/landing/content';
 
 /** Built once at build time (not per request), so the blog's markdown is read here and never at runtime. */
@@ -15,12 +15,12 @@ export function GET() {
 
 > Zliptal is an AI native hiring platform, and the simplest ATS for lean teams and founders hiring their early teams. It scores every applicant against your job, runs your pipeline and careers page, and helps you source candidates.
 
-Plans: Pro at $${PLAN_PRICING.PRO.monthly}/month and Max at $${PLAN_PRICING.MAX.monthly}/month, with unlimited jobs, candidates and team members. Built by Sayandeep Das, an indie hacker. Contact: ${CONTACT_EMAIL}
+Plans: Pro at $${PLAN_PRICING.PRO.monthly}/month, Max at $${PLAN_PRICING.MAX.monthly}/month, or Lifetime at $${LIFETIME_PRICE} once (everything in Max plus 10,000 AI credits), with unlimited jobs, candidates and team members. Built by Sayandeep Das, an indie hacker. Contact: ${CONTACT_EMAIL}
 
 ## Product
 
 - [Home](${site}/): what Zliptal does
-- [Pricing](${site}/pricing): Pro and Max plans, billing and FAQ
+- [Pricing](${site}/pricing): Pro, Max and Lifetime plans, billing and FAQ
 - [About](${site}/about): who builds Zliptal and what it does, feature by feature
 
 ## Comparisons
