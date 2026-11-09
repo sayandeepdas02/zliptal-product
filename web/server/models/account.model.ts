@@ -15,6 +15,18 @@ const billingSchema = new Schema(
     billingCycle: { type: String, enum: BILLING_CYCLES, default: null },
     currentPeriodEnd: { type: Date, default: null },
     cancelAtPeriodEnd: { type: Boolean, default: false },
+    /**
+     * Set once the one-time Lifetime plan is bought. While set, the account is MAX and
+     * 'active' forever: subscription webhooks (e.g. the old subscription ending) never
+     * change its plan, status or allowance.
+     */
+    lifetime: {
+      type: new Schema(
+        { purchasedAt: { type: Date, default: null }, paymentId: { type: String, default: null } },
+        { _id: false },
+      ),
+      default: null,
+    },
   },
   { _id: false },
 );

@@ -83,6 +83,21 @@ export const PLAN_DAILY_OUTREACH_CAP: Record<WorkspacePlan, number> = {
   MAX: 1000,
 };
 
+/**
+ * The one-time Lifetime purchase: everything in Max, forever, for a single payment.
+ * The account keeps plan 'MAX' (so every plan gate, the 750/mo screening quota and the
+ * Max outreach cap apply unchanged) and gets `credits` once into the never-expiring
+ * purchased bucket — no monthly allowance. A deliberate launch offer: at $0.04/credit it
+ * sits below CREDIT_VALUE_USD, so it is not covered by the 3× pricing rule above.
+ * "First 1,000 users" is marketing copy; nothing enforces a cap.
+ */
+export const LIFETIME_OFFER = {
+  priceUsd: 399,
+  credits: 10_000,
+  plan: 'MAX',
+  spotsLabel: 'first 1,000 users',
+} as const;
+
 /** Buyable top-up packs. `id` is round-tripped through Dodo metadata onto the webhook. */
 export interface CreditPack {
   id: string;

@@ -147,13 +147,15 @@ async function main() {
           'credits.allowanceRemaining': credits.allowanceRemaining,
           'credits.allowancePerPeriod': credits.allowancePerPeriod,
           'credits.periodResetAt': credits.periodResetAt,
+          // A comped plan replaces a Lifetime purchase (use scripts/lifetime.ts to grant/revoke that).
+          'billing.lifetime': null,
         },
       },
     );
   }
 
   // Refresh the denormalized plan cache on every workspace under the account.
-  await WorkspaceModel.updateMany({ accountId: account._id }, { $set: { plan } });
+  await WorkspaceModel.updateMany({ accountId: account._id }, { $set: { plan, lifetime: false } });
 
   logger.info(
     { accountId: String(account._id), plan, allowance },

@@ -11,7 +11,7 @@ function create(): BillingProvider {
   // provider — an incomplete real config must fail closed, not silently fall
   // back to a provider whose webhook endpoint accepts unsigned JSON.
   if (config.providers.mockAll) return new MockBillingProvider();
-  const { apiKey, webhookSecret, environment, proProductId, proProductIdAnnual, maxProductId, maxProductIdAnnual } =
+  const { apiKey, webhookSecret, environment, proProductId, proProductIdAnnual, maxProductId, maxProductIdAnnual, lifetimeProductId } =
     config.providers.billing;
   if (!apiKey || !webhookSecret || !proProductId) {
     throw new Error('Dodo billing credentials are incomplete (DODO_API_KEY/DODO_WEBHOOK_SECRET/DODO_PRO_PRODUCT_ID)');
@@ -24,6 +24,7 @@ function create(): BillingProvider {
     proProductIdAnnual,
     maxProductId,
     maxProductIdAnnual,
+    lifetimeProductId,
   );
 }
 
@@ -44,6 +45,8 @@ export {
   mockSubscriptions,
   mockCompleteCheckout,
   mockCompleteCreditPackCheckout,
+  mockCompleteLifetimeCheckout,
+  mockCancelledAtPeriodEnd,
   mockCancelSubscription,
   __resetMockBilling,
 } from './mock';

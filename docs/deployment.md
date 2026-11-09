@@ -29,6 +29,13 @@ R2 values: `STORAGE_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com`, `ST
 ## Background jobs
 Jobs run right after the request that enqueued them. `web/vercel.json` also defines a Vercel **Schedule** (beta; every 15 minutes on Hobby) that calls `/api/internal/queue/drain` as a safety net for retries and delayed jobs. Set `CRON_SECRET` (any long random string); Vercel sends it as a Bearer token. Schedules run on production deployments only. On Vercel Pro you can change the schedule to every minute.
 
+## Dodo products
+Create these in the Dodo dashboard and put each product id in the matching env var:
+- Subscriptions: Pro monthly/yearly (`DODO_PRO_PRODUCT_ID`, `DODO_PRO_PRODUCT_ID_ANNUAL`), Max monthly/yearly (`DODO_MAX_PRODUCT_ID`, `DODO_MAX_PRODUCT_ID_ANNUAL`).
+- One-time: **Lifetime, $399** (`DODO_LIFETIME_PRODUCT_ID`), and the credit packs (`DODO_CREDITS_250/500/1000_PRODUCT_ID`).
+
+The Dodo webhook must send `payment.succeeded` (Lifetime and credit packs) as well as the `subscription.*` events. To comp or revoke Lifetime by hand: `npm run lifetime -- --workspace <slug> --grant` (or `--revoke`).
+
 ## Provider webhooks (point these at your domain)
 | Provider | URL |
 |---|---|

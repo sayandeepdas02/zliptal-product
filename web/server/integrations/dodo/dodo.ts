@@ -6,6 +6,7 @@ import type {
   BillingWebhookEvent,
   CheckoutSessionInput,
   CreditPackCheckoutInput,
+  LifetimeCheckoutInput,
   CheckoutSessionResult,
   PortalSessionInput,
   PortalSessionResult,
@@ -31,6 +32,7 @@ export class DodoBillingProvider implements BillingProvider {
     private readonly proProductIdAnnual: string,
     private readonly maxProductId: string,
     private readonly maxProductIdAnnual: string,
+    private readonly lifetimeProductId: string,
   ) {
     this.client = new DodoPayments({ bearerToken: apiKey, webhookKey: webhookSecret, environment });
   }
@@ -66,6 +68,24 @@ export class DodoBillingProvider implements BillingProvider {
     });
     if (!session.checkout_url) throw providerError('Dodo checkout session did not return a checkout_url');
     return { sessionId: session.session_id, url: session.checkout_url };
+  }
+
+  async createLifetimeCheckout(input: LifetimeCheckoutInput): Promise<CheckoutSessionResult> {
+    if (!this.lifetimeProductId) throw providerError('Lifetime plan is not configured (DODO_LIFETIME_PRODUCT_ID)');
+    const session = await this.client.checkoutSessions.create({
+      product_cart: [{ product_id: this.lifetimeProductId, quantity: 1 }],
+      customer: { email: input.customerEmail },
+      return_url: input.successUrl,
+      cancel_url: input.cancelUrl,
+      // `type` lets parseWebhookEvent classify the payment as the Lifetime purchase.
+      metadata: { accountId: input.accountId, type: 'lifetime' },
+    });
+    if (!session.checkout_url) throw providerError('Dodo checkout session did not return a checkout_url');
+    return { sessionId: session.session_id, url: session.checkout_url };
+  }
+
+  async cancelSubscriptionAtPeriodEnd(subscriptionId: string): Promise<void> {
+    await this.client.subscriptions.update(subscriptionId, { cancel_at_next_billing_date: true });
   }
 
   async createPortalSession(input: PortalSessionInput): Promise<PortalSessionResult> {
@@ -112,6 +132,12 @@ export class DodoBillingProvider implements BillingProvider {
         creditPack = { packId: String(metadata.packId ?? ''), credits };
       }
     }
+    // The one-time Lifetime purchase is tagged metadata.type === 'lifetime'. Only a
+    // successful payment grants it; any other event type carrying the tag is ignored.
+    const lifetime =
+      metadata.type === 'lifetime' && event.type === 'payment.succeeded'
+        ? { paymentId: (data?.payment_id as string | undefined) ?? null }
+        : null;
 
     return {
       // The event body has no top-level id of its own — the Standard Webhooks
@@ -127,6 +153,7 @@ export class DodoBillingProvider implements BillingProvider {
       currentPeriodEnd: (data?.next_billing_date as string | undefined) ?? null,
       cancelAtPeriodEnd: Boolean(data?.cancel_at_next_billing_date),
       creditPack,
+      lifetime,
       raw: event,
     };
   }

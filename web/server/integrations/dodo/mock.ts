@@ -5,6 +5,7 @@ import type {
   BillingWebhookEvent,
   CheckoutSessionInput,
   CreditPackCheckoutInput,
+  LifetimeCheckoutInput,
   CheckoutSessionResult,
   PortalSessionInput,
   PortalSessionResult,
@@ -26,6 +27,9 @@ interface MockSubscriptionRecord {
 export const mockSubscriptions = new Map<string, MockSubscriptionRecord>(); // keyed by accountId
 const mockSessions = new Map<string, { accountId: string; plan: WorkspacePlan; billingCycle: BillingCycle }>(); // keyed by sessionId
 const mockPackSessions = new Map<string, { accountId: string; packId: string; credits: number }>(); // keyed by sessionId
+const mockLifetimeSessions = new Map<string, { accountId: string }>(); // keyed by sessionId
+/** Subscription ids the mock was asked to stop renewing (tests assert on this). */
+export const mockCancelledAtPeriodEnd: string[] = [];
 
 export class MockBillingProvider implements BillingProvider {
   readonly name = 'mock';
@@ -44,6 +48,21 @@ export class MockBillingProvider implements BillingProvider {
     const sep = input.successUrl.includes('?') ? '&' : '?';
     logger.info({ sessionId, accountId: input.accountId, credits: input.credits }, '[mock billing] credit-pack checkout created');
     return { sessionId, url: `${input.successUrl}${sep}mockCreditPackSession=${sessionId}` };
+  }
+
+  async createLifetimeCheckout(input: LifetimeCheckoutInput): Promise<CheckoutSessionResult> {
+    const sessionId = `mock_lts_${crypto.randomBytes(8).toString('hex')}`;
+    mockLifetimeSessions.set(sessionId, { accountId: input.accountId });
+    const sep = input.successUrl.includes('?') ? '&' : '?';
+    logger.info({ sessionId, accountId: input.accountId }, '[mock billing] lifetime checkout created');
+    return { sessionId, url: `${input.successUrl}${sep}mockLifetimeSession=${sessionId}` };
+  }
+
+  async cancelSubscriptionAtPeriodEnd(subscriptionId: string): Promise<void> {
+    mockCancelledAtPeriodEnd.push(subscriptionId);
+    for (const sub of mockSubscriptions.values()) {
+      if (sub.subscriptionId === subscriptionId) sub.cancelAtPeriodEnd = true;
+    }
   }
 
   async createPortalSession(input: PortalSessionInput): Promise<PortalSessionResult> {
@@ -108,6 +127,7 @@ export function mockCompleteCheckout(sessionId: string): BillingWebhookEvent {
     currentPeriodEnd,
     cancelAtPeriodEnd: false,
     creditPack: null,
+    lifetime: null,
     raw: { mock: true, sessionId },
   };
 }
@@ -132,6 +152,32 @@ export function mockCompleteCreditPackCheckout(sessionId: string): BillingWebhoo
     currentPeriodEnd: null,
     cancelAtPeriodEnd: false,
     creditPack: { packId: session.packId, credits: session.credits },
+    lifetime: null,
+    raw: { mock: true, sessionId },
+  };
+}
+
+/** Test/dev helper: simulate the successful one-time Lifetime payment webhook. */
+export function mockCompleteLifetimeCheckout(sessionId: string): BillingWebhookEvent {
+  const session = mockLifetimeSessions.get(sessionId);
+  if (!session) throw new Error(`Unknown mock lifetime session: ${sessionId}`);
+  mockLifetimeSessions.delete(sessionId);
+
+  const customerId = `mock_cus_${crypto.createHash('sha1').update(session.accountId).digest('hex').slice(0, 12)}`;
+
+  return {
+    id: `mock_evt_${crypto.randomBytes(8).toString('hex')}`,
+    type: 'payment.succeeded',
+    accountId: session.accountId,
+    plan: null,
+    billingCycle: null,
+    customerId,
+    subscriptionId: null,
+    status: null,
+    currentPeriodEnd: null,
+    cancelAtPeriodEnd: false,
+    creditPack: null,
+    lifetime: { paymentId: `mock_pay_${crypto.randomBytes(6).toString('hex')}` },
     raw: { mock: true, sessionId },
   };
 }
@@ -154,6 +200,7 @@ export function mockCancelSubscription(accountId: string): BillingWebhookEvent {
     currentPeriodEnd: sub.currentPeriodEnd,
     cancelAtPeriodEnd: sub.cancelAtPeriodEnd,
     creditPack: null,
+    lifetime: null,
     raw: { mock: true },
   };
 }
@@ -162,4 +209,6 @@ export function __resetMockBilling(): void {
   mockSubscriptions.clear();
   mockSessions.clear();
   mockPackSessions.clear();
+  mockLifetimeSessions.clear();
+  mockCancelledAtPeriodEnd.length = 0;
 }

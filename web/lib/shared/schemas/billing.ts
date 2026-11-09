@@ -32,6 +32,8 @@ export type BillingStatusDto = {
   enabledFeatures: FeatureFlag[];
   /** The account's pooled AI-credit balance. */
   credits: CreditsDto;
+  /** True once the one-time Lifetime plan was bought (plan stays MAX; nothing renews). */
+  lifetime: boolean;
 };
 
 export { WORKSPACE_PLANS, BILLING_SUBSCRIPTION_STATUSES, BILLING_CYCLES };

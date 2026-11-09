@@ -67,6 +67,26 @@ export const credits = {
     ),
 
   /**
+   * Lifetime: no monthly credit grant from now on (allowancePerPeriod 0), but keep a monthly
+   * reset anchor so the screening quota still resets every month. allowanceRemaining is left
+   * alone — a subscriber's unspent credits for the current month last until that reset.
+   */
+  setLifetimeAllowance: (accountId: string, periodResetAt: Date) =>
+    AccountModel.findByIdAndUpdate(
+      accountId,
+      { $set: { 'credits.allowancePerPeriod': 0, 'credits.periodResetAt': periodResetAt } },
+      { new: true },
+    ),
+
+  /** Remove up to `amount` from the purchased bucket, never below zero (Lifetime revoke). */
+  removePurchased: (accountId: string, amount: number) =>
+    AccountModel.findOneAndUpdate(
+      { _id: accountId },
+      [{ $set: { 'credits.purchasedBalance': { $max: [0, { $subtract: [{ $ifNull: ['$credits.purchasedBalance', 0] }, amount] }] } } }],
+      { new: true },
+    ),
+
+  /**
    * Set the monthly allowance to `allowancePerPeriod` and record the next reset
    * date. Used on plan activation/renewal (the authoritative grant from Dodo).
    */
