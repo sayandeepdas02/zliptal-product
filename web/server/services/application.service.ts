@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
-import type { PublicApplicationInput, PublicJobDto, FormQuestion } from '../../lib/shared';
+import type { PublicApplicationInput, PublicJobDto, FormQuestion, PublicUploadPresignInput, PublicUploadPresignDto, FileRef } from '../../lib/shared';
+import { PUBLIC_UPLOAD_LIMITS } from '../../lib/shared';
 import { workspaceRepository } from '../repositories/workspace.repository';
 import { jobRepository } from '../repositories/job.repository';
 import { candidateRepository } from '../repositories/candidate.repository';
@@ -13,24 +14,49 @@ import { screeningService } from './screening.service';
 import { eventBus } from '../events/event-bus';
 import { jobQueue } from '../queue/job-queue';
 import { referralService } from './referral.service';
-import { notFound, badRequest, conflict } from '../utils/errors';
+import { notFound, badRequest, conflict, payloadTooLarge, unsupportedMediaType } from '../utils/errors';
 import { config } from '../config/env';
 import { logger } from '../utils/logger';
 import { trackEvent } from '../integrations/posthog';
 
-interface ResumeFile {
-  buffer: Buffer;
-  originalname: string;
-  mimetype: string;
-  size: number;
+const safeFileName = (name: string) => name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
+const randomId = () => crypto.randomBytes(8).toString('hex');
+const pendingPrefix = (workspaceId: string, jobId: string) => `pending/${workspaceId}/${jobId}/`;
+
+/** A candidate-uploaded file, already in storage under `pending/` (uploaded with a presigned URL). */
+interface UploadedFile {
+  key: string;
+  fileName: string;
+  mimeType: string;
 }
 
-interface QuestionFile {
-  questionId: string | undefined;
-  buffer: Buffer;
-  originalname: string;
-  mimetype: string;
-  size: number;
+/**
+ * Takes ownership of a file the browser uploaded straight to storage: it must sit under this job's
+ * pending area, exist, fit the size limit, have an allowed type, and (for resumes) match its magic bytes.
+ * Only then is it moved to its permanent key. Nothing the client says about the file is trusted.
+ */
+async function claimUpload(
+  storage: ReturnType<typeof getStorageProvider>,
+  upload: UploadedFile,
+  opts: { workspaceId: string; jobId: string; finalPrefix: 'resumes' | 'question-answers'; maxBytes: number; mimes: readonly string[]; resume: boolean },
+): Promise<FileRef> {
+  if (!upload.key.startsWith(pendingPrefix(opts.workspaceId, opts.jobId)) || upload.key.includes('..')) {
+    throw badRequest('Invalid upload reference');
+  }
+  if (!opts.mimes.includes(upload.mimeType)) throw unsupportedMediaType('Unsupported file type');
+  const head = await storage.head(upload.key);
+  if (!head) throw badRequest('We could not find your uploaded file. Please upload it again.');
+  if (head.size > opts.maxBytes) {
+    await storage.delete(upload.key).catch(() => undefined);
+    throw payloadTooLarge('File is too large');
+  }
+  if (opts.resume) {
+    const first = await storage.readRange(upload.key, 0, 15);
+    assertValidResume(first);
+  }
+  const finalKey = `${opts.finalPrefix}/${opts.workspaceId}/${randomId()}-${safeFileName(upload.fileName)}`;
+  await storage.move(upload.key, finalKey);
+  return { storageKey: finalKey, fileName: upload.fileName, fileSize: head.size, mimeType: upload.mimeType };
 }
 
 export const applicationService = {
@@ -55,6 +81,39 @@ export const applicationService = {
   },
 
   /**
+   * Presigned upload URLs for a candidate's files. The browser PUTs each file straight to storage
+   * (Vercel caps request bodies at 4.5MB), then submits the application with the returned keys.
+   */
+  async createPublicUploadUrls(workspaceSlug: string, jobSlug: string, input: PublicUploadPresignInput, origin?: string): Promise<PublicUploadPresignDto> {
+    const workspace = await workspaceRepository.findBySlug(workspaceSlug);
+    if (!workspace) throw notFound('Job not found');
+    const workspaceId = String(workspace._id);
+    const job = await jobRepository.findBySlug(workspaceId, jobSlug);
+    if (!job || job.status !== 'PUBLISHED') throw notFound('This job is not accepting applications');
+    const jobId = String(job._id);
+
+    const resumes = input.files.filter((f) => f.kind === 'resume');
+    const questionFiles = input.files.filter((f) => f.kind === 'questionFile');
+    if (resumes.length > 1) throw badRequest('Only one resume can be uploaded');
+    if (questionFiles.length > PUBLIC_UPLOAD_LIMITS.maxQuestionFiles) throw badRequest('Too many files');
+
+    const storage = getStorageProvider();
+    const uploads: PublicUploadPresignDto['uploads'] = [];
+    for (const f of input.files) {
+      const limits = f.kind === 'resume' ? PUBLIC_UPLOAD_LIMITS.resume : PUBLIC_UPLOAD_LIMITS.questionFile;
+      if (!(limits.mimes as readonly string[]).includes(f.contentType)) {
+        throw unsupportedMediaType(f.kind === 'resume' ? 'Please upload a PDF, DOC, or DOCX file' : 'Unsupported file type');
+      }
+      if (f.size > limits.maxBytes) throw payloadTooLarge('File is too large');
+      if (f.kind === 'questionFile' && !f.questionId) throw badRequest('questionId is required for question files');
+      const key = `${pendingPrefix(workspaceId, jobId)}${randomId()}-${safeFileName(f.fileName)}`;
+      const presigned = await storage.createUploadUrl({ key, contentType: f.contentType, contentLength: f.size, originOverride: origin });
+      uploads.push({ kind: f.kind, questionId: f.questionId, key, url: presigned.url, method: presigned.method, headers: presigned.headers });
+    }
+    return { uploads };
+  },
+
+  /**
    * Public application submission (spec §22). Ordered, idempotent writes:
    * upload resume -> find/create candidate -> create application -> save answers
    * -> emit event -> enqueue async parsing. The unique (job, candidate) index
@@ -64,8 +123,6 @@ export const applicationService = {
     workspaceSlug: string,
     jobSlug: string,
     input: PublicApplicationInput,
-    resume: ResumeFile | undefined,
-    questionFiles: QuestionFile[] = [],
   ): Promise<{ applicationId: string }> {
     const workspace = await workspaceRepository.findBySlug(workspaceSlug);
     if (!workspace) throw notFound('Job not found');
@@ -74,9 +131,6 @@ export const applicationService = {
     if (!job || job.status !== 'PUBLISHED') throw notFound('This job is not accepting applications');
     const jobId = String(job._id);
 
-    if (!resume) throw badRequest('A resume is required');
-    assertValidResume(resume.buffer);
-
     // Early duplicate check for a friendly message (unique index is the guarantee).
     const existingCandidate = await candidateRepository.findByEmail(workspaceId, input.email);
     if (existingCandidate) {
@@ -84,15 +138,15 @@ export const applicationService = {
       if (dup) throw conflict("You've already applied to this role");
     }
 
-    // 1. Upload resume to object storage.
+    // 1. Take ownership of the uploaded resume (checked, then moved out of `pending/`).
     const storage = getStorageProvider();
-    const safeName = resume.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
-    const key = `resumes/${workspaceId}/${crypto.randomBytes(8).toString('hex')}-${safeName}`;
-    const fileRef = await storage.upload({
-      key,
-      body: resume.buffer,
-      contentType: resume.mimetype,
-      fileName: resume.originalname,
+    const fileRef = await claimUpload(storage, input.resume, {
+      workspaceId,
+      jobId,
+      finalPrefix: 'resumes',
+      maxBytes: PUBLIC_UPLOAD_LIMITS.resume.maxBytes,
+      mimes: PUBLIC_UPLOAD_LIMITS.resume.mimes,
+      resume: true,
     });
 
     // 2. Find or create candidate, attach the (new) resume.
@@ -143,23 +197,21 @@ export const applicationService = {
       }
     }
 
-    // 4. Upload any custom FILE_UPLOAD/VIDEO_RECORDING question answers, then save all answers.
-    // The client never supplies a storage reference directly (see publicAnswerValueSchema) —
-    // only the server, after actually uploading the bytes, may attach a FileRef to an answer.
+    // 4. Claim any custom FILE_UPLOAD/VIDEO_RECORDING question files, then save all answers.
+    // The client never supplies a storage reference for an answer directly (see publicAnswerValueSchema):
+    // only the server, after checking the stored object, attaches a FileRef to an answer.
     const fileAnswers = await Promise.all(
-      questionFiles
-        .filter((f): f is QuestionFile & { questionId: string } => Boolean(f.questionId))
-        .map(async (f) => {
-          const safeName = f.originalname.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
-          const fileKey = `question-answers/${workspaceId}/${crypto.randomBytes(8).toString('hex')}-${safeName}`;
-          const ref = await storage.upload({
-            key: fileKey,
-            body: f.buffer,
-            contentType: f.mimetype,
-            fileName: f.originalname,
-          });
-          return { questionId: f.questionId, value: ref };
+      input.questionFiles.map(async (f) => ({
+        questionId: f.questionId,
+        value: await claimUpload(storage, f, {
+          workspaceId,
+          jobId,
+          finalPrefix: 'question-answers',
+          maxBytes: PUBLIC_UPLOAD_LIMITS.questionFile.maxBytes,
+          mimes: PUBLIC_UPLOAD_LIMITS.questionFile.mimes,
+          resume: false,
         }),
+      })),
     );
     const allAnswers = [...input.answers, ...fileAnswers];
     if (allAnswers.length) {
@@ -190,23 +242,21 @@ export const applicationService = {
       });
     }
 
-    // Send confirmation email to the candidate (fire-and-forget, never blocks apply response).
-    void (async () => {
-      try {
-        const confirmEmail = emailTemplates.applicationConfirmation({
-          candidateName: candidate.name,
-          jobTitle: job.title,
-          companyName: workspace.name,
-        });
-        await jobQueue.enqueue(
-          'SEND_EMAIL',
-          { to: candidate.email, subject: confirmEmail.subject, html: confirmEmail.html, text: confirmEmail.text },
-          { idempotencyKey: `app-confirm:${application._id}` },
-        );
-      } catch (e) {
-        logger.warn({ applicationId: String(application._id), err: e }, 'application confirmation email enqueue failed');
-      }
-    })();
+    // Confirmation email: enqueued (never sent inline) and never allowed to fail the application.
+    try {
+      const confirmEmail = emailTemplates.applicationConfirmation({
+        candidateName: candidate.name,
+        jobTitle: job.title,
+        companyName: workspace.name,
+      });
+      await jobQueue.enqueue(
+        'SEND_EMAIL',
+        { to: candidate.email, subject: confirmEmail.subject, html: confirmEmail.html, text: confirmEmail.text },
+        { idempotencyKey: `app-confirm:${application._id}` },
+      );
+    } catch (e) {
+      logger.warn({ applicationId: String(application._id), err: e }, 'application confirmation email enqueue failed');
+    }
 
     trackEvent(String(candidate._id), 'candidate.applied', { workspaceId, jobId, applicationId: String(application._id) });
     logger.info({ applicationId: String(application._id), jobId }, 'application submitted');

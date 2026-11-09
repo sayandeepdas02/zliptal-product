@@ -9,7 +9,11 @@ let instance: StorageProvider | null = null;
 function create(): StorageProvider {
   if (config.providers.mockAll) return new MockStorageProvider();
   const s = config.providers.storage;
-  if (!s.accessKey || !s.secretKey) return new MockStorageProvider();
+  if (!s.accessKey || !s.secretKey) {
+    // Never fall back to the local-disk mock in production: it would silently lose uploads on a read-only filesystem.
+    if (config.isProd) throw new Error('File storage is not configured (STORAGE_ENDPOINT / STORAGE_ACCESS_KEY / STORAGE_SECRET_KEY / STORAGE_BUCKET)');
+    return new MockStorageProvider();
+  }
   return new S3StorageProvider();
 }
 

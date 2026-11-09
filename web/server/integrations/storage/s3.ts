@@ -3,10 +3,12 @@ import {
   PutObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
+  HeadObjectCommand,
+  CopyObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import type { FileRef } from '../../../lib/shared';
-import type { DownloadUrlOptions, StorageProvider, UploadInput } from './types';
+import type { DownloadUrlOptions, PresignedUpload, StorageProvider, UploadInput } from './types';
 import { config } from '../../config/env';
 
 /** S3-compatible storage — works for AWS S3 and Cloudflare R2 (via endpoint). */
@@ -77,5 +79,47 @@ export class S3StorageProvider implements StorageProvider {
 
   async delete(key: string): Promise<void> {
     await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
+  }
+
+  async createUploadUrl(input: { key: string; contentType: string; contentLength: number; ttlSec?: number }): Promise<PresignedUpload> {
+    const url = await getSignedUrl(
+      this.client,
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: input.key,
+        ContentType: input.contentType,
+        ContentLength: input.contentLength,
+      }),
+      // Sign the type and length so the browser cannot upload something different.
+      { expiresIn: input.ttlSec ?? 600, signableHeaders: new Set(['content-type', 'content-length']) },
+    );
+    return { url, method: 'PUT', headers: { 'Content-Type': input.contentType } };
+  }
+
+  async head(key: string): Promise<{ size: number; contentType?: string } | null> {
+    try {
+      const res = await this.client.send(new HeadObjectCommand({ Bucket: this.bucket, Key: key }));
+      return { size: res.ContentLength ?? 0, contentType: res.ContentType };
+    } catch (err) {
+      const status = (err as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
+      if (status === 404 || (err as { name?: string }).name === 'NotFound') return null;
+      throw err;
+    }
+  }
+
+  async readRange(key: string, start: number, end: number): Promise<Buffer> {
+    const res = await this.client.send(new GetObjectCommand({ Bucket: this.bucket, Key: key, Range: `bytes=${start}-${end}` }));
+    return Buffer.from(await res.Body!.transformToByteArray());
+  }
+
+  async move(fromKey: string, toKey: string): Promise<void> {
+    await this.client.send(
+      new CopyObjectCommand({
+        Bucket: this.bucket,
+        CopySource: `${this.bucket}/${encodeURIComponent(fromKey).replace(/%2F/g, '/')}`,
+        Key: toKey,
+      }),
+    );
+    await this.delete(fromKey);
   }
 }

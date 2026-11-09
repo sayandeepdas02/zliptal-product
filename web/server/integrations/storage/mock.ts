@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type { FileRef } from '../../../lib/shared';
-import type { DownloadUrlOptions, StorageProvider, UploadInput } from './types';
+import type { DownloadUrlOptions, PresignedUpload, StorageProvider, UploadInput } from './types';
 import { config } from '../../config/env';
 import { notFound } from '../../utils/errors';
 
@@ -64,5 +64,45 @@ export class MockStorageProvider implements StorageProvider {
   async delete(key: string): Promise<void> {
     const full = path.join(ROOT, key);
     await fs.promises.rm(full, { force: true });
+  }
+
+  async createUploadUrl(input: { key: string; contentType: string; contentLength: number; ttlSec?: number; originOverride?: string }): Promise<PresignedUpload> {
+    const exp = Date.now() + (input.ttlSec ?? 600) * 1000;
+    const sig = signMockUrl(input.key, exp, input.contentType, 'upload');
+    const qs = new URLSearchParams({ key: input.key, exp: String(exp), sig, mime: input.contentType });
+    const origin = input.originOverride || config.publicApiUrl;
+    return { url: `${origin}/files/mock-upload?${qs.toString()}`, method: 'PUT', headers: { 'Content-Type': input.contentType } };
+  }
+
+  async head(key: string): Promise<{ size: number; contentType?: string } | null> {
+    const full = path.join(ROOT, key);
+    if (!full.startsWith(ROOT + path.sep)) return null;
+    try {
+      const st = await fs.promises.stat(full);
+      return { size: st.size };
+    } catch {
+      return null;
+    }
+  }
+
+  async readRange(key: string, start: number, end: number): Promise<Buffer> {
+    const full = path.join(ROOT, key);
+    if (!full.startsWith(ROOT + path.sep)) throw notFound('Invalid key');
+    const fh = await fs.promises.open(full, 'r');
+    try {
+      const buf = Buffer.alloc(end - start + 1);
+      const { bytesRead } = await fh.read(buf, 0, buf.length, start);
+      return buf.subarray(0, bytesRead);
+    } finally {
+      await fh.close();
+    }
+  }
+
+  async move(fromKey: string, toKey: string): Promise<void> {
+    const from = path.join(ROOT, fromKey);
+    const to = path.join(ROOT, toKey);
+    if (!from.startsWith(ROOT + path.sep) || !to.startsWith(ROOT + path.sep)) throw notFound('Invalid key');
+    await fs.promises.mkdir(path.dirname(to), { recursive: true });
+    await fs.promises.rename(from, to);
   }
 }

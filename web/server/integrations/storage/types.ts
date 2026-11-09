@@ -35,6 +35,23 @@ export interface StorageProvider {
   /** Fetch the raw bytes (used server-side by the resume parser). */
   download(key: string): Promise<Buffer>;
   delete(key: string): Promise<void>;
+
+  // ---- Direct-to-storage uploads (Vercel caps request bodies at 4.5MB) ----
+  /** Presigned PUT the browser uses to upload straight to storage. Type and length are pinned by the signature. */
+  createUploadUrl(input: { key: string; contentType: string; contentLength: number; ttlSec?: number; originOverride?: string }): Promise<PresignedUpload>;
+  /** Size and content type of a stored object, or null when it does not exist. */
+  head(key: string): Promise<{ size: number; contentType?: string } | null>;
+  /** Bytes `[start, end]` (inclusive) of a stored object — used to check magic bytes without downloading the file. */
+  readRange(key: string, start: number, end: number): Promise<Buffer>;
+  /** Move (copy + delete) an object, e.g. from `pending/` to its final key. */
+  move(fromKey: string, toKey: string): Promise<void>;
+}
+
+export interface PresignedUpload {
+  url: string;
+  method: 'PUT';
+  /** Headers the browser must send with the PUT. */
+  headers: Record<string, string>;
 }
 
 export type { FileRef };
