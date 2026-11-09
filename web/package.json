@@ -14,7 +14,14 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "blog:check": "node scripts/check-blog.mjs",
-    "test:e2e": "playwright test"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:indexes": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "grant:plan": "tsx scripts/grant-plan.ts",
+    "backfill:accounts": "tsx scripts/backfill-accounts.ts",
+    "backfill:linkedin": "tsx scripts/backfill-linkedin-field.ts",
+    "smoke:local": "tsx scripts/smoke-local.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
@@ -43,7 +50,6 @@
     "@radix-ui/react-tabs": "^1.1.2",
     "@radix-ui/react-tooltip": "^1.1.6",
     "@sentry/nextjs": "^10.75.0",
-    "@supabase/supabase-js": "^2.47.10",
     "@tanstack/react-query": "^5.62.11",
     "@tiptap/extension-link": "^2.27.3",
     "@tiptap/extension-placeholder": "^2.27.3",
@@ -58,6 +64,7 @@
     "dotenv": "^16.4.7",
     "geist": "^1.7.2",
     "gray-matter": "^4.0.3",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.469.0",
     "mammoth": "^1.8.0",
     "mongoose": "^8.9.3",
@@ -69,6 +76,7 @@
     "pino": "^9.5.0",
     "posthog-js": "^1.434.2",
     "posthog-node": "^5.51.6",
+    "qs": "^6.13.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-hook-form": "^7.54.2",
@@ -83,18 +91,23 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
     "@tailwindcss/typography": "^0.5.15",
+    "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.2",
     "@types/papaparse": "^5.5.2",
     "@types/pdf-parse": "^1.1.4",
+    "@types/qs": "^6.9.17",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@types/supertest": "^6.0.2",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.23",
     "postcss": "^8.4.49",
+    "supertest": "^7.0.0",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.6.3"
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
   }
 }

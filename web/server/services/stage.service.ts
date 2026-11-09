@@ -94,10 +94,10 @@ export const stageService = {
       metadata: { from, to: targetStage },
     });
 
-    // Send candidate notification email for meaningful stage transitions (fire-and-forget).
+    // Send candidate notification email for meaningful stage transitions (awaited; errors are swallowed so they never fail the stage change).
     const NOTIFY_STAGES = new Set(['SCREENING', 'OFFER', 'HIRED', 'REJECTED']);
     if (NOTIFY_STAGES.has(targetStage)) {
-      void (async () => {
+      await (async () => {
         try {
           const [cand, job, workspace] = await Promise.all([
             CandidateModel.findById(app.candidateId).select('name email').lean(),
@@ -132,8 +132,8 @@ export const stageService = {
       })();
     }
 
-    // Broadcast in-app notification to workspace members (fire-and-forget).
-    void (async () => {
+    // Broadcast in-app notification to workspace members (awaited; errors are swallowed so they never fail the stage change).
+    await (async () => {
       try {
         const [cand, job] = await Promise.all([
           CandidateModel.findById(app.candidateId).select('name').lean(),

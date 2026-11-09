@@ -1,6 +1,6 @@
 # API
 
-Base URL: `/api/v1`. All responses use one envelope:
+Base URL: `/api/v1` (same origin as the web app). All responses use one envelope:
 
 ```json
 { "success": true, "data": {} }
@@ -41,9 +41,16 @@ Authenticated requests send `Authorization: Bearer <token>` and, for workspace-s
 - `GET /careers` (config) · `PUT /careers` (sections + publish) · `POST /careers/slug` (claim URL) · `GET /careers/slug-available?slug=`
 
 ## Public (no auth, token/slug gated)
-- `GET /public/jobs/:workspaceSlug/:jobSlug` · `POST /public/jobs/:workspaceSlug/:jobSlug/apply` (multipart)
+- `GET /public/jobs/:workspaceSlug/:jobSlug` · `POST /public/jobs/:workspaceSlug/:jobSlug/uploads/presign` (presigned upload URLs) · `POST /public/jobs/:workspaceSlug/:jobSlug/apply` (JSON, references the uploaded keys)
 - `GET /public/careers/:slug` (careers page) · `GET /public/careers/:slug/jobs` (embed)
 - `GET /public/assessments/:token` · `POST /public/assessments/:token/start|answer|submit`
 
 ## Roles
-`viewer` read-only · `recruiter` manage jobs/candidates/assessments/workflows · `admin` + members/settings · `owner` everything. Enforced by `requireRole`.
+`viewer` read-only · `recruiter` manage jobs/candidates/assessments/workflows · `admin` + members/settings · `owner` everything. Enforced by the route kernel's `role` guard.
+
+## Internal
+- `GET|POST /api/internal/queue/drain` — runs due background jobs; requires `Authorization: Bearer $CRON_SECRET`.
+- `GET /api/health` (also `/health`) — liveness and database check.
+- `POST /api/v1/webhooks/{clerk,dodo}` — signed provider webhooks (raw body); `POST /api/v1/webhooks/{sourcing-email,inbound-email}/:secret` — path-secret webhooks.
+
+The complete list of endpoints, methods and guards is `web/test/fixtures/express-route-manifest.json`.

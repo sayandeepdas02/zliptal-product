@@ -1,34 +1,47 @@
 /**
- * Importing this module registers every Mongoose model. Slices append their
- * models here so migrations can sync all indexes in one place.
+ * Importing this module registers every Mongoose model (side-effect imports). It is imported by
+ * db/connect.ts, so any code path that opens a connection has all schemas available for populate()
+ * and for `npm run db:indexes`, even though a Next.js route bundle only contains the code it imports.
+ * Add new models here.
  */
+import './account-member.model';
+import './account.model';
+import './analytics-cache.model';
+import './application-answers.model';
+import './application-form.model';
+import './application.model';
+import './audit-log.model';
+import './billing-event.model';
+import './bulk-import.model';
+import './calendar-connection.model';
+import './candidate.model';
+import './careers-page.model';
+import './compensation-band-cache.model';
+import './credit-transaction.model';
+import './event.model';
+import './gdpr-request.model';
+import './job-queue.model';
+import './job.model';
+import './label.model';
+import './message.model';
+import './notification.model';
+import './offer.model';
+import './outreach-daily-usage.model';
+import './rate-limit.model';
+import './referral.model';
+import './screening-result.model';
+import './sourced-contact.model';
+import './sourcing-campaign-recipient.model';
+import './sourcing-campaign.model';
+import './sourcing-list-member.model';
+import './sourcing-list.model';
+import './sourcing-search.model';
+import './sourcing-suppression.model';
+import './user.model';
+import './webhook-delivery.model';
+import './webhook-endpoint.model';
+import './workspace-invite.model';
+import './workspace-member.model';
+import './workspace.model';
+
 export { JobQueueModel } from './job-queue.model';
-export { EventModel } from './event.model';
-export { UserModel } from './user.model';
-export { AccountModel } from './account.model';
-export { AccountMemberModel } from './account-member.model';
-export { CreditTransactionModel } from './credit-transaction.model';
-export { WorkspaceModel } from './workspace.model';
-export { WorkspaceMemberModel } from './workspace-member.model';
-export { AuditLogModel } from './audit-log.model';
-export { JobModel } from './job.model';
-export { CandidateModel } from './candidate.model';
-export { ApplicationModel } from './application.model';
-export { ApplicationFormModel } from './application-form.model';
-export { ApplicationAnswersModel } from './application-answers.model';
-export { ScreeningResultModel } from './screening-result.model';
-export { CareersPageModel } from './careers-page.model';
-export { OfferModel } from './offer.model';
-export { GdprRequestModel } from './gdpr-request.model';
-export { WebhookEndpointModel } from './webhook-endpoint.model';
-export { WebhookDeliveryModel } from './webhook-delivery.model';
-export { BulkImportModel } from './bulk-import.model';
-export { SourcedContactModel } from './sourced-contact.model';
-export { SourcingSearchModel } from './sourcing-search.model';
-export { SourcingListModel } from './sourcing-list.model';
-export { SourcingListMemberModel } from './sourcing-list-member.model';
-export { SourcingCampaignModel } from './sourcing-campaign.model';
-export { SourcingCampaignRecipientModel } from './sourcing-campaign-recipient.model';
-export { SourcingSuppressionModel } from './sourcing-suppression.model';
-export { OutreachDailyUsageModel } from './outreach-daily-usage.model';
-// Later: JobAnalytics (precomputed) ...

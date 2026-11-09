@@ -33,6 +33,7 @@ class MongoJobQueue implements JobQueue {
         ...(options.idempotencyKey ? { idempotencyKey: options.idempotencyKey } : {}),
       });
       logger.debug({ jobId: doc.id, type }, 'job enqueued');
+      enqueueHook?.();
       return doc.id;
     } catch (err) {
       // Duplicate idempotency key -> return the existing job id (no-op enqueue).
@@ -48,6 +49,21 @@ class MongoJobQueue implements JobQueue {
 }
 
 export const jobQueue: JobQueue = new MongoJobQueue();
+
+// ---- Drain hook -----------------------------------------------------------
+
+type EnqueueHook = () => void;
+let enqueueHook: EnqueueHook | null = null;
+
+/**
+ * Registered by the route kernel: after a request enqueues work, the kernel schedules ONE
+ * background drain for that request (Next.js `after()`), so jobs run right away instead of
+ * waiting for a poller. Services stay free of `next/*` imports; outside a request (drain
+ * itself, scripts, tests) the hook is a no-op.
+ */
+export function setEnqueueHook(hook: EnqueueHook | null): void {
+  enqueueHook = hook;
+}
 
 // ---- Worker-facing consumer helpers ---------------------------------------
 
@@ -105,6 +121,11 @@ export async function failJob(
   );
   logger.warn({ jobId: job.id, type: job.type, attempts, backoffMs }, 'job scheduled for retry');
   return 'RETRY';
+}
+
+/** Number of jobs that are due to run right now. */
+export async function countDueJobs(): Promise<number> {
+  return JobQueueModel.countDocuments({ status: 'PENDING', runAt: { $lte: new Date() } });
 }
 
 /** Recover jobs whose worker died mid-processing (lock older than threshold). */

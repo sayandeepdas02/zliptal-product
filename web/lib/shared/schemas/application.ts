@@ -36,11 +36,10 @@ export const applicationAnswerSchema = z.object({
 export type ApplicationAnswer = z.infer<typeof applicationAnswerSchema>;
 
 /**
- * What a candidate may submit directly in the multipart `answers` JSON field.
- * File/video answers are never accepted this way — a client-supplied storage
- * reference would let it point at an arbitrary file — they arrive as separate
- * `questionFiles` multipart parts and the server fills in the real FileRef
- * itself after uploading (see application.service.ts).
+ * What a candidate may submit directly in `answers`. File/video answers are never accepted this
+ * way (a client-supplied storage reference could point at an arbitrary file); they are uploaded
+ * separately and the server fills in the real FileRef itself after checking the stored object
+ * (see application.service.ts).
  */
 export const publicAnswerValueSchema = z.union([
   z.string(),
@@ -54,9 +53,66 @@ export const publicApplicationAnswerSchema = z.object({
 });
 export type PublicApplicationAnswer = z.infer<typeof publicApplicationAnswerSchema>;
 
+/** Documents a candidate may attach to a public application, and their size limits. */
+export const PUBLIC_UPLOAD_LIMITS = {
+  resume: {
+    maxBytes: 10 * 1024 * 1024,
+    mimes: [
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    ],
+  },
+  questionFile: {
+    // Up to 100MB so a recorded webcam clip fits; documents and images are far smaller in practice.
+    maxBytes: 100 * 1024 * 1024,
+    mimes: [
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'image/png',
+      'image/jpeg',
+      'image/webp',
+      'video/webm',
+      'video/mp4',
+      'video/quicktime',
+    ],
+  },
+  maxQuestionFiles: 10,
+} as const;
+
+/** Request for presigned upload URLs: the browser uploads straight to storage (request bodies are capped at 4.5MB). */
+export const publicUploadPresignSchema = z.object({
+  files: z
+    .array(
+      z.object({
+        kind: z.enum(['resume', 'questionFile']),
+        fileName: z.string().trim().min(1).max(200),
+        contentType: z.string().trim().min(1).max(120),
+        size: z.number().int().positive(),
+        /** The custom question a `questionFile` answers. */
+        questionId: z.string().min(1).optional(),
+      }),
+    )
+    .min(1)
+    .max(PUBLIC_UPLOAD_LIMITS.maxQuestionFiles + 1),
+});
+export type PublicUploadPresignInput = z.infer<typeof publicUploadPresignSchema>;
+
+export type PublicUploadPresignDto = {
+  uploads: { kind: 'resume' | 'questionFile'; questionId?: string; key: string; url: string; method: 'PUT'; headers: Record<string, string> }[];
+};
+
+/** A file the browser already uploaded with a presigned URL. The server re-checks size and content before trusting it. */
+export const publicUploadedFileSchema = z.object({
+  key: z.string().min(1).max(400),
+  fileName: z.string().trim().min(1).max(200),
+  mimeType: z.string().trim().min(1).max(120),
+});
+
 /**
- * Public application submission body (multipart form-data: these JSON-ish fields
- * plus a `resume` file part). The resume file itself is validated server-side.
+ * Public application submission body (JSON). Files are uploaded first with presigned URLs and referenced
+ * here by storage key; the server never trusts a client-supplied key to point outside this job's pending area.
  */
 export const publicApplicationSchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(120),
@@ -69,14 +125,13 @@ export const publicApplicationSchema = z.object({
   source: z.enum(CANDIDATE_SOURCES).default('DIRECT'),
   /** Referral code from a `?ref=` link (see referral.ts) — server re-validates it, never trusts `source` alone. */
   referralCode: z.string().trim().max(20).optional(),
-  /** Answers to custom questions, JSON-encoded when sent as multipart. */
   answers: z.array(publicApplicationAnswerSchema).default([]),
-  /**
-   * Maps each `questionFiles` multipart part (by array index) to the custom
-   * question it answers, JSON-encoded when sent as multipart. e.g. the Nth
-   * file in `questionFiles` answers `questionFileMeta[N].questionId`.
-   */
-  questionFileMeta: z.array(z.object({ questionId: z.string().min(1) })).default([]),
+  resume: publicUploadedFileSchema,
+  /** Uploaded files that answer FILE_UPLOAD / VIDEO_RECORDING custom questions. */
+  questionFiles: z
+    .array(publicUploadedFileSchema.extend({ questionId: z.string().min(1) }))
+    .max(PUBLIC_UPLOAD_LIMITS.maxQuestionFiles)
+    .default([]),
 });
 export type PublicApplicationInput = z.infer<typeof publicApplicationSchema>;
 

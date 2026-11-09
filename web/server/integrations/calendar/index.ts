@@ -10,6 +10,8 @@ function create(): CalendarProvider {
   if (config.providers.mockAll) return new MockCalendarProvider();
   const { clientId, clientSecret } = config.providers.calendar;
   if (!clientId || !clientSecret) {
+    // Never hand out fake meeting links in production.
+    if (config.isProd) throw new Error('Google Calendar is not configured (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)');
     logger.warn('GOOGLE_CLIENT_ID/SECRET missing — using mock calendar provider');
     return new MockCalendarProvider();
   }

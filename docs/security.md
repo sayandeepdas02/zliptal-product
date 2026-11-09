@@ -1,8 +1,8 @@
 # Security
 
 ## AuthN / AuthZ
-- Bearer token verified on every authenticated request via `AuthTokenVerifier` (Supabase HS256, or a dev test token). Users are mirrored into Mongo.
-- Middleware chain: `authenticate → resolveWorkspace → requireWorkspace → requireRole`. Resource ownership is checked in services. The web client never decides authorization.
+- Bearer token verified on every authenticated request (Clerk session token; a signed dev test token only outside production). Users are mirrored into Mongo.
+- The route kernel runs `authenticate → workspace → subscription/plan/feature → role → job access` per route. Resource ownership is checked in services. The web client never decides authorization.
 - Workspace isolation: every org-owned query is scoped by `workspaceId`; non-members get 403.
 
 ## Public surface
@@ -11,11 +11,12 @@
 
 ## Files
 - Resumes live in object storage, never Mongo. Access is via **short-lived signed URLs** (5 min); the mock adapter signs local files with an HMAC + expiry.
+- Candidate uploads go straight to storage with presigned PUT URLs (type and size pinned). The server re-checks size and magic bytes from the stored object and only accepts keys under that job's `pending/` prefix before moving them.
 
 ## Transport & input
-- `helmet` secure headers, configurable CORS allow-list, per-route rate limits (login, public apply, upload, AI, assessment).
+- Secure headers from `next.config.mjs`; the API is same-origin (CORS only on `/api/v1/public/**` GETs); per-route rate limits (login, public apply, upload, AI) stored in MongoDB.
 - Zod validation on body/query/params. Mongo queries use parameterized filters and escape user-supplied regex — never string-interpolated.
-- Central error middleware never leaks stack traces in production.
+- The route kernel's error mapper never leaks stack traces in production; 5xx errors go to Sentry.
 
 ## Reliability & audit
 - Idempotency keys on external operations (email, resume parse, assessment invites) via the queue's partial unique index.

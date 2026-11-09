@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Upload, Video } from 'lucide-react';
-import { CANDIDATE_SOURCES, type FormQuestion, type CandidateSource } from '@/lib/shared';
+import { CANDIDATE_SOURCES, type FormQuestion, type CandidateSource, type PublicUploadPresignDto } from '@/lib/shared';
 import { api, ApiError } from '@/lib/api-client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,25 @@ const OTHER_LINK_PLACEHOLDERS: Record<string, string> = {
   YOUTUBE: 'youtube.com/watch?v=…',
   ANY: 'https://…',
 };
+
+/** Browsers sometimes report an empty type (notably .doc/.docx); fall back to the extension. */
+function contentTypeOf(file: File): string {
+  if (file.type) return file.type;
+  const ext = file.name.split('.').pop()?.toLowerCase();
+  const byExt: Record<string, string> = {
+    pdf: 'application/pdf',
+    doc: 'application/msword',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    png: 'image/png',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    webp: 'image/webp',
+    webm: 'video/webm',
+    mp4: 'video/mp4',
+    mov: 'video/quicktime',
+  };
+  return (ext && byExt[ext]) || 'application/octet-stream';
+}
 
 export function ApplyForm({
   workspaceSlug,
@@ -64,44 +83,73 @@ export function ApplyForm({
       return;
     }
 
-    const fd = new FormData();
-    fd.set('name', values.fullName ?? '');
-    fd.set('email', values.email ?? '');
-    if (values.phone) fd.set('phone', values.phone);
-    if (values.currentLocation) fd.set('location', values.currentLocation);
-    if (values.currentSalary) fd.set('currentSalary', values.currentSalary);
-    if (values.expectedSalary) fd.set('expectedSalary', values.expectedSalary);
-    if (values.linkedinUrl) fd.set('linkedinUrl', values.linkedinUrl);
-
     const query = new URLSearchParams(window.location.search);
     const srcParam = query.get('source')?.toUpperCase();
     const source: CandidateSource =
       srcParam && (CANDIDATE_SOURCES as readonly string[]).includes(srcParam)
         ? (srcParam as CandidateSource)
         : 'DIRECT';
-    fd.set('source', source);
     // Re-validated server-side against the actual Referral doc — `source` alone is never trusted for reward eligibility.
     const refParam = query.get('ref');
-    if (refParam) fd.set('referralCode', refParam);
 
     const textQuestions = custom.filter((q) => q.type !== 'FILE_UPLOAD' && q.type !== 'VIDEO_RECORDING');
     const answerList = textQuestions
       .filter((q) => answers[q.id] != null && answers[q.id] !== '')
       .map((q) => ({ questionId: q.id, value: answers[q.id] }));
-    fd.set('answers', JSON.stringify(answerList));
-
     const fileQuestionIds = Object.keys(questionFiles);
-    const questionFileMeta = fileQuestionIds.map((questionId) => ({ questionId }));
-    fd.set('questionFileMeta', JSON.stringify(questionFileMeta));
-    for (const questionId of fileQuestionIds) {
-      fd.append('questionFiles', questionFiles[questionId]);
-    }
-
-    if (resumeFile) fd.set('resume', resumeFile);
 
     setSubmitting(true);
     try {
-      await api.post(`/api/v1/public/jobs/${workspaceSlug}/${jobSlug}/apply`, fd, { public: true });
+      // 1. Ask for presigned URLs and upload the files straight to storage (request bodies are capped at 4.5MB).
+      const toUpload: { kind: 'resume' | 'questionFile'; file: File; questionId?: string }[] = [];
+      if (resumeFile) toUpload.push({ kind: 'resume', file: resumeFile });
+      for (const questionId of fileQuestionIds) toUpload.push({ kind: 'questionFile', file: questionFiles[questionId], questionId });
+
+      const base = `/api/v1/public/jobs/${workspaceSlug}/${jobSlug}`;
+      const presigned = await api.post<PublicUploadPresignDto>(
+        `${base}/uploads/presign`,
+        {
+          files: toUpload.map((u) => ({
+            kind: u.kind,
+            fileName: u.file.name,
+            contentType: contentTypeOf(u.file),
+            size: u.file.size,
+            questionId: u.questionId,
+          })),
+        },
+        { public: true },
+      );
+      const uploaded = await Promise.all(
+        presigned.uploads.map(async (target, i) => {
+          const { file } = toUpload[i];
+          const res = await fetch(target.url, { method: target.method, headers: target.headers, body: file });
+          if (!res.ok) throw new Error('Uploading your file failed. Please try again.');
+          return { key: target.key, fileName: file.name, mimeType: contentTypeOf(file), questionId: target.questionId };
+        }),
+      );
+
+      // 2. Submit the application, referencing the uploaded files by key.
+      const resume = uploaded.find((u, i) => toUpload[i].kind === 'resume');
+      await api.post(
+        `${base}/apply`,
+        {
+          name: values.fullName ?? '',
+          email: values.email ?? '',
+          ...(values.phone ? { phone: values.phone } : {}),
+          ...(values.currentLocation ? { location: values.currentLocation } : {}),
+          ...(values.currentSalary ? { currentSalary: values.currentSalary } : {}),
+          ...(values.expectedSalary ? { expectedSalary: values.expectedSalary } : {}),
+          ...(values.linkedinUrl ? { linkedinUrl: values.linkedinUrl } : {}),
+          source,
+          ...(refParam ? { referralCode: refParam } : {}),
+          answers: answerList,
+          resume: resume ? { key: resume.key, fileName: resume.fileName, mimeType: resume.mimeType } : undefined,
+          questionFiles: uploaded
+            .filter((u, i) => toUpload[i].kind === 'questionFile')
+            .map((u) => ({ key: u.key, fileName: u.fileName, mimeType: u.mimeType, questionId: u.questionId })),
+        },
+        { public: true },
+      );
       setDone(true);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {

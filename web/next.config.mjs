@@ -1,19 +1,4 @@
 import { withSentryConfig } from '@sentry/nextjs';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-// Load the monorepo root .env so a single env file drives web + api (NEXT_PUBLIC_* only need to exist in process.env before Next inlines them).
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootEnv = path.resolve(__dirname, '..', '.env');
-if (fs.existsSync(rootEnv)) {
-  for (const line of fs.readFileSync(rootEnv, 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && process.env[m[1]] === undefined) {
-      process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
-    }
-  }
-}
 
 /** Files lib/og-image.tsx reads at runtime. */
 const OG_ASSETS = ['./assets/og-fonts/*.woff', './public/og/sky.jpg', './public/logo-mark.png'];
@@ -21,10 +6,14 @@ const OG_ASSETS = ['./assets/og-fonts/*.woff', './public/og/sky.jpg', './public/
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // @zliptal/shared ships compiled CommonJS in dist/. Keep webpack from following the
-  // workspace symlink to its real path (outside node_modules), which would otherwise
-  // apply the React-Refresh loader and inject import.meta into a CJS module.
   eslint: { ignoreDuringBuilds: true },
+  // The API runs inside this app, so server-only packages stay external instead of being bundled.
+  // (pdf-parse and mammoth read files / use dynamic requires that break when bundled.)
+  serverExternalPackages: ['mongoose', 'pino', 'pdf-parse', 'mammoth', '@aws-sdk/client-s3', '@aws-sdk/s3-request-presigner', '@clerk/backend', 'dodopayments', 'posthog-node'],
+  // Uptime checks and the old API's health URL.
+  async rewrites() {
+    return [{ source: '/health', destination: '/api/health' }];
+  },
   // The share images rendered per request (careers pages, job apply pages) read their
   // fonts and artwork from disk (lib/og-image.tsx). File tracing can't follow those
   // computed paths, so without this they're missing from the serverless function and the
@@ -36,9 +25,6 @@ const nextConfig = {
     '/[careersSlug]/careers/opengraph-image': OG_ASSETS,
     '/apply/[workspaceSlug]/[jobSlug]/opengraph-image': OG_ASSETS,
   },
-  // zliptal.in (apex) is canonical — both hosts resolve at the DNS/CORS layer today,
-  // which risks duplicate-content indexing. Redirect www to apex at the app level so it
-  // works regardless of hosting provider.
   async headers() {
     return [
       {
@@ -55,23 +41,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.zliptal.in' }],
-        destination: 'https://zliptal.in/:path*',
-        permanent: true,
-      },
       // Billing moved onto the pricing page. Keeps old links, bookmarks and in-flight
       // checkout returns working (the query string, e.g. ?checkout=success, carries over).
       { source: '/app/settings/billing', destination: '/app/pricing', permanent: false },
     ];
-  },
-  webpack: (config, { dev }) => {
-    // Dev only: keep webpack from following the workspace symlink so React-Refresh
-    // isn't applied to @zliptal/shared's CJS dist. In prod there's no Refresh, and
-    // symlinks:false would break server vendor-chunk resolution.
-    if (dev) config.resolve.symlinks = false;
-    return config;
   },
 };
 

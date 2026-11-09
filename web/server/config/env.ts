@@ -1,25 +1,14 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import dotenv from 'dotenv';
 import { z } from 'zod';
 import { DEFAULT_FEATURE_FLAGS } from '../../lib/shared';
 import type { FeatureFlagState } from '../../lib/shared';
 
 /**
- * Loads .env from the repo root (and backend/.env if present), then validates.
+ * Environment configuration. Parsed lazily on first access (so `next build`
+ * and plain imports never need runtime secrets) and it THROWS on invalid
+ * config instead of exiting the process. Next.js loads .env files itself;
+ * scripts that run outside Next load dotenv before importing this.
  * Nothing else in the codebase should read process.env directly (spec §88).
  */
-function loadDotenv() {
-  const candidates = [
-    path.resolve(process.cwd(), '.env'),
-    path.resolve(process.cwd(), '..', '.env'),
-    path.resolve(__dirname, '..', '..', '..', '.env'),
-  ];
-  for (const p of candidates) {
-    if (fs.existsSync(p)) dotenv.config({ path: p, override: false });
-  }
-}
-loadDotenv();
 
 const bool = (def: boolean) =>
   z
@@ -30,24 +19,13 @@ const bool = (def: boolean) =>
 const envSchema = z.object({
   APP_NAME: z.string().default('Zliptal AI'),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().default(4000),
-  CORS_ORIGINS: z.string().default('http://localhost:3000'),
-  /** Absolute public base URL of THIS API (used to build mock download links). */
-  PUBLIC_API_URL: z.string().optional().default(''),
-  /** Public base URL of the web app (for building candidate-facing links in emails). */
+  /** Public base URL of the app (API and web share one origin): candidate-facing links in emails, mock download links, OAuth redirects. */
   PUBLIC_APP_URL: z.string().default('http://localhost:3000'),
 
   MONGODB_URI: z.string().default('mongodb://127.0.0.1:27017/zliptal'),
 
-  SUPABASE_URL: z.string().optional().default(''),
-  SUPABASE_JWT_SECRET: z.string().optional().default(''),
   AUTH_ALLOW_TEST_TOKENS: bool(true),
   AUTH_TEST_TOKEN_SECRET: z.string().default('dev-only-insecure-test-secret'),
-  /**
-   * Local/dev-only escape hatch that restores the old fixed-dev-user, no-RBAC
-   * behavior. Never a supported production mode — must be false in production.
-   */
-  AUTH_BYPASS_ENABLED: bool(false),
 
   MOCK_EXTERNAL_SERVICES: bool(false),
 
@@ -92,6 +70,8 @@ const envSchema = z.object({
   STORAGE_ACCESS_KEY: z.string().optional().default(''),
   STORAGE_SECRET_KEY: z.string().optional().default(''),
   STORAGE_PUBLIC_URL: z.string().optional().default(''),
+  /** Optional second bucket for assets that must be publicly readable (logos, careers avatars/covers). Keeps resumes in the private bucket. */
+  STORAGE_PUBLIC_BUCKET: z.string().optional().default(''),
 
   /**
    * Google Calendar OAuth (for the "Schedule interview" feature). Blank ->
@@ -116,15 +96,13 @@ const envSchema = z.object({
   MONID_API_KEY: z.string().optional().default(''),
   MONID_MAX_RESULTS: z.coerce.number().int().min(1).max(1000).default(200),
 
-  REDIS_URL: z.string().optional().default(''),
   SENTRY_RELEASE: z.string().optional().default(''),
   SENTRY_ENVIRONMENT: z.string().optional().default(''),
-  AUTH_PROVIDER: z.enum(['supabase', 'clerk']).default('supabase'),
   CLERK_SECRET_KEY: z.string().optional().default(''),
   CLERK_PUBLISHABLE_KEY: z.string().optional().default(''),
   CLERK_WEBHOOK_SECRET: z.string().optional().default(''),
-  CLAMD_HOST: z.string().optional().default(''),
-  CLAMD_PORT: z.coerce.number().int().default(3310),
+  /** Shared secret Vercel (Schedules/Cron) sends as `Authorization: Bearer …` to /api/internal/queue/drain. */
+  CRON_SECRET: z.string().optional().default(''),
 
   SENTRY_DSN: z.string().optional().default(''),
   POSTHOG_KEY: z.string().optional().default(''),
@@ -141,124 +119,137 @@ const envSchema = z.object({
 
   CAREERS_PREVIEW_SECRET: z.string().optional().default(''),
 
-  WORKER_POLL_INTERVAL_MS: z.coerce.number().int().default(1500),
   WORKER_MAX_ATTEMPTS: z.coerce.number().int().default(4),
-}).refine(
-  (env) => env.AUTH_PROVIDER !== 'clerk' || (env.CLERK_SECRET_KEY != null && env.CLERK_SECRET_KEY !== ''),
-  { message: 'CLERK_SECRET_KEY is required when AUTH_PROVIDER=clerk', path: ['CLERK_SECRET_KEY'] },
-);
+});
 
-const parsed = envSchema.safeParse(process.env);
-if (!parsed.success) {
-  // Fail fast with a readable message (spec: validate config on startup).
-  const issues = parsed.error.issues
-    .map((i) => `  - ${i.path.join('.')}: ${i.message}`)
-    .join('\n');
-  // eslint-disable-next-line no-console
-  console.error(`Invalid environment configuration:\n${issues}`);
-  process.exit(1);
+function buildConfig() {
+  const parsed = envSchema.safeParse(process.env);
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');
+    throw new Error(`Invalid environment configuration:\n${issues}`);
+  }
+  const e = parsed.data;
+
+  // Strict production checks run at runtime only: `next build` imports route modules with
+  // NODE_ENV=production but without the runtime secrets.
+  const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
+  if (e.NODE_ENV === 'production' && !isBuild) {
+    const missing = [
+      !process.env.MONGODB_URI && 'MONGODB_URI',
+      !e.CLERK_SECRET_KEY && 'CLERK_SECRET_KEY',
+      !e.CAREERS_PREVIEW_SECRET && 'CAREERS_PREVIEW_SECRET',
+    ].filter(Boolean);
+    if (missing.length) throw new Error(`Missing required production environment variables: ${missing.join(', ')}`);
+  }
+
+  const features: FeatureFlagState = {
+    ADVANCED_ANALYTICS: e.FEATURE_ADVANCED_ANALYTICS,
+    AV_SCANNING: e.FEATURE_AV_SCANNING,
+    OUTBOUND_WEBHOOKS: e.FEATURE_OUTBOUND_WEBHOOKS,
+    GDPR_TOOLS: e.FEATURE_GDPR_TOOLS,
+    OFFER_MANAGEMENT: e.FEATURE_OFFER_MANAGEMENT,
+    BULK_IMPORT: e.FEATURE_BULK_IMPORT,
+    TALENT_SOURCING: e.FEATURE_TALENT_SOURCING,
+    REFERRALS: e.FEATURE_REFERRALS,
+  };
+
+  return {
+    appName: e.APP_NAME,
+    nodeEnv: e.NODE_ENV,
+    isProd: e.NODE_ENV === 'production',
+    isDev: e.NODE_ENV === 'development',
+    isTest: e.NODE_ENV === 'test',
+    /** The API and the web app share one origin, so this is the app URL. */
+    publicApiUrl: e.PUBLIC_APP_URL,
+    publicAppUrl: e.PUBLIC_APP_URL,
+
+    mongoUri: e.MONGODB_URI,
+
+    auth: {
+      /** Dev/test tokens are never honoured in production, whatever the env says. */
+      allowTestTokens: e.AUTH_ALLOW_TEST_TOKENS && e.NODE_ENV !== 'production',
+      testTokenSecret: e.AUTH_TEST_TOKEN_SECRET,
+      clerkSecretKey: e.CLERK_SECRET_KEY,
+      clerkPublishableKey: e.CLERK_PUBLISHABLE_KEY,
+      clerkWebhookSecret: e.CLERK_WEBHOOK_SECRET,
+    },
+
+    cronSecret: e.CRON_SECRET,
+
+    providers: {
+      mockAll: e.MOCK_EXTERNAL_SERVICES,
+      ai: { provider: e.AI_PROVIDER, apiKey: e.AI_API_KEY, model: e.AI_MODEL, fastModel: e.AI_MODEL_FAST },
+      email: { resendApiKey: e.RESEND_API_KEY, from: e.EMAIL_FROM },
+      messaging: { inboundDomain: e.INBOUND_EMAIL_DOMAIN, inboundSecret: e.INBOUND_EMAIL_SECRET },
+      billing: {
+        apiKey: e.DODO_API_KEY,
+        webhookSecret: e.DODO_WEBHOOK_SECRET,
+        environment: e.DODO_ENVIRONMENT,
+        proProductId: e.DODO_PRO_PRODUCT_ID,
+        proProductIdAnnual: e.DODO_PRO_PRODUCT_ID_ANNUAL,
+        maxProductId: e.DODO_MAX_PRODUCT_ID,
+        maxProductIdAnnual: e.DODO_MAX_PRODUCT_ID_ANNUAL,
+        /** One-time credit-pack product ids, keyed by CREDIT_PACKS id. */
+        creditPackProductIds: {
+          pack_250: e.DODO_CREDITS_250_PRODUCT_ID,
+          pack_500: e.DODO_CREDITS_500_PRODUCT_ID,
+          pack_1000: e.DODO_CREDITS_1000_PRODUCT_ID,
+        } as Record<string, string>,
+      },
+      storage: {
+        endpoint: e.STORAGE_ENDPOINT,
+        region: e.STORAGE_REGION,
+        bucket: e.STORAGE_BUCKET,
+        accessKey: e.STORAGE_ACCESS_KEY,
+        secretKey: e.STORAGE_SECRET_KEY,
+        publicUrl: e.STORAGE_PUBLIC_URL,
+        publicBucket: e.STORAGE_PUBLIC_BUCKET,
+      },
+      calendar: {
+        clientId: e.GOOGLE_CLIENT_ID,
+        clientSecret: e.GOOGLE_CLIENT_SECRET,
+        redirectUri: e.GOOGLE_CALENDAR_REDIRECT_URI || `${e.PUBLIC_APP_URL}/api/v1/integrations/google-calendar/callback`,
+      },
+      /** Virus scanning needs a raw TCP clamd and is not available on Vercel; the flag stays off. */
+      avScan: { host: '', port: 3310 },
+      sourcing: { apiKey: e.MONID_API_KEY, maxResults: e.MONID_MAX_RESULTS },
+    },
+
+    careersPreviewSecret: e.CAREERS_PREVIEW_SECRET || 'dev-preview-secret',
+
+    observability: {
+      sentryDsn: e.SENTRY_DSN,
+      sentryRelease: e.SENTRY_RELEASE || undefined,
+      sentryEnvironment: e.SENTRY_ENVIRONMENT || undefined,
+      posthogKey: e.POSTHOG_KEY,
+      posthogHost: e.POSTHOG_HOST,
+    },
+
+    features,
+
+    worker: {
+      maxAttempts: e.WORKER_MAX_ATTEMPTS,
+    },
+  } as const;
 }
-const e = parsed.data;
 
-if (e.NODE_ENV === 'production' && !e.CAREERS_PREVIEW_SECRET) {
-  // eslint-disable-next-line no-console
-  console.error('CAREERS_PREVIEW_SECRET must be set in production');
-  process.exit(1);
+export type AppConfig = ReturnType<typeof buildConfig>;
+
+let cached: AppConfig | undefined;
+/** Parses the environment on first call, then returns the cached result. Throws on invalid config. */
+export function getConfig(): AppConfig {
+  return (cached ??= buildConfig());
 }
 
-const features: FeatureFlagState = {
-  ADVANCED_ANALYTICS: e.FEATURE_ADVANCED_ANALYTICS,
-  AV_SCANNING: e.FEATURE_AV_SCANNING,
-  OUTBOUND_WEBHOOKS: e.FEATURE_OUTBOUND_WEBHOOKS,
-  GDPR_TOOLS: e.FEATURE_GDPR_TOOLS,
-  OFFER_MANAGEMENT: e.FEATURE_OFFER_MANAGEMENT,
-  BULK_IMPORT: e.FEATURE_BULK_IMPORT,
-  TALENT_SOURCING: e.FEATURE_TALENT_SOURCING,
-  REFERRALS: e.FEATURE_REFERRALS,
-};
+/** Test helper: forget the cached config so the next access re-reads process.env. */
+export function __resetConfig(): void {
+  cached = undefined;
+}
 
-export const config = {
-  appName: e.APP_NAME,
-  nodeEnv: e.NODE_ENV,
-  isProd: e.NODE_ENV === 'production',
-  isDev: e.NODE_ENV === 'development',
-  isTest: e.NODE_ENV === 'test',
-  port: e.PORT,
-  corsOrigins: e.CORS_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean),
-  publicApiUrl: e.PUBLIC_API_URL || `http://localhost:${e.PORT}`,
-  /** The raw, operator-set `PUBLIC_API_URL` — empty when not configured, unlike `publicApiUrl` above which always falls back to localhost. */
-  publicApiUrlExplicit: e.PUBLIC_API_URL,
-  publicAppUrl: e.PUBLIC_APP_URL,
-
-  mongoUri: e.MONGODB_URI,
-
-  redis: { url: e.REDIS_URL || '' },
-
-  auth: {
-    supabaseUrl: e.SUPABASE_URL,
-    supabaseJwtSecret: e.SUPABASE_JWT_SECRET,
-    allowTestTokens: e.AUTH_ALLOW_TEST_TOKENS,
-    testTokenSecret: e.AUTH_TEST_TOKEN_SECRET,
-    bypassEnabled: e.AUTH_BYPASS_ENABLED,
-    authProvider: e.AUTH_PROVIDER,
-    clerkSecretKey: e.CLERK_SECRET_KEY,
-    clerkPublishableKey: e.CLERK_PUBLISHABLE_KEY,
-    clerkWebhookSecret: e.CLERK_WEBHOOK_SECRET,
-  },
-
-  providers: {
-    mockAll: e.MOCK_EXTERNAL_SERVICES,
-    ai: { provider: e.AI_PROVIDER, apiKey: e.AI_API_KEY, model: e.AI_MODEL, fastModel: e.AI_MODEL_FAST },
-    email: { resendApiKey: e.RESEND_API_KEY, from: e.EMAIL_FROM },
-    messaging: { inboundDomain: e.INBOUND_EMAIL_DOMAIN, inboundSecret: e.INBOUND_EMAIL_SECRET },
-    billing: {
-      apiKey: e.DODO_API_KEY,
-      webhookSecret: e.DODO_WEBHOOK_SECRET,
-      environment: e.DODO_ENVIRONMENT,
-      proProductId: e.DODO_PRO_PRODUCT_ID,
-      proProductIdAnnual: e.DODO_PRO_PRODUCT_ID_ANNUAL,
-      maxProductId: e.DODO_MAX_PRODUCT_ID,
-      maxProductIdAnnual: e.DODO_MAX_PRODUCT_ID_ANNUAL,
-      /** One-time credit-pack product ids, keyed by CREDIT_PACKS id. */
-      creditPackProductIds: {
-        pack_250: e.DODO_CREDITS_250_PRODUCT_ID,
-        pack_500: e.DODO_CREDITS_500_PRODUCT_ID,
-        pack_1000: e.DODO_CREDITS_1000_PRODUCT_ID,
-      } as Record<string, string>,
-    },
-    storage: {
-      endpoint: e.STORAGE_ENDPOINT,
-      region: e.STORAGE_REGION,
-      bucket: e.STORAGE_BUCKET,
-      accessKey: e.STORAGE_ACCESS_KEY,
-      secretKey: e.STORAGE_SECRET_KEY,
-      publicUrl: e.STORAGE_PUBLIC_URL,
-    },
-    calendar: {
-      clientId: e.GOOGLE_CLIENT_ID,
-      clientSecret: e.GOOGLE_CLIENT_SECRET,
-      redirectUri: e.GOOGLE_CALENDAR_REDIRECT_URI || `${e.PUBLIC_API_URL || `http://localhost:${e.PORT}`}/api/v1/integrations/google-calendar/callback`,
-    },
-    avScan: { host: e.CLAMD_HOST || '', port: e.CLAMD_PORT },
-    sourcing: { apiKey: e.MONID_API_KEY, maxResults: e.MONID_MAX_RESULTS },
-  },
-
-  careersPreviewSecret: e.CAREERS_PREVIEW_SECRET || 'dev-preview-secret',
-
-  observability: {
-    sentryDsn: e.SENTRY_DSN,
-    sentryRelease: e.SENTRY_RELEASE || undefined,
-    sentryEnvironment: e.SENTRY_ENVIRONMENT || undefined,
-    posthogKey: e.POSTHOG_KEY,
-    posthogHost: e.POSTHOG_HOST,
-  },
-
-  features,
-
-  worker: {
-    pollIntervalMs: e.WORKER_POLL_INTERVAL_MS,
-    maxAttempts: e.WORKER_MAX_ATTEMPTS,
-  },
-} as const;
-
-export type AppConfig = typeof config;
+/** Lazy view of the config: `config.x.y` parses the environment on first access. */
+export const config: AppConfig = new Proxy({} as AppConfig, {
+  get: (_t, prop) => (getConfig() as Record<string | symbol, unknown>)[prop],
+  has: (_t, prop) => prop in getConfig(),
+  ownKeys: () => Reflect.ownKeys(getConfig()),
+  getOwnPropertyDescriptor: (_t, prop) => ({ enumerable: true, configurable: true, value: (getConfig() as Record<string | symbol, unknown>)[prop] }),
+});

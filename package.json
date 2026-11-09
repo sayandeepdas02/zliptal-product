@@ -7,26 +7,19 @@
     "url": "https://www.deepmaxxing.fun/"
   },
   "version": "0.1.0",
-  "description": "Zliptal — a simple, AI-native applicant tracking system",
+  "description": "Zliptal \u2014 a simple, AI-native applicant tracking system",
   "workspaces": [
-    "backend",
     "web"
   ],
   "scripts": {
-    "dev": "concurrently -n api,worker,web -c blue,magenta,green \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:web\"",
-    "dev:api": "npm run dev --workspace @zliptal/backend",
-    "dev:worker": "npm run dev:worker --workspace @zliptal/backend",
-    "dev:web": "npm run dev --workspace @zliptal/web",
-    "build": "npm run build --workspace @zliptal/backend && npm run build --workspace @zliptal/web",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "test": "npm run test --workspace @zliptal/backend",
-    "test:e2e": "npm run test:e2e --workspace @zliptal/web",
-    "db:seed": "npm run seed --workspace @zliptal/backend",
-    "db:migrate": "npm run migrate --workspace @zliptal/backend"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2"
+    "dev": "npm run dev --workspace @zliptal/web",
+    "build": "npm run build --workspace @zliptal/web",
+    "start": "npm run start --workspace @zliptal/web",
+    "typecheck": "npm run typecheck --workspace @zliptal/web",
+    "lint": "npm run lint --workspace @zliptal/web",
+    "test": "npm run test --workspace @zliptal/web",
+    "db:indexes": "npm run db:indexes --workspace @zliptal/web",
+    "db:seed": "npm run db:seed --workspace @zliptal/web"
   },
   "engines": {
     "node": ">=20"

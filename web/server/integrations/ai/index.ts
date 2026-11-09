@@ -12,6 +12,8 @@ function create(): AIProvider {
   if (config.providers.mockAll) return new MockAIProvider();
   const { provider, apiKey, model, fastModel } = config.providers.ai;
   if (provider === 'mock' || !apiKey) {
+    // Never silently fake AI results in production.
+    if (config.isProd) throw new Error('AI is not configured (set AI_PROVIDER and AI_API_KEY)');
     if (provider !== 'mock') logger.warn('AI_API_KEY missing — using mock AI provider');
     return new MockAIProvider();
   }

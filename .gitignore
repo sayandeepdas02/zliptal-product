@@ -22,9 +22,10 @@ playwright-report/
 test-results/
 .vitest/
 
-# local mock storage (resumes, uploads)
+# local mock storage (resumes, uploads) — anchored so it cannot match app routes like app/**/uploads/
 .storage/
-uploads/
+/uploads/
+/web/uploads/
 
 # logs
 *.log
