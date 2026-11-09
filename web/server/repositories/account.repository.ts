@@ -22,6 +22,35 @@ export const accountRepository = {
   findById: (id: string) => AccountModel.findById(id),
   findByClerkOrgId: (clerkOrgId: string) => AccountModel.findOne({ clerkOrgId }),
 
+  /**
+   * The account a user owns. One person = one account (they sign up once, and every
+   * workspace they create hangs off it), so this is deterministic: the oldest by _id
+   * if legacy data left a user with several (the consolidation script merges those).
+   */
+  findByOwner: (userId: string) => AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 }),
+
+  /**
+   * Return the user's account, creating it only if they own none. Creating a
+   * workspace must never mint a second account — billing, plan and credits belong
+   * to the account, and a workspace is just a folder inside it.
+   *
+   * Race-safe without a unique index (that lands once legacy duplicates are merged):
+   * after inserting, re-read the owner's accounts and, if a concurrent call also
+   * created one, keep the oldest and discard ours (it is brand new and empty).
+   */
+  findOrCreateForOwner: async (userId: string, name: string) => {
+    const existing = await AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 });
+    if (existing) return existing;
+
+    const created = await AccountModel.create({ name, ownerUserId: userId as unknown as AccountDoc['ownerUserId'] });
+    const oldest = await AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 });
+    if (oldest && !oldest._id.equals(created._id)) {
+      await AccountModel.deleteOne({ _id: created._id });
+      return oldest;
+    }
+    return created;
+  },
+
   /** Resolve the account that owns a workspace (the billing/entitlement authority for that tenant). */
   findByWorkspaceId: async (workspaceId: string) => {
     const ws = await WorkspaceModel.findById(workspaceId).select('accountId').lean();
@@ -52,47 +81,32 @@ export const accountRepository = {
       return AccountModel.findById(fresh?.accountId ? String(fresh.accountId) : accountId);
     };
 
-    // If an account already exists for this workspace's Clerk org, reuse it — the
-    // unique clerkOrgId index would reject a duplicate create (E11000), which
-    // would otherwise leave billing/gating unable to resolve the account.
-    if (ws.clerkOrgId) {
-      const existing = await AccountModel.findOne({ clerkOrgId: ws.clerkOrgId });
-      if (existing) return linkWorkspace(String(existing._id));
-    }
+    // An unlinked workspace belongs to its creator's account — never mint a second
+    // one (that would hand them a second, empty billing account and a second paywall).
+    const ownerAccount = await AccountModel.findOne({ ownerUserId: ws.createdBy }).sort({ _id: 1 });
+    if (ownerAccount) return linkWorkspace(String(ownerAccount._id));
 
     const plan = ((ws.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan;
     const allowance = PLAN_CREDIT_ALLOWANCE[plan] ?? 0;
 
-    let account;
-    try {
-      account = await AccountModel.create({
-        name: ws.name,
-        ownerUserId: ws.createdBy,
-        clerkOrgId: ws.clerkOrgId ?? null,
-        plan,
-        billing: ws.billing ?? {},
-        credits: {
-          allowanceRemaining: allowance,
-          allowancePerPeriod: allowance,
-          // A yearly plan's period end is a year away but the allowance resets monthly.
-          periodResetAt:
-            ws.billing?.billingCycle === 'ANNUAL'
-              ? new Date(new Date().setMonth(new Date().getMonth() + 1))
-              : ws.billing?.currentPeriodEnd
-                ? new Date(ws.billing.currentPeriodEnd)
-                : null,
-          purchasedBalance: 0,
-        },
-      });
-    } catch (err) {
-      // A concurrent self-heal already created the org's account — reuse the
-      // winner instead of failing on the unique clerkOrgId index.
-      if ((err as { code?: number }).code === 11000 && ws.clerkOrgId) {
-        const winner = await AccountModel.findOne({ clerkOrgId: ws.clerkOrgId });
-        if (winner) return linkWorkspace(String(winner._id));
-      }
-      throw err;
-    }
+    const account = await AccountModel.create({
+      name: ws.name,
+      ownerUserId: ws.createdBy,
+      plan,
+      billing: ws.billing ?? {},
+      credits: {
+        allowanceRemaining: allowance,
+        allowancePerPeriod: allowance,
+        // A yearly plan's period end is a year away but the allowance resets monthly.
+        periodResetAt:
+          ws.billing?.billingCycle === 'ANNUAL'
+            ? new Date(new Date().setMonth(new Date().getMonth() + 1))
+            : ws.billing?.currentPeriodEnd
+              ? new Date(ws.billing.currentPeriodEnd)
+              : null,
+        purchasedBalance: 0,
+      },
+    });
 
     // Copy the workspace's members onto the account BEFORE linking the workspace,
     // so no caller ever observes a linked account with incomplete membership. On

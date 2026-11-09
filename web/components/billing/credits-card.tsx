@@ -54,6 +54,7 @@ export function CreditsCard({ canManage, className, id }: { canManage: boolean; 
             <span className={cn(FIGURE, 'text-[40px]')}>{credits.total.toLocaleString()}</span>
             <span className="font-inter text-[15px] text-lp-gray-600">credits available</span>
           </p>
+          <p className="mt-1 font-inter text-[13px] text-lp-gray-500">Shared across all your workspaces</p>
 
           {capacity > 0 && (
             <>
