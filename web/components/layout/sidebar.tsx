@@ -141,11 +141,11 @@ function HelpPopover() {
         </div>
         <div className="space-y-2">
           <a
-            href="mailto:sayandeep@zliptal.in"
+            href="mailto:reachshayandeep@gmail.com"
             className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <Mail className="size-4 shrink-0" />
-            sayandeep@zliptal.in
+            reachshayandeep@gmail.com
           </a>
           <a
             href="https://x.com/deepmaxxing"

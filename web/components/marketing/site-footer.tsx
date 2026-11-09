@@ -4,7 +4,7 @@ import { ComingSoon, Logo } from './site-header';
 import { SummarizeWithAI } from './summarize-with-ai';
 import { Reveal } from './landing/motion';
 import { TYPE } from './landing/primitives';
-import { BRAND, CONTACT_EMAIL, FOOTER, type FooterItem } from './landing/content';
+import { BRAND, FOOTER, type FooterItem } from './landing/content';
 import { publicConfig } from '@/lib/config';
 
 function FooterEntry({ item }: { item: FooterItem }) {
@@ -89,15 +89,7 @@ export function SiteFooter() {
                 TYPE.pill,
               )}
             >
-              <p>
-                © {new Date().getFullYear()} {BRAND}, built by Sayandeep Das. MIT licensed.
-              </p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="self-start rounded-sm outline-none hover:text-lp-blue-600 focus-visible:ring-2 focus-visible:ring-lp-blue-400"
-              >
-                {CONTACT_EMAIL}
-              </a>
+              <p>© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
             </div>
           </div>
 
