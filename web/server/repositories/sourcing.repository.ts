@@ -291,36 +291,36 @@ export const compensationBandCacheRepository = {
 
 export const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
 
-/** Atomic per-workspace, per-UTC-day outreach counter backing the daily sending cap. */
+/** Atomic per-account, per-UTC-day outreach counter backing the plan's daily sending cap. */
 export const outreachUsageRepository = {
   /**
    * Atomically take up to `n` sends from `day`'s cap (compare-and-set on the
    * counter, retried on contention) and return how many were granted — 0 when
    * the day is full. Concurrent dispatchers can never jointly exceed the cap.
    */
-  async reserveUpTo(workspaceId: string, n: number, cap: number, day = utcDay()): Promise<number> {
+  async reserveUpTo(accountId: string, workspaceId: string, n: number, cap: number, day = utcDay()): Promise<number> {
     if (n <= 0 || cap <= 0) return 0;
     try {
       await OutreachDailyUsageModel.updateOne(
-        { workspaceId, day },
-        { $setOnInsert: { workspaceId, day, count: 0 } },
+        { accountId, day },
+        { $setOnInsert: { accountId, workspaceId, day, count: 0 } },
         { upsert: true },
       );
     } catch (err) {
       if ((err as { code?: number }).code !== 11000) throw err; // lost the upsert race — row exists now
     }
     for (let attempt = 0; attempt < 10; attempt++) {
-      const row = await OutreachDailyUsageModel.findOne({ workspaceId, day }).lean();
+      const row = await OutreachDailyUsageModel.findOne({ accountId, day }).lean();
       const used = row?.count ?? 0;
       const grant = Math.min(n, cap - used);
       if (grant <= 0) return 0;
-      const res = await OutreachDailyUsageModel.updateOne({ workspaceId, day, count: used }, { $inc: { count: grant } });
+      const res = await OutreachDailyUsageModel.updateOne({ accountId, day, count: used }, { $inc: { count: grant } });
       if (res.modifiedCount === 1) return grant;
     }
     return 0; // heavy contention — dispatch nothing now; the caller retries later
   },
 
   /** Give back part of a reservation that wasn't used. */
-  release: (workspaceId: string, day: string, n: number) =>
-    OutreachDailyUsageModel.updateOne({ workspaceId, day }, { $inc: { count: -n } }),
+  release: (accountId: string, day: string, n: number) =>
+    OutreachDailyUsageModel.updateOne({ accountId, day }, { $inc: { count: -n } }),
 };

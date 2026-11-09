@@ -79,7 +79,9 @@ export const sendSourcingCampaignHandler: JobHandler = async (payload, ctx) => {
   await enqueueSends(await sourcingRecipientRepository.listDispatchedPending(campaignId));
 
   const pending = await sourcingRecipientRepository.listUndispatched(campaignId);
-  const granted = await outreachUsageRepository.reserveUpTo(workspaceId, pending.length, cap);
+  // The cap is per account: every workspace on the plan shares the day's sends.
+  const accountId = String(account!._id);
+  const granted = await outreachUsageRepository.reserveUpTo(accountId, workspaceId, pending.length, cap);
   let batch: { _id: unknown }[] = [];
   if (granted > 0) {
     // Persist the reservation on the recipients before queueing anything, so a
@@ -88,10 +90,10 @@ export const sendSourcingCampaignHandler: JobHandler = async (payload, ctx) => {
     try {
       batch = await sourcingRecipientRepository.claimForDispatch(pending.slice(0, granted).map((r) => r._id), token);
     } catch (err) {
-      await outreachUsageRepository.release(workspaceId, utcDay(), granted);
+      await outreachUsageRepository.release(accountId, utcDay(), granted);
       throw err;
     }
-    if (batch.length < granted) await outreachUsageRepository.release(workspaceId, utcDay(), granted - batch.length);
+    if (batch.length < granted) await outreachUsageRepository.release(accountId, utcDay(), granted - batch.length);
     await enqueueSends(batch);
   }
 

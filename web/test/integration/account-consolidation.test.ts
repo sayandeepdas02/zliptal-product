@@ -78,6 +78,10 @@ function webhook(overrides: Partial<BillingWebhookEvent>): BillingWebhookEvent {
 beforeAll(async () => {
   await connectDatabase('mongodb://127.0.0.1:27017/zliptal_test_account_consolidation');
   await mongoose.connection.dropDatabase();
+  // These fixtures recreate legacy data from before the one-live-account-per-owner
+  // index existed (that index can only be built once this migration has run).
+  await AccountModel.syncIndexes();
+  await AccountModel.collection.dropIndex('ownerUserId_live_unique');
 });
 
 afterAll(async () => {

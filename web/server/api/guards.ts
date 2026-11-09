@@ -19,6 +19,7 @@ import type { BucketName } from '../ratelimit/mongo-limiter';
  */
 export type Guard =
   | 'subscription'
+  | 'accountOwner'
   | 'jobAccess'
   | 'applicationAccess'
   | { role: Role }
@@ -67,6 +68,19 @@ export async function runGuard(
     if (!account) throw notFound('Billing account not found');
     const status = (account.billing?.subscriptionStatus as BillingSubscriptionStatus) ?? 'none';
     if (!ACTIVE_BILLING_STATUSES.includes(status)) throw subscriptionRequired();
+    return;
+  }
+
+  if (guard === 'accountOwner') {
+    // Plan, subscription and credits belong to the account (shared by all its
+    // workspaces), so paying for them is the account owner's call, not any
+    // workspace owner's or admin's.
+    if (!auth.workspaceId) throw forbidden('You do not have access to this workspace');
+    const account = await accountRepository.ensureForWorkspace(auth.workspaceId);
+    if (!account) throw notFound('Billing account not found');
+    if (String(account.ownerUserId) !== auth.user.id) {
+      throw forbidden('Only the account owner can manage billing and buy credits');
+    }
     return;
   }
 

@@ -59,6 +59,16 @@ Fixed-window counters in the `rate_limits` collection (TTL-indexed), per client 
 
 `workspaceId` scopes every org-owned record. The kernel verifies authenticated user → workspace membership → role → resource ownership (including per-job restrictions). The frontend never decides authorization.
 
+### Accounts and workspaces
+
+An **Account** is the customer: one per person who signs up (`ownerUserId`, unique among live accounts). It holds the plan, the Dodo subscription, the AI-credit pool, the applicant-screening quota and the daily outreach cap. A **Workspace** is a way to organise hiring inside an account (say, engineering vs GTM). Every workspace has an `accountId`, and everything billing-related resolves through it (`accountRepository.ensureForWorkspace`).
+
+- Creating a workspace joins the creator's account (`findOrCreateForOwner`); only someone who owns no account yet gets a new one. Workspaces never create or refill credits.
+- `Workspace.plan` is a read cache of `Account.plan`, refreshed for all of an account's workspaces by the billing webhook. Gate on the account.
+- Access stays per workspace (`WorkspaceMember` + role). `AccountMember` records who is in any of the account's workspaces.
+- Paying (checkout, credit top-ups, the billing portal) is reserved for the account owner (`'accountOwner'` guard; `WorkspaceDto.isAccountOwner` for the UI). Workspace owners and admins can see billing but not pay.
+- Legacy duplicates (one account per workspace, from before this model) are folded in by `npm run consolidate:accounts` and kept as tombstones (`mergedIntoAccountId`), so late webhooks can be redirected to the surviving account.
+
 ## Providers
 
 Services depend only on interfaces in `web/server/integrations`. Each factory returns the real adapter when keys are present; mocks are used only in development/test or when `MOCK_EXTERNAL_SERVICES=true`. In production a missing key fails that feature with a clear error instead of silently faking results.

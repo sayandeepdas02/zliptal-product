@@ -10,7 +10,7 @@ interface WorkspaceLike {
   createdAt?: Date;
 }
 
-export function toWorkspaceDto(w: WorkspaceLike, role: Role): WorkspaceDto {
+export function toWorkspaceDto(w: WorkspaceLike, role: Role, isAccountOwner = false): WorkspaceDto {
   return {
     id: String(w._id),
     name: w.name,
@@ -19,6 +19,7 @@ export function toWorkspaceDto(w: WorkspaceLike, role: Role): WorkspaceDto {
     plan: (w.plan as WorkspacePlan) ?? 'FREE',
     lifetime: Boolean(w.lifetime),
     role,
+    isAccountOwner,
     createdAt: (w.createdAt ?? new Date()).toISOString(),
   };
 }

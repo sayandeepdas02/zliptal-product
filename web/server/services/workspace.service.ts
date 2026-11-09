@@ -122,7 +122,7 @@ export const workspaceService = {
       payload: { name: ws.name },
     });
 
-    return toWorkspaceDto(ws, 'owner');
+    return toWorkspaceDto(ws, 'owner', String(account.ownerUserId) === String(userId));
   },
 
   async listForUser(userId: string): Promise<WorkspaceDto[]> {
@@ -131,15 +131,24 @@ export const workspaceService = {
       memberships.map((m) => String(m.workspaceId)),
     );
     const roleByWs = new Map(memberships.map((m) => [String(m.workspaceId), m.role as Role]));
+    const ownerByAccount = await accountRepository.ownersByAccountIds(
+      workspaces.filter((w) => w.accountId).map((w) => String(w.accountId)),
+    );
     return workspaces
-      .map((w) => toWorkspaceDto(w, roleByWs.get(String(w._id)) ?? 'viewer'))
+      .map((w) =>
+        toWorkspaceDto(
+          w,
+          roleByWs.get(String(w._id)) ?? 'viewer',
+          w.accountId != null && ownerByAccount.get(String(w.accountId)) === userId,
+        ),
+      )
       .sort((a, b) => a.name.localeCompare(b.name));
   },
 
-  async getById(workspaceId: string, role: Role): Promise<WorkspaceDto> {
+  async getById(workspaceId: string, role: Role, userId: string): Promise<WorkspaceDto> {
     const ws = await workspaceRepository.findById(workspaceId);
     if (!ws) throw notFound('Workspace not found');
-    return toWorkspaceDto(ws, role);
+    return toWorkspaceDto(ws, role, await accountRepository.isOwnerOfWorkspaceAccount(workspaceId, userId));
   },
 
   async update(
@@ -161,13 +170,14 @@ export const workspaceService = {
       resourceId: workspaceId,
       metadata: patch,
     });
-    return toWorkspaceDto(ws, role);
+    return toWorkspaceDto(ws, role, await accountRepository.isOwnerOfWorkspaceAccount(workspaceId, actorId));
   },
 
   async uploadLogo(
     workspaceId: string,
     role: Role,
     file: { buffer: Buffer; originalname: string; mimetype: string },
+    userId: string,
   ): Promise<WorkspaceDto> {
     const ext = assertValidImage(file.buffer);
     const key = `logos/${workspaceId}/${crypto.randomBytes(8).toString('hex')}.${ext}`;
@@ -181,7 +191,7 @@ export const workspaceService = {
     const logoUrl = storage.getPublicUrl(fileRef.storageKey);
     const ws = await workspaceRepository.update(workspaceId, { logoUrl });
     if (!ws) throw notFound('Workspace not found');
-    return toWorkspaceDto(ws, role);
+    return toWorkspaceDto(ws, role, await accountRepository.isOwnerOfWorkspaceAccount(workspaceId, userId));
   },
 
   async listMembers(workspaceId: string): Promise<WorkspaceMemberDto[]> {
@@ -394,6 +404,12 @@ export const workspaceService = {
         role: claimed.role as Role,
       });
     }
+    // Mirror onto the workspace's account, so account membership reflects who is
+    // in any of its workspaces (an existing account role is left as is).
+    const invitedTo = await workspaceRepository.findById(workspaceId);
+    if (invitedTo?.accountId) {
+      await accountMemberRepository.ensure(String(invitedTo.accountId), userId, claimed.role as Role);
+    }
 
     await auditService.log({
       workspaceId,
@@ -447,6 +463,10 @@ export const workspaceService = {
       if (owners <= 1) throw forbidden('Cannot remove the last owner');
     }
     await memberRepository.remove(memberId);
+    const ws = await workspaceRepository.findById(workspaceId);
+    if (ws?.accountId) {
+      await accountMemberRepository.removeIfNoWorkspaceAccess(String(ws.accountId), String(member.userId));
+    }
     await auditService.log({
       workspaceId,
       userId: actorId,

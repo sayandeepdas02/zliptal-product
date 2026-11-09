@@ -88,7 +88,7 @@ export function CreditsCard({ canManage, className, id }: { canManage: boolean; 
           {credits.total <= 25 && (
             <p className="mt-5 rounded-xl bg-amber-50 px-3.5 py-2.5 font-inter text-[13px] leading-5 text-amber-800">
               {credits.total === 0 ? 'You’re out of AI credits.' : 'You’re running low on AI credits.'}{' '}
-              {canManage ? 'Top up below to keep AI features running.' : 'Ask an owner or admin to top up.'}
+              {canManage ? 'Top up below to keep AI features running.' : 'Ask the account owner to top up.'}
             </p>
           )}
 

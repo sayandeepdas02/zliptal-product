@@ -2,11 +2,11 @@ import { Schema, model, models, type InferSchemaType, type Model } from 'mongoos
 import { ROLES } from '../../lib/shared';
 
 /**
- * A user's membership of an Account (the billing entity). Mirrors WorkspaceMember
- * but at the account level — a member of an account can be granted access to the
- * account's workspaces. At the 1:1 account↔workspace stage this is a copy of the
- * corresponding WorkspaceMember; it becomes the source of truth once one account
- * owns multiple workspaces.
+ * A user's membership of an Account (the billing entity): one row per person who
+ * belongs to ANY of the account's workspaces. Kept in step by invite acceptance,
+ * member removal and the Clerk sync (removed only when they leave the account's
+ * last workspace). Access checks still use WorkspaceMember + role; billing
+ * authority is Account.ownerUserId.
  */
 const accountMemberSchema = new Schema(
   {

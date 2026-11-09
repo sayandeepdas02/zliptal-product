@@ -39,7 +39,7 @@ export function SubscriptionGate({ children }: { children: React.ReactNode }) {
 
   if (ACTIVE_BILLING_STATUSES.includes(status.subscriptionStatus)) return <>{children}</>;
 
-  const isOwner = currentWorkspace.role === 'owner';
+  const isAccountOwner = currentWorkspace.isAccountOwner;
 
   return (
     <div className="relative min-h-[70vh]">
@@ -57,13 +57,13 @@ export function SubscriptionGate({ children }: { children: React.ReactNode }) {
             Unlock jobs, candidates, and everything else in Zliptal.
           </p>
           <div className="mt-6">
-            {isOwner ? (
+            {isAccountOwner ? (
               <Button asChild>
                 <Link href="/app/pricing">View plans</Link>
               </Button>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Only the workspace owner can start a subscription.
+                Only the account owner can start a subscription.
               </p>
             )}
           </div>
