@@ -97,7 +97,7 @@ Everything runs on **Vercel** (project Root Directory `web`) with **MongoDB Atla
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Sayandeep Das.
+Proprietary software. Copyright (c) 2026 Zliptal. All rights reserved. See [LICENSE](LICENSE).
 
 ## Author
 
