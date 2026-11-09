@@ -123,6 +123,18 @@ describe('one account, many workspaces', () => {
     expect(creditsB.body.data.total).toBe(PLAN_CREDIT_ALLOWANCE.PRO - creditsFor('JD_GENERATION', 1));
   });
 
+  it('shows the Lifetime badge on a workspace created under a Lifetime account', async () => {
+    const token = await tokenFor('lifetime-ws@test.com', 'Lifetime Owner');
+    const wsA = await onboard(token, 'Lifetimeco');
+    await AccountModel.updateOne(
+      { _id: await accountIdOf(wsA) },
+      { $set: { plan: 'MAX', 'billing.subscriptionStatus': 'active', 'billing.lifetime': { purchasedAt: new Date(), paymentId: 'pay_ws' } } },
+    );
+    const created = await createWorkspace(token, 'Second team');
+    expect(created.body.data.plan).toBe('MAX');
+    expect(created.body.data.lifetime).toBe(true);
+  });
+
   it('applies a plan change made from any workspace to all of them', async () => {
     const token = await tokenFor('upgrade@test.com', 'Upgrade Owner');
     const wsA = await onboard(token, 'Upgradeco');

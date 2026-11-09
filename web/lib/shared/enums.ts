@@ -68,7 +68,8 @@ export type BillingCycle = (typeof BILLING_CYCLES)[number];
  *  - PURCHASE — a top-up pack was bought (adds to the never-expiring bucket).
  *  - REFUND   — credits returned (e.g. the AI call failed after a debit).
  */
-export const CREDIT_TRANSACTION_REASONS = ['GRANT', 'RESET', 'CONSUME', 'PURCHASE', 'REFUND'] as const;
+/** MERGE: purchased credits moved in from a duplicate account folded into this one (see consolidate-accounts). */
+export const CREDIT_TRANSACTION_REASONS = ['GRANT', 'RESET', 'CONSUME', 'PURCHASE', 'REFUND', 'MERGE'] as const;
 export type CreditTransactionReason = (typeof CREDIT_TRANSACTION_REASONS)[number];
 
 export const JOB_STATUSES = ['DRAFT', 'PUBLISHED', 'PAUSED', 'CLOSED', 'ARCHIVED'] as const;

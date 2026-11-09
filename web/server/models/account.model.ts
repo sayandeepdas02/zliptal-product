@@ -64,6 +64,15 @@ const accountSchema = new Schema(
     plan: { type: String, enum: WORKSPACE_PLANS, default: 'FREE' },
     billing: { type: billingSchema, default: () => ({}) },
     credits: { type: creditsSchema, default: () => ({}) },
+    /**
+     * Set when this account was a duplicate (legacy: one account per workspace)
+     * folded into its owner's surviving account by consolidate-accounts. The row
+     * is kept as a tombstone so a late billing webhook carrying this id can be
+     * redirected to the survivor instead of being lost.
+     */
+    mergedIntoAccountId: { type: Schema.Types.ObjectId, ref: 'Account', default: null },
+    /** Accounts merged into this one whose purchased credits were already moved here (idempotency guard). */
+    mergedFromAccountIds: { type: [Schema.Types.ObjectId], default: [] },
   },
   { timestamps: true, collection: 'accounts' },
 );

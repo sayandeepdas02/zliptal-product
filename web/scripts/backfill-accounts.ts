@@ -2,65 +2,32 @@ import './_env';
 import { connectDatabase, disconnectDatabase } from '../server/db/connect';
 import '../server/models'; // register all models
 import { WorkspaceModel } from '../server/models/workspace.model';
-import { AccountModel } from '../server/models/account.model';
-import { WorkspaceMemberModel } from '../server/models/workspace-member.model';
-import { AccountMemberModel } from '../server/models/account-member.model';
-import { PLAN_CREDIT_ALLOWANCE, type WorkspacePlan } from '../lib/shared';
+import { accountRepository } from '../server/repositories/account.repository';
 import { logger } from '../server/utils/logger';
 
 /**
- * One-off migration for the account tier: gives every existing workspace its own
- * billing Account (1:1), moving plan + billing + credits onto the account and
- * copying WorkspaceMember rows into AccountMember. After this, plan/billing/credits
- * are read from the account; the workspace's `plan` field becomes a denormalized
- * cache. Idempotent — a workspace that already has `accountId` is skipped.
+ * Links every workspace that has no billing Account yet. A workspace joins its
+ * creator's account when they already own one (billing is per account, shared by
+ * all of an owner's workspaces); only a creator with no account gets a new one,
+ * seeded from the workspace's legacy plan/billing. Same path as the runtime
+ * self-heal (accountRepository.ensureForWorkspace). Idempotent — linked
+ * workspaces are skipped.
+ *
+ * To merge accounts that were already created one-per-workspace, run
+ * `npm run consolidate:accounts` instead.
  */
 async function main() {
   await connectDatabase();
 
-  const cursor = WorkspaceModel.find({ accountId: null }).cursor();
-  let created = 0;
+  const cursor = WorkspaceModel.find({ accountId: null }).select('_id').cursor();
+  let linked = 0;
   for await (const ws of cursor) {
-    const plan = ((ws.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan;
-    const billing = ws.billing ?? {};
-    const allowance = PLAN_CREDIT_ALLOWANCE[plan] ?? 0;
-    // Anchor the first reset to the current period end if the sub is active,
-    // otherwise leave it null (no active period to reset against).
-    const periodResetAt = billing.currentPeriodEnd ? new Date(billing.currentPeriodEnd) : null;
-
     // eslint-disable-next-line no-await-in-loop
-    const account = await AccountModel.create({
-      name: ws.name,
-      ownerUserId: ws.createdBy,
-      clerkOrgId: ws.clerkOrgId ?? null,
-      plan,
-      billing,
-      credits: {
-        allowanceRemaining: allowance,
-        allowancePerPeriod: allowance,
-        periodResetAt,
-        purchasedBalance: 0,
-      },
-    });
-
-    // eslint-disable-next-line no-await-in-loop
-    await WorkspaceModel.updateOne({ _id: ws._id }, { $set: { accountId: account._id } });
-
-    // Copy memberships → account members.
-    // eslint-disable-next-line no-await-in-loop
-    const members = await WorkspaceMemberModel.find({ workspaceId: ws._id }).lean();
-    for (const m of members) {
-      // eslint-disable-next-line no-await-in-loop
-      await AccountMemberModel.updateOne(
-        { accountId: account._id, userId: m.userId },
-        { $setOnInsert: { accountId: account._id, userId: m.userId }, $set: { role: m.role, clerkMembershipId: m.clerkMembershipId ?? null } },
-        { upsert: true },
-      );
-    }
-    created++;
+    const account = await accountRepository.ensureForWorkspace(String(ws._id));
+    if (account) linked++;
   }
 
-  logger.info({ accountsCreated: created }, 'Backfilled accounts for existing workspaces');
+  logger.info({ workspacesLinked: linked }, 'Backfilled accounts for unlinked workspaces');
   await disconnectDatabase();
 }
 

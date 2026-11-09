@@ -21,6 +21,7 @@
     "grant:plan": "tsx scripts/grant-plan.ts",
     "lifetime": "tsx scripts/lifetime.ts",
     "backfill:accounts": "tsx scripts/backfill-accounts.ts",
+    "consolidate:accounts": "tsx scripts/consolidate-accounts.ts",
     "backfill:linkedin": "tsx scripts/backfill-linkedin-field.ts",
     "smoke:local": "tsx scripts/smoke-local.ts"
   },

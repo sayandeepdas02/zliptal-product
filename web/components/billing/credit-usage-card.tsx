@@ -13,6 +13,7 @@ const REASON_LABELS: Record<string, string> = {
   PURCHASE: 'Top-up purchase',
   REFUND: 'Refund',
   CONSUME: 'Spent',
+  MERGE: 'Credits moved from another workspace',
 };
 
 function labelFor(feature: string | null, reason: string): string {
