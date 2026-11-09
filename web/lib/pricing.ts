@@ -39,10 +39,7 @@ export function lifetimeFeatures(): string[] {
   return [
     'Everything in Max',
     LIFETIME_CREDITS_LABEL,
-    'Talent Sourcing and Referrals',
-    'Priority support',
-    'Pay once, no renewals',
-    'Top up credits any time',
+    'First access to new features',
   ];
 }
 
