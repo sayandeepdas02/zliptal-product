@@ -9,6 +9,7 @@ import type {
   WorkspaceInviteDto,
   PublicInviteDto,
   AcceptInviteResultDto,
+  WorkspacePlan,
 } from '../../lib/shared';
 import crypto from 'node:crypto';
 import { workspaceRepository } from '../repositories/workspace.repository';
@@ -84,19 +85,20 @@ async function acceptedResult(
 export const workspaceService = {
   async create(userId: string, input: CreateWorkspaceInput): Promise<WorkspaceDto> {
     const slug = await uniqueSlug(input.name, workspaceRepository.slugExists);
-    // Each new workspace gets its own billing Account (1:1). The account owns the
-    // plan + subscription + AI-credit pool; the workspace only caches the plan.
-    const account = await accountRepository.create({
-      name: input.name,
-      ownerUserId: userId as any,
-    });
+    // Billing belongs to the user's Account, not to the workspace: the account holds
+    // the plan, subscription and the AI-credit pool, and every workspace the user
+    // creates joins that same account. Only a user who owns no account yet (first
+    // signup, or an invitee creating their own workspace) gets a new one.
+    const account = await accountRepository.findOrCreateForOwner(userId, input.name);
     const ws = await workspaceRepository.create({
       name: input.name,
       slug,
       logoUrl: input.logoUrl || null,
       createdBy: userId as any,
       accountId: account._id,
-      plan: 'FREE',
+      // Denormalized cache of the account's plan — a new workspace under a paid
+      // account is on that plan from the start.
+      plan: ((account.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan,
     });
     await memberRepository.create({ workspaceId: ws._id, userId: userId as any, role: 'owner' });
     await accountMemberRepository.upsert(String(account._id), String(userId), 'owner');

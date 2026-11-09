@@ -55,6 +55,9 @@ export function CreateWorkspaceDialog({
             onKeyDown={(e) => e.key === 'Enter' && create()}
           />
         </Field>
+        <p className="text-sm text-muted-foreground">
+          Use workspaces to separate hiring teams. They all share your plan and AI credits.
+        </p>
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
