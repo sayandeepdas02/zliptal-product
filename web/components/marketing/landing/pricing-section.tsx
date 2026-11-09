@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { PLAN_FEATURES, PLAN_LABELS, PLAN_PRICING, PLAN_TAGLINE, maxAnnualDiscount } from '@/lib/pricing';
+import { planFeatures, PLAN_LABELS, PLAN_PRICING, PLAN_TAGLINE, maxAnnualDiscount } from '@/lib/pricing';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { Reveal } from './motion';
 import { GRADIENT, RollText, SectionHeader, TYPE } from './primitives';
@@ -104,7 +104,7 @@ export function PlanCard({
       {/* Bottom: what the plan includes. Framer clips its cards to 648px, which
           leaves 35px under the longer list; the padding reproduces that. */}
       <ul className="flex flex-col gap-2.5 px-[18px] pb-[35px] pt-[37px]">
-        {PLAN_FEATURES[plan].map((f) => (
+        {planFeatures(plan, yearly ? 'ANNUAL' : 'MONTHLY').map((f) => (
           <li key={f} className={cn('flex items-center gap-2.5 pl-3 text-black', TYPE.label)}>
             <Tick />
             {f}

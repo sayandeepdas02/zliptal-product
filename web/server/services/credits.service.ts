@@ -1,4 +1,4 @@
-import type { WorkspacePlan, CreditsDto, CreditAction, CreditTransactionReason, CreditTransactionDto } from '../../lib/shared';
+import type { WorkspacePlan, BillingCycle, CreditsDto, CreditAction, CreditTransactionReason, CreditTransactionDto } from '../../lib/shared';
 import { PLAN_CREDIT_ALLOWANCE, PLAN_SCREENING_QUOTA, CREDIT_CATALOG, creditsFor } from '../../lib/shared';
 import { credits as creditsRepo } from '../repositories/credits.repository';
 import type { AccountDoc } from '../models/account.model';
@@ -96,20 +96,26 @@ export const creditsService = {
   },
 
   /**
-   * Grant the plan's monthly allowance and anchor the reset to the period end.
-   * Callers decide WHEN (a new billing period, a plan change, or a reactivation) —
-   * a routine same-period webhook must not refill the allowance. Idempotent per key.
+   * Grant the plan's monthly allowance and anchor the next reset.
+   * A MONTHLY subscription resets at its period end (its next billing date). A yearly (ANNUAL)
+   * subscription's period end is a year away, but the allowance is still MONTHLY (the Terms and the
+   * pricing cards promise per-month credits): its first reset is one month out, and every later reset
+   * advances by a month (see ensurePeriodCurrent). The yearly renewal then grants a fresh allowance.
+   * Callers decide WHEN (a new billing period, a plan change, or a reactivation) — a routine
+   * same-period webhook must not refill the allowance. Idempotent per key.
    */
   async grantPlanAllowance(
     accountId: string,
     plan: WorkspacePlan,
     currentPeriodEnd: string | null,
     idempotencyKey: string,
+    billingCycle: BillingCycle | null = null,
   ): Promise<void> {
     if (await creditsRepo.ledgerExists(idempotencyKey)) return;
 
     const allowance = PLAN_CREDIT_ALLOWANCE[plan] ?? 0;
-    const resetAt = currentPeriodEnd ? new Date(currentPeriodEnd) : nextMonthlyReset(new Date());
+    const resetAt =
+      billingCycle === 'ANNUAL' || !currentPeriodEnd ? nextMonthlyReset(new Date()) : new Date(currentPeriodEnd);
     const before = await creditsRepo.findAccount(accountId);
     const beforeRemaining = before?.credits?.allowanceRemaining ?? 0;
     const updated = await creditsRepo.setAllowance(accountId, allowance, resetAt);

@@ -74,7 +74,13 @@ export const accountRepository = {
         credits: {
           allowanceRemaining: allowance,
           allowancePerPeriod: allowance,
-          periodResetAt: ws.billing?.currentPeriodEnd ? new Date(ws.billing.currentPeriodEnd) : null,
+          // A yearly plan's period end is a year away but the allowance resets monthly.
+          periodResetAt:
+            ws.billing?.billingCycle === 'ANNUAL'
+              ? new Date(new Date().setMonth(new Date().getMonth() + 1))
+              : ws.billing?.currentPeriodEnd
+                ? new Date(ws.billing.currentPeriodEnd)
+                : null,
           purchasedBalance: 0,
         },
       });

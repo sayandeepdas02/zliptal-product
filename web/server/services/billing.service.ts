@@ -184,7 +184,8 @@ export const billingService = {
         !prevPeriodEnd || (event.currentPeriodEnd != null && new Date(event.currentPeriodEnd).getTime() > prevPeriodEnd.getTime());
       const wasActive = prevStatus != null && ACTIVE_BILLING_STATUSES.includes(prevStatus);
       if (isNewPeriod || !wasActive || nextPlan !== currentPlan) {
-        await creditsService.grantPlanAllowance(event.accountId, nextPlan, event.currentPeriodEnd, `dodo-grant-${event.id}`);
+        const cycle = event.billingCycle ?? ((account?.billing?.billingCycle as BillingCycle | undefined) ?? null);
+        await creditsService.grantPlanAllowance(event.accountId, nextPlan, event.currentPeriodEnd, `dodo-grant-${event.id}`, cycle);
       }
       return;
     }
