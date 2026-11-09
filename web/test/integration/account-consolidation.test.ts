@@ -172,6 +172,22 @@ describe('consolidate-accounts', () => {
     expect(String((await AccountModel.findById(free._id).lean())!.mergedIntoAccountId)).toBe(String(paid._id));
   });
 
+  it('sends new and unlinked workspaces to the survivor, not an older merged-away account', async () => {
+    const owner = await makeUser('after-merge');
+    const older = await makeAccount(owner._id);
+    const paid = await makeAccount(owner._id, { plan: 'PRO', subscriptionId: 'sub_after' });
+    await consolidateAccounts({ dryRun: false });
+    expect(String((await AccountModel.findById(older._id).lean())!.mergedIntoAccountId)).toBe(String(paid._id));
+
+    const found = await accountRepository.findOrCreateForOwner(String(owner._id), 'New team');
+    expect(String(found._id)).toBe(String(paid._id));
+
+    const unlinked = await makeWorkspace(owner._id, null);
+    const healed = await accountRepository.ensureForWorkspace(String(unlinked._id));
+    expect(String(healed!._id)).toBe(String(paid._id));
+    expect(await AccountModel.countDocuments({ ownerUserId: owner._id })).toBe(2);
+  });
+
   it('skips an owner with two live subscriptions and leaves them untouched', async () => {
     const owner = await makeUser('twosubs');
     const a = await makeAccount(owner._id, { plan: 'PRO', subscriptionId: 'sub_a' });

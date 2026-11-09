@@ -26,8 +26,11 @@ export const accountRepository = {
    * The account a user owns. One person = one account (they sign up once, and every
    * workspace they create hangs off it), so this is deterministic: the oldest by _id
    * if legacy data left a user with several (the consolidation script merges those).
+   * Accounts already merged into another (tombstones) are never returned: their
+   * owner's live account may well be a newer one.
    */
-  findByOwner: (userId: string) => AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 }),
+  findByOwner: (userId: string) =>
+    AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 }),
 
   /**
    * Return the user's account, creating it only if they own none. Creating a
@@ -39,11 +42,11 @@ export const accountRepository = {
    * created one, keep the oldest and discard ours (it is brand new and empty).
    */
   findOrCreateForOwner: async (userId: string, name: string) => {
-    const existing = await AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 });
+    const existing = await AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
     if (existing) return existing;
 
     const created = await AccountModel.create({ name, ownerUserId: userId as unknown as AccountDoc['ownerUserId'] });
-    const oldest = await AccountModel.findOne({ ownerUserId: userId }).sort({ _id: 1 });
+    const oldest = await AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
     if (oldest && !oldest._id.equals(created._id)) {
       await AccountModel.deleteOne({ _id: created._id });
       return oldest;
@@ -83,7 +86,7 @@ export const accountRepository = {
 
     // An unlinked workspace belongs to its creator's account — never mint a second
     // one (that would hand them a second, empty billing account and a second paywall).
-    const ownerAccount = await AccountModel.findOne({ ownerUserId: ws.createdBy }).sort({ _id: 1 });
+    const ownerAccount = await AccountModel.findOne({ ownerUserId: ws.createdBy, mergedIntoAccountId: null }).sort({ _id: 1 });
     if (ownerAccount) return linkWorkspace(String(ownerAccount._id));
 
     const plan = ((ws.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan;
