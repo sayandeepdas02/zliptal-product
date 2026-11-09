@@ -44,25 +44,30 @@ async function increment(id: string, expireAt: Date): Promise<number> {
   return doc?.count ?? 1;
 }
 
+/** Counts one hit for `key` in `bucket`; returns the count in the current window. Throws on database errors. */
+export async function hit(bucket: Bucket, key: string): Promise<number> {
+  const windowIndex = Math.floor(Date.now() / bucket.windowMs);
+  const id = `${bucket.name}:${key}:${windowIndex}`;
+  const expireAt = new Date((windowIndex + 1) * bucket.windowMs + 60_000);
+  try {
+    return await increment(id, expireAt);
+  } catch (err) {
+    // Two concurrent first hits can race on the upsert; the second retry sees the document.
+    if ((err as { code?: number }).code === 11000) return increment(id, expireAt);
+    throw err;
+  }
+}
+
 /**
- * Counts one hit for `key` in `bucket` and throws a 429 `RATE_LIMITED` AppError when over the limit.
+ * Counts one hit for `key` in the named bucket and throws a 429 `RATE_LIMITED` AppError when over the limit.
  * Disabled under test (as before) and fails OPEN if the database errors, so a limiter outage never takes the API down.
  */
 export async function consumeRateLimit(bucketName: BucketName, key: string): Promise<void> {
   if (config.isTest) return;
   const bucket: Bucket = BUCKETS[bucketName];
-  const windowIndex = Math.floor(Date.now() / bucket.windowMs);
-  const id = `${bucket.name}:${key}:${windowIndex}`;
-  const expireAt = new Date((windowIndex + 1) * bucket.windowMs + 60_000);
   let count: number;
   try {
-    try {
-      count = await increment(id, expireAt);
-    } catch (err) {
-      // Two concurrent first hits can race on the upsert; the second retry sees the document.
-      if ((err as { code?: number }).code === 11000) count = await increment(id, expireAt);
-      else throw err;
-    }
+    count = await hit(bucket, key);
   } catch {
     return;
   }

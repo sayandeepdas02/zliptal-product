@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { activateSubscription } from './helpers/activate-subscription';
 import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../lib/shared';
@@ -21,7 +22,7 @@ import { PLAN_DAILY_OUTREACH_CAP } from '../../lib/shared';
 
 const jobCtx = { jobId: 'test', attempts: 1, logger } as any;
 
-const app = createApp();
+const app = createTestApp();
 
 async function tokenFor(email: string, name?: string) {
   const res = await request(app).post('/api/v1/auth/test-token').send({ email, name });

@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { activateSubscription } from './helpers/activate-subscription';
 
-const app = createApp();
+const app = createTestApp();
 
 async function tokenFor(email: string, name?: string) {
   const res = await request(app).post('/api/v1/auth/test-token').send({ email, name });

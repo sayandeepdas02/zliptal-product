@@ -8,9 +8,6 @@ import { logger } from '../utils/logger';
  * pool every request. Never create a connection per request.
  */
 mongoose.set('strictQuery', true);
-// Fail fast instead of buffering commands while disconnected (serverless: a stuck
-// invocation is more expensive than a clear error).
-mongoose.set('bufferCommands', false);
 
 const g = globalThis as unknown as { __zliptalMongo?: Promise<typeof mongoose> };
 

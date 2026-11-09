@@ -14,7 +14,14 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "blog:check": "node scripts/check-blog.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:indexes": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "grant:plan": "tsx scripts/grant-plan.ts",
+    "backfill:accounts": "tsx scripts/backfill-accounts.ts",
+    "backfill:linkedin": "tsx scripts/backfill-linkedin-field.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
@@ -94,11 +101,15 @@
     "@types/qs": "^6.9.17",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "@types/supertest": "^6.0.2",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.23",
     "postcss": "^8.4.49",
+    "supertest": "^7.0.0",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.6.3"
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
   }
 }

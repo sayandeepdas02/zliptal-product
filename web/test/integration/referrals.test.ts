@@ -1,14 +1,15 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { ApplicationModel } from '../../server/models/application.model';
 import { referralRepository } from '../../server/repositories/referral.repository';
 import { mockOutbox } from '../../server/integrations';
-import { processOnce } from '../../../backend/src/workers/runner';
+import { processOnce } from '../../server/queue/drain';
 import { activateSubscription } from './helpers/activate-subscription';
 
-const app = createApp();
+const app = createTestApp();
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'latin1');
 
 async function tokenFor(email: string, name?: string) {
@@ -88,28 +89,14 @@ describe('employee referrals (integration)', () => {
     expect(resolved.body.data).toEqual({ workspaceSlug, jobSlug });
 
     // A stray/unknown ref code never blocks the application, and never gets attributed.
-    const strayApply = await request(app)
-      .post(`/api/v1/public/jobs/${workspaceSlug}/${jobSlug}/apply`)
-      .field('name', 'Stray Candidate')
-      .field('email', 'straycand@test.com')
-      .field('source', 'DIRECT')
-      .field('referralCode', 'NOTAREALCODE')
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const strayApply = await applyToJob(app, workspaceSlug, jobSlug, { name: 'Stray Candidate', email: 'straycand@test.com', source: 'DIRECT', referralCode: 'NOTAREALCODE', answers: '[]' }, PDF);
     expect(strayApply.status).toBe(201);
     const strayApp = await ApplicationModel.findOne({ workspaceId, _id: strayApply.body.data.applicationId }).lean();
     expect(strayApp!.source).toBe('DIRECT');
     expect(strayApp!.referralCode ?? null).toBeNull();
 
     // A real code attributes the application as REFERRAL, overriding a client-claimed source.
-    const apply = await request(app)
-      .post(`/api/v1/public/jobs/${workspaceSlug}/${jobSlug}/apply`)
-      .field('name', 'Referred Candidate')
-      .field('email', 'referredcand@test.com')
-      .field('source', 'DIRECT')
-      .field('referralCode', code)
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const apply = await applyToJob(app, workspaceSlug, jobSlug, { name: 'Referred Candidate', email: 'referredcand@test.com', source: 'DIRECT', referralCode: code, answers: '[]' }, PDF);
     expect(apply.status).toBe(201);
     const application = await ApplicationModel.findById(apply.body.data.applicationId).lean();
     expect(application!.source).toBe('REFERRAL');
@@ -179,14 +166,7 @@ describe('employee referrals (integration)', () => {
     // still linked by the LINK_REFERRAL_APPLICATION retry job ($addToSet is idempotent),
     // so referral credit is never silently lost on a transient write error.
     const spy = vi.spyOn(referralRepository, 'addApplication').mockRejectedValueOnce(new Error('transient write failure'));
-    const retryApply = await request(app)
-      .post(`/api/v1/public/jobs/${workspaceSlug}/${jobSlug}/apply`)
-      .field('name', 'Retry Candidate')
-      .field('email', 'retrycand@test.com')
-      .field('source', 'DIRECT')
-      .field('referralCode', code)
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const retryApply = await applyToJob(app, workspaceSlug, jobSlug, { name: 'Retry Candidate', email: 'retrycand@test.com', source: 'DIRECT', referralCode: code, answers: '[]' }, PDF);
     expect(retryApply.status).toBe(201); // the application always succeeds; only the linkage is deferred
     expect(spy).toHaveBeenCalledTimes(1); // the inline attempt we forced to fail
     while (await processOnce()) {

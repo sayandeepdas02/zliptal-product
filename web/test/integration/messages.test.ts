@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { ApplicationModel } from '../../server/models/application.model';
 import { mockOutbox } from '../../server/integrations';
@@ -9,7 +10,7 @@ import { sendEmailHandler } from '../../server/queue/handlers/send-email';
 import { logger } from '../../server/utils/logger';
 import { activateSubscription } from './helpers/activate-subscription';
 
-const app = createApp();
+const app = createTestApp();
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'latin1');
 
 async function tokenFor(email: string, name?: string) {
@@ -44,12 +45,7 @@ describe('candidate messaging (integration)', () => {
     const jobSlug = job.body.data.slug as string;
     await ws(request(app).post(`/api/v1/jobs/${jobId}/publish`) as any);
 
-    await request(app)
-      .post(`/api/v1/public/jobs/${slug}/${jobSlug}/apply`)
-      .field('name', 'Message Candidate')
-      .field('email', 'msgcand@test.com')
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    await applyToJob(app, slug, jobSlug, { name: 'Message Candidate', email: 'msgcand@test.com', answers: '[]' }, PDF);
     const application = await ApplicationModel.findOne({ workspaceId }).lean();
     const applicationId = String(application!._id);
 

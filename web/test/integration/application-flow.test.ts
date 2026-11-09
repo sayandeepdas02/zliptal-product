@@ -1,10 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { activateSubscription } from './helpers/activate-subscription';
 
-const app = createApp();
+const app = createTestApp();
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'latin1');
 
 async function tokenFor(email: string, name?: string) {
@@ -57,21 +58,11 @@ describe('core application flow (integration)', () => {
     expect(publicJob.body.data.job.title).toBe('Backend Engineer');
 
     // Candidate applies (no auth) with a resume
-    const applied = await request(app)
-      .post(`/api/v1/public/jobs/${slug}/${jobSlug}/apply`)
-      .field('name', 'Test Candidate')
-      .field('email', 'cand@test.com')
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const applied = await applyToJob(app, slug, jobSlug, { name: 'Test Candidate', email: 'cand@test.com', answers: '[]' }, PDF);
     expect(applied.status).toBe(201);
 
     // Duplicate application is rejected
-    const dup = await request(app)
-      .post(`/api/v1/public/jobs/${slug}/${jobSlug}/apply`)
-      .field('name', 'Test Candidate')
-      .field('email', 'cand@test.com')
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const dup = await applyToJob(app, slug, jobSlug, { name: 'Test Candidate', email: 'cand@test.com', answers: '[]' }, PDF);
     expect(dup.status).toBe(409);
 
     // Recruiter sees the candidate
@@ -97,13 +88,7 @@ describe('core application flow (integration)', () => {
     const jobSlug = created.body.data.slug as string;
     await ws(request(app).post(`/api/v1/jobs/${jobId}/publish`) as any);
 
-    const applied = await request(app)
-      .post(`/api/v1/public/jobs/${slug}/${jobSlug}/apply`)
-      .field('name', 'LinkedIn Candidate')
-      .field('email', 'li-cand@test.com')
-      .field('linkedinUrl', 'https://linkedin.com/in/li-cand')
-      .field('answers', '[]')
-      .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+    const applied = await applyToJob(app, slug, jobSlug, { name: 'LinkedIn Candidate', email: 'li-cand@test.com', linkedinUrl: 'https://linkedin.com/in/li-cand', answers: '[]' }, PDF);
     expect(applied.status).toBe(201);
 
     const list = await ws(request(app).get('/api/v1/candidates') as any);

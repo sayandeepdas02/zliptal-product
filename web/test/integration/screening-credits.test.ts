@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { WorkspaceModel } from '../../server/models/workspace.model';
 import { AccountModel } from '../../server/models/account.model';
@@ -11,7 +12,7 @@ import { jobQueue } from '../../server/queue/job-queue';
 import { activateSubscription } from './helpers/activate-subscription';
 import { PLAN_CREDIT_ALLOWANCE, PLAN_SCREENING_QUOTA } from '../../lib/shared';
 
-const app = createApp();
+const app = createTestApp();
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'latin1');
 
 async function tokenFor(email: string, name?: string) {
@@ -30,12 +31,7 @@ const ws = (r: request.Test) => r.set('Authorization', `Bearer ${token}`).set('X
 
 async function apply() {
   const n = ++applicantN;
-  const res = await request(app)
-    .post(`/api/v1/public/jobs/${slug}/${jobSlug}/apply`)
-    .field('name', `Applicant ${n}`)
-    .field('email', `applicant${n}@screen.test`)
-    .field('answers', '[]')
-    .attach('resume', PDF, { filename: 'resume.pdf', contentType: 'application/pdf' });
+  const res = await applyToJob(app, slug, jobSlug, { name: `Applicant ${n}`, email: `applicant${n}@screen.test`, answers: '[]' }, PDF);
   expect(res.status).toBe(201);
   return ApplicationModel.findOne({ workspaceId, jobId }).sort({ createdAt: -1 }).lean();
 }

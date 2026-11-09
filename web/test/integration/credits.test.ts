@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
-import { createApp } from '../../../backend/src/app';
+import { createTestApp } from '../helpers/app';
+import { applyToJob } from '../helpers/apply';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { WorkspaceModel } from '../../server/models/workspace.model';
 import { AccountModel } from '../../server/models/account.model';
@@ -12,7 +13,7 @@ import { creditsFor, PLAN_CREDIT_ALLOWANCE } from '../../lib/shared';
 import { WorkspaceMemberModel } from '../../server/models/workspace-member.model';
 import { CreditTransactionModel } from '../../server/models/credit-transaction.model';
 
-const app = createApp();
+const app = createTestApp();
 
 async function tokenFor(email: string, name?: string) {
   const res = await request(app).post('/api/v1/auth/test-token').send({ email, name });
