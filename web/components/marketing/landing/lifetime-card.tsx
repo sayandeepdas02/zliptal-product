@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils';
-import { LIFETIME_PRICE, LIFETIME_TAGLINE, lifetimeFeatures } from '@/lib/pricing';
+import { LIFETIME_FEATURE_INFO, LIFETIME_PRICE, LIFETIME_TAGLINE, lifetimeFeatures } from '@/lib/pricing';
 import { GOLD_GRADIENT, GOLD_TEXT, TYPE } from './primitives';
 import { CardButton, CardShell, FeatureList } from './plan-card-parts';
 import type { PlanCardAction } from './plan-card-parts';
@@ -102,15 +102,13 @@ export function LifetimeCard({
       {/* A ticket's perforation between the stub and the list. */}
       <FeatureList
         items={lifetimeFeatures()}
+        info={LIFETIME_FEATURE_INFO}
         light
         className={cn(
-          'relative mx-[18px] mt-[18px] border-t border-dashed border-[#8a5c06]/40 px-0 pb-[14px] pt-[19px] font-medium',
+          'relative mx-[18px] mt-[18px] border-t border-dashed border-[#8a5c06]/40 px-0 pt-[19px] font-medium',
           TEXT_SHADOW,
         )}
       />
-      <p className={cn('relative px-[30px] pb-[28px] text-white', TYPE.pill, TEXT_SHADOW)}>
-        Pay once and use for lifetime
-      </p>
     </CardShell>
   );
 }

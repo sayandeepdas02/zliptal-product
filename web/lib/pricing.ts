@@ -40,8 +40,14 @@ export function lifetimeFeatures(): string[] {
     'Everything in Max',
     LIFETIME_CREDITS_LABEL,
     'First access to new features',
+    'Pay once and use for lifetime',
   ];
 }
+
+/** Tooltips on Lifetime feature lines, keyed by the line's text. */
+export const LIFETIME_FEATURE_INFO: Record<string, string> = {
+  'Everything in Max': 'Has all features and Most Recommended Plan',
+};
 
 /** A plan's display name, aware of Lifetime (which is the MAX plan bought once). */
 export function planLabel(status: { plan: WorkspacePlan; lifetime?: boolean | null }): string {

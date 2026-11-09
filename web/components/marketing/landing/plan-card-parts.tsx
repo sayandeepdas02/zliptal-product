@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { Reveal } from './motion';
 import { RollText, TYPE } from './primitives';
+import { InfoTip } from './info-tip';
 
 /** What a plan card's button does: follow a link (the landing's sign-up) or run an action (the dashboard's checkout). */
 export type PlanCardAction = { label: string } & ({ href: string } | { onClick: () => void; disabled?: boolean });
@@ -49,15 +50,27 @@ export function CardButton({ action, className }: { action: PlanCardAction; clas
 
 /**
  * What a plan includes. Framer clips its cards to 648px, which leaves 35px under the
- * longer list; the bottom padding reproduces that.
+ * longer list; the bottom padding reproduces that. `info` adds an (i) tooltip after the
+ * matching lines, keyed by the line's text.
  */
-export function FeatureList({ items, light = false, className }: { items: string[]; light?: boolean; className?: string }) {
+export function FeatureList({
+  items,
+  info,
+  light = false,
+  className,
+}: {
+  items: string[];
+  info?: Record<string, string>;
+  light?: boolean;
+  className?: string;
+}) {
   return (
     <ul className={cn('flex flex-col gap-2.5 px-[18px] pb-[35px] pt-[37px]', className)}>
       {items.map((f) => (
         <li key={f} className={cn('flex items-center gap-2.5 pl-3', light ? 'text-white' : 'text-black', TYPE.label)}>
           <Tick light={light} />
           {f}
+          {info?.[f] && <InfoTip text={info[f]} className="-ml-1" />}
         </li>
       ))}
     </ul>

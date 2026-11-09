@@ -23,7 +23,7 @@ describe('pricing credit copy', () => {
   it('describes Lifetime as a one-time 10,000-credit grant at a fixed price', () => {
     expect(LIFETIME_PRICE).toBe(399);
     expect(LIFETIME_CREDITS_LABEL).toBe('10,000 AI credits');
-    expect(lifetimeFeatures()).toEqual(['Everything in Max', '10,000 AI credits', 'First access to new features']);
+    expect(lifetimeFeatures()).toEqual(['Everything in Max', '10,000 AI credits', 'First access to new features', 'Pay once and use for lifetime']);
     expect(LIFETIME_TAGLINE).toBe('Only for the first 1,000 users');
     expect(planLabel({ plan: 'MAX', lifetime: true })).toBe('Lifetime');
     expect(planLabel({ plan: 'MAX', lifetime: false })).toBe('Max');
