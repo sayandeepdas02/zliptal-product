@@ -43,6 +43,7 @@ export function CreditsProvider({ children }: { children: React.ReactNode }) {
         needed={shortfall?.needed}
         available={shortfall?.available}
         canBuy={canBuy}
+        lifetime={currentWorkspace.lifetime}
       />
     </CreditsContext.Provider>
   );

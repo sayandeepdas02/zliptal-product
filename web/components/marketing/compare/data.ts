@@ -39,7 +39,7 @@ const i = (t: string): Cell => ({ s: 'info', t });
 
 /** Zliptal's side of every table. Each line is true to the product and its plans (see lib/pricing). */
 export const ZLIPTAL_CELLS: Record<RowKey, Cell> = {
-  price: y('{pro}/month (Pro) or {max}/month (Max). Flat, published, with unlimited jobs, candidates and team members.'),
+  price: y('{pro}/month (Pro), {max}/month (Max), or {lifetime} once (Lifetime). Flat, published, with unlimited jobs, candidates and team members.'),
   trial: p('No free trial. Monthly billing, cancel any time.'),
   built: i('Founders and small, fast-hiring teams'),
   ats: y('Job board, your own pipeline stages, team notes and Google Calendar interviews.'),
@@ -108,7 +108,7 @@ export const COMPETITORS: Competitor[] = [
     posts: ['greenhouse-alternatives', 'tools-that-integrate-with-greenhouse', 'best-applicant-tracking-systems'],
     why: 'Greenhouse is built for companies running many interview loops, and its price and process reflect that. Zliptal is built for the opposite case: a small team whose bottleneck is reading applications. It scores every applicant against the job, explains the score, runs your pipeline and careers page, and costs {pro}/month with no sales process.',
     pricing:
-      'Greenhouse prices Core, Plus and Pro by quote, shaped by plan, hiring volume and complexity, so you cannot see a price before talking to sales. Zliptal publishes both plans: Pro at {pro}/month and Max at {max}/month, with unlimited jobs, candidates and team members.',
+      'Greenhouse prices Core, Plus and Pro by quote, shaped by plan, hiring volume and complexity, so you cannot see a price before talking to sales. Zliptal publishes its prices: Pro at {pro}/month, Max at {max}/month, or Lifetime at {lifetime} once, with unlimited jobs, candidates and team members.',
     setup:
       'Yes. Greenhouse is sold through a demo and a sales-led rollout, and some automation such as auto-reject starts on Plus. With Zliptal you sign up, post a job and your careers page goes live the same day.',
     stay: 'Stay with Greenhouse if your process depends on structured interviewing: interview kits, scorecards, approval chains or its 400+ integrations. Zliptal does not have those yet. If your real problem is triaging applicants quickly and affordably, Zliptal fits better.',
@@ -176,7 +176,7 @@ export const COMPETITORS: Competitor[] = [
     posts: ['tools-that-integrate-with-lever', 'greenhouse-alternatives', 'best-applicant-tracking-systems'],
     why: 'Lever is a full-lifecycle platform sold on custom pricing with a demo-led process. Zliptal gives a small team what it uses every day (scored applicants, a clean pipeline, a branded careers page, analytics and sourcing) at {pro} or {max} a month, with nothing to negotiate.',
     pricing:
-      'Lever prices on request and quotes onboarding and some add-ons separately, so the total depends on a sales conversation. Zliptal has two public plans: Pro at {pro}/month and Max at {max}/month, each with unlimited jobs, candidates and team members.',
+      'Lever prices on request and quotes onboarding and some add-ons separately, so the total depends on a sales conversation. Zliptal publishes its prices: Pro at {pro}/month, Max at {max}/month, or Lifetime at {lifetime} once, each with unlimited jobs, candidates and team members.',
     setup:
       'Yes. Lever says typical migrations take about six weeks. Zliptal needs no migration project for a new role: create the job, share the careers page and applicants are scored as they arrive.',
     stay: 'Stay with Lever if nurturing a large talent pool over months is central to your hiring, or you rely on its 300+ marketplace integrations. Zliptal has outreach on Max but not a full nurture CRM.',
@@ -278,7 +278,7 @@ export const COMPETITORS: Competitor[] = [
     posts: ['best-applicant-tracking-systems', 'tools-that-integrate-with-sap-successfactors', 'recruiting-software'],
     why: 'SmartRecruiters is designed for enterprises and high-volume hiring, and it is sold by quote with headcount-based pricing. Zliptal is designed for the team that has no recruiting department: a flat price, AI scoring on every applicant and no rollout to plan.',
     pricing:
-      'SmartRecruiters does not publish prices; its pricing page directs you to book a demo. Zliptal publishes both plans: Pro at {pro}/month and Max at {max}/month, with unlimited jobs, candidates and team members.',
+      'SmartRecruiters does not publish prices; its pricing page directs you to book a demo. Zliptal publishes its prices: Pro at {pro}/month, Max at {max}/month, or Lifetime at {lifetime} once, with unlimited jobs, candidates and team members.',
     setup:
       'Yes. SmartRecruiters is sold through a demo and rolled out to enterprise teams. Zliptal is self-serve: sign up, create a job and your careers page is ready the same day.',
     stay: "Stay with SmartRecruiters if you hire at high volume across many locations, need an agency portal or conversational apply over SMS and WhatsApp, or you're standardising on SAP. Zliptal is built for far smaller teams.",
@@ -550,7 +550,7 @@ export const COMPETITORS: Competitor[] = [
     posts: ['greenhouse-alternatives', 'best-applicant-tracking-systems', 'recruiting-software'],
     why: 'Teamtailor is a good fit when employer branding is the point, but it is priced by quote and its AI is a separately activated add-on. Zliptal includes a careers page in your brand colours and scores every applicant with written reasons, from {pro} a month.',
     pricing:
-      'Teamtailor does not publish its prices and AI Co-pilot is a separately activated add-on. Zliptal publishes both plans: Pro at {pro}/month and Max at {max}/month, with AI scoring on every applicant and unlimited jobs, candidates and team members.',
+      'Teamtailor does not publish its prices and AI Co-pilot is a separately activated add-on. Zliptal publishes its prices: Pro at {pro}/month, Max at {max}/month, or Lifetime at {lifetime} once, with AI scoring on every applicant and unlimited jobs, candidates and team members.',
     setup:
       'Zliptal is lighter to start. Teamtailor is a sales-led product with deep career-site tooling to configure. Zliptal gives you a careers page with your brand colour and open roles live without a developer.',
     stay: 'Stay with Teamtailor if a rich, multilingual career site with employer-brand content is central to how you hire. Zliptal has a clean branded careers page, not a full employer-brand content platform.',

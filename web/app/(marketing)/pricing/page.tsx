@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { publicConfig } from '@/lib/config';
-import { planFeatures, PLAN_LABELS, PLAN_PRICING } from '@/lib/pricing';
+import { LIFETIME_PRICE, lifetimeFeatures, planFeatures, PLAN_LABELS, PLAN_PRICING } from '@/lib/pricing';
 import { faqJsonLd, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { PricingSection } from '@/components/marketing/landing/pricing-section';
 import { FaqSection } from '@/components/marketing/landing/faq-section';
 import { BRAND, FAQ } from '@/components/marketing/landing/content';
 
 export const metadata: Metadata = publicPageMetadata({
-  title: 'Pricing: Pro and Max plans',
-  description: `Zliptal pricing: Pro at $${PLAN_PRICING.PRO.monthly}/month and Max at $${PLAN_PRICING.MAX.monthly}/month, with unlimited jobs, candidates and team members.`,
+  title: 'Pricing: Pro, Max and Lifetime plans',
+  description: `Zliptal pricing: Pro at $${PLAN_PRICING.PRO.monthly}/month, Max at $${PLAN_PRICING.MAX.monthly}/month, or Lifetime at $${LIFETIME_PRICE} once, with unlimited jobs, candidates and team members.`,
   path: '/pricing',
   ownImage: true,
   siteName: BRAND,
@@ -23,6 +23,16 @@ const plans = (['PRO', 'MAX'] as const).map((plan) => ({
   url: `${publicConfig.appUrl}/pricing`,
 }));
 
+/** Lifetime: a single payment, so a plain Offer at its one-time price. */
+const lifetimeOffer = {
+  '@type': 'Offer',
+  name: `${BRAND} Lifetime`,
+  description: lifetimeFeatures().join(', '),
+  priceCurrency: 'USD',
+  price: LIFETIME_PRICE,
+  url: `${publicConfig.appUrl}/pricing`,
+};
+
 const jsonLd = {
   '@graph': [
     {
@@ -30,7 +40,7 @@ const jsonLd = {
       name: BRAND,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      offers: plans,
+      offers: [...plans, lifetimeOffer],
     },
     faqJsonLd(FAQ.items),
   ],

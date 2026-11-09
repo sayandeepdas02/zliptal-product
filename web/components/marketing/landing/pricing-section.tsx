@@ -1,27 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { planFeatures, PLAN_LABELS, PLAN_PRICING, PLAN_TAGLINE, maxAnnualDiscount } from '@/lib/pricing';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { Reveal } from './motion';
-import { GRADIENT, RollText, SectionHeader, TYPE } from './primitives';
+import { GRADIENT, SectionHeader, TYPE } from './primitives';
 import { PRICING_COPY } from './content';
+import { CardButton, CardShell, FeatureList } from './plan-card-parts';
+import type { PlanCardAction } from './plan-card-parts';
+import { LifetimeCard } from './lifetime-card';
+
+export type { PlanCardAction } from './plan-card-parts';
+export { LifetimeCard } from './lifetime-card';
 
 type Plan = 'PRO' | 'MAX';
-
-/** What a plan card's button does: follow a link (the landing's sign-up) or run an action (the dashboard's checkout). */
-export type PlanCardAction = { label: string } & ({ href: string } | { onClick: () => void; disabled?: boolean });
-
-/** The Framer design's tick (15 × 11). */
-function Tick() {
-  return (
-    <svg viewBox="0 0 14.583 11.175" width={15} height={11} aria-hidden className="shrink-0 fill-black">
-      <path d="M14.583 1.175 4.583 11.175 0 6.592 1.175 5.417 4.583 8.817 13.408 0Z" />
-    </svg>
-  );
-}
 
 /**
  * One plan as the landing page shows it. The dashboard's pricing pages reuse it with their own
@@ -43,14 +36,6 @@ export function PlanCard({
   const max = plan === 'MAX';
   const price = yearly ? PLAN_PRICING[plan].annual : PLAN_PRICING[plan].monthly;
   const period = yearly ? 'yearly' : 'month';
-
-  const buttonClass = cn(
-    'group flex items-center justify-center rounded-[15px] px-2.5 py-[15px] outline-none',
-    'focus-visible:ring-2 focus-visible:ring-lp-blue-400 focus-visible:ring-offset-2',
-    TYPE.button,
-    max ? cn(GRADIENT, 'text-white') : 'bg-[linear-gradient(180deg,#f6f6f6_0%,#eeeeee_100%)] text-black',
-  );
-  const buttonLabel = <RollText className="h-[1.3em]">{action.label}</RollText>;
 
   const content = (
     <>
@@ -85,37 +70,23 @@ export function PlanCard({
 
         <p className={cn('px-3 pb-[17px] text-black', TYPE.label)}>{PLAN_TAGLINE[plan]}</p>
 
-        {'href' in action ? (
-          <Link href={action.href} className={buttonClass}>
-            {buttonLabel}
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={action.onClick}
-            disabled={action.disabled}
-            className={cn(buttonClass, 'disabled:pointer-events-none disabled:opacity-60')}
-          >
-            {buttonLabel}
-          </button>
-        )}
+        <CardButton
+          action={action}
+          className={max ? cn(GRADIENT, 'text-white') : 'bg-[linear-gradient(180deg,#f6f6f6_0%,#eeeeee_100%)] text-black'}
+        />
       </div>
 
-      {/* Bottom: what the plan includes. Framer clips its cards to 648px, which
-          leaves 35px under the longer list; the padding reproduces that. */}
-      <ul className="flex flex-col gap-2.5 px-[18px] pb-[35px] pt-[37px]">
-        {planFeatures(plan, yearly ? 'ANNUAL' : 'MONTHLY').map((f) => (
-          <li key={f} className={cn('flex items-center gap-2.5 pl-3 text-black', TYPE.label)}>
-            <Tick />
-            {f}
-          </li>
-        ))}
-      </ul>
+      {/* Bottom: what the plan includes. */}
+      <FeatureList items={planFeatures(plan, yearly ? 'ANNUAL' : 'MONTHLY')} />
     </>
   );
 
   const cardClass = cn('flex w-full flex-col gap-2.5 rounded-[27px] bg-white shadow-[2px_2px_10px_rgba(0,0,0,0.04)]', className);
-  return reveal ? <Reveal className={cardClass}>{content}</Reveal> : <div className={cardClass}>{content}</div>;
+  return (
+    <CardShell reveal={reveal} className={cardClass}>
+      {content}
+    </CardShell>
+  );
 }
 
 /** The Monthly/Yearly switch above the plan cards. */
@@ -161,7 +132,10 @@ export function BillingSwitch({
   );
 }
 
-/** Pricing: Monthly/Yearly switch over the Pro and Max cards. Prices come from lib/pricing. */
+/**
+ * Pricing: Monthly/Yearly switch over the Pro and Max cards, then the gold Lifetime card
+ * (a fixed one-time price the switch never changes). Prices come from lib/pricing.
+ */
 export function PricingSection({ titleAs = 'h2', className }: { titleAs?: 'h1' | 'h2'; className?: string } = {}) {
   const [yearly, setYearly] = useState(false);
 
@@ -193,9 +167,10 @@ export function PricingSection({ titleAs = 'h2', className }: { titleAs?: 'h1' |
 
         <BillingSwitch yearly={yearly} onChange={setYearly} className="mt-10" />
 
-        <div className="mt-10 flex w-full flex-col items-center gap-5 desktop:grid desktop:grid-cols-2 desktop:items-stretch">
+        <div className="mt-10 flex w-full flex-col items-center gap-5 desktop:grid desktop:grid-cols-3 desktop:items-stretch">
           <PlanCard plan="PRO" yearly={yearly} className="tablet:w-[55%] desktop:w-full" />
           <PlanCard plan="MAX" yearly={yearly} className="tablet:w-[55%] desktop:w-full" />
+          <LifetimeCard className="tablet:w-[55%] desktop:w-full" />
         </div>
       </div>
     </section>

@@ -105,7 +105,11 @@ export const FAQ = {
   items: [
     {
       q: 'How does pricing work?',
-      a: 'Choose Pro or Max, billed monthly or yearly. Every plan includes unlimited jobs, candidates and team members.',
+      a: 'Choose Pro or Max, billed monthly or yearly, or pay once for Lifetime. Every plan includes unlimited jobs, candidates and team members.',
+    },
+    {
+      q: 'What is the Lifetime plan?',
+      a: 'One payment of $399 and you never pay for a plan again. You get everything in Max, 10,000 AI credits that never expire, and 750 AI-screened applicants every month, and you can buy more credits any time. It is a launch offer for our first 1,000 users and is non-refundable.',
     },
     {
       q: 'Can I change my plan later?',

@@ -68,7 +68,7 @@ export function Chip({
   dot = false,
   children,
 }: {
-  tone?: 'blue' | 'green' | 'amber' | 'red' | 'gray';
+  tone?: 'blue' | 'green' | 'amber' | 'red' | 'gray' | 'gold';
   dot?: boolean;
   children: React.ReactNode;
 }) {
@@ -78,6 +78,7 @@ export function Chip({
     amber: 'bg-amber-50 text-amber-700 [--dot:#f59e0b]',
     red: 'bg-red-50 text-red-700 [--dot:#ef4444]',
     gray: 'bg-lp-gray-50 text-lp-gray-600 [--dot:#aaaaaa]',
+    gold: 'bg-lp-gold-100 text-lp-gold-800 [--dot:#c9963a]',
   };
   return (
     <span

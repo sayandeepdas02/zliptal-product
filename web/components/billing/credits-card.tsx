@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Coins, Lightbulb, ReceiptText, Sparkles } from 'lucide-react';
 import { CREDIT_PACKS, CREDIT_CATALOG, creditsFor, type CreditAction } from '@/lib/shared';
 import { useCredits, useBuyCreditPack } from '@/hooks/use-billing';
+import { useWorkspace } from '@/components/providers/workspace-provider';
 import { RollText } from '@/components/marketing/landing/primitives';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
@@ -18,8 +19,13 @@ import { Aside, CTA, Chip, FIGURE, Meter, Panel, PanelHeader, formatDate } from 
  */
 export function CreditsCard({ canManage, className, id }: { canManage: boolean; className?: string; id?: string }) {
   const { credits, isLoading } = useCredits();
+  const { currentWorkspace } = useWorkspace();
+  // No monthly allowance (Lifetime): only a leftover from a previous subscription can remain.
+  const monthly = (credits?.allowancePerPeriod ?? 0) > 0;
   // The bar's full width is everything this period started with: the allowance plus purchased credits.
-  const capacity = credits ? credits.allowancePerPeriod + credits.purchasedBalance : 0;
+  const capacity = credits
+    ? Math.max(credits.allowancePerPeriod, credits.allowanceRemaining) + credits.purchasedBalance
+    : 0;
 
   return (
     <Panel id={id} className={cn('flex scroll-mt-8 flex-col', className)}>
@@ -28,7 +34,10 @@ export function CreditsCard({ canManage, className, id }: { canManage: boolean; 
         title="AI credits"
         aside={
           credits?.periodResetAt && (
-            <Aside>Allowance resets {formatDate(credits.periodResetAt, { day: 'numeric', month: 'short' })}</Aside>
+            <Aside>
+              {monthly ? 'Allowance resets' : 'Screenings reset'}{' '}
+              {formatDate(credits.periodResetAt, { day: 'numeric', month: 'short' })}
+            </Aside>
           )
         }
       />
@@ -56,11 +65,19 @@ export function CreditsCard({ canManage, className, id }: { canManage: boolean; 
                 ]}
               />
               <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-inter text-[14px]">
-                <Legend swatch="bg-lp-blue-500" label="Monthly allowance">
-                  {credits.allowanceRemaining.toLocaleString()}
-                  <span className="text-lp-gray-500"> of {credits.allowancePerPeriod.toLocaleString()}</span>
-                </Legend>
-                <Legend swatch="bg-lp-blue-400/45" label="Purchased">
+                {monthly ? (
+                  <Legend swatch="bg-lp-blue-500" label="Monthly allowance">
+                    {credits.allowanceRemaining.toLocaleString()}
+                    <span className="text-lp-gray-500"> of {credits.allowancePerPeriod.toLocaleString()}</span>
+                  </Legend>
+                ) : (
+                  credits.allowanceRemaining > 0 && (
+                    <Legend swatch="bg-lp-blue-500" label="Left this month">
+                      {credits.allowanceRemaining.toLocaleString()}
+                    </Legend>
+                  )
+                )}
+                <Legend swatch="bg-lp-blue-400/45" label={currentWorkspace.lifetime ? 'Lifetime and purchased' : 'Purchased'}>
                   {credits.purchasedBalance.toLocaleString()}
                 </Legend>
               </dl>

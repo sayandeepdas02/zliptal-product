@@ -107,6 +107,16 @@ const config: Config = {
           500: '#0d6eff',
           600: '#1261d8',
         },
+        /* Lifetime "golden ticket" metallic gold. 700/800 carry white text at AA contrast. */
+        'lp-gold': {
+          100: '#fbefc9',
+          200: '#f5dc95',
+          300: '#ecc66a',
+          500: '#c9963a',
+          600: '#a87a22',
+          700: '#8a6116',
+          800: '#6b4a0f',
+        },
         'lp-gray': {
           50: '#f6f6f6',
           100: '#eeeeee',
@@ -198,9 +208,15 @@ const config: Config = {
       keyframes: {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
         shimmer: { '100%': { transform: 'translateX(100%)' } },
+        // The Lifetime card's sheen: a light band crosses the card, then rests off-card.
+        shine: {
+          '0%': { transform: 'translateX(-160%) skewX(-18deg)' },
+          '45%, 100%': { transform: 'translateX(360%) skewX(-18deg)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.15s ease-out',
+        shine: 'shine 5s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite',
       },
     },
   },

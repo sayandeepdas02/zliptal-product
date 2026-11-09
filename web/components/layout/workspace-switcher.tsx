@@ -48,7 +48,7 @@ export function WorkspaceSwitcher() {
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-medium">{currentWorkspace.name}</div>
             <div className="text-xs capitalize text-muted-foreground">
-              {currentWorkspace.plan.toLowerCase()} plan
+              {currentWorkspace.lifetime ? 'lifetime' : currentWorkspace.plan.toLowerCase()} plan
             </div>
           </div>
           <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" />
