@@ -27,116 +27,73 @@ Both external features run on realistic mocks with zero keys; set provider keys 
 
 ## Architecture
 
-```
-web/       Next.js (App Router) + TS + Tailwind + shadcn-style UI + TanStack Query
-backend/   Node + Express + TS  (API + worker share one codebase)
-shared/    Zod schemas, enums, DTO types (imported by both)
-```
+One Next.js app (App Router, TypeScript) serves the UI **and** the API. MongoDB Atlas is the only datastore.
 
-`web/` and `backend/` are the two deployable applications. `shared/` is an internal
-TypeScript library — built at install time (`npm run build --workspace @zliptal/shared`) and
-consumed by both — not a third service; it never runs on its own.
+```
+web/
+  app/api/v1/**/route.ts   REST API (thin route files: guards + handler)
+  server/                  services, repositories, models, integrations, queue, route kernel
+  lib/shared/              enums, plan features and zod schemas shared with the browser
+  test/                    Vitest (unit + integration against the route handlers)
+```
 
 - **Database:** MongoDB + Mongoose
-- **Async jobs:** MongoDB-backed `jobs_queue` + a polling worker (atomic claim, retry/backoff, dead-letter). No Redis.
-- **Events:** MongoDB `events` collection behind an `EventBus`
-- **Providers behind interfaces** (real adapter when keys present, realistic mock otherwise): AI (Anthropic/OpenAI), Email (Resend), Storage (S3/R2), Judge0, Interview
-- Layers: `routes → controllers → services → repositories → Mongoose`
+- **Background jobs:** MongoDB-backed `jobs_queue` (atomic claim, retry/backoff, dead-letter) drained right after requests via Next's `after()`, with a Vercel Schedule as a safety net. No worker process, no Redis.
+- **Rate limits:** MongoDB counters with a TTL index
+- **Files:** Cloudflare R2 / S3, uploaded directly from the browser with presigned URLs
+- **Providers behind interfaces** (real adapter when keys are present, mock only in dev/test): AI (OpenRouter/Anthropic/OpenAI), email (Resend), storage (S3/R2), billing (Dodo), calendar (Google), sourcing (Monid)
+- Layers: `route.ts → controllers → services → repositories → Mongoose`
 
-See [`docs/architecture.md`](docs/architecture.md) and the rest of `docs/`.
+See [`docs/architecture.md`](docs/architecture.md), [`docs/deployment.md`](docs/deployment.md) and the rest of `docs/`.
 
 ## Prerequisites
 
 - Node.js ≥ 20
-- MongoDB running locally (`mongodb://127.0.0.1:27017`) — or a MongoDB Atlas URI
-- No external API keys required to run locally (mock providers activate automatically)
+- MongoDB running locally (`mongodb://127.0.0.1:27017`) or a MongoDB Atlas URI
+- No external API keys are needed locally (mock providers activate automatically)
 
 ## Quick start
 
 ```bash
-npm install                 # installs all workspaces; builds shared
+npm install
 cp .env.example .env        # defaults work out of the box for local dev
-npm run db:seed             # seed workspace "Acme": 3 jobs, 12 candidates, 32 questions, 3 assessments
-npm run dev                 # starts shared(watch) + API(:4000) + worker + web(:3000)
+npm run db:seed             # optional demo data
+npm run dev                 # http://localhost:3000 (UI and API)
 ```
 
-Open http://localhost:3000, click **Log in**, and enter `demo@zliptal.dev` (no password — the dev auth path issues a signed test token when Supabase isn't configured).
-
-### Individual processes
-
-```bash
-npm run dev:api      # Express API on :4000
-npm run dev:worker   # background worker (resume parsing, screening, workflow, email)
-npm run dev:web      # Next.js on :3000
-```
+With `AUTH_ALLOW_TEST_TOKENS=true` the API accepts signed dev tokens from `POST /api/v1/auth/test-token`. They are never accepted in production.
 
 ## Environment
 
-All variables are documented in [`.env.example`](.env.example). A single root `.env` drives both apps. Highlights:
+All variables are documented in [`.env.example`](.env.example) (production: [`.env.production.example`](.env.production.example)). Next.js loads the root `.env` for you.
 
 | Group | Keys | Notes |
 |---|---|---|
-| Core | `MONGODB_URI`, `PORT`, `APP_NAME` | |
-| Auth | `SUPABASE_URL`, `SUPABASE_JWT_SECRET`, `AUTH_ALLOW_TEST_TOKENS` | leave Supabase blank locally to use the dev token path |
-| Providers | `AI_PROVIDER`/`AI_API_KEY`, `RESEND_API_KEY`, `STORAGE_*`, `JUDGE0_*` | blank → mock; set → real |
+| Core | `MONGODB_URI`, `PUBLIC_APP_URL`, `APP_NAME` | |
+| Auth | `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `NEXT_PUBLIC_CLERK_*`, `AUTH_ALLOW_TEST_TOKENS` | dev token path is off in production |
+| Providers | `AI_PROVIDER`/`AI_API_KEY`, `RESEND_API_KEY`, `STORAGE_*`, `DODO_*`, `MONID_API_KEY`, `GOOGLE_*` | blank → mock in dev; required in production |
+| Jobs | `CRON_SECRET` | protects `/api/internal/queue/drain` |
 | Flags | `FEATURE_*`, `MOCK_EXTERNAL_SERVICES` | |
 
 ## Scripts
 
 ```bash
-npm run dev            # everything, hot-reloading
-npm run build          # build backend → web
-npm run typecheck      # typecheck all workspaces
-npm run test           # backend unit + integration (Vitest)
+npm run dev            # next dev
+npm run build          # next build
+npm run typecheck
+npm run test           # Vitest (needs a local MongoDB)
+npm run db:indexes     # build all indexes (production has autoIndex off)
 npm run db:seed        # seed dev data
-npm run db:migrate     # sync all MongoDB indexes
 ```
 
 ## Testing
 
-- **Unit** (`backend/test/unit`): scoring engine, workflow condition engine
-- **Integration** (`backend/test/integration`): full auth → workspace → job → public application → candidate flow, plus RBAC, against a real local MongoDB (`zliptal_test`) with mock providers
-- **E2E** (`web/e2e`): Playwright — signup → onboarding → create job (needs the dev servers running)
+- **Unit + integration** (`web/test`): scoring, credits, providers, and the full auth → workspace → job → public application → candidate flows against a real local MongoDB (`zliptal_test`) with mock providers, calling the real route handlers. `route-parity.test.ts` checks all 150 endpoints of the retired Express API still exist with the same guards.
+- **Smoke:** `npm run smoke:local --workspace @zliptal/web` (against a running dev server) and `web/scripts/smoke-prod.sh` (after a deploy).
 
-```bash
-npm run test                 # unit + integration
-npm run test:e2e             # Playwright (start `npm run dev` first)
-```
+## Deployment
 
-## Deployment (zliptal.in)
-
-- **Frontend + Backend API →** Vercel — one project, defined in [`vercel.json`](vercel.json)
-  using [Vercel Services](https://vercel.com/docs/services): the Next.js app and the Express API
-  deploy together on one domain, with `/api/backend/*` routed to the API and everything else to
-  the web app.
-- **Worker →** Railway (or Render) — the async job worker (resume parsing, AI screening, email,
-  workflow engine) is a long-running process that polls MongoDB, which Vercel Functions
-  can't run. It deploys separately from the *same* `backend/` codebase using
-  [`railway.toml`](railway.toml) and the existing `npm run start:worker` script — no code changes,
-  just a second small deploy target.
-- **Database →** MongoDB Atlas
-- **Auth →** Supabase (JWT verified by `backend/src/auth/supabase-verifier.ts`)
-- **Storage →** Cloudflare R2 or S3
-- **Email →** Resend
-
-No Kubernetes, no microservices split beyond the one unavoidable exception (the worker). See
-[`docs/local-development.md`](docs/local-development.md).
-
-### Deploying to production, step by step
-
-1. **MongoDB Atlas** — create a free (M0) cluster, copy the connection string into `MONGODB_URI`.
-2. **Supabase** — create a project, copy `SUPABASE_URL` / `SUPABASE_JWT_SECRET` (and the anon key
-   for the web app).
-3. **Cloudflare R2** (or S3) — create a bucket, set up a public domain/CDN for it, copy the
-   endpoint + keys into `STORAGE_*`.
-4. **Resend** — verify your sending domain, copy `RESEND_API_KEY`.
-5. **Vercel** — import this repo. It auto-detects `vercel.json`. Set every env var from
-   [`.env.production.example`](.env.production.example) (backend vars and `NEXT_PUBLIC_*` vars both
-   go in the same Vercel project's Environment Variables). Point `zliptal.in` at it.
-6. **Railway** — create a new project from the same repo (root directory: repo root). It picks up
-   `railway.toml` automatically. Set the same backend env vars as step 5 (`MONGODB_URI`,
-   `SUPABASE_JWT_SECRET`, `RESEND_API_KEY`, `STORAGE_*`, `AI_API_KEY`, etc. — the worker needs
-   everything the API needs, minus the `NEXT_PUBLIC_*`/`PORT`/`CORS_ORIGINS` ones).
+Everything runs on **Vercel** (project Root Directory `web`) with **MongoDB Atlas**, **Cloudflare R2/S3**, **Clerk**, **Dodo Payments**, **Resend** and **OpenRouter**. There is no separate backend or worker. Step-by-step setup, webhook URLs and the post-deploy checklist are in [`docs/deployment.md`](docs/deployment.md).
 
 ## License
 

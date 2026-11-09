@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import http from 'node:http';
 import { Readable } from 'node:stream';
 
@@ -79,6 +80,8 @@ export function createTestApp(): http.RequestListener {
       const response = await handler(request, { params: Promise.resolve(found.params) });
       res.statusCode = response.status;
       response.headers.forEach((value, key) => res.setHeader(key, value));
+      // A guard may reject before the handler reads the body; drain it so the client's write never stalls.
+      if (!req.readableEnded) req.resume();
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch (err) {
       res.statusCode = 500;

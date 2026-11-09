@@ -1,8 +1,10 @@
+import crypto from 'node:crypto';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import request from 'supertest';
 import { createTestApp } from '../helpers/app';
 import { connectDatabase, disconnectDatabase, mongoose } from '../../server/db/connect';
 import { billingService } from '../../server/services/billing.service';
+import { UserModel } from '../../server/models/user.model';
 
 const app = createTestApp();
 
@@ -14,7 +16,48 @@ afterAll(async () => {
   await disconnectDatabase();
 });
 
+/** Signs a body the way Svix (Clerk) does: HMAC-SHA256 over `id.timestamp.body` with the base64 secret. */
+function svixHeaders(body: string, secret: string, id = 'msg_valid_1') {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const signature = crypto.createHmac('sha256', key).update(`${id}.${timestamp}.${body}`).digest('base64');
+  return { 'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': `v1,${signature}` };
+}
+
 describe('webhooks', () => {
+  it('accepts a correctly signed Clerk webhook and syncs the user (raw body is untouched)', async () => {
+    const body = JSON.stringify({
+      type: 'user.created',
+      object: 'event',
+      data: {
+        id: 'user_clerk_123',
+        primary_email_address_id: 'idn_1',
+        email_addresses: [{ id: 'idn_1', email_address: 'ClerkSynced@Test.com' }],
+        first_name: 'Clerk',
+        last_name: 'Synced',
+      },
+    });
+    const res = await request(app)
+      .post('/api/v1/webhooks/clerk')
+      .set('Content-Type', 'application/json')
+      .set(svixHeaders(body, process.env.CLERK_WEBHOOK_SECRET!))
+      .send(body);
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual({ received: true });
+    const user = await UserModel.findOne({ clerkId: 'user_clerk_123' }).lean();
+    expect(user?.email).toBe('clerksynced@test.com');
+  });
+
+  it('rejects a Clerk webhook whose body was altered after signing', async () => {
+    const body = JSON.stringify({ type: 'user.created', data: { id: 'user_x', email_addresses: [] } });
+    const res = await request(app)
+      .post('/api/v1/webhooks/clerk')
+      .set('Content-Type', 'application/json')
+      .set(svixHeaders(body, process.env.CLERK_WEBHOOK_SECRET!))
+      .send(body.replace('user_x', 'user_evil'));
+    expect(res.status).toBe(400);
+  });
+
   it('rejects a Clerk webhook with a bad signature', async () => {
     const res = await request(app)
       .post('/api/v1/webhooks/clerk')

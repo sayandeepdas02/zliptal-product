@@ -1,7 +1,6 @@
 import './_env';
 import { connectDatabase, disconnectDatabase, mongoose } from '../server/db/connect';
 import '../server/models'; // register all models
-import '../server/ratelimit/mongo-limiter';
 import { logger } from '../server/utils/logger';
 
 /**

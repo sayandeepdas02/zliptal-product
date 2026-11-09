@@ -24,3 +24,8 @@ jobs:
         env:
           MONGODB_URI: mongodb://127.0.0.1:27017/zliptal_test
       - run: npm run build
+        env:
+          # Placeholder keys: `next build` only needs a well-formed Clerk publishable key.
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
+          CLERK_SECRET_KEY: sk_live_placeholder
+      - run: npm run blog:check --workspace @zliptal/web

@@ -2,52 +2,40 @@
 
 ## Prerequisites
 - Node ≥ 20, npm ≥ 9
-- MongoDB running locally, or a MongoDB Atlas URI in `MONGODB_URI`
+- MongoDB running locally (`mongodb://127.0.0.1:27017`) or a MongoDB Atlas URI in `MONGODB_URI`
 
 ## First run
 ```bash
-npm install            # workspaces + builds shared (postinstall)
-cp .env.example .env   # defaults are ready for local dev
-npm run db:seed        # optional but recommended demo data
-npm run dev            # shared(watch) + API :4000 + worker + web :3000
+npm install
+cp .env.example .env        # defaults work for local development with mock providers
+npm run db:seed             # optional demo data
+npm run dev                 # Next.js on http://localhost:3000 (UI and API)
 ```
-Log in at http://localhost:3000/login with `demo@zliptal.dev` (no password — dev token path).
+Open http://localhost:3000. Locally, with `AUTH_ALLOW_TEST_TOKENS=true`, the API accepts signed dev tokens from `POST /api/v1/auth/test-token`. Test tokens are never accepted when `NODE_ENV=production`.
 
-## Processes
-`npm run dev` runs four things via `concurrently`:
-- `dev:shared` — `tsc --watch` keeping `shared/dist` fresh
-- `dev:api` — `tsx watch src/server.ts`
-- `dev:worker` — `tsx watch src/workers/worker.ts` (parsing, screening, workflow, email)
-- `dev:web` — `next dev`
-
-Run any individually with `npm run dev:api` etc.
+There is one process. Background jobs run right after the request that enqueued them; locally you can also trigger a pass by hand:
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/internal/queue/drain
+```
 
 ## Providers
-With no keys, realistic **mocks** are used everywhere (AI returns believable JDs/profiles/scores; email goes to an in-memory outbox; storage writes to `backend/.storage`). Set keys in `.env` to switch a provider to real — no code change.
+With no keys, realistic mocks are used (AI returns believable results, email goes to an in-memory outbox, storage writes to `web/.storage`, uploads use a local mock of the presigned URL). Set keys in `.env` to switch a provider to the real service.
 
-## Testing
+## Scripts (run from the repo root)
 ```bash
-npm run test        # backend unit + integration (uses local Mongo `zliptal_test`)
-npm run typecheck   # all workspaces
-npm run test:e2e    # Playwright — run against a production build
+npm run dev            # next dev
+npm run build          # next build
+npm run typecheck
+npm run test           # Vitest against a real local MongoDB (zliptal_test)
+npm run db:indexes     # build all MongoDB indexes (required in production, where autoIndex is off)
+npm run db:seed        # seed demo data (dev only)
+npm run smoke:local --workspace @zliptal/web   # end-to-end flow against a running `npm run dev`
 ```
 
-Run E2E against a production web build (dev-mode on-demand compilation races hydration):
-
-```bash
-npm run build --workspace @zliptal/web
-(cd web && npm run start &)   # prod web on :3000
-npm run dev:api & npm run dev:worker &   # API + worker
-npm run test:e2e
-```
-
-## Common tasks
-- Reset demo data: `npm run db:seed` (wipes and reseeds — dev only)
-- Sync indexes: `npm run db:migrate`
-- Build for prod: `npm run build`, then `npm run start` (API) and `npm run start:worker`
+## Tests
+`web/test` holds unit tests and integration tests. The integration tests call the real route handlers through `test/helpers/app.ts` (a request listener built from `app/**/route.ts`), so `supertest` works as usual. `route-parity.test.ts` checks every endpoint of the retired Express API still exists with the same guards.
 
 ## Troubleshooting
-- **Web build error about `import.meta` / `@zliptal/shared`** — ensure `shared/dist` exists (`npm run build --workspace @zliptal/shared`); webpack uses `resolve.symlinks=false` for the workspace package.
-- **Auth 401 locally** — keep `AUTH_ALLOW_TEST_TOKENS=true` and Supabase vars blank.
-- **Worker not processing** — confirm it's running and `MONGODB_URI` matches the API's.
-- **Port in use** — API `PORT=4000`, web `3000`.
+- **401 locally:** keep `AUTH_ALLOW_TEST_TOKENS=true` and run `next dev` (not `next start`, which forces production mode).
+- **Jobs not running:** check the server log for `queue drain pass`; call the drain endpoint as above.
+- **MissingSchemaError:** a model is not listed in `web/server/models/index.ts`.

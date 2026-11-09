@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import '../models'; // register every model: a route only imports the ones it uses, but populate() needs them all
 import { config } from '../config/env';
 import { logger } from '../utils/logger';
 

@@ -1,6 +1,8 @@
-import mongoose, { Schema } from 'mongoose';
 import { config } from '../config/env';
 import { AppError } from '../utils/errors';
+import { RateLimitModel } from '../models/rate-limit.model';
+
+export { RateLimitModel };
 
 /**
  * Fixed-window rate limiter backed by MongoDB (no extra vendor). One atomic
@@ -27,13 +29,6 @@ export const BUCKETS = {
 } satisfies Record<string, Bucket>;
 
 export type BucketName = keyof typeof BUCKETS;
-
-const schema = new Schema(
-  { _id: { type: String, required: true }, count: { type: Number, default: 0 }, expireAt: { type: Date, required: true } },
-  { collection: 'rate_limits', versionKey: false },
-);
-schema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
-export const RateLimitModel = mongoose.models.RateLimit || mongoose.model('RateLimit', schema);
 
 async function increment(id: string, expireAt: Date): Promise<number> {
   const doc = await RateLimitModel.findOneAndUpdate(

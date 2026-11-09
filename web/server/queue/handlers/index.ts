@@ -27,7 +27,6 @@ export function isFinalAttempt(ctx: JobContext): boolean {
 import { parseResumeHandler } from './parse-resume';
 import { screenCandidateHandler } from './screen-candidate';
 import { sendEmailHandler } from './send-email';
-import { aggregateAnalyticsHandler } from './aggregate-analytics';
 import { processBillingWebhookHandler } from './process-billing-webhook';
 import { linkReferralApplicationHandler } from './link-referral-application';
 import { scanResumeHandler } from './scan-resume';
@@ -44,7 +43,6 @@ export const handlers: Partial<Record<JobQueueType, JobHandler>> = {
   PARSE_RESUME: parseResumeHandler,
   SCREEN_CANDIDATE: screenCandidateHandler,
   SEND_EMAIL: sendEmailHandler,
-  AGGREGATE_ANALYTICS: aggregateAnalyticsHandler,
   PROCESS_BILLING_WEBHOOK: processBillingWebhookHandler,
   LINK_REFERRAL_APPLICATION: linkReferralApplicationHandler,
   SEND_WEBHOOK: sendWebhookHandler,
