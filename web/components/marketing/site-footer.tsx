@@ -47,6 +47,8 @@ function FooterEntry({ item }: { item: FooterItem }) {
  */
 const WORDMARK_EM_WIDTH = 4.1345;
 
+const SITE_FILES = ['sitemap.xml', 'robots.txt', 'llms.txt'] as const;
+
 /**
  * Footer, converted from the Framer design: a blue panel inset 10px, then the
  * brand and a four-column link directory (Product, Resources, Company, Legal),
@@ -85,11 +87,23 @@ export function SiteFooter() {
 
             <div
               className={cn(
-                'flex flex-col gap-2.5 border-t border-black/10 pt-5 text-lp-gray-700 tablet:flex-row tablet:justify-between',
+                'flex flex-col gap-2.5 border-t border-black/10 pt-5 text-lp-gray-700 tablet:flex-row tablet:items-center tablet:justify-between',
                 TYPE.pill,
               )}
             >
               <p>© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
+              {/* Machine-readable site files: plain anchors, they are not app routes. */}
+              <nav aria-label="Site files" className="flex items-center gap-5">
+                {SITE_FILES.map((file) => (
+                  <a
+                    key={file}
+                    href={`/${file}`}
+                    className="rounded-sm outline-none hover:text-lp-blue-600 focus-visible:ring-2 focus-visible:ring-lp-blue-400"
+                  >
+                    {file}
+                  </a>
+                ))}
+              </nav>
             </div>
           </div>
 
