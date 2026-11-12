@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getAllPosts, getPost, getRelatedPosts, formatPostDate, type Post } from '@/lib/blog';
-import { postShareImagePath, publicPageMetadata, toPlainDescription } from '@/lib/seo';
+import { SCHEMA_IDS, postShareImagePath, publicPageMetadata, toPlainDescription } from '@/lib/seo';
 import { publicConfig } from '@/lib/config';
 import { BRAND } from '@/components/marketing/landing/content';
 import { FOUNDER, FOUNDER_PERSON } from '@/lib/founder';
@@ -206,17 +206,12 @@ function articleJsonLd(post: Post) {
       datePublished: post.date,
       dateModified: post.updated,
       author: post.author === FOUNDER.name ? FOUNDER_PERSON : { '@type': 'Person', name: post.author },
-      publisher: {
-        '@type': 'Organization',
-        name: BRAND,
-        url: site,
-        logo: { '@type': 'ImageObject', url: `${site}/logo-mark.png` },
-      },
+      publisher: { '@id': SCHEMA_IDS.organization },
       articleSection: post.category,
       ...(post.keywords.length > 0 ? { keywords: post.keywords } : {}),
       wordCount: post.wordCount,
       inLanguage: 'en',
-      isPartOf: { '@type': 'Blog', name: `${BRAND} blog`, url: `${site}/blog` },
+      isPartOf: { '@type': 'Blog', '@id': `${site}/blog#blog`, name: `${BRAND} blog`, url: `${site}/blog`, publisher: { '@id': SCHEMA_IDS.organization } },
     },
     {
       '@type': 'BreadcrumbList',

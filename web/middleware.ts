@@ -8,6 +8,9 @@ const isPublicRoute = createRouteMatcher([
   '/blog(.*)',
   '/pricing',
   '/about',
+  // A page's own share image (e.g. /pricing/opengraph-image-15m7k7): '/pricing' alone doesn't
+  // cover it, so without this Clerk answered link-preview scrapers with a 404.
+  '/(.*)/opengraph-image(.*)',
   // Legal pages, linked from the footer and the auth pages.
   '/privacy',
   '/terms',
@@ -28,6 +31,7 @@ const isPublicRoute = createRouteMatcher([
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
+  '/llms-full.txt',
   '/.well-known/(.*)',
   // Next's dynamic icon/manifest routes serve extensionless URLs (no literal
   // ".png" in the path), so the matcher's static-file exclusion below doesn't
@@ -66,6 +70,7 @@ const isSearchableRoute = createRouteMatcher([
   '/comparisons(.*)',
   '/pricing',
   '/about',
+  '/(.*)/opengraph-image(.*)',
   '/privacy',
   '/terms',
   '/cookies',
@@ -73,6 +78,7 @@ const isSearchableRoute = createRouteMatcher([
   '/robots.txt',
   '/sitemap.xml',
   '/llms.txt',
+  '/llms-full.txt',
   '/.well-known/(.*)',
   '/icon(.*)',
   '/apple-icon(.*)',

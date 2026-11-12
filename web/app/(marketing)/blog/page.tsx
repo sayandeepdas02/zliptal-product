@@ -7,12 +7,14 @@ import { GridBackdrop, SectionHeader } from '@/components/marketing/landing/prim
 import { FeaturedPost } from '@/components/marketing/blog/featured-post';
 import { PostBrowser } from '@/components/marketing/blog/post-browser';
 
-const description = 'Case Studies, discussions, blogs, notes on hiring the best AI talent with Zliptal';
+/** The H1 says what the blog covers (ATS guides, comparisons and alternatives), matching its title. */
+const heading = 'ATS guides and hiring comparisons';
+const description = 'Guides, comparisons and alternatives for hiring teams: the best recruiting software, what each tool costs, and how to hire faster.';
 const metaDescription =
   'ATS guides, comparisons and alternatives for hiring teams: the best applicant tracking and recruiting software, what each costs, and how to hire faster.';
 
 export const metadata: Metadata = publicPageMetadata({
-  title: 'ATS guides and hiring comparisons',
+  title: heading,
   description: metaDescription,
   path: '/blog',
   ownImage: true,
@@ -37,7 +39,7 @@ export default function BlogIndexPage() {
         <Appear className="relative mx-auto max-w-[1300px]">
           <SectionHeader
             pill="Blog"
-            title="Insights on hiring AI Talent"
+            title={heading}
             lead={description}
             titleAs="h1"
             titleClassName="max-w-none text-balance"
@@ -49,6 +51,8 @@ export default function BlogIndexPage() {
       <section className="bg-lp-gray-50 px-5 py-[70px] tablet:px-[50px] tablet:py-[100px] desktop:px-[70px]">
         <div className="mx-auto flex max-w-[1300px] flex-col gap-[60px]">
           {featured && <FeaturedPost post={featured} />}
+          {/* Every post is an H2's sibling, not nested under the featured post's H2. */}
+          <h2 className="sr-only">All articles</h2>
           <PostBrowser posts={rest} categories={categories} />
         </div>
       </section>

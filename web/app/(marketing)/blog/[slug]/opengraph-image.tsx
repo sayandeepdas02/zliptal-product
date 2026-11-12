@@ -21,7 +21,7 @@ export default async function OpengraphImage({ params }: { params: Params }) {
     <OGPostLayout
       category={post?.category ?? 'Blog'}
       title={post?.title ?? 'The Zliptal blog'}
-      byline={post ? `By ${post.author} · ${post.readingTime} min read` : 'Insights on hiring AI Talent'}
+      byline={post ? `By ${post.author} · ${post.readingTime} min read` : 'ATS guides and hiring comparisons'}
     />,
   );
 }

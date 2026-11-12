@@ -36,6 +36,8 @@ export default async function PublicJobPage({ params }: { params: Params }) {
     // than fabricate if a job somehow has no publish timestamp.
     ...(job.publishedAt ? { datePosted: job.publishedAt } : {}),
     employmentType: toSchemaEmploymentType(job.employmentType),
+    // Candidates apply on this page (the form below), not on another site.
+    directApply: true,
     hiringOrganization: {
       '@type': 'Organization',
       name: job.workspace.name,

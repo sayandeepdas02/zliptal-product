@@ -3,7 +3,7 @@ import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { publicConfig } from '@/lib/config';
 import { COMPANY_PROFILES, FOUNDER } from '@/lib/founder';
-import { jsonLdScript, publicPageMetadata } from '@/lib/seo';
+import { SCHEMA_IDS, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GradientButton, GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
 import { BRAND } from '@/components/marketing/landing/content';
@@ -39,22 +39,20 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'AboutPage',
+      '@id': `${publicConfig.appUrl}/about#webpage`,
       name: `About ${BRAND}`,
       url: `${publicConfig.appUrl}/about`,
       description,
-      mainEntity: {
-        '@type': 'Organization',
-        name: BRAND,
-        url: publicConfig.appUrl,
-        foundingDate: '2026-10-01',
-        founder: {
-          '@type': 'Person',
-          name: FOUNDER.name,
-          jobTitle: 'Founder',
-          sameAs: [FOUNDER.xUrl, FOUNDER.linkedinUrl],
-        },
-        sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl],
-      },
+      isPartOf: { '@id': SCHEMA_IDS.website },
+      // The Organization itself (founder, founding date, profiles) is declared once, in the marketing layout.
+      mainEntity: { '@id': SCHEMA_IDS.organization },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: publicConfig.appUrl },
+        { '@type': 'ListItem', position: 2, name: 'About', item: `${publicConfig.appUrl}/about` },
+      ],
     },
   ],
 };

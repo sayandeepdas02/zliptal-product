@@ -136,7 +136,11 @@ export function BillingSwitch({
  * Pricing: Monthly/Yearly switch over the Pro and Max cards, then the gold Lifetime card
  * (a fixed one-time price the switch never changes). Prices come from lib/pricing.
  */
-export function PricingSection({ titleAs = 'h2', className }: { titleAs?: 'h1' | 'h2'; className?: string } = {}) {
+export function PricingSection({
+  titleAs = 'h2',
+  title = PRICING_COPY.title,
+  className,
+}: { titleAs?: 'h1' | 'h2'; title?: string; className?: string } = {}) {
   const [yearly, setYearly] = useState(false);
 
   return (
@@ -152,7 +156,7 @@ export function PricingSection({ titleAs = 'h2', className }: { titleAs?: 'h1' |
           <SectionHeader
             pill={PRICING_COPY.pill}
             titleAs={titleAs}
-            title={PRICING_COPY.title}
+            title={title}
             headingClassName="h-[106px]"
             titleClassName="max-w-[65%]"
             lead={
