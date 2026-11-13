@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { publicConfig } from '@/lib/config';
 import { LIFETIME_PRICE, lifetimeFeatures, planFeatures, PLAN_LABELS, PLAN_PRICING } from '@/lib/pricing';
-import { faqJsonLd, jsonLdScript, publicPageMetadata } from '@/lib/seo';
+import { SCHEMA_IDS, faqJsonLd, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { PricingSection } from '@/components/marketing/landing/pricing-section';
 import { FaqSection } from '@/components/marketing/landing/faq-section';
-import { BRAND, FAQ } from '@/components/marketing/landing/content';
+import { BRAND, FAQ, PRICING_COPY } from '@/components/marketing/landing/content';
 
 export const metadata: Metadata = publicPageMetadata({
   title: 'Pricing: Pro, Max and Lifetime plans',
@@ -37,7 +37,10 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'SoftwareApplication',
+      '@id': SCHEMA_IDS.software,
       name: BRAND,
+      url: publicConfig.appUrl,
+      publisher: { '@id': SCHEMA_IDS.organization },
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       offers: [...plans, lifetimeOffer],
@@ -51,7 +54,7 @@ export default function PricingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <PricingSection titleAs="h1" className="pt-[140px] tablet:pt-[200px]" />
+      <PricingSection titleAs="h1" title={PRICING_COPY.pageTitle} className="pt-[140px] tablet:pt-[200px]" />
       <FaqSection />
     </>
   );

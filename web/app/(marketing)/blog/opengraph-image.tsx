@@ -6,5 +6,5 @@ export const contentType = 'image/png';
 export const alt = 'The Zliptal blog: insights on hiring AI talent';
 
 export default function OpengraphImage() {
-  return ogImage(<OGLayout headline="Insights on hiring AI Talent" subtitle="Case studies, discussions and notes from the Zliptal blog." />);
+  return ogImage(<OGLayout headline="ATS guides and hiring comparisons" subtitle="Recruiting software guides, comparisons and alternatives from the Zliptal blog." />);
 }

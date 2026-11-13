@@ -1,5 +1,52 @@
 import type { Metadata } from 'next';
-import { FOUNDER } from './founder';
+import { publicConfig } from './config';
+import { COMPANY_PROFILES, FOUNDER, FOUNDER_PERSON } from './founder';
+import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
+
+/** One-sentence description of Zliptal, shared by the Organization and WebSite structured data. */
+export const SITE_DESCRIPTION =
+  'Zliptal is an AI native hiring platform and applicant tracking system for founders and lean teams: it scores every applicant against your job, runs your pipeline and careers page, and helps you source candidates.';
+
+/**
+ * Stable @id values for the site-wide entities, so every page's structured data points at the
+ * same Organization, WebSite and SoftwareApplication instead of declaring a new copy of each.
+ */
+export const SCHEMA_IDS = {
+  organization: `${publicConfig.appUrl}/#organization`,
+  website: `${publicConfig.appUrl}/#website`,
+  software: `${publicConfig.appUrl}/#software`,
+  founder: `${publicConfig.appUrl}/#founder`,
+} as const;
+
+/** The site-wide Organization and WebSite entities, emitted once by the marketing layout. */
+export function siteJsonLd() {
+  return {
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': SCHEMA_IDS.organization,
+        name: BRAND,
+        alternateName: publicConfig.appName,
+        url: publicConfig.appUrl,
+        logo: { '@type': 'ImageObject', url: `${publicConfig.appUrl}/logo-mark.png`, width: 512, height: 512 },
+        description: SITE_DESCRIPTION,
+        email: CONTACT_EMAIL,
+        foundingDate: '2026-10-01',
+        founder: { ...FOUNDER_PERSON, '@id': SCHEMA_IDS.founder },
+        sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': SCHEMA_IDS.website,
+        name: BRAND,
+        url: publicConfig.appUrl,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en',
+        publisher: { '@id': SCHEMA_IDS.organization },
+      },
+    ],
+  };
+}
 
 /**
  * Strips common markdown syntax so descriptions read as plain text in search/OG

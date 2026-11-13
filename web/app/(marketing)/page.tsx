@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { publicConfig } from '@/lib/config';
-import { DEFAULT_SHARE_IMAGE, faqJsonLd, jsonLdScript } from '@/lib/seo';
+import { DEFAULT_SHARE_IMAGE, SCHEMA_IDS, faqJsonLd, jsonLdScript } from '@/lib/seo';
 import { LIFETIME_PRICE, PLAN_PRICING } from '@/lib/pricing';
 import { FOUNDER } from '@/lib/founder';
 import { Hero } from '@/components/marketing/landing/hero';
@@ -22,8 +22,12 @@ export const metadata: Metadata = {
 
 const softwareJsonLd = {
   '@type': 'SoftwareApplication',
+  '@id': SCHEMA_IDS.software,
   name: BRAND,
+  url: publicConfig.appUrl,
   applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  publisher: { '@id': SCHEMA_IDS.organization },
   description: 'AI Native Hiring Platform. AI-native applicant tracking for founders and hiring managers.',
   featureList: PRODUCT.cards.map((card) => card.title),
   // Prices from lib/pricing (monthly plans plus the one-time Lifetime), so search results can't show a stale price.

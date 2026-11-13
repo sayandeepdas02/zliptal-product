@@ -90,6 +90,8 @@ export const PRODUCT = {
 export const PRICING_COPY = {
   pill: 'Pricing',
   title: 'Built to help teams hire faster',
+  /** The /pricing page's H1: the page is about pricing, and the landing already uses `title` as an H2. */
+  pageTitle: 'Simple pricing for lean hiring teams',
   lead: ['The best investment for hiring the best talent.', 'Select the one which suits you.'],
 };
 

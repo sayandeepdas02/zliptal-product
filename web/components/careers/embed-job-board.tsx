@@ -70,6 +70,8 @@ export function EmbedJobBoard({ company, openings, appUrl, accentColor, intro, j
   const showFilters = openings.length > 1;
   const hasDepartments = grouped.length > 1 || (grouped.length === 1 && grouped[0][0] !== 'Other');
   const hasIntro = Boolean(intro && (intro.headline || intro.tagline || intro.content));
+  // The page needs one H1: the custom headline when there is one, otherwise the company name.
+  const NameTag = intro?.headline ? 'span' : 'h1';
 
   return (
     <div className="fb-board" style={{ ['--fb-accent' as string]: accent }}>
@@ -80,7 +82,7 @@ export function EmbedJobBoard({ company, openings, appUrl, accentColor, intro, j
         <header style={{ marginBottom: 56 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 40 }}>
             <Logo company={company} size={36} />
-            <span style={{ fontSize: 16, fontWeight: 600 }}>{company.name}</span>
+            <NameTag style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>{company.name}</NameTag>
           </div>
           {intro!.tagline && <div className="fb-eyebrow">{intro!.tagline}</div>}
           {intro!.headline && <h1 className="fb-headline">{intro!.headline}</h1>}
@@ -101,7 +103,7 @@ export function EmbedJobBoard({ company, openings, appUrl, accentColor, intro, j
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
             <Logo company={company} size={56} />
           </div>
-          <div style={{ fontSize: 20, fontWeight: 700 }}>{company.name}</div>
+          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>{company.name}</h1>
         </div>
       )}
 

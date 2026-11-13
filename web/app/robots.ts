@@ -1,23 +1,47 @@
 import type { MetadataRoute } from 'next';
 import { publicConfig } from '@/lib/config';
 
-const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended'];
+/**
+ * AI crawlers named on purpose, grouped by what each one is for. All of them are welcome:
+ * being cited by AI search and answer engines is how buyers find us. Every name here is a
+ * user agent its operator documents.
+ */
+const AI_CRAWLERS = [
+  // Search indexes behind AI answers.
+  'OAI-SearchBot', // ChatGPT search
+  'Claude-SearchBot', // Claude's search
+  'PerplexityBot', // Perplexity's index
+  'DuckAssistBot', // DuckDuckGo's AI answers
+  // Fetches a person triggers by asking an assistant about a page.
+  'ChatGPT-User',
+  'Claude-User',
+  'Perplexity-User',
+  'MistralAI-User',
+  // Model training.
+  'GPTBot',
+  'ClaudeBot',
+  // Controls, not crawlers: whether Google's Gemini and Apple Intelligence may use pages fetched by
+  // Googlebot and Applebot. Neither affects Google Search or Apple's search indexing.
+  'Google-Extended',
+  'Applebot-Extended',
+];
 
 export default function robots(): MetadataRoute.Robots {
+  // Preview and development deployments must never be indexed: they'd compete with the real site.
+  // (Vercel also sends X-Robots-Tag: noindex on preview URLs; this covers the robots.txt side.)
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') {
+    return { rules: [{ userAgent: '*', disallow: '/' }] };
+  }
+
   // A bare '/app' would also match /apply/... (public job pages) and /apple-icon.png, so the
-  // dashboard is matched as '/app/' plus the exact '/app' path.
-  const disallow = ['/app/', '/app$', '/onboarding'];
+  // dashboard is matched as '/app/' plus the exact '/app' path. /api/ is JSON for the app itself,
+  // never a page; robots.txt isn't access control, the API authenticates every request anyway.
+  // /sign-in and /sign-up stay crawlable on purpose: they carry a noindex meta tag, and Google has
+  // to crawl a URL to see it (a disallowed URL can still be indexed from links, with no snippet).
+  const disallow = ['/app/', '/app$', '/onboarding', '/api/'];
   return {
     rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        // /sign-in and /sign-up carry an explicit noindex meta tag instead of a
-        // crawl disallow — Google needs to crawl a URL to see its noindex tag, and
-        // disallow+noindex together can leave a linked URL indexed with no snippet.
-        disallow,
-      },
-      // AI search and answer engines are welcome on purpose: being cited is how buyers find us.
+      { userAgent: '*', allow: '/', disallow },
       // A crawler with its own group ignores the `*` group, so each repeats the disallow list.
       { userAgent: AI_CRAWLERS, allow: '/', disallow },
     ],

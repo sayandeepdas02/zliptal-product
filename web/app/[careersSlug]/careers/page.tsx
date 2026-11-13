@@ -15,7 +15,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!data) return { title: 'Careers' };
   const title = `Careers at ${data.company.name}`;
   const description = toPlainDescription(
-    data.about.enabled && data.about.content ? data.about.content : `Open roles at ${data.company.name}`,
+    data.about.enabled && data.about.content
+      ? data.about.content
+      : `See open roles at ${data.company.name} and apply online. Browse every opening by team and location, then send your application in a few minutes.`,
   );
   return publicPageMetadata({ title, description, path: `/${careersSlug}/careers`, ownImage: true });
 }
@@ -44,7 +46,7 @@ export default async function PublicCareersPage({ params, searchParams }: { para
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#fafafa' }}>
+    <main style={{ minHeight: '100vh', backgroundColor: '#fafafa' }}>
       {data.openings.length > 0 && (
         <script
           type="application/ld+json"
@@ -64,6 +66,6 @@ export default async function PublicCareersPage({ params, searchParams }: { para
         }}
         jobsHeading={data.jobs.heading && data.jobs.heading !== 'Open roles' ? data.jobs.heading : undefined}
       />
-    </div>
+    </main>
   );
 }

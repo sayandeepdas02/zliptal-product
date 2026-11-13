@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/marketing/site-footer';
 import { MotionProvider } from '@/components/marketing/landing/motion-provider';
 import { landingFonts } from '@/components/marketing/landing/fonts';
 import { BRAND } from '@/components/marketing/landing/content';
+import { jsonLdScript, siteJsonLd } from '@/lib/seo';
 
 /** Marketing pages are titled with the brand ("Blog · Zliptal"); the app's own pages keep the configured name. */
 export const metadata: Metadata = {
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={cn(landingFonts, 'flex min-h-screen flex-col bg-white text-mk-body text-foreground')}>
+      {/* The Organization and WebSite every marketing page's structured data refers to by @id. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }} />
       <MotionProvider>
         <SiteHeader />
         <main className="flex-1 overflow-x-clip">{children}</main>
