@@ -6,6 +6,12 @@ const OG_ASSETS = ['./assets/og-fonts/*.woff', './public/og/sky.jpg', './public/
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Crawlers that get <title>, canonical and meta robots inside <head> in the first response,
+  // instead of streamed into <body> after a dynamic page's data loads. Next's default list leaves
+  // out Googlebot (Google ignores a canonical outside <head>) and the AI crawlers, most of which
+  // don't run JavaScript. Setting this replaces the default, so the default is kept as the start.
+  htmlLimitedBots:
+    /[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|Googlebot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|PerplexityBot|Perplexity-User|DuckAssistBot|MistralAI-User|Amazonbot|CCBot|meta-externalagent|cohere-ai/i,
   eslint: { ignoreDuringBuilds: true },
   // The API runs inside this app, so server-only packages stay external instead of being bundled.
   // (pdf-parse and mammoth read files / use dynamic requires that break when bundled.)
