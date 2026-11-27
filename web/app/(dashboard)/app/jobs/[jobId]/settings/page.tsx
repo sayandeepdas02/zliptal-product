@@ -114,7 +114,7 @@ export default function JobSettingsPage() {
           <Field label="Department">
             <Input value={form.department} onChange={(e) => set({ department: e.target.value })} placeholder="e.g. Engineering, Design, Sales" />
           </Field>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Employment type">
               <Select value={form.employmentType} onValueChange={(v) => set({ employmentType: v as EmploymentType })}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -132,11 +132,11 @@ export default function JobSettingsPage() {
               </Select>
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Location"><Input value={form.location} onChange={(e) => set({ location: e.target.value })} /></Field>
             <Field label="Openings"><Input type="number" value={form.openings} onChange={(e) => set({ openings: e.target.value })} /></Field>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Salary min"><Input type="number" value={form.salaryMin} onChange={(e) => set({ salaryMin: e.target.value })} /></Field>
             <Field label="Salary max"><Input type="number" value={form.salaryMax} onChange={(e) => set({ salaryMax: e.target.value })} /></Field>
           </div>

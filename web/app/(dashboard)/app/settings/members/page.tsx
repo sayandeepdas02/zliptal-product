@@ -75,7 +75,7 @@ export default function MembersSettingsPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">People with access to {currentWorkspace.name}.</p>
         {canManage && <Button onClick={() => setInviteOpen(true)}>Invite member</Button>}
       </div>
