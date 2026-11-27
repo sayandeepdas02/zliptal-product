@@ -56,5 +56,7 @@ chanhdai.com-main/
 /pending.md
 /docs/blog-content-plan.md
 /docs/blog-seo-playbook.md
+/docs/blog-content-plan-*.md
+/docs/blog-audit-*.md
 /docs/talent-sourcing.md
 /.claude/
