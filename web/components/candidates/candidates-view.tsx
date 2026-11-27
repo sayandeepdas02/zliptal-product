@@ -129,7 +129,7 @@ export function CandidatesView({ jobId: fixedJobId }: { jobId?: string }) {
       <div className="flex flex-wrap items-center gap-2">
         {!fixedJobId && (
           <Select value={jobId ?? 'all'} onValueChange={(v) => setJobId(v === 'all' ? undefined : v)}>
-            <SelectTrigger className="h-9 w-48">
+            <SelectTrigger className="h-9 w-full sm:w-48">
               <SelectValue placeholder="All jobs" />
             </SelectTrigger>
             <SelectContent>
@@ -141,7 +141,7 @@ export function CandidatesView({ jobId: fixedJobId }: { jobId?: string }) {
           </Select>
         )}
         <Select value={stage ?? 'all'} onValueChange={(v) => setStage(v === 'all' ? undefined : v)}>
-          <SelectTrigger className="h-9 w-36">
+          <SelectTrigger className="h-9 w-full sm:w-36">
             <SelectValue placeholder="All stages" />
           </SelectTrigger>
           <SelectContent>
@@ -153,7 +153,7 @@ export function CandidatesView({ jobId: fixedJobId }: { jobId?: string }) {
         </Select>
         {(labels?.length ?? 0) > 0 && (
           <Select value={labelId ?? 'all'} onValueChange={(v) => setLabelId(v === 'all' ? undefined : v)}>
-            <SelectTrigger className="h-9 w-36">
+            <SelectTrigger className="h-9 w-full sm:w-36">
               <SelectValue placeholder="All labels" />
             </SelectTrigger>
             <SelectContent>
@@ -164,7 +164,7 @@ export function CandidatesView({ jobId: fixedJobId }: { jobId?: string }) {
             </SelectContent>
           </Select>
         )}
-        <div className="relative flex-1 sm:max-w-xs">
+        <div className="relative w-full flex-1 sm:w-auto sm:max-w-xs">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             className="pl-8"
@@ -218,8 +218,8 @@ export function CandidatesView({ jobId: fixedJobId }: { jobId?: string }) {
       )}
 
       {selectedIds.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2">
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 shadow-lg">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 w-[calc(100vw-1.5rem)] max-w-fit -translate-x-1/2 sm:bottom-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 shadow-lg">
             <span className="text-sm font-medium text-foreground mr-2">{selectedIds.size} selected</span>
             <Select onValueChange={(v) => onBulkMove(v)}>
               <SelectTrigger className="h-8 w-36 text-xs">

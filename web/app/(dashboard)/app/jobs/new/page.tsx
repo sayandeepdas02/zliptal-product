@@ -255,7 +255,7 @@ export default function NewJobPage() {
 
       {step === 'details' ? (
       <>
-      <Card className="space-y-5 p-6">
+      <Card className="space-y-5 p-4 sm:p-6">
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -279,7 +279,7 @@ export default function NewJobPage() {
           <PillInput value={openings} onChange={setOpenings} placeholder="Openings" type="number" className="w-24" />
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Field label="Salary min"><Input type="number" value={salaryMin} onChange={(e) => setSalaryMin(e.target.value)} placeholder="1800000" /></Field>
           <Field label="Salary max"><Input type="number" value={salaryMax} onChange={(e) => setSalaryMax(e.target.value)} placeholder="3000000" /></Field>
           <Field label="Currency">
@@ -291,7 +291,7 @@ export default function NewJobPage() {
             </Select>
           </Field>
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Experience min (years)"><Input type="number" value={expMin} onChange={(e) => setExpMin(e.target.value)} placeholder="3" /></Field>
           <Field label="Experience max (years)"><Input type="number" value={expMax} onChange={(e) => setExpMax(e.target.value)} placeholder="6" /></Field>
         </div>
@@ -300,7 +300,7 @@ export default function NewJobPage() {
         </Field>
       </Card>
 
-      <Card className="space-y-4 p-6">
+      <Card className="space-y-4 p-4 sm:p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold">Description</h2>
         </div>
@@ -358,7 +358,7 @@ export default function NewJobPage() {
         )}
       </Card>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Button variant="ghost" onClick={() => setStep('details')} disabled={publishing}>
           <ArrowLeft className="size-4" /> Back
         </Button>

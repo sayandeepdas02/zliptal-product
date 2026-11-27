@@ -34,7 +34,7 @@ export function ListsView() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">Talent pools you&apos;ve saved from your searches.</p>
         <Button onClick={() => setOpen(true)}><Plus className="size-4" /> New list</Button>
       </div>

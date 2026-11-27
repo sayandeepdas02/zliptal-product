@@ -98,7 +98,7 @@ function Header({
   hasNext?: boolean;
 }) {
   return (
-    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-6 py-4">
+    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-4 py-4 sm:px-6">
       <div className="flex items-center gap-3">
         <Avatar className="h-11 w-11">
           <AvatarFallback>{initials(contact.fullName)}</AvatarFallback>

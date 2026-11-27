@@ -34,7 +34,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-page-title">Welcome to Zliptal</h1>
         <Button asChild>
           <Link href="/app/jobs/new"><Plus className="size-4" /> Create job</Link>

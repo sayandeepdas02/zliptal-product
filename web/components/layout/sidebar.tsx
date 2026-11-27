@@ -1,8 +1,12 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {
+  Menu,
+  X,
   Home,
   Briefcase,
   Users,
@@ -18,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { publicConfig } from '@/lib/config';
 import { CreditMeter } from '@/components/billing/credit-meter';
 import { WorkspaceSwitcher } from './workspace-switcher';
 import {
@@ -50,14 +55,73 @@ const NAV: NavItem[] = [
   { href: '/app/referrals', label: 'Referrals', icon: Gift },
 ];
 
+type PopSide = 'right' | 'top';
+
+/** Desktop (lg+): the persistent left rail. Below lg it is replaced by `MobileNav`. */
 export function Sidebar() {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-background px-3 py-4 lg:flex">
+      <SidebarBody popSide="right" />
+    </aside>
+  );
+}
+
+/**
+ * Phone / tablet (<lg): a sticky top bar with a menu button that opens the same
+ * navigation in a left drawer. Closes itself on route change.
+ */
+export function MobileNav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  return (
+    <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur lg:hidden">
+      <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
+        <DialogPrimitive.Trigger
+          aria-label="Open navigation"
+          className="inline-flex size-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <Menu className="size-5" />
+        </DialogPrimitive.Trigger>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] data-[state=open]:animate-fade-in" />
+          <DialogPrimitive.Content
+            aria-describedby={undefined}
+            className="fixed inset-y-0 left-0 z-50 flex w-[17.5rem] max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-background px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-xl outline-none"
+          >
+            <DialogPrimitive.Title className="sr-only">Navigation</DialogPrimitive.Title>
+            <DialogPrimitive.Close
+              aria-label="Close navigation"
+              className="absolute right-2 top-2 z-10 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <X className="size-4" />
+            </DialogPrimitive.Close>
+            <div className="pr-10">
+              <WorkspaceSwitcher />
+            </div>
+            <SidebarBody popSide="top" hideSwitcher />
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
+      <Link href="/app" className="text-sm font-semibold tracking-tight">
+        {publicConfig.appName}
+      </Link>
+    </header>
+  );
+}
+
+function SidebarBody({ popSide, hideSwitcher }: { popSide: PopSide; hideSwitcher?: boolean }) {
   const pathname = usePathname();
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-border bg-background px-3 py-4">
-      <WorkspaceSwitcher />
+    <>
+      {!hideSwitcher && <WorkspaceSwitcher />}
 
       <nav className="mt-6 flex flex-1 flex-col gap-0.5">
         {NAV.map((item) => {
@@ -83,7 +147,7 @@ export function Sidebar() {
 
       <div className="mt-auto flex flex-col gap-0.5 border-t border-border pt-3">
         <CreditMeter />
-        <NotificationBell />
+        <NotificationBell side={popSide} />
 
         <Link
           href="/app/careers"
@@ -117,13 +181,13 @@ export function Sidebar() {
           <Settings className="size-4" />
           Settings
         </Link>
-        <HelpPopover />
+        <HelpPopover side={popSide} />
       </div>
-    </aside>
+    </>
   );
 }
 
-function HelpPopover() {
+function HelpPopover({ side }: { side: PopSide }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -132,7 +196,7 @@ function HelpPopover() {
           Help
         </button>
       </PopoverTrigger>
-      <PopoverContent side="right" align="end" className="w-72 p-4 space-y-3">
+      <PopoverContent side={side} align="end" collisionPadding={8} className="w-72 max-w-[calc(100vw-1rem)] p-4 space-y-3">
         <div>
           <p className="text-sm font-semibold text-foreground">We&apos;re here to help</p>
           <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
@@ -187,7 +251,7 @@ function LinkedInIcon() {
   );
 }
 
-function NotificationBell() {
+function NotificationBell({ side }: { side: PopSide }) {
   const { data } = useNotifications();
   const markRead = useMarkRead();
   const markAllRead = useMarkAllRead();
@@ -207,7 +271,7 @@ function NotificationBell() {
           )}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" align="end" className="w-80 max-h-[480px] overflow-y-auto">
+      <DropdownMenuContent side={side} align="end" collisionPadding={8} className="w-80 max-w-[calc(100vw-1rem)] max-h-[min(480px,70vh)] overflow-y-auto">
         <div className="flex items-center justify-between px-3 py-2 border-b border-border">
           <span className="text-sm font-semibold">Notifications</span>
           {unread > 0 && (

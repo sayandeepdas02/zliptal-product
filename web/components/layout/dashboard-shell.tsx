@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSession } from '@/hooks/use-session';
 import { WorkspaceProvider } from '@/components/providers/workspace-provider';
-import { Sidebar } from '@/components/layout/sidebar';
+import { Sidebar, MobileNav } from '@/components/layout/sidebar';
 import { PageSpinner } from '@/components/ui/spinner';
 import { CommandMenu } from '@/components/command-menu';
 import { SubscriptionGate } from '@/components/billing/subscription-gate';
@@ -24,10 +24,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <WorkspaceProvider session={session}>
       <CreditsProvider>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen flex-col lg:flex-row">
         <Sidebar />
+        <MobileNav />
         <div className="min-w-0 flex-1 bg-muted/20">
-          <main className="mx-auto max-w-6xl px-6 py-8">
+          <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
             <SubscriptionGate>{children}</SubscriptionGate>
           </main>
         </div>

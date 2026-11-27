@@ -24,7 +24,7 @@ export const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 flex max-h-[88vh] w-[94vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl data-[state=open]:animate-fade-in',
+        'fixed left-1/2 top-1/2 z-50 flex max-h-[88vh] max-h-[88dvh] w-[94vw] max-w-4xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl data-[state=open]:animate-fade-in',
         className,
       )}
       {...props}
@@ -44,20 +44,20 @@ SheetContent.displayName = 'SheetContent';
 export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex shrink-0 items-start justify-between gap-4 border-b border-border px-6 py-4', className)}
+      className={cn('flex shrink-0 items-start justify-between gap-4 border-b border-border px-4 py-4 sm:px-6', className)}
       {...props}
     />
   );
 }
 
 export function SheetBody({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex-1 overflow-y-auto px-6 py-5', className)} {...props} />;
+  return <div className={cn('flex-1 overflow-y-auto px-4 py-5 sm:px-6', className)} {...props} />;
 }
 
 export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex shrink-0 flex-wrap items-center gap-2 border-t border-border bg-card px-6 py-3', className)}
+      className={cn('flex shrink-0 flex-wrap items-center gap-2 border-t border-border bg-card px-4 py-3 sm:px-6', className)}
       {...props}
     />
   );
