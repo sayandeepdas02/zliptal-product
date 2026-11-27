@@ -18,6 +18,7 @@ const isPublicRoute = createRouteMatcher([
   '/refund-policy',
   // Marketing pages in the nav's Resources menu (shown as "Coming soon" until each page exists).
   '/careers',
+  '/integrations',
   '/comparisons(.*)',
   '/knowledge-base(.*)',
   '/integrations(.*)',
