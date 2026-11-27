@@ -70,6 +70,7 @@ const isSearchableRoute = createRouteMatcher([
   '/comparisons(.*)',
   '/pricing',
   '/about',
+  '/careers',
   '/(.*)/opengraph-image(.*)',
   '/privacy',
   '/terms',
