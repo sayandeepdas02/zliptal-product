@@ -39,6 +39,7 @@ function pages() {
 - [About](${site()}/about): who builds ${BRAND}, why, and what it does feature by feature
 - [Careers](${site()}/careers): whether ${BRAND} is hiring, served by its own careers page
 - [Integrations](${site()}/integrations): Google Calendar, email, webhooks and embeds, plus what is planned
+- [Knowledge base](${site()}/knowledge-base): step-by-step guides for setting up and using ${BRAND}
 - [Blog](${site()}/blog): ATS guides, comparisons and alternatives
 - [Comparisons](${site()}/comparisons): how ${BRAND} compares with other ATS and recruiting tools
 - [Sign up](${site()}/sign-up): create an account`;
