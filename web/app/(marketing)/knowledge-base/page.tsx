@@ -5,7 +5,8 @@ import { SCHEMA_IDS, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
-import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
+import { CONTACT } from '@/lib/contact';
+import { BRAND } from '@/components/marketing/landing/content';
 import { KbBrowser } from '@/components/marketing/kb/search';
 
 const description = `Step-by-step guides for ${BRAND}: set up your team, post jobs, run interviews, source candidates, read analytics and manage your plan.`;
@@ -58,7 +59,7 @@ export default function KnowledgeBasePage() {
       <div className="px-5 pb-[70px] tablet:px-[50px] tablet:pb-[100px] desktop:px-[70px]">
         <KbBrowser articles={articles} />
         <p className="mx-auto mt-14 max-w-[900px] text-center text-[15px] text-lp-gray-600">
-          Can’t find it? Email <a className="text-lp-blue-500 underline underline-offset-[3px]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Can’t find it? Email <a className="text-lp-blue-500 underline underline-offset-[3px]" href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a>.
         </p>
       </div>
     </>

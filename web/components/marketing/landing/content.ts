@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { CONTACT } from '@/lib/contact';
 import { COMPANY_PROFILES } from '@/lib/founder';
 import { Blocks, BookOpen, BriefcaseBusiness, Newspaper, Scale } from 'lucide-react';
 
@@ -135,7 +136,7 @@ export const FAQ = {
     },
     {
       q: 'Do you offer customer support?',
-      a: 'Yes. Email us anytime and we’ll help you get set up. Max plans include priority support.',
+      a: `Yes. Email ${CONTACT.support} anytime and we’ll help you get set up. Max plans include priority support.`,
     },
   ] satisfies FaqItem[],
 };
@@ -170,8 +171,8 @@ export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
   },
 ];
 
-/** The address for support, privacy and refund requests (also listed on the legal pages). */
-export const CONTACT_EMAIL = 'reachshayandeep@gmail.com';
+/** The general contact address (footer, structured data, integration requests). Other reasons have their own mailbox in lib/contact.ts. */
+export const CONTACT_EMAIL = CONTACT.query;
 
 /** Legal pages, each backed by a markdown file in `content/legal`. */
 export const LEGAL_LINKS: NavLinkItem[] = [
