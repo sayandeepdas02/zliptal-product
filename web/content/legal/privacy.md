@@ -6,7 +6,7 @@ updated: '2026-11-29'
 
 This Privacy Policy explains how Zliptal ("we", "us") handles personal data when you visit zliptal.com, create an account, or apply for a job through a careers page or application form that runs on Zliptal.
 
-If you have a question about this policy or want to exercise a right described below, email us at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).
+If you have a question about this policy or want to exercise a right described below, email us at [privacy@zliptal.com](mailto:privacy@zliptal.com).
 
 ## Our role
 
@@ -117,7 +117,7 @@ Depending on where you live, you may have the right to:
 - nominate another person to exercise your rights if you die or become incapacitated (under India's DPDP Act);
 - complain to a data protection authority, such as the Data Protection Board of India or your local supervisory authority in the EU or UK.
 
-To use any of these rights, email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com). If your request is about a job application or a recruiting email, we will pass it to the hiring company and help it respond. We may need to confirm your identity first. We aim to respond within 30 days.
+To use any of these rights, email [privacy@zliptal.com](mailto:privacy@zliptal.com). If your request is about a job application or a recruiting email, we will pass it to the hiring company and help it respond. We may need to confirm your identity first. We aim to respond within 30 days.
 
 ## Security
 
@@ -133,4 +133,4 @@ We may update this policy as Zliptal changes. When we do, we will change the "la
 
 ## Grievance Officer and contact
 
-If you have a concern or complaint about how your personal data is handled, contact our Grievance Officer at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com). We will acknowledge your complaint within 24 hours and aim to resolve it within 15 days.
+If you have a concern or complaint about how your personal data is handled, contact our Grievance Officer at [privacy@zliptal.com](mailto:privacy@zliptal.com). We will acknowledge your complaint within 24 hours and aim to resolve it within 15 days.

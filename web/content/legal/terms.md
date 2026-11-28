@@ -1,7 +1,7 @@
 ---
 title: Terms of Service
 description: The terms that apply when you create a Zliptal account or use Zliptal to hire.
-updated: '2026-11-09'
+updated: '2026-11-29'
 ---
 
 These Terms of Service ("Terms") are an agreement between you and Zliptal ("we", "us") and apply when you create an account on zliptal.com or use Zliptal. If you use Zliptal for a company, you accept these Terms on its behalf and confirm that you are allowed to do so. In these Terms, "you" means you and that company.
@@ -17,7 +17,7 @@ Zliptal is hiring software. It lets you publish jobs and a careers page, collect
 - You must be at least 18 and able to enter into a binding contract.
 - Give us accurate information and keep it up to date.
 - Keep your sign-in details secure. You are responsible for everything that happens under your account and for the members you invite to your workspace.
-- Tell us straight away at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com) if you think your account has been accessed without permission.
+- Tell us straight away at [security@zliptal.com](mailto:security@zliptal.com) if you think your account has been accessed without permission.
 
 ## 3. Plans, credits and payment
 
@@ -80,7 +80,7 @@ You will defend and compensate us for claims by third parties, including candida
 
 ## 11. Ending the agreement
 
-- You can stop using Zliptal and cancel your subscription at any time. To close your account and have your data deleted, email us.
+- You can stop using Zliptal and cancel your subscription at any time. To close your account and have your data deleted, email [support@zliptal.com](mailto:support@zliptal.com).
 - We may suspend or end your access if you seriously or repeatedly break these Terms, fail to pay, or if we have to by law. If we stop offering Zliptal altogether, we will give you reasonable notice.
 - Before your account is closed you can ask us for a copy of your Customer Data. After closure we delete or anonymise it as described in our Privacy Policy.
 
@@ -98,4 +98,4 @@ These Terms, together with the Privacy Policy, Cookie Policy and Refund Policy, 
 
 ## 15. Contact
 
-Questions about these Terms? Email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).
+Questions about these Terms? Email [query@zliptal.com](mailto:query@zliptal.com).

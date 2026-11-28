@@ -1,7 +1,7 @@
 ---
 title: Refund Policy
 description: How cancellations, refunds and AI credits work for Zliptal subscriptions, the Lifetime plan and top-up packs.
-updated: '2026-11-09'
+updated: '2026-11-29'
 ---
 
 This Refund Policy explains how cancellations and refunds work for purchases from Zliptal ("we", "us"). It is part of our [Terms of Service](/terms).
@@ -39,7 +39,7 @@ We will refund you in full if:
 
 ## How to ask for a refund
 
-Email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com) within 30 days of the charge, with the email address on your account and the date and amount of the charge. We will reply within 5 business days. Approved refunds are returned to the original payment method through Dodo Payments and usually arrive within 5 to 10 business days, depending on your bank.
+Email [billing@zliptal.com](mailto:billing@zliptal.com) within 30 days of the charge, with the email address on your account and the date and amount of the charge. We will reply within 5 business days. Approved refunds are returned to the original payment method through Dodo Payments and usually arrive within 5 to 10 business days, depending on your bank.
 
 ## Your legal rights
 

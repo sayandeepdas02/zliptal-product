@@ -7,7 +7,8 @@ import { fetchPublicCareersJobs } from '@/lib/public-api';
 import { SCHEMA_IDS, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GradientButton, GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
-import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
+import { CONTACT } from '@/lib/contact';
+import { BRAND } from '@/components/marketing/landing/content';
 import { articleInter } from '@/components/marketing/blog/article-font';
 
 const description = `${BRAND} isn’t hiring right now. This page is our own careers page, built with ${BRAND}, and it shows any openings the moment we post them.`;
@@ -138,8 +139,8 @@ export default async function CareersPage() {
             </h2>
             <p>
               We don’t have a role for you today, but we’re happy to hear from people who care about hiring software. Write to{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
-                {CONTACT_EMAIL}
+              <a href={`mailto:${CONTACT.careers}`} className={linkClass}>
+                {CONTACT.careers}
               </a>
               .
             </p>

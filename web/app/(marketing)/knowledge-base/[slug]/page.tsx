@@ -7,7 +7,8 @@ import { getAllArticles, getArticle, getRelatedArticles } from '@/lib/kb';
 import { formatPostDate } from '@/lib/blog-types';
 import { SCHEMA_IDS, jsonLdScript, publicPageMetadata, toPlainDescription } from '@/lib/seo';
 import { publicConfig } from '@/lib/config';
-import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
+import { CONTACT } from '@/lib/contact';
+import { BRAND } from '@/components/marketing/landing/content';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
 import { articleInter } from '@/components/marketing/blog/article-font';
@@ -98,7 +99,7 @@ export default async function KnowledgeBaseArticlePage({ params }: Params) {
             <ArticleToc headings={article.headings} />
             <Prose content={article.content} />
             <p className="mt-12 rounded-[15px] bg-lp-blue-50 px-6 py-5 font-inter text-[15px] leading-[24px] text-lp-gray-800">
-              Still stuck? Email <a className="text-lp-blue-500 underline underline-offset-[3px]" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we’ll help.
+              Still stuck? Email <a className="text-lp-blue-500 underline underline-offset-[3px]" href={`mailto:${CONTACT.support}`}>{CONTACT.support}</a> and we’ll help.
             </p>
           </div>
         </div>

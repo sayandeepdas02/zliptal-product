@@ -5,6 +5,7 @@ import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/
 import { SITE_DESCRIPTION } from '@/lib/seo';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
 import { fill } from '@/components/marketing/compare/fill';
+import { CONTACT } from '@/lib/contact';
 import { BRAND, CONTACT_EMAIL, FAQ, LEGAL_LINKS, PRODUCT } from '@/components/marketing/landing/content';
 
 /**
@@ -91,7 +92,8 @@ function company() {
   return `## Company and contact
 
 - Founder: ${FOUNDER.name} ([X](${FOUNDER.xUrl}), [LinkedIn](${FOUNDER.linkedinUrl}))
-- Email: ${CONTACT_EMAIL}
+- Support: ${CONTACT.support}
+- General questions: ${CONTACT_EMAIL}
 - [${BRAND} on LinkedIn](${COMPANY_PROFILES.linkedinUrl})
 - [${BRAND} on X](${COMPANY_PROFILES.xUrl})
 
