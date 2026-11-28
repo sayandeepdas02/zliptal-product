@@ -9,6 +9,7 @@ const TABS = [
   { href: '/app/settings/members', label: 'Members' },
   { href: '/app/settings/scorecards', label: 'Scorecards' },
   { href: '/app/settings/integrations', label: 'Integrations' },
+  { href: '/app/settings/data-requests', label: 'Data requests' },
   { href: '/app/settings/webhooks', label: 'Webhooks' },
 ];
 

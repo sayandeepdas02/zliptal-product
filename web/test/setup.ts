@@ -4,6 +4,7 @@ process.env.MOCK_EXTERNAL_SERVICES = 'true';
 process.env.AUTH_ALLOW_TEST_TOKENS = 'true';
 process.env.AUTH_TEST_TOKEN_SECRET = 'test-secret';
 process.env.FEATURE_ADVANCED_ANALYTICS = 'true';
+process.env.FEATURE_GDPR_TOOLS = 'true';
 process.env.FEATURE_OUTBOUND_WEBHOOKS = 'true';
 process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/zliptal_test';
 process.env.INBOUND_EMAIL_SECRET = 'test-inbound-secret';
