@@ -1,9 +1,9 @@
 ---
-title: Verify webhook signatures from Zliptal
+title: Verify webhook signatures
 description: Check the HMAC signature on each webhook so you only act on events that really came from Zliptal.
 category: Integrations
 order: 2
-updated: 2026-11-27
+updated: '2026-11-29'
 keywords: [webhooks, hmac signature, webhook events]
 takeaways:
   - Webhooks are available on Pro and Max, and are set up through the API.
