@@ -10,7 +10,7 @@ const BLOCKED_IP_PREFIXES = ['127.', '10.', '172.16.', '172.17.', '172.18.', '17
   '172.20.', '172.21.', '172.22.', '172.23.', '172.24.', '172.25.', '172.26.',
   '172.27.', '172.28.', '172.29.', '172.30.', '172.31.', '192.168.', '169.254.', '0.', '::1', 'fc00:', 'fe80:'];
 
-async function validateUrlNotSSRF(url: string): Promise<void> {
+export async function validateUrlNotSSRF(url: string): Promise<void> {
   const parsed = new URL(url);
   const hostname = parsed.hostname;
 
@@ -66,7 +66,15 @@ export const webhookEndpointService = {
     if (input.url) await validateUrlNotSSRF(input.url);
     const endpoint = await webhookEndpointRepository.findById(endpointId);
     if (!endpoint || String(endpoint.workspaceId) !== workspaceId) throw notFound('Webhook endpoint not found');
-    return webhookEndpointRepository.update(endpointId, input);
+    // Turning an endpoint back on clears the automatic switch-off and its failure streak.
+    const patch: Record<string, unknown> = { ...input };
+    if (input.enabled === true) {
+      patch.autoDisabledAt = null;
+      patch['stats.consecutiveFailures'] = 0;
+    }
+    const updated = await webhookEndpointRepository.update(endpointId, patch as any);
+    if (!updated) throw notFound('Webhook endpoint not found');
+    return updated;
   },
 
   async remove(workspaceId: string, endpointId: string) {
@@ -96,6 +104,12 @@ export const webhookEndpointService = {
   async sendTest(workspaceId: string, endpointId: string) {
     const endpoint = await webhookEndpointRepository.findById(endpointId);
     if (!endpoint || String(endpoint.workspaceId) !== workspaceId) throw notFound('Webhook endpoint not found');
+
+    try {
+      await validateUrlNotSSRF(endpoint.url);
+    } catch (err) {
+      return { status: 0, ok: false, error: (err as Error).message };
+    }
 
     const envelope = {
       id: `test_${crypto.randomBytes(8).toString('hex')}`,

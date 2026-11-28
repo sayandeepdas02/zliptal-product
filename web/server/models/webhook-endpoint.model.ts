@@ -5,6 +5,7 @@ const statsSchema = new Schema(
   {
     totalDeliveries: { type: Number, default: 0 },
     totalFailures: { type: Number, default: 0 },
+    consecutiveFailures: { type: Number, default: 0 },
     lastDeliveryAt: { type: Date, default: null },
     lastSuccessAt: { type: Date, default: null },
     lastFailureAt: { type: Date, default: null },
@@ -20,6 +21,7 @@ const webhookEndpointSchema = new Schema(
     eventTypes: { type: [{ type: String, enum: EVENT_TYPES }], required: true },
     secret: { type: String, required: true },
     enabled: { type: Boolean, default: true },
+    autoDisabledAt: { type: Date, default: null },
     stats: { type: statsSchema, default: () => ({}) },
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
   },

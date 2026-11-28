@@ -25,7 +25,7 @@ const FAQ_ITEMS = [
   { q: 'Which integrations are available today?', a: `${BRAND} works with Google Calendar and candidate email, embeds your careers page on your own site, sends events to your endpoint with outbound webhooks, and supports bulk import and CSV export.` },
   { q: 'Do you integrate with Outlook, Slack or Zapier?', a: 'Not yet. They are on our list and marked Planned on this page. Tell us which one you need and it helps us decide what to build first.' },
   { q: 'Does Zliptal post to LinkedIn automatically?', a: 'No. You can mark a job as posted to LinkedIn so your team can see where it is live, but posting is manual.' },
-  { q: 'Which plan do webhooks need?', a: 'Outbound webhooks are included on Pro and Max. For now they are configured through the API rather than a dashboard screen.' },
+  { q: 'Which plan do webhooks need?', a: 'Outbound webhooks are included on Pro and Max. Admins set them up under Settings, then Webhooks.' },
   { q: 'How do I request an integration?', a: `Email ${CONTACT_EMAIL} with the tool you use and how you’d like it to work with ${BRAND}.` },
 ];
 
@@ -101,7 +101,7 @@ export default function IntegrationsPage() {
             ))}
           </ul>
           <p className={cn('text-center text-lp-gray-600', TYPE.body)}>
-            Each delivery is signed with HMAC SHA-256 so you can verify it came from Zliptal. Webhook endpoints are set up through the API for now, with no dashboard screen yet.
+            Each delivery is signed with HMAC SHA-256 so you can verify it came from Zliptal. Admins add endpoints, send test events and read delivery logs under Settings, then Webhooks.
           </p>
         </div>
       </section>
