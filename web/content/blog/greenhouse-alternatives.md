@@ -3,6 +3,7 @@ title: 'The 10 best Greenhouse alternatives for small and growing teams'
 metaTitle: '10 best Greenhouse alternatives (2026)'
 description: 'Greenhouse is the structured-hiring standard, with quote-only pricing. Compare 10 Greenhouse alternatives by price, AI screening and fit for smaller teams.'
 date: '2026-09-20'
+updated: '2026-11-27'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -20,9 +21,9 @@ takeaways:
   - "Zliptal fits small teams that want every applicant scored with written reasoning at a flat price. It doesn't have interview kits or scorecards yet, so it isn't a replacement for Greenhouse's structured interviews."
 ---
 
-Greenhouse is the applicant tracking system most growing companies measure the others against. It turned structured hiring (the same interview plan, questions and scorecard for every candidate in a role) into software, and more than 7,500 companies use it, according to Greenhouse.
+Greenhouse is the applicant tracking system most growing companies measure the others against. It turned structured hiring (the same interview plan, questions and scorecard for every candidate in a role) into software, and Greenhouse says more than 7,500 companies use it.
 
-That rigour comes with a sales-led buying process and pricing that isn't published, and for a 20- or 50-person company it can be more system than the team needs. This guide compares ten Greenhouse alternatives on price, AI screening and how much of Greenhouse's structured-hiring toolkit each one covers. We make Zliptal, which is on this list; every other tool is described from its own website, checked in September 2026.
+That rigour comes with a sales-led buying process and pricing that isn't published, and for a 20- or 50-person company it can be more system than the team needs. This guide compares ten Greenhouse alternatives on price, AI screening and how much of Greenhouse's structured-hiring toolkit each one covers. We make Zliptal, which is on this list; every other tool is described from its own pricing and product pages, checked in November 2026.
 
 ## The 10 best Greenhouse alternatives at a glance
 
@@ -33,17 +34,17 @@ That rigour comes with a sales-led buying process and pricing that isn't publish
 | Lever | ATS and recruiting CRM in one | Quote only | Demo only |
 | Workable | Growing companies that want wide job-board reach | $299/month, billed annually | 15 days |
 | Teamtailor | Employer-brand-led hiring | Quote only | Demo only |
-| Pinpoint | Multi-location in-house teams | Quote only | On request |
-| JazzHR | US small businesses on a fixed budget | $1,000/year | No |
-| Recruitee | Collaborative hiring in Europe | Quote only | 18 days |
+| Pinpoint | Multi-location in-house teams | Quote only | Not advertised |
+| JazzHR | US small businesses on a fixed budget | $1,000/year | Demo only |
+| Recruitee | Collaborative hiring in Europe | Quote only | Free trial |
 | Breezy HR | Flat pricing with AI scoring | $157/month, billed annually | 14 days |
 | Manatal | Low per-user pricing with AI scoring | $15 per user/month, billed annually | 14 days |
 
 ## What is Greenhouse?
 
-Greenhouse is an applicant tracking system built around structured hiring. It gives every role an interview plan with defined focus areas, question kits and scorecards, then collects each interviewer's feedback before the team compares notes. Around that core sit a sourcing CRM, scheduling, reporting, offers with e-signature, and over 400 pre-built integrations. It is sold in three plans (Core, Plus and Pro), all priced by quote.
+**Greenhouse** is an applicant tracking system built around structured hiring. It gives every role an interview plan with defined focus areas, question kits and scorecards, then collects each interviewer's feedback before the team compares notes. Around that core sit a sourcing CRM, scheduling, reporting, offers with e-signature, and over 400 pre-built integrations. It is sold in three plans (Core, Plus and Pro), all priced by quote, and Greenhouse's homepage cites hundreds of pre-built integrations.
 
-Greenhouse has also moved quickly on AI. Real Talent bundles Talent Matching (which prioritises applicants against weighted criteria that recruiters set, and is included on every plan) with spam and fraud detection and CLEAR identity verification on Plus and Pro. In May 2026 Greenhouse bought Ezra AI Labs, which makes a voice AI interviewer.
+Greenhouse has also moved quickly on AI. Real Talent bundles Talent Matching (which prioritises applicants against weighted criteria that recruiters set, and is included on every plan) with spam and fraud detection and CLEAR identity verification on Plus and Pro. Greenhouse completed its purchase of Ezra AI Labs, a voice AI interviewer, in May 2026, and it now offers an MCP connection that lets AI assistants such as Claude, ChatGPT and Gemini work with live hiring data. Greenhouse says Talent Matching never advances or rejects candidates for you.
 
 ## Why teams look for Greenhouse alternatives
 
@@ -56,9 +57,9 @@ If your team runs a genuinely structured process at volume, those reasons may no
 
 ## How we chose these Greenhouse alternatives
 
-Every tool here is an applicant tracking system a small or growing company could realistically move to from Greenhouse. We compared them on structured-hiring features (interview plans, scorecards, approvals, offers), how their AI screening works, published pricing, trial availability and how data gets in and out. Facts come from each vendor's own pricing and product pages, checked in September 2026 and linked in each entry. Several of these tools are demo-only, and we haven't used those ourselves. Confirm anything you depend on with the vendor, since pricing changes often.
+Every tool here is an applicant tracking system a small or growing company could realistically move to from Greenhouse. We compared them on structured-hiring features (interview plans, scorecards, approvals, offers), how their AI screening works, published pricing, trial availability and how data gets in and out. Facts come from each vendor's own pricing and product pages, checked in November 2026 unless an entry says otherwise. Several of these tools are demo-only, and we haven't used those ourselves. Where we could not re-confirm a detail in November, we have removed it or said so. Confirm anything you depend on with the vendor, since pricing changes often.
 
-![Bar chart of monthly ATS prices for a 10-person company with 3 recruiters, from Zliptal at {{price:pro:monthly}} to Workable at $360](/blog/greenhouse-alternatives/ats-monthly-cost-comparison.webp "Published monthly prices, billed monthly, September 2026. Greenhouse, Lever, Teamtailor, Pinpoint and Recruitee publish no prices.")
+![Bar chart of monthly ATS prices for a 10-person company with 3 recruiters, from Zliptal at {{price:pro:monthly}} to Ashby at $300](/blog/greenhouse-alternatives/ats-monthly-cost-comparison.webp "Published monthly prices, November 2026. Greenhouse, Lever, Teamtailor, Pinpoint and Recruitee publish no prices.")
 
 ## The best Greenhouse alternatives
 
@@ -82,134 +83,149 @@ Compared with Greenhouse, Zliptal is much lighter: it has no interview kits, sco
 - Offers are sent as a link the candidate accepts online, without e-signature
 - No native integrations; hires reach other systems through signed webhooks and an automation tool
 - No free plan or trial, and no self-serve bulk import
+- AI screening is metered: a set number of applicants per billing period is included, then each applicant uses one AI credit from your monthly allowance
 
 **Pricing:** Pro is {{price:pro:monthly}}/month or {{price:pro:annual}}/year; Max, with talent sourcing and referrals, is {{price:max:monthly}}/month or {{price:max:annual}}/year.
 
 ### 2. Ashby
 
-Ashby is an all-in-one ATS with a CRM, scheduling and unusually deep analytics built in. Its AI-Assisted Application Review marks each resume as meeting or not meeting criteria you set, without an overall score.
+Ashby is an all-in-one ATS with a CRM, scheduling and unusually deep analytics built in. Its AI-Assisted Application Review analyses applications against criteria you set, and Ashby says the AI never ranks applicants or gives numerical ratings.
 
 **Best for:** Scaling companies that want reporting and analytics without a BI tool.
 
 Compared with Greenhouse, Ashby has more analytics and CRM included and publishes prices for companies under 100 employees; Greenhouse has the larger integration ecosystem.
 
-**Pros:** Published Foundations pricing; structured scorecards and offers with e-signature; 250+ integrations.
+**Pros:** Published Foundations pricing; structured scorecards and offers with e-signature; a 250+ integration marketplace.
 
 **Cons:** Custom fields, custom reports and approvals need the quote-only Plus plan; demo only; SSO costs extra on Foundations.
 
-**Pricing:** Foundations runs from $300/month (1–10 employees) to $900/month (76–100), 10% less billed annually. Our [Ashby alternatives](/blog/ashby-alternatives) guide covers its weak spots in more detail.
+**Pricing:** Foundations runs from $300/month (1–10 employees) to $900/month (76–100), 10% less billed annually (as of November 2026). Our [Ashby alternatives](/blog/ashby-alternatives) guide covers its weak spots in more detail.
 
 ### 3. Lever
 
-Lever, owned by Employ, pairs an ATS with a recruiting CRM for nurturing candidates over time. Its AI-powered screening gives applicants a fit score with a written justification, and AI interview transcripts and summaries are part of the core platform.
+Lever, owned by Employ, pairs an ATS with a recruiting CRM for nurturing candidates over time. Its AI-powered screening sorts applicants by fit with a short AI note explaining each score, and unlimited AI interview transcripts and summaries are part of the core platform.
 
 **Best for:** Teams that hire from a long-running talent pipeline.
 
 Compared with Greenhouse, Lever is stronger on candidate relationships and puts AI scoring and interview summaries in its core platform. Greenhouse is stronger on structured interviewing and integrations.
 
-**Pros:** ATS and CRM in one; AI fit scores with explanations; 300+ integrations.
+**Pros:** ATS and CRM in one; AI fit scores with explanations; an integration marketplace.
 
-**Cons:** Pricing on request; no trial; onboarding and some AI screening options are quoted add-ons.
+**Cons:** Pricing on request; no trial; Candidate Insights, AI Screening by VONQ and onboarding are quoted add-ons.
 
 **Pricing:** Quote only.
 
 ### 4. Workable
 
-Workable is an all-round ATS with posting to 200+ job boards, a careers page builder, interview kits and scorecards, and offers with e-signatures. The Workable Agent scores candidates on up to 14 criteria and returns a ranked shortlist with reasoning.
+Workable is an all-round ATS with posting to 200+ job boards, a careers page builder, interview kits and scorecards, and offers with e-signatures. The newer Workable Agent scores candidates on up to 14 criteria specific to the job and shows the reasoning behind each score.
 
 **Best for:** Growing companies that want broad job-board reach and the option to add HR tools later.
 
 Compared with Greenhouse, Workable is quicker to set up and you can try it first; Greenhouse goes further on structured-hiring configuration.
 
-**Pros:** 15-day trial without a card; unlimited active jobs; 270+ integrations.
+**Pros:** 15-day trial without a card; unlimited active jobs (subject to fair usage); posting to 200+ job boards.
 
-**Cons:** Priced by company size, so small teams still pay $299/month or more; texting, video and assessments are add-ons on Standard; AI agent work is billed in credits.
+**Cons:** Priced by company size, so small teams still pay $299/month or more; texting, video and assessments are add-ons on Standard; AI agent work is billed in credits, and the free trial does not include the agent.
 
-**Pricing:** Standard is $299/month billed annually ($360 monthly) for 1–20 employees.
+**Pricing:** Standard is $299/month billed annually ($360 monthly) for 1–20 employees, and $419 annually ($500 monthly) for 21–50 (as of November 2026).
 
 ### 5. Teamtailor
 
-Teamtailor puts the career site first: a builder in 50+ languages, employer-brand content, a talent CRM, interview kits and e-signed offers. Its AI features, including the Co-pilot add-on, summarise resumes and flag promising applicants.
+Teamtailor puts the career site first, with employer-brand content, a talent CRM and structured interviews. Teamtailor AI, listed as included on its pricing page, surfaces matches, drafts job ads and summarises CVs.
 
 **Best for:** Companies that compete for candidates on employer brand.
 
 Compared with Greenhouse, Teamtailor is more candidate-facing and less configurable for complex interview loops.
 
-**Pros:** Unlimited users and job postings on every plan; 450+ integrations.
+**Pros:** Unlimited users and job postings; 550+ integrations and an open API; custom reports listed as included.
 
-**Cons:** Quote-only pricing; no advertised trial; Co-pilot is a separately activated add-on.
+**Cons:** Quote-only pricing; no advertised trial; requisition and approval flows are a Premium feature.
 
 **Pricing:** Quote only.
 
 ### 6. Pinpoint
 
-Pinpoint is built for in-house talent teams hiring across locations, brands and role types. Its AI Match Score gives each applicant a 1–10 score with strengths, concerns and interview focus areas, and it includes scorecards, offers with e-sign and onboarding.
+Pinpoint is built for in-house talent teams hiring across locations, brands and role types. Its feature list includes an AI Match Score, an AI Criteria Checklist, anonymised screening, candidate scorecards and offer management.
 
-**Best for:** In-house teams of one to five recruiters at companies with 50 to 5,000 employees.
+**Best for:** In-house talent teams at mid-size companies with several brands or locations.
 
-Compared with Greenhouse, Pinpoint is aimed at a similar buyer, with explained AI scores and pricing based on company size rather than seats.
+Compared with Greenhouse, Pinpoint is aimed at a similar buyer, with its own AI scoring and pricing that, like Greenhouse's, is by request.
 
-**Pros:** Hiring managers at no extra cost; managed switching from other ATSs.
+**Pros:** Scored AI matching with a criteria checklist beside it; anonymised screening; scorecards included.
 
-**Cons:** No public pricing; four to six weeks to implement; managed migration costs extra.
+**Cons:** No public pricing (the site routes you to Request pricing); we have not confirmed a typical implementation time, so ask for one.
 
 **Pricing:** Quote only.
 
 ### 7. JazzHR
 
-JazzHR, another Employ product, is an easy-to-run ATS for small businesses with flat annual plans. Its Talent Fit feature ranks candidates against the job and explains each match on the Plus plan and above.
+JazzHR, another Employ product, is an easy-to-run ATS for small businesses with flat annual plans. AI-powered candidate matching is on the Plus plan and above.
 
 **Best for:** US small businesses that want predictable pricing.
 
-Compared with Greenhouse, JazzHR is far simpler and publishes its prices; it has much less structured-hiring depth.
+Compared with Greenhouse, JazzHR is simpler and publishes its prices; it has less structured-hiring depth.
 
 **Pros:** Published flat pricing; structured interviews and assessments on Plus; offers with e-signatures on Pro.
 
-**Cons:** No trial; Hero limits job postings; standard pricing excludes companies over 250 employees and staffing agencies.
+**Cons:** Demo only, with no trial advertised; Hero limits job postings; standard pricing excludes companies over 250 employees and staffing agencies.
 
-**Pricing:** Hero is $1,000/year ($110 monthly), Plus $3,480/year ($350 monthly) and Pro $5,508/year ($549 monthly).
+**Pricing:** Hero is $1,000/year, Plus $3,480/year and Pro $5,508/year when billed annually, so Plus works out at $290 a month ($3,480 ÷ 12). A monthly option costs more per month (as of November 2026).
 
 ### 8. Recruitee
 
-Recruitee, now part of Tellent, is a collaborative ATS popular with European companies, with GDPR automation built in. Its Screening Assistant checks applications against up to six criteria and shows how many are met; by design it doesn't give rankings or suitability scores.
+Recruitee, now part of Tellent, is a collaborative ATS popular with European companies, with GDPR automation built in. Its Screening Assistant is built to give explainable results with full human control, and the full version sits on the higher plans.
 
 **Best for:** European teams that want collaborative, GDPR-ready hiring.
 
-Compared with Greenhouse, Recruitee is simpler and you can try it before you buy; its AI deliberately stops short of ranking people.
+Compared with Greenhouse, Recruitee is simpler and you can try it before you buy; its AI emphasises explainable results and human control.
 
-**Pros:** An 18-day trial; 200+ integrations; WhatsApp hiring and agency tools as add-ons.
+**Pros:** A free trial; 200+ integrations through its marketplace; WhatsApp hiring and agency tools available.
 
-**Cons:** No public pricing; the Start plan is capped at five job posts; full AI screening is on the top plan only.
+**Cons:** No public pricing; the Start plan is capped at five active job posts; the full Screening Assistant is not on the entry plan.
 
 **Pricing:** Quote only, across Start, Advance and Optimize.
 
 ### 9. Breezy HR
 
-Breezy HR offers flat monthly plans, one-click posting to 50+ job boards and a visual pipeline. Applicant Insights gives each candidate a 0–10 score against the job with a written explanation, paid for with credits.
+Breezy HR offers flat monthly plans, one-click posting to 50+ job boards and a visual pipeline. Its Breezy Intelligence add-on evaluates candidates with AI and summarises interactions, paid for with credits.
 
 **Best for:** Budget-conscious teams that want flat pricing and AI scoring.
 
-Compared with Greenhouse, Breezy is simpler and much cheaper, with scorecards and interview guides from the Growth plan and offer approvals on Business.
+Compared with Greenhouse, Breezy is simpler and publishes a flat price, with scorecards and interview guides from the Growth plan and offer approvals on Business.
 
-**Pros:** Flat pricing, not per user; a 14-day trial; a free plan for one active job.
+**Pros:** Flat pricing, not per user; a 14-day trial with 100,000 AI credits and no card; posting to 50+ job boards.
 
-**Cons:** Scorecards need Growth ($273/month); API and bulk export/import are on Custom Pro.
+**Cons:** No free plan; scorecards need Growth ($273/month billed annually); API and bulk export/import are on Custom Pro.
 
-**Pricing:** Startup is $157/month billed annually ($189 monthly).
+**Pricing:** Startup is $157/month billed annually ($189 monthly), as of November 2026.
 
 ### 10. Manatal
 
-Manatal is an AI-first ATS and recruitment CRM used by in-house teams and agencies, with posting to 2,500+ job boards. It scores and recommends candidates automatically, with weighting you can adjust, on every plan.
+Manatal is an AI-first ATS and recruitment CRM used by in-house teams and agencies. Its AI Recommendations suggest top candidates, and it has added an AI Interviewer.
 
-**Best for:** Small teams and agencies that want AI scoring at a low per-user price.
+**Best for:** Small teams and agencies that want AI recommendations at a low per-user price.
 
-Compared with Greenhouse, Manatal is dramatically cheaper for one or two recruiters, with much lighter structured-hiring tools.
+Compared with Greenhouse, Manatal publishes a low per-user price that suits one or two recruiters, with lighter structured-hiring tools.
 
-**Pros:** Unlimited hiring managers; a 14-day trial; AI scoring on all plans.
+**Pros:** Unlimited hiring managers; a 14-day trial; AI recommendations listed in its feature set.
 
-**Cons:** Priced per user; Professional is capped at 15 jobs; API and SSO need Enterprise Plus.
+**Cons:** Priced per user; Professional is capped at 15 jobs and 10,000 candidates; API access and SSO need Enterprise Plus.
 
-**Pricing:** Professional is $15 per user/month billed annually ($19 monthly); Enterprise $35.
+**Pricing:** Professional is $15 per user/month billed annually ($19 monthly); Enterprise $35 ($39 monthly); Enterprise Plus $55 ($59 monthly), as of November 2026.
+
+## What the alternatives cost at 10, 25 and 50 employees
+
+Greenhouse doesn't publish prices, so no comparison can put a number on what you would save. What you can compare is the published prices of the alternatives, at their lowest plan, billed monthly, as of November 2026:
+
+| Tool and plan | 10 employees | 25 employees | 50 employees | What changes the price |
+|---|---|---|---|---|
+| Zliptal Pro | {{price:pro:monthly}} | {{price:pro:monthly}} | {{price:pro:monthly}} | Nothing: flat, unlimited team members |
+| Ashby Foundations | $300 | $400 | $500 | Headcount band |
+| Workable Standard | $360 | $500 | $500 | Headcount band (1–20, 21–50) |
+| Breezy HR Startup | $189 | $189 | $189 | Nothing: flat per plan |
+| Manatal Professional, 3 recruiters | $57 | $57 | $57 | Recruiters: $19 × 3 |
+
+Two plans bill annually only. JazzHR's Hero plan is $1,000 a year ($1,000 ÷ 12 = about $83 a month) and its Plus plan, with AI matching and structured interviews, is $3,480 a year ($290 a month), whatever your headcount, though standard pricing excludes companies over 250 employees. Per-recruiter pricing rewards a small hiring team: Manatal's Professional plan at three recruiters is $19 × 3 = $57 a month, but it would be $19 × 10 = $190 a month if ten people needed a seat, and it caps you at 15 jobs. Headcount-based pricing works the other way: it ignores how many people recruit and charges for company size.
 
 ## Greenhouse features to match before you switch
 
@@ -218,11 +234,11 @@ Greenhouse users tend to rely on a specific set of features. Here is where each 
 | Greenhouse feature | Alternatives that offer it | Not in |
 |---|---|---|
 | Interview kits and scorecards | Ashby, Workable, Teamtailor, Pinpoint, JazzHR (Plus), Breezy HR (Growth) | Zliptal |
-| AI applicant scoring or matching | Zliptal, Lever, Workable, Pinpoint, Breezy HR, Manatal, JazzHR (Plus) | Ashby and Recruitee check criteria without an overall score |
-| Offers with e-signature | Ashby, Workable, Teamtailor, Pinpoint, JazzHR (Pro) | Zliptal (online acceptance only) |
-| Approval workflows | Ashby (Plus), Breezy HR (Business) | Zliptal |
-| 250+ integrations | Teamtailor, Lever, Workable, Ashby | Zliptal |
-| Fraud and fake-resume detection | Ashby, Lever, Breezy HR | Zliptal |
+| AI applicant scoring or matching | Zliptal, Lever, Workable, Pinpoint, Gem, Breezy HR, Manatal, JazzHR (Plus) | Ashby, which says its AI never ranks or rates applicants |
+| Offers with e-signature | Ashby, Workable, JazzHR (Pro) | Zliptal (online acceptance only) |
+| Approval workflows | Ashby (Plus), Teamtailor (Premium), Breezy HR (Business) | Zliptal |
+| Large integration marketplace | Teamtailor (550+), Ashby (250+), Recruitee (200+), Lever, Workable | Zliptal |
+| Fraud and fake-resume detection | Ashby, Lever, Gem | Zliptal |
 
 If interview kits, scorecards and approvals are the reason you bought Greenhouse, shortlist from the first column and test those features in a trial or demo before anything else.
 
@@ -230,7 +246,7 @@ If interview kits, scorecards and approvals are the reason you bought Greenhouse
 
 ![Four-week plan for switching from Greenhouse: export and set up, run both tools side by side, then close out](/blog/greenhouse-alternatives/switch-from-greenhouse-four-week-plan.webp "Run the old and new ATS side by side, so no candidate falls through the gap.")
 
-1. **Get your data out.** Greenhouse's essential candidate report exports to a spreadsheet, up to 1,000 applications per report, and its Harvest API exists for full exports. If you use Harvest, note that its v1 and v2 versions were retired on 31 August 2026 in favour of v3.
+1. **Get your data out.** Greenhouse's candidate reports export to a spreadsheet, so check the row limit per report, and its Harvest API exists for full exports. If you use Harvest, note that Greenhouse's documentation scheduled the removal of Harvest v1 and v2 for 31 August 2026 in favour of v3, so build any export on v3.
 2. **Write down your interview plans.** Copy each role's stages, focus areas and scorecard questions before you lose access; they are the most valuable part of a Greenhouse setup.
 3. **Run both for two to three weeks.** Open new roles in the new ATS and let roles already in Greenhouse finish there.
 4. **Close out before renewal.** Move anyone still active, archive the export, and give notice in line with your contract.
@@ -249,7 +265,7 @@ If you are a small team whose real bottleneck is reading applications rather tha
 
 ### What is the best Greenhouse alternative?
 
-For structured hiring at a similar depth, Ashby, Workable and Pinpoint are the closest; for a CRM-led process, Lever. For small teams on a budget, Breezy HR, JazzHR and Manatal publish much lower prices, and Zliptal scores every applicant with written reasoning from {{price:pro:monthly}}/month.
+For structured hiring at a similar depth, Ashby, Workable and Pinpoint are the closest; for a CRM-led process, Lever. For small teams on a budget, Breezy HR, JazzHR and Manatal publish low prices, and Zliptal scores every applicant with written reasoning from {{price:pro:monthly}}/month.
 
 ### How much does Greenhouse cost?
 
@@ -261,12 +277,12 @@ It can be, if a small business runs a structured interview process and hires reg
 
 ### Does Greenhouse have AI screening?
 
-Yes. Talent Matching, part of Greenhouse Real Talent, prioritises applicants against weighted criteria that recruiters define and is included on every plan. Greenhouse says it never advances or rejects candidates on its own.
+Yes. Talent Matching, part of Greenhouse Real Talent, prioritises applicants against weighted criteria that recruiters define and is included on Core, Plus and Pro, according to Greenhouse's pricing page. Greenhouse says it never advances or rejects candidates on its own. Fraud detection and CLEAR identity verification start on Plus, and Greenhouse also offers voice AI interviewing and an MCP connection to AI assistants.
 
 ### What is cheaper than Greenhouse?
 
-Tools with published prices include Zliptal (from {{price:pro:monthly}}/month flat), Manatal (from $15 per user/month billed annually), JazzHR (from $1,000/year), Breezy HR (from $157/month billed annually) and Workable (from $299/month billed annually).
+Greenhouse doesn't publish prices, so we can't say for certain which tools cost less, but several alternatives publish low entry prices: Manatal (from $15 per user/month billed annually), JazzHR (from $1,000/year), Breezy HR (from $157/month billed annually) and Workable (from $360/month billed monthly). Zliptal is a flat {{price:pro:monthly}}/month with unlimited team members. Our cost table above shows each at 10, 25 and 50 employees.
 
 ### How do I migrate from Greenhouse?
 
-Export candidates with the essential candidate report or the Harvest API, record your interview plans and scorecards, then run the old and new systems side by side for a few weeks so that no candidate is dropped mid-process.
+Export candidates with Greenhouse's candidate reports or the Harvest API (v3), record your interview plans and scorecards, then run the old and new systems side by side for a few weeks so that no candidate is dropped mid-process.
