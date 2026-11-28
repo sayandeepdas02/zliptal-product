@@ -22,7 +22,7 @@ export const metadata: Metadata = publicPageMetadata({
 });
 
 const FAQ_ITEMS = [
-  { q: 'Which integrations are available today?', a: `${BRAND} works with candidate email, embeds your careers page on your own site, and sends events to your endpoint with outbound webhooks. Bulk import is available through the API, and sourcing contacts export to CSV.` },
+  { q: 'Which integrations are available today?', a: `${BRAND} works with candidate email, embeds your careers page on your own site, and sends events to your endpoint with outbound webhooks. Bulk import brings candidates and jobs in from a CSV file, and sourcing contacts export to CSV.` },
   { q: 'Does Zliptal sync with Google Calendar?', a: 'You can connect your Google account, but interviews do not create calendar events or Meet links yet. For now you add the meeting link yourself. Automatic calendar events are planned.' },
   { q: 'Do you integrate with Outlook, Slack or Zapier?', a: 'Not yet. They are on our list and marked Planned on this page. Tell us which one you need and it helps us decide what to build first.' },
   { q: 'Does Zliptal post to LinkedIn automatically?', a: 'No. You can mark a job as posted to LinkedIn so your team can see where it is live, but posting is manual.' },

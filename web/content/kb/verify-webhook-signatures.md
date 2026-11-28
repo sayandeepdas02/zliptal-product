@@ -6,7 +6,7 @@ order: 2
 updated: '2026-11-29'
 keywords: [webhooks, hmac signature, webhook events]
 takeaways:
-  - Webhooks are available on Pro and Max, and are set up through the API.
+  - Admins add webhook endpoints under Settings, then Webhooks. Included on Pro and Max.
   - Each request carries an X-Zliptal-Signature header, an HMAC SHA-256 of the raw body.
   - Always verify the signature before trusting the payload.
 ---
@@ -44,6 +44,6 @@ Events cover jobs, applications, screening, candidates, offers and sourcing. See
 
 ## Frequently asked questions
 
-### Is there a dashboard screen for webhooks?
+### Where do I add an endpoint?
 
-Not yet. Endpoints are managed through the API for now.
+See [Set up webhooks](/knowledge-base/set-up-webhooks). Your signing secret is shown there when you create the endpoint.

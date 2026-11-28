@@ -155,7 +155,7 @@ export const offerService = {
     } catch (err) {
       // Revert status back to DRAFT so the send can be retried.
       logger.error({ err, offerId }, 'Failed to enqueue offer email; reverting offer to DRAFT');
-      await offerRepository.updateWithCondition(offerId, { status: 'DRAFT', token: null, sentAt: null }, { status: 'SENT' });
+      await offerRepository.updateWithCondition(offerId, { status: 'DRAFT', sentAt: null, $unset: { token: 1 } }, { status: 'SENT' });
       throw err;
     }
 
