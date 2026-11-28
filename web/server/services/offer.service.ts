@@ -1,4 +1,4 @@
-import type { CreateOfferInput, OfferDto, OfferDecisionInput, PublicOfferDto } from '../../lib/shared';
+import type { CreateOfferInput, UpdateOfferInput, OfferDto, OfferDecisionInput, PublicOfferDto } from '../../lib/shared';
 import { offerRepository } from '../repositories/offer.repository';
 import { applicationRepository } from '../repositories/application.repository';
 import { candidateRepository } from '../repositories/candidate.repository';
@@ -21,6 +21,12 @@ interface Actor {
   label?: string;
 }
 
+/** An offer must expire in the future, and its start date must be a real date. */
+function assertDates(startDate: Date, expiresAt: Date) {
+  if (Number.isNaN(startDate.getTime()) || Number.isNaN(expiresAt.getTime())) throw badRequest('Enter valid dates');
+  if (expiresAt.getTime() <= Date.now()) throw badRequest('The offer expiry must be in the future');
+}
+
 export const offerService = {
   /** Create a DRAFT offer for an application — nothing is sent to the candidate yet. */
   async create(
@@ -31,8 +37,23 @@ export const offerService = {
   ): Promise<OfferDto> {
     const application = await applicationRepository.findInWorkspace(workspaceId, applicationId);
     if (!application) throw notFound('Application not found');
+    assertDates(input.startDate, input.expiresAt);
 
-    const offer = await offerRepository.create({
+    // One open (draft or sent) offer per application; the unique index enforces it, this gives a clear error first.
+    const existing = await offerRepository.findByApplication(applicationId);
+    for (const o of existing) {
+      // Expiry is only written when the candidate opens the link; settle stale sent offers so they stop blocking a new one.
+      if (o.status === 'SENT' && o.expiresAt.getTime() < Date.now()) {
+        await offerRepository.updateWithCondition(String(o._id), { status: 'EXPIRED' }, { status: 'SENT' });
+        o.status = 'EXPIRED';
+      }
+    }
+    const open = existing.find((o) => o.status === 'DRAFT' || o.status === 'SENT');
+    if (open) throw conflict('This application already has an open offer. Rescind or finish it before creating another.');
+
+    let offer;
+    try {
+      offer = await offerRepository.create({
       workspaceId,
       applicationId,
       candidateId: application.candidateId,
@@ -49,7 +70,12 @@ export const offerService = {
       note: input.note ?? null,
       expiresAt: input.expiresAt,
       createdBy: actorUserId,
-    });
+      });
+    } catch (err) {
+      // Two simultaneous creates both pass the check above; the partial unique index rejects the second.
+      if ((err as { code?: number }).code === 11000) throw conflict('This application already has an open offer.');
+      throw err;
+    }
 
     await eventBus.publish({
       workspaceId,
@@ -66,6 +92,29 @@ export const offerService = {
     return toOfferDto(offer.toObject());
   },
 
+  /** Edit a DRAFT offer. Sent offers are final: rescind and create a new one instead. */
+  async update(workspaceId: string, offerId: string, input: UpdateOfferInput): Promise<OfferDto> {
+    const offer = await offerRepository.findInWorkspace(workspaceId, offerId);
+    if (!offer) throw notFound('Offer not found');
+    if (offer.status !== 'DRAFT') throw conflict('Only draft offers can be edited');
+
+    const set: Record<string, unknown> = {};
+    const c = offer.compensation;
+    if (input.baseSalary !== undefined) set['compensation.baseSalary'] = input.baseSalary;
+    if (input.currency !== undefined) set['compensation.currency'] = input.currency;
+    if (input.bonus !== undefined) set['compensation.bonus'] = input.bonus;
+    if (input.equity !== undefined) set['compensation.equity'] = input.equity;
+    if (input.employmentType !== undefined) set['compensation.employmentType'] = input.employmentType;
+    if (input.startDate !== undefined) set['compensation.startDate'] = input.startDate;
+    if (input.note !== undefined) set.note = input.note;
+    if (input.expiresAt !== undefined) set.expiresAt = input.expiresAt;
+    assertDates(input.startDate ?? c.startDate, input.expiresAt ?? offer.expiresAt);
+
+    const updated = await offerRepository.updateWithCondition(offerId, set, { status: 'DRAFT' });
+    if (!updated) throw conflict('Only draft offers can be edited');
+    return toOfferDto(updated.toObject());
+  },
+
   /** Send a DRAFT offer to the candidate: mints a token, emails the link, and advances the pipeline stage. */
   async send(workspaceId: string, offerId: string, actor: Actor): Promise<OfferDto> {
     const offer = await offerRepository.findInWorkspace(workspaceId, offerId);
@@ -79,6 +128,8 @@ export const offerService = {
       workspaceRepository.findById(workspaceId),
     ]);
     if (!candidate || !job || !workspace) throw notFound('Offer not found');
+
+    if (offer.expiresAt.getTime() <= Date.now()) throw badRequest('This offer has already expired. Edit the expiry date before sending.');
 
     const token = secureToken(24);
     const updated = await offerRepository.updateWithCondition(
