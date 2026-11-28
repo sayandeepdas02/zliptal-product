@@ -41,7 +41,13 @@ offerSchema.index({ workspaceId: 1, status: 1 });
 /** Prevent two concurrent DRAFT/SENT offers for the same application. */
 offerSchema.index(
   { applicationId: 1 },
-  { unique: true, partialFilterExpression: { status: { $in: ['DRAFT', 'SENT'] } } },
+  {
+    // Explicit name: the default (`applicationId_1`) collides with the plain index above, so Mongo never
+    // created this constraint and `syncIndexes` failed with IndexOptionsConflict.
+    name: 'applicationId_open_offer_unique',
+    unique: true,
+    partialFilterExpression: { status: { $in: ['DRAFT', 'SENT'] } },
+  },
 );
 
 export type OfferDoc = InferSchemaType<typeof offerSchema>;
