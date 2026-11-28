@@ -26,3 +26,7 @@
 ## Not yet wired (roadmap)
 - Sentry / PostHog integration points exist in config but are inert without keys.
 - Webhook signature verification and data-retention (`deleteCandidateData` / `anonymizeCandidate`) are designed for but not implemented in V1.
+
+## Interview feedback
+- Feedback is per interviewer; only an assigned interviewer can submit it (enforced in `interview.service`, not the route role guard, so viewer-role collaborators can interview). Recruiters and above see all feedback for an application; viewers see only their own, which keeps panel opinions independent.
+- Interviewers must have access to the job (`restrictedTo`), and every interview lookup re-checks the application's job access and workspace.

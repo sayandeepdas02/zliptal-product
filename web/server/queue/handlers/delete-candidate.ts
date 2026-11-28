@@ -3,6 +3,8 @@ import { gdprRequestRepository } from '../../repositories/gdpr-request.repositor
 import { CandidateModel } from '../../models/candidate.model';
 import { ApplicationModel } from '../../models/application.model';
 import { MessageModel } from '../../models/message.model';
+import { InterviewModel } from '../../models/interview.model';
+import { InterviewFeedbackModel } from '../../models/interview-feedback.model';
 import { ScreeningResultModel } from '../../models/screening-result.model';
 import { getStorageProvider } from '../../integrations';
 import { eventBus } from '../../events/event-bus';
@@ -63,6 +65,9 @@ export const deleteCandidateHandler: JobHandler = async (payload, ctx) => {
     await Promise.all([
       MessageModel.deleteMany({ applicationId: { $in: applicationIds } }),
       ScreeningResultModel.deleteMany({ candidateId }),
+      // Interview feedback is about the candidate, so full erasure removes it too.
+      InterviewModel.deleteMany({ candidateId }),
+      InterviewFeedbackModel.deleteMany({ applicationId: { $in: applicationIds } }),
     ]);
     await ApplicationModel.deleteMany({ candidateId });
     await CandidateModel.findByIdAndDelete(candidateId);
