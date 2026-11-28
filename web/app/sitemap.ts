@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${publicConfig.appUrl}/pricing` },
     { url: `${publicConfig.appUrl}/about` },
     { url: `${publicConfig.appUrl}/careers` },
+    { url: `${publicConfig.appUrl}/integrations` },
     { url: `${publicConfig.appUrl}/comparisons` },
     ...COMPETITORS.map((c) => ({ url: `${publicConfig.appUrl}${comparePath(c.slug)}` })),
     ...LEGAL_LINKS.map((link) => ({ url: `${publicConfig.appUrl}${link.href}` })),
