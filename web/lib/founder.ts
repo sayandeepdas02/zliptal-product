@@ -28,3 +28,9 @@ export const FOUNDER_PERSON = {
   worksFor: { '@type': 'Organization', name: 'Zliptal' },
   sameAs: [FOUNDER.xUrl, FOUNDER.linkedinUrl],
 } as const;
+
+/**
+ * The careers slug Zliptal claims in its own workspace. `/careers` renders that workspace's live board,
+ * so we hire through the product we sell. Claim it at /app/careers; until then the page shows "not hiring".
+ */
+export const COMPANY_CAREERS_SLUG = 'zliptal';
