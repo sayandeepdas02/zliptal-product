@@ -21,6 +21,7 @@ export function registerEventSubscribers(): void {
             webhookEndpointId: String(endpoint._id),
             workspaceId,
             eventType: event.type,
+            eventId: String(event.id),
             payload: event.payload ?? {},
             entityType: event.entityType,
             entityId: String(event.entityId ?? ''),

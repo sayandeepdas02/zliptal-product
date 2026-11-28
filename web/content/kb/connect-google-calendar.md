@@ -1,32 +1,27 @@
 ---
-title: Connect Google Calendar for interviews
-description: Link your Google account so Zliptal can see your availability and add a Meet link to each interview.
+title: Google Calendar and interviews today
+description: You can connect your Google account today. Here is what that does, and what you still do by hand when you schedule an interview.
 category: Integrations
 order: 1
-updated: 2026-11-27
-keywords: [google calendar, interview scheduling, google meet]
+updated: '2026-11-29'
+keywords: [google calendar, interview scheduling]
 takeaways:
-  - Connect from Settings, then Integrations.
-  - Zliptal reads your availability and can add a Google Meet link to interviews.
-  - You can disconnect at any time.
+  - You can connect or disconnect Google Calendar from Settings, then Integrations.
+  - Scheduling an interview does not create a calendar event or Meet link yet.
+  - Add your own meeting link in the interview's location field.
 ---
 
-## Connect
+## Connect your account
 
 1. Open **Settings**, then **Integrations**.
-2. Choose **Connect** on Google Calendar.
-3. Sign in to Google and approve access.
+2. Choose **Connect** on Google Calendar and approve access in Google.
+3. To remove the connection later, return to the same card and disconnect.
 
-When you return to Zliptal the card shows as connected.
+## What happens when you schedule an interview
 
-## What it does
+When you [schedule an interview](/knowledge-base/schedule-interviews-and-collect-feedback), Zliptal records the time, interviewers and scorecard. It does not add an event to your calendar or generate a Google Meet link yet. Paste your own meeting link or address into the **Location or meeting link** field so interviewers and your team can find it.
 
-- Reads your availability so you can pick interview times that are free.
-- Adds a Google Meet link to the interview you schedule.
-
-## Disconnect
-
-Return to **Settings**, then **Integrations**, and disconnect.
+Automatic calendar events and Meet links are planned. See the [integrations page](/integrations) for status.
 
 ## Frequently asked questions
 

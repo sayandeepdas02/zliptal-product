@@ -30,7 +30,7 @@ function parse(slug: string, raw: string): Article {
     description: String(data.description ?? ''),
     category: String(data.category ?? 'Getting started'),
     order: Number(data.order ?? 100),
-    updated: String(data.updated ?? ''),
+    updated: data.updated instanceof Date ? data.updated.toISOString().slice(0, 10) : String(data.updated ?? ''),
     keywords: stringList(data.keywords),
     content,
     headings: extractHeadings(content),

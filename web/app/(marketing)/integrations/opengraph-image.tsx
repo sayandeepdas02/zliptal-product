@@ -6,5 +6,5 @@ export const contentType = 'image/png';
 export const alt = 'Zliptal integrations';
 
 export default function OpengraphImage() {
-  return ogImage(<OGLayout headline="Zliptal integrations" subtitle="Google Calendar, email, webhooks and more, plus what’s coming next." />);
+  return ogImage(<OGLayout headline="Zliptal integrations" subtitle="Email, webhooks, embeds and more, plus what’s coming next." />);
 }

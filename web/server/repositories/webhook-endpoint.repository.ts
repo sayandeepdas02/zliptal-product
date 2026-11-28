@@ -21,15 +21,24 @@ export const webhookEndpointRepository = {
 
   remove: (id: string) => WebhookEndpointModel.findByIdAndDelete(id),
 
+  /** Records a delivery outcome. A success resets the failure streak; returns the updated endpoint. */
   incrementStats: (id: string, success: boolean) =>
-    WebhookEndpointModel.findByIdAndUpdate(id, {
-      $inc: success
-        ? { 'stats.totalDeliveries': 1 }
-        : { 'stats.totalDeliveries': 1, 'stats.totalFailures': 1 },
-      $set: success
-        ? { 'stats.lastDeliveryAt': new Date(), 'stats.lastSuccessAt': new Date() }
-        : { 'stats.lastDeliveryAt': new Date(), 'stats.lastFailureAt': new Date() },
-    }),
+    WebhookEndpointModel.findByIdAndUpdate(
+      id,
+      {
+        $inc: success
+          ? { 'stats.totalDeliveries': 1 }
+          : { 'stats.totalDeliveries': 1, 'stats.totalFailures': 1, 'stats.consecutiveFailures': 1 },
+        $set: success
+          ? { 'stats.lastDeliveryAt': new Date(), 'stats.lastSuccessAt': new Date(), 'stats.consecutiveFailures': 0 }
+          : { 'stats.lastDeliveryAt': new Date(), 'stats.lastFailureAt': new Date() },
+      },
+      { new: true },
+    ),
+
+  /** Switches an endpoint off once, only if it is still on. */
+  autoDisable: (id: string) =>
+    WebhookEndpointModel.findOneAndUpdate({ _id: id, enabled: true }, { enabled: false, autoDisabledAt: new Date() }, { new: true }),
 };
 
 export const webhookDeliveryRepository = {
