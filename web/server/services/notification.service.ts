@@ -56,6 +56,30 @@ export const notificationService = {
     await NotificationModel.insertMany(docs, { ordered: false });
   },
 
+  /** Notify specific users (e.g. interviewers) rather than the whole hiring team. */
+  async notifyUsers(workspaceId: string, userIds: string[], notification: {
+    type: string;
+    title: string;
+    body?: string;
+    entityType?: string;
+    entityId?: string;
+  }) {
+    if (!userIds.length) return;
+    await NotificationModel.insertMany(
+      userIds.map((userId) => ({
+        workspaceId: new Types.ObjectId(workspaceId),
+        userId: new Types.ObjectId(userId),
+        type: notification.type,
+        title: notification.title,
+        body: notification.body ?? '',
+        entityType: notification.entityType ?? null,
+        entityId: notification.entityId ? new Types.ObjectId(notification.entityId) : null,
+        read: false,
+      })),
+      { ordered: false },
+    );
+  },
+
   async list(workspaceId: string, userId: string, limit = 30): Promise<{ items: NotificationDto[]; unread: number }> {
     const [items, unread] = await Promise.all([
       NotificationModel
