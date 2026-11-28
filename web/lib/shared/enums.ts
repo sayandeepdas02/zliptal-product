@@ -122,6 +122,8 @@ export const CANDIDATE_SOURCES = [
   'EMBED',
   /** Added to a job from the Talent Sourcing module (outbound-sourced lead). */
   'SOURCED',
+  /** Brought in from a CSV bulk import. */
+  'IMPORT',
   'OTHER',
 ] as const;
 export type CandidateSource = (typeof CANDIDATE_SOURCES)[number];
