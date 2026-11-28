@@ -100,7 +100,7 @@ export function extractFaqs(markdown: string): Faq[] {
  * from lib/pricing at build time, so a price change can never leave a post quoting
  * an old price. Write every price in a post this way.
  */
-function fillPrices(markdown: string): string {
+export function fillPrices(markdown: string): string {
   return markdown.replace(/\{\{price:lifetime\}\}/g, `$${LIFETIME_PRICE}`).replace(/\{\{price:(pro|max):(monthly|annual)\}\}/g, (_, plan: string, cycle: 'monthly' | 'annual') => {
     return `$${PLAN_PRICING[plan.toUpperCase() as 'PRO' | 'MAX'][cycle]}`;
   });

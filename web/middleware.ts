@@ -19,6 +19,7 @@ const isPublicRoute = createRouteMatcher([
   // Marketing pages in the nav's Resources menu (shown as "Coming soon" until each page exists).
   '/careers',
   '/integrations',
+  '/knowledge-base(.*)',
   '/comparisons(.*)',
   '/knowledge-base(.*)',
   '/integrations(.*)',
