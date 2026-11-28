@@ -23,6 +23,16 @@ function describe(e: TimelineEntryDto): string {
       return 'Hired';
     case 'candidate.stage.changed':
       return m.to ? `Moved to ${STAGE_LABELS[m.to as ApplicationStage] ?? m.to}` : 'Stage changed';
+    case 'interview.scheduled':
+      return `Interview scheduled${m.title ? `: ${m.title}` : ''}`;
+    case 'interview.rescheduled':
+      return `Interview rescheduled${m.title ? `: ${m.title}` : ''}`;
+    case 'interview.cancelled':
+      return `Interview cancelled${m.title ? `: ${m.title}` : ''}`;
+    case 'interview.completed':
+      return `Interview completed${m.title ? `: ${m.title}` : ''}`;
+    case 'interview.feedback_submitted':
+      return `Interview feedback submitted${m.recommendation ? ` · ${String(m.recommendation).replace('_', ' ').toLowerCase()}` : ''}`;
     default:
       return e.type;
   }

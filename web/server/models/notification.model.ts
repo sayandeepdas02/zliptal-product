@@ -5,6 +5,7 @@ const NOTIFICATION_TYPES = [
   'candidate_hired',
   'screening_completed',
   'new_message',
+  'interview',
 ] as const;
 
 const notificationSchema = new Schema(

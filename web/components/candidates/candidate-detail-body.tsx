@@ -13,6 +13,7 @@ import { LabelPicker, LabelChips } from '@/components/candidates/label-picker';
 import { ScreeningCard } from '@/components/candidates/screening-card';
 import { Timeline } from '@/components/candidates/timeline';
 import { MessageThread } from '@/components/candidates/message-thread';
+import { InterviewsCard } from '@/components/interviews/interviews-card';
 import { toast } from '@/components/ui/sonner';
 import { useCreditErrorHandler } from '@/components/billing/credits-provider';
 import { formatSalary, initials, reserveTab } from '@/lib/utils';
@@ -130,6 +131,8 @@ export function CandidateDetailBody({ state }: { state: CandidateDetailState }) 
               </CardContent>
             </Card>
           ) : null}
+
+          {activeApp && <InterviewsCard applicationId={activeApp.id} />}
 
           {activeApp && (
             <Card>
