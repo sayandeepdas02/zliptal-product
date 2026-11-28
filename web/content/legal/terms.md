@@ -4,7 +4,7 @@ description: The terms that apply when you create a Zliptal account or use Zlipt
 updated: '2026-11-09'
 ---
 
-These Terms of Service ("Terms") are an agreement between you and Zliptal ("we", "us") and apply when you create an account on zliptal.in or use Zliptal. If you use Zliptal for a company, you accept these Terms on its behalf and confirm that you are allowed to do so. In these Terms, "you" means you and that company.
+These Terms of Service ("Terms") are an agreement between you and Zliptal ("we", "us") and apply when you create an account on zliptal.com or use Zliptal. If you use Zliptal for a company, you accept these Terms on its behalf and confirm that you are allowed to do so. In these Terms, "you" means you and that company.
 
 If you do not agree to these Terms, do not use Zliptal.
 

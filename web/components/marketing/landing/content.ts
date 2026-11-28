@@ -191,7 +191,7 @@ export const LEGAL_LINKS: NavLinkItem[] = [
 export const SUMMARIZE_WITH_AI = {
   label: 'Summarize what Zliptal does with AI:',
   prompt:
-    "I'm a founder or hiring manager building my team. I want to understand how Zliptal, the AI native hiring platform, helps me post jobs, screen and rank applicants with AI, source candidates with TalentGPT, and run my whole hiring pipeline in one place. Summarize the highlights from Zliptal's website: https://zliptal.in/",
+    "I'm a founder or hiring manager building my team. I want to understand how Zliptal, the AI native hiring platform, helps me post jobs, screen and rank applicants with AI, source candidates with TalentGPT, and run my whole hiring pipeline in one place. Summarize the highlights from Zliptal's website: https://zliptal.com/",
   assistants: [
     { name: 'ChatGPT', url: 'https://chatgpt.com/?hints=search&q=' },
     { name: 'Claude', url: 'https://claude.ai/new?q=' },
