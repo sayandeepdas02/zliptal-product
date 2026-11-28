@@ -3,6 +3,7 @@ title: 'Recruiting software: the 8 types, what they cost and the best tools for 
 metaTitle: 'Best recruiting software by type (2026)'
 description: 'What recruiting software does, the 8 types from sourcing to background checks, what each costs, and the best tools for each, for teams building a hiring stack.'
 date: '2026-09-28'
+updated: '2026-11-27'
 author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
@@ -18,16 +19,19 @@ takeaways:
   - 'Recruiting software is any tool that helps you find, screen, interview or hire candidates. The applicant tracking system (ATS) is the centre; everything else plugs into it.'
   - 'There are eight main types: sourcing, recruiting CRM, ATS, AI screening, interview scheduling, assessments, interview intelligence, and background checks and offers.'
   - 'Small teams usually need only an ATS with AI screening and calendar scheduling at first, then add sourcing, assessments and checks as hiring volume grows.'
+  - 'Buy for the slowest stage, not the category: too many applications to read points to an ATS with AI screening, slow scheduling to a calendar link, and slow write-ups to interview intelligence.'
   - 'Pricing models vary by type: per seat for sourcing and scheduling, per test or credit for assessments, per report for background checks.'
 ---
 
 Recruiting software is a broad label. It covers the database you source candidates from, the applicant tracking system where applications land, the tool that books interviews, the test a developer takes, the note-taker in the interview and the background check before the offer. Buy the wrong mix and you end up paying for five tools that don't talk to each other.
 
-This guide maps the eight types of recruiting software in the order a candidate meets them, what each one costs, the best tools in each category, and which ones a small team actually needs. We make Zliptal, which appears in the ATS, AI screening and sourcing categories below; every other tool is described from its own website, checked in September 2026.
+This guide maps the eight types of recruiting software in the order a candidate meets them, what each one costs, the best tools in each category, and which ones a small team actually needs. We make Zliptal, which appears in the ATS, AI screening and sourcing categories below; every other tool is described from its own website. We re-checked prices and plan details in November 2026, and where a vendor's page no longer showed a figure we dropped it instead of repeating an old one.
 
 ## What is recruiting software?
 
-Recruiting software is any tool that helps a company find, screen, interview or hire candidates. The core is an applicant tracking system (ATS), which holds jobs, applications and hiring decisions. Around it sit specialist tools for sourcing, candidate relationships, scheduling, assessments, interview notes and background checks, usually connected to the ATS.
+**Recruiting software** is any tool that helps a company find, screen, interview or hire candidates. The core is an **applicant tracking system (ATS)**, which is the system of record that holds jobs, applications and hiring decisions. Around it sit specialist tools for sourcing, candidate relationships, scheduling, assessments, interview notes and background checks, usually connected to the ATS.
+
+Three terms are easy to confuse. A **recruiting CRM** is a database for people who have not applied yet, used to nurture them until a role opens. **Interview intelligence** is software that records and transcribes interviews and drafts notes against your scorecard. **AI screening** is software that reads applications and ranks or scores them against the job. Recruiting software is not an HRIS: an HRIS holds employee records after the hire, and the ATS hands over to it when the offer is accepted.
 
 ## The 8 types of recruiting software at a glance
 
@@ -49,7 +53,7 @@ Recruiting software is any tool that helps a company find, screen, interview or 
 Sourcing software searches large databases of professional profiles for people who match a role, finds their contact details and helps you reach out. It matters most for hard-to-fill roles where the best people aren't applying.
 
 **Tools to consider:**
-- **Juicebox** searches 800M+ profiles across 30+ sources with plain-language prompts. It has a limited plan at no cost, and paid plans from $99 per seat a month. Best for solo recruiters who want AI search without Boolean strings.
+- **Juicebox** searches 800M+ profiles drawn from dozens of data sources with plain-language prompts. It has a limited plan at no cost, and paid plans from $99 per seat a month billed yearly. Best for solo recruiters who want AI search without Boolean strings.
 - **SeekOut** searches 1B+ profiles, with contact credits and multi-step campaigns. Recruit Core is $149 a month billed annually ($179 monthly), with a 14-day trial.
 - **hireEZ** covers sourcing across 45+ platforms, a talent CRM and AI screening on top of your ATS. The solo plan starts at $494 a month, with a 7-day trial.
 - **LinkedIn Recruiter** reaches LinkedIn's 1B+ members with advanced filters and InMail. Pricing is quote-only, and Recruiter Lite is the lighter option.
@@ -88,23 +92,23 @@ We compare ten of them in detail in our guide to the [best applicant tracking sy
 
 AI screening reads applications and helps you decide who to look at first. Some tools score and rank applicants, some check each of your criteria without an overall score, and some suggest matches. It can be built into the ATS or bought as a layer on top.
 
-**Built into the ATS:** Zliptal, Lever, Workable, Pinpoint, Breezy HR and Manatal score applicants; Greenhouse prioritises them with Talent Matching; Ashby and Recruitee check your criteria without scoring.
+**Built into the ATS:** Zliptal, Lever, Workable, Pinpoint and Manatal score or match applicants against the job; Greenhouse prioritises them with Talent Matching; Ashby checks each resume against your criteria without an overall score.
 
 **Layers on top of an existing ATS:**
 - **hireEZ** adds applicant review and AI screening to the ATS you already run.
 - **Metaview** has an application-review agent alongside its note-taker and sourcing agent.
 - **Gem** scores and ranks every inbound application with an explanation.
 
-**What to check:** whether you can see the reasoning behind every score, what personal data is removed first, and whether the tool has been independently audited for bias. New York City requires a bias audit and candidate notice for automated screening tools, and the EU AI Act's rules for high-risk hiring AI, which include candidate screening, apply from December 2027. Our [ATS guide](/blog/best-applicant-tracking-systems) covers the questions to ask vendors.
+**What to check:** whether you can see the reasoning behind every score, what personal data is removed first, and whether the tool has been independently audited for bias. New York City's Local Law 144 requires an independent bias audit and candidate notice for automated screening tools, and the New York State Comptroller's December 2025 audit of its enforcement found it weak, so expect more scrutiny. The EU AI Act's rules for high-risk hiring AI, which include candidate screening, now apply from 2 December 2027 after the 2026 Digital Omnibus pushed them back from August 2026. Our [ATS guide](/blog/best-applicant-tracking-systems) covers the questions to ask vendors.
 
 ## 5. Interview scheduling
 
 Scheduling tools let candidates pick a slot from interviewers' real availability, send reminders and handle reschedules, so no one spends days on email back-and-forth.
 
 **Tools to consider:**
-- **Calendly** handles one-on-one screens, panels and group interviews, and connects to many ATSs. Standard is $10 per seat a month billed annually ($12 monthly), Teams $16 ($20 monthly), and there is a 14-day trial.
+- **Calendly** handles one-on-one screens, panels and group interviews, and connects to many ATSs. It has a limited plan at no cost, with Standard at $10 per seat a month billed annually ($12 monthly) and Teams at $16 ($20 monthly).
 - **GoodTime** automates complex loops: multi-day onsites, panels, interviewer load-balancing and automatic replacement. It is priced on the number of candidates a year, not per user, and syncs both ways with Greenhouse, Lever, Ashby, Workday and iCIMS.
-- **Built into your ATS:** Ashby, Workable, Breezy HR and BambooHR include self-scheduling, and Zliptal books interviews straight onto Google Calendar.
+- **Built into your ATS:** Ashby, Workable and Pinpoint include self-scheduling, and Zliptal books interviews straight onto Google Calendar.
 
 **When you need it:** a calendar link is enough for most small teams; add a dedicated tool when panels and multi-round loops add days to every hire.
 
@@ -113,9 +117,9 @@ Scheduling tools let candidates pick a slot from interviewers' real availability
 Assessment software tests skills before or instead of an early interview, with coding challenges, cognitive and personality tests, or job simulations.
 
 **Tools to consider:**
-- **TestGorilla** has a library of 350+ tests for roles of all kinds. A limited plan costs nothing, and Core is $142 a month billed annually.
-- **HackerRank** runs coding screens and live technical interviews with plagiarism detection. The Starter plan is $199 a month, or $1,990 a year.
-- **Criteria** offers cognitive, personality and skills tests plus video interviewing, sold by quote with a 14-day trial.
+- **TestGorilla** has a library of 350+ tests for roles of all kinds. A limited plan costs nothing, and paid assessment plans start from $215 a month billed annually.
+- **HackerRank** runs coding screens and live technical interviews with plagiarism detection. It sells Starter and Pro plans by the month or year, and its published prices have moved during 2026, so check its pricing page before budgeting.
+- **Criteria** offers cognitive, personality and skills tests plus video interviewing, sold by quote, with a free trial on request.
 
 **When you need it:** when resumes are a weak signal for the role, such as engineering, sales or roles open to career changers.
 
@@ -124,9 +128,9 @@ Assessment software tests skills before or instead of an early interview, with c
 Interview intelligence tools join the interview, record and transcribe it, and write up notes and highlights against your scorecard, so interviewers can listen instead of typing.
 
 **Tools to consider:**
-- **Metaview** writes interview notes automatically. Its note-taker has a limited plan (25 calls a month) and Pro at $60 per user a month.
-- **BrightHire** records interviews and builds structured highlights tied to scorecards. It has been part of Zoom since December 2025, and pricing is by demo.
-- **Built into your ATS:** Lever includes AI interview transcripts and summaries, and Greenhouse and Ashby offer note-takers.
+- **Metaview** writes interview notes automatically. Its Notes product has a limited plan of 25 conversation credits a month per user, and a paid Pro tier billed per user. Metaview now also sells sourcing and application-review agents.
+- **BrightHire** captures interview notes and fills in scorecards from them, with interviewer coaching alongside. It has been part of Zoom since December 2025 (the deal was announced that November) and still works across video tools. Pricing is not listed on its site.
+- **Built into your ATS:** Lever includes AI interview transcripts and summaries through Employ's AI Interview Companion, and other ATSs are adding their own note-takers.
 
 For more options, see our comparison of [Metaview alternatives](/blog/metaview-alternatives).
 
@@ -138,11 +142,11 @@ The last step verifies the candidate and gets the offer signed. Background check
 
 **Tools to consider:**
 - **Checkr** runs fast, API-driven US checks, pay-as-you-go from $29.99 (Basic) to $94.99 (Complete) per report, plus pass-through fees.
-- **GoodHire**, owned by Checkr, is aimed at small businesses running occasional checks, at the same per-check prices.
+- **GoodHire**, a Checkr company, is aimed at small businesses running occasional checks, at the same starting per-check prices.
 - **First Advantage**, which completed its acquisition of Sterling in October 2024, covers global, multi-country screening.
-- **DocuSign** signs offer letters and onboarding documents, from $30 per user a month on the Standard plan (billed annually).
+- **DocuSign** signs offer letters and onboarding documents, with per-user plans, so check its pricing page for the current rate.
 
-Many ATSs include offers with e-signature (Ashby, Workable, BambooHR, Pinpoint), and Zliptal sends offers as a link the candidate accepts online. Our integration guides for [Greenhouse](/blog/tools-that-integrate-with-greenhouse), [Lever](/blog/tools-that-integrate-with-lever), [Ashby](/blog/tools-that-integrate-with-ashby), [BambooHR](/blog/tools-that-integrate-with-bamboohr) and [SAP SuccessFactors](/blog/tools-that-integrate-with-sap-successfactors) show which checks connect to each.
+Many ATSs include offers with e-signature (Workable does, for example), and Zliptal sends offers as a link the candidate accepts online. Our integration guides for [Greenhouse](/blog/tools-that-integrate-with-greenhouse), [Lever](/blog/tools-that-integrate-with-lever), [Ashby](/blog/tools-that-integrate-with-ashby), [BambooHR](/blog/tools-that-integrate-with-bamboohr) and [SAP SuccessFactors](/blog/tools-that-integrate-with-sap-successfactors) show which checks connect to each.
 
 ## All-in-one or best-of-breed?
 
@@ -157,7 +161,7 @@ The more tools you add, the more integrations you have to maintain, so start wit
 
 ## Recruiting software stacks by team size
 
-**A 5-person startup hiring its first few people:** an ATS with AI screening and calendar scheduling, such as Zliptal or Breezy HR, plus pay-per-check background checks from Checkr or GoodHire when you make an offer. That is usually everything.
+**A 5-person startup hiring its first few people:** an ATS with AI screening and calendar scheduling, such as Zliptal or Workable, plus pay-per-check background checks from Checkr or GoodHire when you make an offer. That is usually everything.
 
 **A 50-person company with one recruiter:** an ATS with AI screening, a sourcing tool for hard roles (Zliptal Max, Juicebox or SeekOut), assessments for technical roles (TestGorilla or HackerRank) and background checks. Keep scheduling inside the ATS unless panels become a bottleneck.
 
@@ -165,20 +169,44 @@ The more tools you add, the more integrations you have to maintain, so start wit
 
 **A staffing agency:** look for agency-specific features such as client portals and placement tracking (Zoho Recruit, Manatal and Bullhorn cater to agencies). Zliptal isn't built for agency workflows.
 
+## Which bottleneck should you fix first?
+
+Teams usually overbuy because they pick tools by category instead of by the point where hiring actually stalls. Find your symptom in the left column, buy the tool in the third column and leave the rest until the symptom moves.
+
+| Where hiring stalls | What you can observe | Buy first | Wait on |
+|---|---|---|---|
+| Too few people worth talking to | Screens keep ending with "not quite" | Sourcing, or a clearer job description | Interview intelligence |
+| Too many applications to read | Applications sit unread for days | An ATS with AI screening | A recruiting CRM |
+| Scheduling drags | Many emails to book one interview | A calendar link or a scheduler | Assessments |
+| Resumes are a weak signal | Strong resumes fail later rounds, or interviewers disagree | Assessments and a written scorecard | More sourcing |
+| Decisions wait for write-ups | Notes arrive days after the interview | Interview intelligence | A second ATS |
+| The offer stage is slow | Offers take days to draft, sign and verify | ATS offers and pay-per-report checks | Anything earlier in the funnel |
+
+The reasoning is simple: a tool only pays back if it removes the slowest stage, and every tool you add upstream of that stage just delivers candidates to a queue faster. If you do not know which stage is slowest, [measure the days between stages](/blog/how-to-improve-recruitment-process) before you spend anything.
+
 ## How much does recruiting software cost?
 
-| Type | Typical pricing model | Published examples (September 2026) |
+| Type | Typical pricing model | Published examples (November 2026) |
 |---|---|---|
 | Sourcing | Per seat, per month | Juicebox from $99; SeekOut from $149 billed annually |
 | Recruiting CRM | Per seat or company headcount | Gem startup bands; Beamery by quote |
-| ATS | Flat, headcount or per recruiter | Zliptal {{price:pro:monthly}}; Ashby from $300; Workable from $299 billed annually |
+| ATS | Flat, headcount or per recruiter | Zliptal {{price:pro:monthly}} flat; Ashby and Workable both start near $300 a month |
 | AI screening | Included in the ATS, or credits | Included in Zliptal; credits in Workable and Breezy HR |
 | Interview scheduling | Per seat, or per candidate a year | Calendly from $10 per seat billed annually; GoodTime by quote |
-| Assessments | Per plan or credits | TestGorilla Core $142 billed annually; HackerRank Starter $199 |
-| Interview intelligence | Per user, per month | Metaview note-taker Pro $60 per user |
+| Assessments | Per plan or credits | TestGorilla from $215 billed annually; HackerRank by plan, prices in flux |
+| Interview intelligence | Per user, per month | Metaview Notes billed per user, limited free plan |
 | Background checks | Per report | Checkr $29.99 to $94.99 per report |
 
-For a small team, an ATS with screening built in is usually the only fixed monthly cost; checks are paid per hire, and specialist tools can wait.
+For a small team, an ATS with screening built in is usually the only fixed monthly cost; checks are paid per hire, and specialist tools can wait. To see how the models behave, here is the yearly arithmetic for one recruiter making six hires, using only the published prices above. It is an illustration of the pricing models, not a quote.
+
+| Line item | Calculation | Per year |
+|---|---|---|
+| ATS on a flat plan | Zliptal Pro, billed yearly | {{price:pro:annual}} |
+| ATS priced by headcount | Entry tier at about $300 a month, times 12 | about $3,600 |
+| One sourcing seat | Juicebox Starter at $99 a month billed yearly, times 12 | $1,188 |
+| Background checks | Six hires at Checkr's $59.99 Essential report | $359.94, plus pass-through fees |
+
+The pattern is that seat-based and headcount-based lines grow as the team does, while the per-report line grows only with hiring. That is why the guide above asks you to model the cost at twice your size.
 
 ## How to choose recruiting software
 
@@ -207,7 +235,7 @@ An ATS is one type of recruiting software: the system of record that holds jobs,
 
 ### How much does recruiting software cost?
 
-It depends on the type. ATSs for small teams run from {{price:pro:monthly}} (Zliptal, flat) to around $300 to $400 a month, sourcing tools cost roughly $99 to $500 per seat a month, and background checks cost about $30 to $95 per report (all as published in September 2026).
+It depends on the type. ATSs for small teams run from {{price:pro:monthly}} (Zliptal, flat) to around $300 to $400 a month, sourcing tools cost roughly $99 to $500 per seat a month, and background checks cost about $30 to $95 per report (all as published in November 2026).
 
 ### What recruiting software do small businesses use?
 
