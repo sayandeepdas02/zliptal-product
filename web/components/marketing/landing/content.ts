@@ -164,8 +164,8 @@ export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
       { label: 'Blog', href: '/blog', icon: Newspaper },
       { label: 'Careers', href: '/careers', icon: BriefcaseBusiness },
       { label: 'Comparisons', href: '/comparisons', icon: Scale },
-      { label: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen, comingSoon: true },
-      { label: 'Integrations', href: '/integrations', icon: Blocks, comingSoon: true },
+      { label: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen },
+      { label: 'Integrations', href: '/integrations', icon: Blocks },
     ],
   },
 ];
