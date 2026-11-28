@@ -30,6 +30,14 @@ Authenticated requests send `Authorization: Bearer <token>` and, for workspace-s
 - `POST /applications/:id/stage|shortlist|hire|reject|rescreen`
 - `POST /applications/:id/assessments` (send) · `GET /applications/:id/assessments`
 
+## Interviews, scorecards & feedback
+- `GET/POST /scorecards` · `PATCH/DELETE /scorecards/:scorecardId` — reusable rating templates (recruiter+ to write)
+- `GET/POST /applications/:applicationId/interviews` — list / schedule (recruiter+; interviewers must be workspace members with access to the job)
+- `PATCH /interviews/:interviewId` — edit, reschedule, `status: COMPLETED|CANCELLED` (recruiter+)
+- `POST /interviews/:interviewId/feedback` — an assigned interviewer submits or edits their scorecard (any role; assignment enforced in the service)
+- `GET /applications/:applicationId/feedback` — feedback + summary (recruiter+ see all; viewers see only their own)
+- `GET /interviews/mine` — interviews the caller is on, with `feedbackDue`
+
 ## Question bank & assessments
 - `GET/POST /questions` · `GET /questions/categories` · `GET/PATCH/DELETE /questions/:id`
 - `GET/POST /assessments` · `GET/PATCH /assessments/:id`

@@ -21,9 +21,14 @@
 | `workflow_runs` / `workflow_steps` | Execution state (durable) | `applicationId`, `workflowRunId` |
 | `events` | Domain events → timeline + analytics | `(workspaceId, createdAt)`, `applicationId`, `candidateId` |
 | `jobs_queue` | Async job queue | `(status, runAt)`, `idempotencyKey` unique **partial** |
+| `scorecard_templates` | Reusable interview rating attributes | `(workspaceId, name)` |
+| `interviews` | Scheduled interviews per application; snapshot of the scorecard attributes | `(workspaceId, applicationId, scheduledAt)`, `(workspaceId, interviewerIds, status, scheduledAt)` |
+| `interview_feedback` | One scorecard per interviewer per interview | `(interviewId, interviewerId)` unique, `(workspaceId, applicationId)` |
 | `audit_logs` | Important actions | `(workspaceId, createdAt)` |
 
 ## Notes
+
+- **Deploying the interview collections:** run `npm run db:indexes` once after deploy (the script that creates every model's indexes; additive and idempotent). No data backfill; no existing collection or index changes. Full GDPR deletion (`delete-candidate` handler) also removes a candidate's `interviews` and `interview_feedback`.
 
 - **Application state lives on `applications`**, never on the candidate. A candidate can have many applications.
 - `applications.screeningResult` holds the current result; full history is versioned in `screening_results`.
