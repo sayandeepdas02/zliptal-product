@@ -19,6 +19,7 @@ import {
   Mail,
   UserSearch,
   CreditCard,
+  CalendarClock,
 } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -51,6 +52,7 @@ const NAV: NavItem[] = [
   { href: '/app/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/app/candidates', label: 'Candidates', icon: Users },
   { href: '/app/talent-sourcing', label: 'Talent Sourcing', icon: UserSearch },
+  { href: '/app/interviews', label: 'Interviews', icon: CalendarClock },
   { href: '/app/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/app/referrals', label: 'Referrals', icon: Gift },
 ];
