@@ -8,6 +8,7 @@ const TABS = [
   { href: '/app/settings', label: 'General', exact: true },
   { href: '/app/settings/members', label: 'Members' },
   { href: '/app/settings/integrations', label: 'Integrations' },
+  { href: '/app/settings/data-requests', label: 'Data requests' },
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {

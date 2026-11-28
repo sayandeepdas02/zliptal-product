@@ -13,6 +13,7 @@ import { LabelPicker, LabelChips } from '@/components/candidates/label-picker';
 import { ScreeningCard } from '@/components/candidates/screening-card';
 import { Timeline } from '@/components/candidates/timeline';
 import { MessageThread } from '@/components/candidates/message-thread';
+import { DataRequestButton } from '@/components/gdpr/data-request-button';
 import { InterviewsCard } from '@/components/interviews/interviews-card';
 import { toast } from '@/components/ui/sonner';
 import { useCreditErrorHandler } from '@/components/billing/credits-provider';
@@ -84,6 +85,7 @@ export function CandidateDetailBody({ state }: { state: CandidateDetailState }) 
           <Button variant="outline" onClick={() => setResumeOpen(true)} disabled={!candidate.resume}>
             <FileText className="size-4" /> View Resume
           </Button>
+          <DataRequestButton candidateId={candidate.id} candidateName={candidate.name} />
         </div>
       </div>
 
