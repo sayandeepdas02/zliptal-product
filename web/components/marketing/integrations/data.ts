@@ -19,14 +19,14 @@ export interface Integration {
  * ships in the product today; everything else is `planned` and shown as such, with no dates.
  */
 export const INTEGRATIONS: Integration[] = [
-  { slug: 'google-calendar', name: 'Google Calendar', category: 'Calendar', status: 'available', icon: Calendar, line: 'Connect your calendar to see availability and add a Google Meet link to each interview.' },
   { slug: 'email', name: 'Candidate email', category: 'Email', status: 'available', icon: Mail, line: 'Email candidates from Zliptal and keep their replies in the same thread.' },
   { slug: 'careers-embed', name: 'Careers page embed', category: 'Careers', status: 'available', icon: Globe, line: 'Drop your job board into your own site with a single iframe.' },
   { slug: 'webhooks', name: 'Outbound webhooks', category: 'Developer', status: 'available', plan: 'Pro', icon: Webhook, line: 'Send job, application, candidate and offer events to your own endpoint, signed so you can verify them. Set up through the API for now.' },
   { slug: 'people-sourcing', name: 'People sourcing', category: 'Sourcing', status: 'available', plan: 'Max', icon: Search, line: 'Find people who haven’t applied yet and add them to outreach lists.' },
   { slug: 'sourcing-export', name: 'CSV export of contacts', category: 'Sourcing', status: 'available', plan: 'Max', icon: FileDown, line: 'Export your sourcing contacts to a CSV to use in other tools.' },
-  { slug: 'bulk-import', name: 'Bulk import', category: 'Data', status: 'available', plan: 'Pro', icon: FileUp, line: 'Bring existing candidates in from a spreadsheet.' },
+  { slug: 'bulk-import', name: 'Bulk import', category: 'Data', status: 'available', plan: 'Pro', icon: FileUp, line: 'Import candidate records or draft jobs from a CSV through the API. No dashboard screen yet.' },
   { slug: 'linkedin', name: 'LinkedIn post tracking', category: 'Job boards', status: 'available', icon: Linkedin, line: 'Mark a job as posted to LinkedIn so your team knows where it’s live. This is manual, not automatic posting.' },
+  { slug: 'google-calendar', name: 'Google Calendar', category: 'Calendar', status: 'planned', icon: Calendar, line: 'You can already connect your Google account. Automatic calendar events and Meet links for interviews are still to come.' },
   { slug: 'outlook', name: 'Outlook calendar', category: 'Calendar', status: 'planned', icon: Calendar, line: 'Availability and meeting links for Microsoft 365 teams.' },
   { slug: 'slack', name: 'Slack', category: 'Collaboration', status: 'planned', icon: Slack, line: 'Hiring alerts in the channels your team already uses.' },
   { slug: 'zapier', name: 'Zapier and Make', category: 'Automation', status: 'planned', icon: Workflow, line: 'Connect Zliptal to thousands of apps without code.' },

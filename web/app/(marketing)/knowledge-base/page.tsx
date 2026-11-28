@@ -8,7 +8,7 @@ import { GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primiti
 import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
 import { KbBrowser } from '@/components/marketing/kb/search';
 
-const description = `Step-by-step guides for ${BRAND}: set up your careers page, connect Google Calendar, understand AI screening, verify webhooks and manage your plan.`;
+const description = `Step-by-step guides for ${BRAND}: set up your team, post jobs, run interviews, source candidates, read analytics and manage your plan.`;
 
 export const metadata: Metadata = publicPageMetadata({
   title: 'Knowledge base: guides for Zliptal',

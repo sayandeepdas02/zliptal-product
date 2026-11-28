@@ -3,7 +3,7 @@ title: Set up your careers page and claim your link
 description: Choose your careers link, add your logo and share the page where candidates will find your open jobs.
 category: Careers
 order: 1
-updated: 2026-11-27
+updated: '2026-11-29'
 keywords: [careers page, careers link, company slug]
 takeaways:
   - Open Careers in your dashboard and claim a link. Your page lives at /your-link/careers.

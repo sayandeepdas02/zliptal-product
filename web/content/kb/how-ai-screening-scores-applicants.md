@@ -3,7 +3,7 @@ title: How AI screening scores applicants
 description: See exactly how a 0 to 10 score is built, which parts the AI writes and why you should treat it as decision support.
 category: AI screening
 order: 1
-updated: 2026-11-27
+updated: '2026-11-29'
 keywords: [AI screening, applicant scoring, transparent AI]
 takeaways:
   - Every score is 0 to 10 and comes with a breakdown and a plain-language explanation.
