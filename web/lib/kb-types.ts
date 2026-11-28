@@ -24,4 +24,4 @@ export type Article = ArticleMeta & {
 };
 
 /** Category display order on the home page. Unknown categories sort last. */
-export const KB_CATEGORY_ORDER = ['Getting started', 'Careers', 'AI screening', 'Integrations', 'Billing'] as const;
+export const KB_CATEGORY_ORDER = ['Getting started', 'Jobs and candidates', 'Interviews', 'Careers', 'AI screening', 'Sourcing and referrals', 'Analytics', 'Integrations', 'Billing'] as const;

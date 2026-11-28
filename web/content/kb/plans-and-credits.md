@@ -3,7 +3,7 @@ title: Plans, AI credits and the Lifetime plan
 description: What Pro, Max and Lifetime cost, what AI credits are, and how to change or cancel your plan.
 category: Billing
 order: 1
-updated: 2026-11-27
+updated: '2026-11-29'
 keywords: [pricing, AI credits, lifetime plan]
 takeaways:
   - Pro is {{price:pro:monthly}} a month and Max is {{price:max:monthly}} a month, or pay yearly for less.

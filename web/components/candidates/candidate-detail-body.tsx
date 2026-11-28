@@ -14,6 +14,7 @@ import { ScreeningCard } from '@/components/candidates/screening-card';
 import { Timeline } from '@/components/candidates/timeline';
 import { MessageThread } from '@/components/candidates/message-thread';
 import { DataRequestButton } from '@/components/gdpr/data-request-button';
+import { OffersCard } from '@/components/offers/offers-card';
 import { InterviewsCard } from '@/components/interviews/interviews-card';
 import { toast } from '@/components/ui/sonner';
 import { useCreditErrorHandler } from '@/components/billing/credits-provider';
@@ -135,6 +136,7 @@ export function CandidateDetailBody({ state }: { state: CandidateDetailState }) 
           ) : null}
 
           {activeApp && <InterviewsCard applicationId={activeApp.id} />}
+          {activeApp && <OffersCard applicationId={activeApp.id} isActive={activeApp.status === 'ACTIVE'} />}
 
           {activeApp && (
             <Card>

@@ -47,6 +47,8 @@ export type OfferDto = {
   sentAt?: string | null;
   respondedAt?: string | null;
   decisionNote?: string | null;
+  /** The candidate's offer link. Present only while the offer is SENT (recruiter-facing routes only). */
+  link?: string | null;
   createdBy?: string | null;
   createdAt: string;
   updatedAt: string;
