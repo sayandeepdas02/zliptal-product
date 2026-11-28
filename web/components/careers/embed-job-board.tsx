@@ -200,7 +200,7 @@ export function EmbedJobBoard({ company, openings, appUrl, accentColor, intro, j
       >
         Powered by{' '}
         <a
-          href="https://zliptal.in"
+          href="https://zliptal.com"
           target="_blank"
           rel="noreferrer"
           style={{ color: '#111827', fontWeight: 500, textDecoration: 'none' }}

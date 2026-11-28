@@ -4,7 +4,7 @@ description: What personal data Zliptal collects, why we use it, who we share it
 updated: '2026-11-09'
 ---
 
-This Privacy Policy explains how Zliptal ("we", "us") handles personal data when you visit zliptal.in, create an account, or apply for a job through a careers page or application form that runs on Zliptal.
+This Privacy Policy explains how Zliptal ("we", "us") handles personal data when you visit zliptal.com, create an account, or apply for a job through a careers page or application form that runs on Zliptal.
 
 If you have a question about this policy or want to exercise a right described below, email us at [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).
 
