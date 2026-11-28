@@ -21,7 +21,7 @@ export interface Integration {
 export const INTEGRATIONS: Integration[] = [
   { slug: 'email', name: 'Candidate email', category: 'Email', status: 'available', icon: Mail, line: 'Email candidates from Zliptal and keep their replies in the same thread.' },
   { slug: 'careers-embed', name: 'Careers page embed', category: 'Careers', status: 'available', icon: Globe, line: 'Drop your job board into your own site with a single iframe.' },
-  { slug: 'webhooks', name: 'Outbound webhooks', category: 'Developer', status: 'available', plan: 'Pro', icon: Webhook, line: 'Send job, application, candidate and offer events to your own endpoint, signed so you can verify them. Set up through the API for now.' },
+  { slug: 'webhooks', name: 'Outbound webhooks', category: 'Developer', status: 'available', plan: 'Pro', icon: Webhook, line: 'Send job, application, candidate and offer events to your own endpoint, signed so you can verify them. Set up under Settings, then Webhooks.' },
   { slug: 'people-sourcing', name: 'People sourcing', category: 'Sourcing', status: 'available', plan: 'Max', icon: Search, line: 'Find people who haven’t applied yet and add them to outreach lists.' },
   { slug: 'sourcing-export', name: 'CSV export of contacts', category: 'Sourcing', status: 'available', plan: 'Max', icon: FileDown, line: 'Export your sourcing contacts to a CSV to use in other tools.' },
   { slug: 'bulk-import', name: 'Bulk import', category: 'Data', status: 'available', plan: 'Pro', icon: FileUp, line: 'Import candidate records or draft jobs from a CSV through the API. No dashboard screen yet.' },
