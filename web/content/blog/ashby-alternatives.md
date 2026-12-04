@@ -23,7 +23,7 @@ takeaways:
 
 **Ashby** is an all-in-one applicant tracking system (ATS) that puts the ATS, a recruiting CRM, scheduling and unusually deep analytics in one product, which makes it one of the strongest options a scaling company can buy. Growth has followed: Ashby reported more than 2,700 customers when it announced a $50M Series D in July 2025.
 
-But depth has a price, in money and in setup time, and not every team needs it. If you are a startup or small team weighing Ashby alternatives, this guide compares nine of them on what they cost, what their AI actually does, and who each one suits. We make Zliptal, which is on this list; every other tool is described from its own pricing and product pages, checked in November 2026.
+But depth has a price, in money and in setup time, and not every team needs it. If you are a startup or small team weighing Ashby alternatives, this guide compares nine of them on what they cost, what their AI actually does, and who each one suits. We make Zliptal, which is on this list; every other tool is described from its own pricing and product pages, checked in November 2026. If you are coming from a lighter startup ATS instead, see our [Binary alternatives](/blog/binary-alternatives), and for a pick by funding stage, [the best ATS for startups](/blog/best-ats-for-startups).
 
 ## The 9 best Ashby alternatives at a glance
 

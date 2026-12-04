@@ -286,7 +286,7 @@ Also budget for add-ons (texting, video interviews, assessments, SSO, AI credits
 6. **Days 4–5:** Move active candidates across, starting with anyone mid-interview.
 7. **End of week:** Check where applications arrive from and what's still sitting unreviewed.
 
-Our guide to [improving your hiring process](/blog/how-to-improve-recruitment-process) covers what to change once the tool is running, and our map of [recruiting software by type](/blog/recruiting-software) covers the tools you might add around your ATS.
+Our guide to [improving your hiring process](/blog/how-to-improve-recruitment-process) covers what to change once the tool is running, and our map of [recruiting software by type](/blog/recruiting-software) covers the tools you might add around your ATS. If you are a venture-backed startup choosing by funding stage, see [the best ATS for startups](/blog/best-ats-for-startups).
 
 ## Try Zliptal as your first ATS
 
