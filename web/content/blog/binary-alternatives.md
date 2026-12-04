@@ -13,15 +13,15 @@ keywords:
   - 'binary competitors'
   - 'binary ats pricing'
 takeaways:
-  - 'Binary is an AI-first ATS for startups with unlimited seats on every plan, a no-cost plan and paid plans from $49 a month (Starter) and $149 a month (Business), with 25% off yearly, as of December 2026.'
-  - 'Teams look beyond Binary when they hit the no-cost plan caps (3 interview schedules and 1 offer letter a month, $1 of AI credits), need job-board posting below the $149 Business plan, or want deeper analytics, sourcing or a CRM.'
+  - 'Binary is an AI-first ATS for startups with unlimited seats on every plan, a no-cost plan and paid plans from $49 a month (Starter) and $149 a month (Business) billed yearly, or $69 and $199 billed monthly, as of December 2026.'
+  - 'Teams look beyond Binary when they hit the no-cost plan caps (3 interview schedules and 1 offer letter a month, $1 of AI credits), need job-board posting without moving to the Business plan ($149 a month billed yearly), or want deeper analytics, sourcing or a CRM.'
   - 'Ashby is the step up for analytics and CRM; Workable for job-board reach and scorecards; Breezy HR and Manatal for low-cost plans with AI scoring; Dover for another $0 core ATS.'
   - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no native integrations, scorecards or trial yet.'
 ---
 
 **Binary** is an AI-first applicant tracking system (ATS) built for startups. It is quick to start, has unlimited team members on every plan and a no-cost plan, and connects to Claude and ChatGPT through its own MCP server. Binary says more than 600 startups use it. For a team making its first few hires, it is a strong choice.
 
-Teams start looking for Binary alternatives when hiring picks up: they hit the no-cost plan's monthly caps, want job-board posting without moving to the $149 plan, or need analytics, sourcing and a CRM that a light ATS doesn't go deep on. This guide compares eight alternatives on price, AI, sourcing and fit. We make Zliptal, which is on the list. Everything about Binary and the others comes from their own pricing and product pages, checked in November and December 2026.
+Teams start looking for Binary alternatives when hiring picks up: they hit the no-cost plan's monthly caps, want job-board posting without moving to the Business plan, or need analytics, sourcing and a CRM that a light ATS doesn't go deep on. This guide compares eight alternatives on price, AI, sourcing and fit. We make Zliptal, which is on the list. Everything about Binary and the others comes from their own pricing and product pages, checked in November and December 2026.
 
 ## The 8 best Binary alternatives at a glance
 
@@ -38,20 +38,20 @@ Teams start looking for Binary alternatives when hiring picks up: they hit the n
 
 ## What Binary costs and includes
 
-Binary's pricing is flat, with no per-seat fees on any plan, and yearly billing saves 25%. Its own pages list three plans:
+Binary's pricing is flat, with no per-seat fees on any plan, and yearly billing costs less than monthly. Its own pages list these plans (checked December 2026; a Pro plan at $249 yearly or $349 monthly sits above Business):
 
 | Binary plan | Price | What it adds |
 |---|---|---|
 | No-cost plan | $0 | Unlimited jobs, candidates and seats; AI agent with $1 of AI credits a month; careers page; Chrome extension; MCP server; 3 interview schedules, 100 assignments and 1 offer letter a month; 30 GB storage |
-| Starter | $49/month | Basic analytics, duplicate detection, admin settings; 10 interview schedules a month |
-| Business | $149/month | Job board integration, interview feedback, unlimited scheduling |
+| Starter | $49/month billed yearly, $69 monthly | Basic analytics, duplicate detection, admin settings; 10 interview schedules a month |
+| Business | $149/month billed yearly, $199 monthly | Job board integration, interview feedback, unlimited scheduling |
 
 Binary's AI screens candidates against criteria you set and gives a reason for each one, and it can transcribe and score video answers alongside the resume. It also offers to migrate your data in about 48 hours, and six months on an annual plan at no cost if you're leaving another ATS with six months left on your contract.
 
 ## Why teams look for Binary alternatives
 
 - **Monthly caps on the no-cost plan.** Three interview schedules and one offer letter a month suit a first hire, not a hiring push.
-- **Job boards need Business.** Posting through job board integration starts at $149 a month.
+- **Job boards need Business.** Posting through job board integration starts at $149 a month billed yearly ($199 monthly).
 - **Depth.** Teams with a recruiter want reporting, a recruiting CRM and sourcing beyond a Chrome extension.
 - **Structured interviews.** Interview kits and scorecards matter once many interviewers are involved.
 - **Integrations.** Binary's pages list Google Calendar, Google Meet and Slack, plus AI assistants through MCP, but not an HRIS marketplace.
@@ -164,7 +164,7 @@ Published monthly prices at the lowest paid plan for a 10-person company with tw
 
 | Tool and plan | Monthly cost | Notes |
 |---|---|---|
-| Binary Starter | $49 | Unlimited seats; job boards need Business ($149) |
+| Binary Starter | $69 | Unlimited seats; $49 billed yearly; job boards need Business ($199 monthly) |
 | Zliptal Pro | {{price:pro:monthly}} | Unlimited seats; 300 screened applicants per period |
 | Manatal Professional (2 users × $19) | $38 | Per user, billed monthly |
 | Breezy HR Startup | $189 | Flat |
@@ -182,7 +182,7 @@ Published monthly prices at the lowest paid plan for a 10-person company with tw
 
 ## When to stay on Binary
 
-Stay on Binary if its no-cost plan covers your hiring, if you use its MCP server to work with your hiring data in Claude or ChatGPT, or if unlimited seats at $49 a month is all you need. It is built for the same early-stage teams as most tools on this list, and switching costs time. For a broader view, see [the best ATS for startups](/blog/best-ats-for-startups).
+Stay on Binary if its no-cost plan covers your hiring, if you use its MCP server to work with your hiring data in Claude or ChatGPT, or if unlimited seats at $49 a month billed yearly is all you need. It is built for the same early-stage teams as most tools on this list, and switching costs time. For a broader view, see [the best ATS for startups](/blog/best-ats-for-startups).
 
 ## Try Zliptal as your Binary alternative
 
@@ -196,7 +196,7 @@ It depends on why you're leaving. Ashby is the best step up for analytics and a 
 
 ### How much does Binary cost?
 
-Binary has a no-cost plan with unlimited jobs, candidates and seats, then Starter at $49 a month and Business at $149 a month, flat with no per-seat fees and 25% off yearly, as of December 2026.
+Binary has a no-cost plan with unlimited jobs, candidates and seats, then Starter at $49 a month and Business at $149 a month billed yearly, or $69 and $199 billed monthly, flat with no per-seat fees, as of December 2026. A Pro plan costs $249 billed yearly or $349 monthly.
 
 ### Does Binary have a free plan?
 

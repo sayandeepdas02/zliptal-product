@@ -46,7 +46,7 @@ Hiring at an AI startup differs in four ways: applicant volume per engineering r
 | Gem | Sourcing-led engineering hiring | Scores and ranks inbound; AI sourcing across 800M+ profiles | $130/month billed yearly (1 to 10 employees) |
 | Workable | Job-board reach | AI agent scores on up to 14 criteria with reasoning | $299/month billed annually (1 to 20 employees) |
 | Lever | Teams that rehire from a talent pool | AI screening sorts applicants by fit, with a note | Quote only |
-| Binary | The lightest start | Screens against your criteria with a reason each | $0 plan; paid from $49/month |
+| Binary | The lightest start | Screens against your criteria with a reason each | $0 plan; paid from $49/month billed yearly ($69 monthly) |
 
 ## The best ATS for AI startups
 
@@ -112,7 +112,7 @@ Binary is an AI-first ATS for startups with a no-cost plan, unlimited seats on e
 
 **Best for:** Pre-seed AI teams that want the lightest possible start.
 
-**Pricing:** $0 plan with $1 of AI credits a month; Starter $49 and Business $149 a month, flat (December 2026).
+**Pricing:** $0 plan with $1 of AI credits a month; Starter $49 and Business $149 a month billed yearly ($69 and $199 billed monthly), flat (December 2026).
 
 **Limits:** monthly caps on the no-cost plan; job-board posting needs Business. See [Binary alternatives](/blog/binary-alternatives).
 

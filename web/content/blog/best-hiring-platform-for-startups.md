@@ -43,7 +43,7 @@ A platform that does two of these at once saves you a tool. Wellfound pairs a ma
 | Platform | Kind | Best for | Starting price (checked Nov to Dec 2026) |
 |---|---|---|---|
 | Zliptal | ATS + sourcing (Max) | Lean teams that want every applicant scored | {{price:pro:monthly}}/month flat |
-| Binary | ATS | Very early teams that want unlimited seats | $0 plan; paid from $49/month |
+| Binary | ATS | Very early teams that want unlimited seats | $0 plan; paid from $49/month billed yearly ($69 monthly) |
 | Wellfound | Marketplace + basic ATS | Inbound startup talent | $0 job posts |
 | Ashby | ATS + CRM + analytics | Series A and B teams with a recruiter | $300/month (1 to 10 employees) |
 | Workable | ATS | Reach across 200+ job boards | $299/month billed annually (1 to 20 employees) |

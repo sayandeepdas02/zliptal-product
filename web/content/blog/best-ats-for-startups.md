@@ -15,7 +15,7 @@ keywords:
   - 'what is the best ats for startups'
 takeaways:
   - 'The best ATS for a startup depends on stage more than features: a founder making the first five hires needs speed and low cost, while a Series A team of 40 needs structure, reporting and a recruiter-friendly CRM.'
-  - 'At pre-seed, Dover and Wellfound cost nothing for the core ATS, and Binary has a plan with unlimited seats at no cost. Paid flat plans start at $49 a month for Binary and {{price:pro:monthly}} a month for Zliptal.'
+  - 'At pre-seed, Dover and Wellfound cost nothing for the core ATS, and Binary has a plan with unlimited seats at no cost. Paid flat plans start at $49 a month billed yearly ($69 monthly) for Binary and {{price:pro:monthly}} a month for Zliptal.'
   - 'Ashby is the most common pick once a startup passes about 25 people and wants analytics; its Foundations plan costs $300 to $900 a month by headcount, up to 100 employees.'
   - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no scorecards, interview kits or native integrations yet.'
 ---
@@ -33,7 +33,7 @@ This guide picks the best ATS for startups at each stage, with what each costs a
 | Zliptal | Seed to Series A | Every applicant scored with written reasoning | {{price:pro:monthly}}/month | Flat, unlimited team members |
 | Dover | Pre-seed to seed | A $0 core ATS | $0; Premium $199/month | Flat |
 | Wellfound | Pre-seed to seed | Reaching startup job seekers | $0 job posts with a built-in ATS | Per job post options |
-| Binary | Pre-seed to seed | Light, fast hiring forms | $0 plan; paid from $49/month | Flat, unlimited seats |
+| Binary | Pre-seed to seed | Light, fast hiring forms | $0 plan; paid from $49/month billed yearly ($69 monthly) | Flat, unlimited seats |
 | Ashby | Series A to B | Analytics and an all-in-one stack | $300/month (1 to 10 employees) | Company headcount |
 | Gem | Seed to Series B | Sourcing-heavy hiring | $130/month billed yearly (1 to 10 employees, startup program) | Company headcount |
 | Workable | Seed to Series A | Job-board reach and a real trial | $299/month billed annually (1 to 20 employees) | Company headcount |
@@ -116,7 +116,7 @@ Binary is an AI-first ATS built for startups. Its page for the no-cost plan list
 
 **Best for:** Pre-seed and seed teams that want a light ATS with unlimited seats and hiring forms.
 
-**Pricing:** A no-cost plan; Starter at $49 a month and Business at $149 a month, flat with no per-seat fees, and 25% off yearly (checked December 2026). The no-cost plan caps interview scheduling at 3 a month and offer letters at 1 a month.
+**Pricing:** A no-cost plan; Starter at $49 a month and Business at $149 a month billed yearly, or $69 and $199 billed monthly, flat with no per-seat fees (checked on Binary's own pages, December 2026). A Pro plan sits above them. The no-cost plan caps interview scheduling at 3 a month and offer letters at 1 a month.
 
 **Strengths:** Unlimited seats on every plan; migration in about 48 hours, per Binary; hiring forms with video questions.
 
@@ -201,7 +201,7 @@ Published prices at each tool's lowest paid plan, billed monthly unless noted, c
 | Tool and plan | 3 people | 10 people | 25 people |
 |---|---|---|---|
 | Zliptal Pro | {{price:pro:monthly}} | {{price:pro:monthly}} | {{price:pro:monthly}} |
-| Binary Starter | $49 | $49 | $49 |
+| Binary Starter | $69 | $69 | $69 |
 | Breezy HR Startup | $189 | $189 | $189 |
 | Dover Premium | $199 | $199 | $199 |
 | Gem (startup program, billed yearly) | $130 | $130 | Not published |
@@ -239,7 +239,7 @@ Venture-backed startups most often use Ashby, Greenhouse and Lever, which you ca
 
 ### How much does an ATS cost for a startup?
 
-Published prices for a 10-person startup run from $0 for no-cost tiers to $360 a month. Zliptal is {{price:pro:monthly}} a month flat, Binary starts at $49, Breezy HR at $189 monthly, Ashby at $300 and Workable at $360 monthly. Greenhouse and Lever are quote-only.
+Published prices for a 10-person startup run from $0 for no-cost tiers to $360 a month. Zliptal is {{price:pro:monthly}} a month flat, Binary starts at $69 monthly ($49 billed yearly), Breezy HR at $189 monthly, Ashby at $300 and Workable at $360 monthly. Greenhouse and Lever are quote-only.
 
 ### Is Ashby or Greenhouse better for a startup?
 
