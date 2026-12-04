@@ -11,15 +11,14 @@ keywords:
   - 'dover ats alternatives'
   - 'dover competitors'
   - 'dover ats pricing'
-  - 'free ats alternatives'
 takeaways:
   - "Dover's core ATS costs $0 with unlimited users, jobs and candidates. Premium is $199 a month flat and adds AI resume scoring, an AI notetaker, offers with e-signing, and API, webhooks and data export (checked December 2026)."
   - "A $0 plan stops working when you need AI help reading applicants, more than 5 interview scorecards, external team members, an API or webhooks, or an export of your own data. All of these sit on Dover's Premium plan."
   - 'Binary and Wellfound are the closest $0 alternatives. Zliptal, Breezy HR and Binary Business are flat-priced upgrade paths below $200 a month. Ashby and Workable suit teams that need more depth.'
-  - 'Zliptal puts AI scoring with written reasoning on its entry plan, {{price:pro:monthly}}/month flat for unlimited team members, but has no trial, scorecards, e-signing or native integrations yet.'
+  - 'Zliptal puts AI scoring with written reasoning on its entry plan, {{price:pro:monthly}}/month flat for unlimited team members, but has no trial, scorecards, e-signing or native integrations.'
 ---
 
-**Dover** is one of the most common first applicant tracking systems (ATS) for startups, and for a good reason: its core ATS costs $0, with unlimited users, jobs and candidates, a careers page, sourcing and a CRM. It also runs a marketplace of fractional recruiters you can hire by the hour or per placement. For a founder making the first few hires, it is hard to beat on price.
+**Dover** is a common first applicant tracking system (ATS) for startups, and for a good reason: its core ATS costs $0, with unlimited users, jobs and candidates, a careers page, sourcing and a CRM. It also runs a marketplace of fractional recruiters you can hire by the hour or per placement. For a founder making the first few hires, it is hard to beat on price.
 
 Teams start looking for **Dover alternatives** when the no-cost plan's limits begin to cost them time: no AI help reading applicants, a cap on interview scorecards, and API, webhooks and data export reserved for Premium, which Dover lists at $199 a month. This guide covers when a $0 ATS stops working, eight alternatives with their prices, and the upgrade path that fits each kind of team.
 
@@ -55,7 +54,7 @@ That table is the honest case for Dover. The core is generous, Premium is flat r
 
 ## When does a $0 ATS stop working?
 
-A $0 ATS stops working when the time you spend working around its limits costs more than a paid plan. With Dover, that usually happens when applications per role pass about 100, when more than five people interview, when an outside recruiter needs access, or when you need to connect hiring data to other tools. Each of those needs Premium.
+A $0 ATS stops working when the time you spend working around its limits costs more than a paid plan. With Dover, that happens when nobody has time to read every application, when you need more than five interview scorecards, when an outside recruiter needs access, or when you need to connect hiring data to other tools. Each of those needs Premium.
 
 Watch for these signals:
 
@@ -120,17 +119,17 @@ Compared with Dover, Binary's no-cost plan includes some AI (on $1 of credits a 
 
 ### 3. Wellfound
 
-Wellfound is a startup job marketplace with a built-in ATS. Job posts cost $0, and it syncs two ways with Greenhouse, Lever, Ashby and Workable.
+Wellfound is a startup job marketplace with a built-in ATS. Job posts cost $0, and paid products (Job Ads, Reach sourcing and Autopilot recruiting) sit on top.
 
 **Best for:** Early teams whose best applicants already come from Wellfound.
 
 Compared with Dover, Wellfound brings its own audience of startup job seekers, but its ATS is built around its own marketplace.
 
-**Pros:** $0 job posts with unlimited listings; Reach sourcing plans from $0 (Explore) to $199 per seat a month (Growth), with Scale on request; Autopilot recruiting at $500 a month per role.
+**Pros:** $0 job posts with unlimited listings; two-way sync with Greenhouse, Lever, Ashby and Workable; Reach sourcing plans from $0 (Explore) to $199 per seat a month (Growth).
 
 **Cons:** Autopilot adds a 10% placement fee; job ads cost from $200 each.
 
-**Pricing:** $0 job posts; Reach Starter $135 per seat a month; Autopilot $500 a month per role plus 10% on hire (December 2026).
+**Pricing:** $0 job posts; Reach Starter $135 per seat a month; Autopilot $500 a month per role plus 10% on hire (November 2026).
 
 **Switching from Dover:** Many teams use Wellfound as a source alongside another ATS rather than as a replacement.
 
@@ -142,7 +141,7 @@ Ashby bundles the ATS, a recruiting CRM, scheduling and analytics. Its AI-Assist
 
 Compared with Dover, Ashby is far deeper on reporting and scheduling, and far more expensive.
 
-**Pros:** Reporting deep enough to replace a BI tool; a 250+ integration marketplace; 1,500 AI credits a month.
+**Pros:** Custom reporting as a headline feature; a 250+ integration marketplace; 1,500 AI credits a month on Foundations.
 
 **Cons:** Headcount pricing; custom dashboards on Plus; SSO $100 a month extra.
 
@@ -216,13 +215,13 @@ Compared with Dover, Manatal charges per user but includes AI recommendations on
 
 ## Upgrade paths from Dover's no-cost plan
 
-The decision after Dover's no-cost plan is usually between Dover Premium and a different tool. Monthly prices for a 10-person startup, billed monthly unless noted:
+The decision after Dover's no-cost plan is usually between Dover Premium and a different tool. Monthly prices for a 10-person startup, billed monthly, from each vendor's pricing page (checked November and December 2026):
 
 | Upgrade path | Monthly cost | What you gain over Dover's no-cost plan |
 |---|---|---|
 | Stay at $0: Binary no-cost plan | $0 | AI review on $1 of credits, MCP server |
-| Binary Starter | $49 | Basic analytics, duplicate detection |
 | Zliptal Pro | {{price:pro:monthly}} | AI score with reasoning on every applicant, analytics, CSV import |
+| Binary Starter | $49 | Basic analytics, duplicate detection |
 | Binary Business | $149 | Job boards, unlimited scheduling, interview feedback |
 | Breezy HR Startup | $189 | Job boards, AI on credits, trial |
 | Dover Premium | $199 | AI scoring, notetaker, e-signing, API and export, unlimited scorecards |
@@ -295,4 +294,4 @@ Dover's pricing page lists data export as a Premium feature. Before you switch f
 
 ### What is a good Dover alternative for a small team?
 
-For a team under 20 people, a flat-priced tool is usually the best fit, because seats don't add cost. Binary costs $0 to $149 a month, Breezy HR $189 a month billed monthly, and Zliptal {{price:pro:monthly}}/month, each with unlimited users.
+For a team under 20 people, a flat-priced tool keeps the bill predictable, because seats don't add cost. Binary costs $0 to $149 a month, Breezy HR $189 a month billed monthly, and Zliptal {{price:pro:monthly}}/month, each with unlimited users.

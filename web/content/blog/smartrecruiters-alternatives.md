@@ -16,7 +16,7 @@ takeaways:
   - 'SmartRecruiters is an enterprise recruiting platform, now owned by SAP, built for skilled and high-volume hiring. Its pricing page publishes no prices and routes every plan to a demo (checked December 2026).'
   - 'Smaller teams look for SmartRecruiters alternatives because of quote-only pricing, an enterprise rollout and features such as an agency portal and SAP integration that a 30-person company rarely needs.'
   - 'Workable and Ashby are the closest all-round alternatives with published prices; Greenhouse and Lever suit teams that still want an enterprise-grade tool; Breezy HR, Manatal and Zliptal are the low-cost options.'
-  - 'Zliptal suits teams under 50 people: it publishes a flat {{price:pro:monthly}}/month price with unlimited team members and scores every applicant with reasoning, but has no trial, scorecards or native integrations yet.'
+  - 'Zliptal suits teams under 50 people: it publishes a flat {{price:pro:monthly}}/month price with unlimited team members and scores every applicant with reasoning, but has no trial, scorecards or native integrations.'
 ---
 
 **SmartRecruiters** is an enterprise recruiting platform that combines an applicant tracking system (ATS), a recruiting CRM, AI talent matching, scheduling, job distribution and an agency portal. SAP completed its acquisition of SmartRecruiters in September 2025, and the product is now sold both on its own and inside SAP SuccessFactors. For a large employer hiring at volume across many locations, it is a serious option.
@@ -91,7 +91,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Best for:** Startups and teams under 50 people with no recruiting department.
 
-Compared with SmartRecruiters, Zliptal is far narrower, with no agency portal, sandbox or SAP integration, but it publishes its price, sets up the same day and scores every applicant with a visible breakdown.
+Compared with SmartRecruiters, Zliptal is far narrower, with no agency portal, sandbox or SAP integration, but it publishes its price, is self-serve with no sales call, and scores every applicant with a visible breakdown.
 
 **Pros:**
 - Flat price with unlimited jobs, candidates and team members
@@ -118,7 +118,7 @@ Compared with SmartRecruiters, Workable publishes its price, offers a trial and 
 
 **Cons:** Headcount pricing; texting, video and assessments are add-ons on Standard; AI agent work uses credits.
 
-**Pricing:** Standard $299 a month billed annually ($360 monthly) for 1 to 20 employees, $419 annually ($500 monthly) for 21 to 50 (November 2026). See our [Workable pricing](/blog/workable-pricing) guide.
+**Pricing:** Standard $299 a month billed annually ($360 monthly) for 1 to 20 employees, and $419 a month billed annually for 21 to 50 (November 2026). See our [Workable pricing](/blog/workable-pricing) guide.
 
 ### 3. Ashby
 
@@ -128,7 +128,7 @@ Ashby bundles the ATS, a recruiting CRM, scheduling and deep analytics. Its AI-A
 
 Compared with SmartRecruiters, Ashby is built for scaling startups rather than enterprises, and publishes its price up to 100 employees.
 
-**Pros:** Analytics deep enough to replace a BI tool; CRM and scheduling built in; 250+ integrations.
+**Pros:** Published price up to 100 employees; custom reporting, CRM and scheduling built in; 250+ integrations.
 
 **Cons:** Headcount pricing; custom dashboards on Plus; demo-led.
 
@@ -178,7 +178,7 @@ Compared with SmartRecruiters, Teamtailor is more candidate-facing and simpler t
 
 ### 7. Breezy HR
 
-Breezy HR has flat monthly plans, posting to 50+ job boards and Breezy Intelligence, which evaluates candidates with AI paid for with credits.
+Breezy HR has unlimited users and positions on every plan, so a 40-person company pays the same as a 10-person one. It posts to 50+ job boards, and its AI (Breezy Intelligence) runs on credits.
 
 **Best for:** Budget-conscious teams that want flat pricing and job-board reach.
 
@@ -192,9 +192,9 @@ Compared with SmartRecruiters, Breezy publishes a flat price and offers a trial,
 
 ### 8. Manatal
 
-Manatal is an ATS and recruitment CRM with AI candidate recommendations, used by in-house teams and agencies.
+Manatal is an ATS and recruitment CRM with AI candidate recommendations, built for agencies as well as in-house teams, which matters if you relied on SmartRecruiters' agency portal.
 
-**Best for:** One or two recruiters who want a low per-user price.
+**Best for:** One or two in-house or agency recruiters who want a low per-user price.
 
 Compared with SmartRecruiters, Manatal costs a fraction as much for a small team, with lighter structured hiring.
 
@@ -206,7 +206,7 @@ Compared with SmartRecruiters, Manatal costs a fraction as much for a small team
 
 ## What SmartRecruiters alternatives cost at 10, 25 and 50 employees
 
-SmartRecruiters publishes no price, so we can't show a saving. What you can compare is the published prices of the alternatives at their lowest plan, billed monthly, as of November and December 2026:
+SmartRecruiters publishes no price, so we can't show a saving. What you can compare is the published prices of the alternatives at their lowest plan, billed monthly unless noted, from each vendor's pricing page (checked November and December 2026):
 
 | Tool and plan | 10 employees | 25 employees | 50 employees | What changes the price |
 |---|---|---|---|---|
@@ -214,10 +214,10 @@ SmartRecruiters publishes no price, so we can't show a saving. What you can comp
 | Manatal Professional, 2 recruiters | $38 | $38 | $38 | Recruiters: $19 × 2 |
 | Breezy HR Startup | $189 | $189 | $189 | Nothing: flat per plan |
 | Ashby Foundations | $300 | $400 | $500 | Headcount band |
-| Workable Standard | $360 | $500 | $500 | Headcount band (1 to 20, 21 to 50) |
+| Workable Standard | $360 | $419 (annual) | $419 (annual) | Headcount band (1 to 20, 21 to 50) |
 | SmartRecruiters, Greenhouse, Lever, Teamtailor | Quote | Quote | Quote | Set in negotiation |
 
-Over a year at 25 employees, that is $38 × 12 = $456 for Manatal with two recruiters, $189 × 12 = $2,268 for Breezy HR, $400 × 12 = $4,800 for Ashby and $500 × 12 = $6,000 for Workable, at monthly rates. Our [ATS pricing guide](/blog/ats-pricing) explains the three pricing models behind these numbers.
+Over a year at 25 employees, that is $38 × 12 = $456 for Manatal with two recruiters, $189 × 12 = $2,268 for Breezy HR, $400 × 12 = $4,800 for Ashby at monthly rates, and $419 × 12 = $5,028 for Workable on annual billing. Our [ATS pricing guide](/blog/ats-pricing) explains the three pricing models behind these numbers.
 
 ## SmartRecruiters alternatives by use case
 
@@ -260,7 +260,7 @@ Stay on SmartRecruiters if you hire at high volume across many locations, rely o
 
 ## Try Zliptal as your SmartRecruiters alternative
 
-If you are a small team that wants a published price, a same-day setup and every applicant scored with the reasoning written out, [create your Zliptal workspace](/sign-up) and post your first role today.
+If you are a small team that wants a published price, a self-serve setup and every applicant scored with the reasoning written out, [create your Zliptal workspace](/sign-up) and post your first role today.
 
 ## Frequently asked questions
 
@@ -274,7 +274,7 @@ SmartRecruiters does not publish prices. Its pricing page lists the core platfor
 
 ### Is SmartRecruiters good for small businesses?
 
-It can work, but it is built for enterprises: its own page describes the platform as built for enterprise hiring of skilled and high-volume roles. Small businesses usually get a faster setup and a lower, published price from tools such as Workable, Breezy HR or Zliptal.
+It can work, but it is aimed at enterprises: its own page describes the platform as built for enterprise hiring of skilled and high-volume roles. Small businesses usually get a faster setup and a lower, published price from tools such as Workable, Breezy HR or Zliptal.
 
 ### Who owns SmartRecruiters?
 

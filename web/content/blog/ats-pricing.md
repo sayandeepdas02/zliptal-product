@@ -124,7 +124,7 @@ Greenhouse says its pricing is customised and lists three tiers (Core, Plus and 
 
 ### Lever
 
-Lever, also owned by Employ, says pricing is "available upon request" for a core platform plus add-ons such as Candidate Insights, AI Screening by VONQ and onboarding. No trial is mentioned.
+Lever, also owned by Employ, says pricing is "available upon request" for a core platform plus add-ons such as Candidate Insights, AI Screening by VONQ and onboarding. No trial is mentioned. Our [Lever pricing](/blog/lever-pricing) guide sets out what drives a Lever quote and what third parties report teams pay.
 
 ### Teamtailor
 

@@ -73,7 +73,7 @@ The difference matters. Under a per-seat model, adding hiring managers costs mor
 
 ## Why is Lever quote-only?
 
-Lever sells to companies with very different needs, from a 50-person startup to an enterprise, and a quote lets it price each one by headcount, hiring volume and add-ons. That is common among established ATS vendors: Greenhouse, Teamtailor and Pinpoint are also quote-only. The cost to you is time, since you can't compare Lever with anything until you have sat through a demo.
+Lever doesn't say why. The likely reason is that it sells to companies of very different sizes, and a quote lets it price each one by headcount, hiring volume and add-ons. Quote-only pricing is common among established ATS vendors: Greenhouse, Teamtailor and Pinpoint are also quote-only. The cost to you is time, since you can't compare Lever with anything until you have sat through a demo.
 
 Our [ATS pricing guide](/blog/ats-pricing) explains the three pricing models in the market (per seat, by company size and flat) and which vendors use each. For a direct comparison with another quote-only vendor, see [Greenhouse pricing](/blog/greenhouse-pricing).
 
@@ -91,7 +91,7 @@ The math: $15,400 ÷ 8 = $1,925 per hire, and $15,400 ÷ 12 = $1,283 a month. Do
 
 ## Cheaper alternatives to Lever with published prices
 
-If you want to know the price before a call, several applicant tracking systems publish theirs. Monthly prices at the lowest paid plan for a 25-person company, billed monthly unless noted, checked November and December 2026:
+If you want to know the price before a call, several applicant tracking systems publish theirs. Prices at the lowest paid plan for a 25-person company, billed monthly unless noted, from each vendor's pricing page, checked November and December 2026:
 
 | Tool | Monthly price at 25 employees | Pricing basis | Trial or no-cost plan |
 |---|---|---|---|
@@ -100,7 +100,7 @@ If you want to know the price before a call, several applicant tracking systems 
 | Dover Premium | $199 | Flat; core ATS at $0 | No-cost core ATS |
 | Breezy HR Startup | $189 ($157 billed annually) | Flat per plan | 14-day trial |
 | Ashby Foundations | $400 | Company headcount | None mentioned |
-| Workable Standard | $500 ($419 billed annually) | Company headcount | 15-day trial |
+| Workable Standard | $419 billed annually (21 to 50 employees) | Company headcount | 15-day trial |
 | Manatal Professional, 2 users | $38 | Per user | 14-day trial |
 
 None of these is a like-for-like Lever replacement. Ashby is the closest in scope, with an ATS, CRM and analytics in one product. Workable and Breezy HR are simpler all-round tools. Binary and Dover suit early teams. Our guides to [Ashby vs Lever](/blog/ashby-vs-lever) and [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) compare the closest options in depth.

@@ -76,7 +76,7 @@ Lever and Ashby overlap more than their positioning suggests: both combine an AT
 
 Lever's CRM is the centre of the product. Ashby treats it as one module in a platform with deeper analytics. Lever's pricing page lists reporting dashboards, and Ashby's headline is custom reporting. If you spend most of your time on analytics (source quality, time in stage, funnel conversion), Ashby is the more natural fit. If you spend it keeping passive candidates warm, Lever is.
 
-The practical difference is pricing transparency: Ashby shows a starting number, Lever does not. For a founder who wants to know the cost before a sales call, that counts.
+The practical difference is pricing transparency: Ashby shows a starting number, Lever does not. For a founder who wants to know the cost before a sales call, that counts. Our [Ashby vs Lever](/blog/ashby-vs-lever) comparison goes deeper on the CRM, AI screening and what a migration between them involves.
 
 ## What does each one do about AI?
 

@@ -23,7 +23,7 @@ takeaways:
 
 **Pick Binary if** you are pre-seed or seed, founders do the hiring, and you want a tool live today for little or no money. **Pick Ashby if** you are Series A or B, between 25 and 100 people, with a recruiter who needs reporting and a CRM. **Pick something in between if** you have outgrown Binary's caps but can't justify Ashby's price yet.
 
-We make Zliptal, which we cover in one short section near the end. Facts about Binary come from its pricing and plan pages, checked in December 2026. Facts about Ashby come from its pricing page, with headcount bands checked in November 2026 and its annual discount and AI credits rechecked in December 2026. We have not run either on a live role.
+We make Zliptal, which we cover in one short section near the end. Facts about Binary come from its pricing and plan pages, checked in December 2026. Facts about Ashby come from its pricing page, with headcount bands checked in November 2026 and its annual discount, AI credits, add-ons and plan features rechecked in December 2026. We have not run either on a live role.
 
 ## Binary vs Ashby at a glance
 
@@ -82,7 +82,7 @@ The gap is large. Ashby includes a recruiting CRM, custom reporting, advanced sc
 | Capability | Binary | Ashby |
 |---|---|---|
 | Careers page | Yes, every plan | Yes |
-| Job-board posting | Business ($149/month) | Not detailed on the pricing page; confirm in a demo |
+| Job-board posting | Business ($149/month) | Yes; its pricing page says it posts to LinkedIn, Indeed and Google Jobs |
 | AI review of applicants | Yes, uses AI credits | Yes, criteria check without ranking |
 | Interview scheduling | Capped below Business | Built in; advanced options as an add-on |
 | Interview feedback | Structured feedback on Business | Yes |
@@ -106,7 +106,7 @@ Neither gives you a 0 to 10 score with a weighted breakdown. Binary's AI is quic
 
 ## When should you move from Binary to Ashby?
 
-Move from Binary to Ashby when hiring becomes someone's full-time job. The usual signals are a first recruiter hire, more than about 15 open roles a year, a need to report on source quality and time in stage to leadership, and a growing pool of past candidates you want to re-engage. Before that, Ashby's depth mostly goes unused.
+Move from Binary to Ashby when hiring becomes someone's full-time job. Our rule of thumb: the signals are a first recruiter hire, a steady stream of open roles every quarter, a need to report on source quality and time in stage to leadership, and a growing pool of past candidates you want to re-engage. Before that, Ashby's depth mostly goes unused.
 
 Watch for these signs in Binary:
 
@@ -158,8 +158,8 @@ Not to the same depth. Binary lists basic analytics from its Starter plan. Ashby
 
 ### Can I move from Binary to Ashby later?
 
-Yes. Most teams start on a light ATS and move when they hire a recruiter. Export candidates and resumes first, rebuild stages in the new tool, and let open roles finish in Binary while new roles start in Ashby.
+Yes. Moving from a light ATS to a deeper one is a common path once a recruiter joins. Export candidates and resumes first, rebuild stages in the new tool, and let open roles finish in Binary while new roles start in Ashby.
 
 ### Which is better for a seed-stage startup, Binary or Ashby?
 
-For most seed startups without a recruiter, Binary or another flat-priced tool is the better fit, because Ashby's reporting and CRM go largely unused at that stage. Ashby becomes the stronger choice around 25 people or the first recruiter hire.
+For a seed startup without a recruiter, Binary or another flat-priced tool is usually the better fit, because Ashby's reporting and CRM go largely unused at that stage. Ashby becomes the stronger choice around 25 people or the first recruiter hire.

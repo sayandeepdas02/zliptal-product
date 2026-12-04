@@ -44,7 +44,7 @@ Prices and features as listed on each vendor's pricing page, checked November 20
 
 ## Is Ashby or Lever better for a startup?
 
-Ashby is the better fit for most venture-backed startups between seed and Series B that want analytics, scheduling and a CRM in one product with a visible starting price. Lever is better for teams whose hiring depends on re-engaging past candidates and referrals over months. Under about 20 people with no recruiter, neither is usually worth the cost or the setup time.
+Ashby is the better fit for venture-backed startups between seed and Series B that want analytics, scheduling and a CRM in one product with a visible starting price. Lever is better for teams whose hiring depends on re-engaging past candidates and referrals over months. Under about 20 people with no recruiter, the depth of either tool is hard to justify on cost or setup time.
 
 Adoption data points the same way. Our [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) comparison covers an October 2026 Recruiting from Scratch study of 967 seed to Series C startups, which found Ashby behind 39% of careers pages and Lever behind 4%. That measures what startups post jobs through, not how happy they are with it.
 
