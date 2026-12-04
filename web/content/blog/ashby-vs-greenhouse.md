@@ -13,16 +13,16 @@ keywords:
   - 'ashby vs greenhouse for startups'
   - 'ashby vs greenhouse pricing'
 takeaways:
-  - 'Ashby wins for most startups between seed and Series B: it publishes a price ($300 to $900 a month by headcount up to 100 employees) and builds analytics, a CRM and scheduling into one product.'
+  - 'Ashby suits most startups between seed and Series B: it publishes a price ($300 to $900 a month by headcount up to 100 employees) and builds analytics, a CRM and scheduling into one product.'
   - 'Greenhouse wins once structured interviews and integrations matter most: interview kits and scorecards are on every plan and it states 400+ integrations, against 250+ for Ashby.'
   - 'Greenhouse is quote-only. Third-party sites estimate roughly $5,000 to $12,000 a year for a small company on Core; those are estimates, not Greenhouse figures.'
   - 'The AI differs in kind: Greenhouse Talent Matching prioritizes applicants on weighted criteria, while Ashby checks each criterion you write and does not rank applicants or give numerical ratings.'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It suits teams that need neither.'
+  - 'A team under 20 people with no recruiter may need neither: a flat-priced ATS that scores every applicant, such as Zliptal, covers screening without interview kits or a long setup.'
 ---
 
 **Ashby** and **Greenhouse** are the two applicant tracking systems (ATS) a funded startup is most likely to shortlist, and the Ashby vs Greenhouse decision usually comes down to one question: do you need to see your hiring funnel, or do you need every interviewer to run the same process? Ashby is built around analytics. Greenhouse is built around structured interviews.
 
-**The verdict:** pick **Ashby** if you are a seed to Series B startup of 10 to 100 people that wants reporting out of the box and a price you can see before a sales call. Pick **Greenhouse** if you are past about 100 people, run many interview loops a week and depend on a large integration marketplace. If you are under 20 people with no recruiter, you may not need either.
+**The verdict:** pick **Ashby** if you are a seed to Series B startup of 10 to 100 people that wants reporting out of the box and a price you can see before a sales call. Pick **Greenhouse** if you are past about 100 people, run many interview loops a week and depend on the larger integration marketplace. If you are under 20 people with no recruiter, you may not need either.
 
 We make Zliptal, a smaller ATS covered in one short section near the end. Everything about Ashby and Greenhouse comes from their own pricing, product and integration pages: plan structure re-checked December 2026, band prices from November 2026. We have not run a live hiring process in either, so this is a research comparison, not a test.
 
@@ -41,7 +41,7 @@ We make Zliptal, a smaller ATS covered in one short section near the end. Everyt
 
 ## Which is cheaper, Ashby or Greenhouse?
 
-Ashby is usually cheaper and always easier to price for startups under 100 employees. Its Foundations plan was listed at $300 to $900 a month by company headcount in November 2026, with 10% off annual terms. Greenhouse publishes no price; third-party sites estimate roughly $5,000 to $12,000 a year for a small company on Core, which Greenhouse has not confirmed.
+Ashby is easier to price for startups under 100 employees, and on third-party estimates it is also likely cheaper. Its Foundations plan was listed at $300 to $900 a month by company headcount in November 2026, with 10% off annual terms. Greenhouse publishes no price; third-party sites estimate roughly $5,000 to $12,000 a year for a small company on Core, which Greenhouse has not confirmed.
 
 Here is what that looks like at four company sizes. Ashby figures are its list prices on monthly billing; Greenhouse figures are third-party estimates, labelled as such.
 
@@ -100,9 +100,9 @@ Ashby is more common among venture-backed startups. A Recruiting from Scratch st
 | Funnel reporting is your main gap | Inconsistent interviews are your main gap |
 | One recruiter runs most of hiring | Many hiring managers run their own loops |
 | You want AI evidence per criterion, not a rank | You want AI to prioritize applicants on weighted criteria |
-| 250+ integrations cover your tools | You need the largest integration marketplace |
+| 250+ integrations cover your tools | You need the larger integration marketplace (400+) |
 
-Teams also move between them. A common path is Ashby at Series A, then either staying on Ashby Plus or moving to Greenhouse as the interview process formalizes. If you are already weighing a move, our guides to [Ashby alternatives](/blog/ashby-alternatives) and [Greenhouse alternatives](/blog/greenhouse-alternatives) include switching steps, and [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) adds Lever to the comparison.
+Teams move in both directions. A team that starts on Ashby can stay as it grows by moving to Plus, or switch to Greenhouse if interview structure becomes the bigger problem. If you are already weighing a move, our guides to [Ashby alternatives](/blog/ashby-alternatives) and [Greenhouse alternatives](/blog/greenhouse-alternatives) include switching steps, and [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) adds Lever to the comparison.
 
 ## Where Zliptal fits
 
@@ -128,7 +128,7 @@ Usually, for companies under 100 employees. Ashby listed Foundations at $300 to 
 
 ### Should a startup use Ashby or Greenhouse?
 
-Most seed to Series B startups pick Ashby, and one October 2026 study of 967 startups found it three times as common as Greenhouse. Greenhouse fits later-stage startups with many interviewers. A team under 20 people hiring a few roles a year may not need either.
+Ashby is the more common choice: an October 2026 study of 967 seed to Series C startups found it three times as common as Greenhouse (39% against 13%), and it leads in our own count of YC companies. Greenhouse fits later-stage startups with many interviewers. A team under 20 people hiring a few roles a year may not need either.
 
 ### Can you migrate from Greenhouse to Ashby?
 

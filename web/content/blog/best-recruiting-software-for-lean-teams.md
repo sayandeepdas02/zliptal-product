@@ -15,8 +15,8 @@ keywords:
 takeaways:
   - 'For a lean team, the best measure of recruiting software is admin hours per hire: the time spent posting, reading, replying, scheduling and updating records, not interviewing.'
   - 'Self-serve tools with a trial or a no-cost plan (Breezy HR, Workable, Binary, Dover) can have a job live the same day; Ashby, Greenhouse and Lever start with a demo.'
-  - 'Flat or per-plan pricing suits lean teams best: Breezy HR is $157 a month billed annually, Binary starts at $49 a month, and headcount-priced Ashby starts at $300 a month (checked November and December 2026).'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members.'
+  - 'Flat or per-plan pricing suits lean teams best: Breezy HR is $157 a month billed annually, Binary starts at $49 a month billed yearly, and headcount-priced Ashby starts at $300 a month (checked November and December 2026).'
+  - 'Reading applicants is the largest admin task in our worked example, so a tool that scores every applicant with written reasons, such as Zliptal, removes more admin than extra job-board reach does.'
 ---
 
 A lean team has no recruiting coordinator to absorb the admin. Every hour spent copying candidates between tabs, chasing interviewers for availability or replying to applicants one by one comes out of building the product or closing customers. The best recruiting software for lean teams is the one that cuts that admin the most, not the one with the longest feature list.
@@ -60,7 +60,7 @@ Now with an ATS that scores every applicant and lets you read only the top 40 in
 | Zliptal | Lean teams drowning in applicants | {{price:pro:monthly}}/month | Flat, unlimited team members | Yes, self-serve sign-up |
 | Breezy HR | Flat plans with a trial | $157/month billed annually | Flat per plan, unlimited users | Yes, 14-day trial |
 | Workable | Job-board reach | $299/month billed annually (1 to 20 employees) | Company headcount | Yes, 15-day trial |
-| Binary | The lowest flat price | No-cost plan; $49/month Starter | Flat, unlimited seats | Yes, no-cost plan |
+| Binary | The lowest flat price | No-cost plan; Starter $49/month billed yearly | Flat, unlimited seats | Yes, no-cost plan |
 | Dover | A $0 start | $0; Premium $199/month | Flat | Yes, $0 plan |
 | Manatal | Agencies and per-recruiter budgets | $15 per user/month billed annually | Per user | Yes, 14-day trial |
 | Ashby | Lean teams with a recruiter and data needs | $300/month (1 to 10 employees) | Company headcount | No, demo first |
@@ -123,11 +123,11 @@ Workable posts to 200+ job boards and includes interview kits, with an AI agent 
 
 ### 4. Binary
 
-Binary is a light AI-first ATS with unlimited seats on every plan. Its no-cost plan includes $1 of AI credits a month and caps interview scheduling at 3 a month and offer letters at 1 a month.
+Binary is a light AI-first ATS with unlimited seats on every plan. Its no-cost plan includes $1 of AI credits a month and caps interview scheduling at 3 a month; offer letters start on Business.
 
 **Best for:** The smallest teams that want the lowest flat price.
 
-**Pricing:** No-cost plan; Starter $49 a month; Business $149; 25% off yearly (checked December 2026).
+**Pricing:** No-cost plan; Starter $49 a month billed yearly ($69 monthly); Business $149 billed yearly ($199 monthly), as checked December 2026.
 
 **Admin it removes:** hiring forms, AI review against your criteria.
 
@@ -181,7 +181,7 @@ If reading applicants is where your team's hiring hours go, Zliptal scores every
 
 ### What is the best recruiting software for lean teams?
 
-For lean teams without a recruiter, Zliptal and Breezy HR offer flat pricing with AI scoring, Workable offers job-board reach and a trial, and Dover and Binary offer $0 starting points. Teams with a recruiter and data needs usually pick Ashby.
+For lean teams without a recruiter, Zliptal and Breezy HR offer flat pricing with AI scoring, Workable offers job-board reach and a trial, and Dover and Binary offer $0 starting points. Teams with a recruiter and reporting needs should look at Ashby.
 
 ### How do you measure the admin time of recruiting software?
 
@@ -197,4 +197,4 @@ Flat pricing is usually better when several managers interview, because adding t
 
 ### Does a lean team need an ATS at all?
 
-Once a role draws more than about 30 applicants, or two roles are open at once, yes. A shared inbox and spreadsheet lose candidates and cost more admin hours than an ATS does. Before that point, a spreadsheet is fine.
+Usually yes, once two roles are open at once or a role draws more applicants than one person can read in a sitting. In the worked example above, a shared inbox and manual replies cost about 14 admin hours for one hire. Before that point, a spreadsheet and a calendar link are fine.

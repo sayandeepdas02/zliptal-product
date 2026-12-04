@@ -14,9 +14,9 @@ keywords:
   - 'first hires startup'
 takeaways:
   - 'A solo founder making the first five hires needs four things: a careers page and job posts, one place to track applicants, a calendar link for interviews and a written offer. Everything else can wait.'
-  - 'Plan on about 4 to 8 hours a week per open role with a lean workflow, most of it on reading applicants and interviewing. Screening is the step software can shrink most.'
-  - 'Dover and Wellfound have $0 ATS options and Binary has a no-cost plan, with paid tiers from $49 a month at Binary and $199 a month for Dover Premium (checked December 2026).'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members.'
+  - 'Plan on about 4 to 6 hours a week per open role over three weeks with a lean workflow, most of it on reading applicants and interviewing. Reading applicants is the step software can shrink most.'
+  - 'Dover and Wellfound have $0 ATS options and Binary has a no-cost plan, with paid tiers from $49 a month billed yearly at Binary and $199 a month for Dover Premium (checked December 2026).'
+  - 'If applicants outnumber the hours you have to read them, Zliptal scores each one 0 to 10 against the job with a written summary, strengths and concerns, at a flat monthly price.'
 ---
 
 A solo founder hiring for the first time has no recruiter, no HR team and no spare hours. The right hiring software for solo founders is the smallest stack that gets a job live today, stops applications getting lost, and gives you back the evenings you would otherwise spend reading resumes. You don't need an enterprise applicant tracking system (ATS) for five hires; you need a workflow you can run in a few hours a week.
@@ -43,14 +43,14 @@ A solo founder needs four pieces for the first five hires: a careers page with j
 
 Software costs money; hiring alone costs time, and time is the scarcer resource. Here is a planning estimate for one open role, assuming 150 applicants over three weeks and a lean workflow. These are our planning figures, not measured data; track your own for one role and adjust.
 
-| Step | Without screening help | With AI screening and a rubric |
+| Step (one role, three weeks) | Without screening help | With AI screening and a rubric |
 |---|---|---|
-| Write the job and post it | 2 hours, once | 2 hours, once |
-| Read applicants (150 at about 2 minutes each) | About 5 hours a week | About 1.5 hours a week, reading the top 30 in depth |
-| Reply to candidates | 1 hour a week | 0.5 hours a week with templates |
-| First calls (6 at 30 minutes) | 3 hours | 3 hours |
-| Work sample review and final interviews | 3 hours | 3 hours |
-| Total per week, weeks 1 to 3 | About 8 to 9 hours | About 4 to 5 hours |
+| Write the job and post it | 2 hours | 2 hours |
+| Read applicants | 5 hours (150 at 2 minutes each) | 2 hours (top 30 in depth at 3 minutes, a skim of the rest) |
+| Reply to candidates | 3 hours (1 hour a week) | 1.5 hours with templates |
+| Prepare and run first calls (6 at 45 minutes) | 4.5 hours | 4.5 hours |
+| Work sample review and final interviews | 3.5 hours | 3.5 hours |
+| Total over three weeks | 18 hours, about 6 a week | 13.5 hours, about 4.5 a week |
 
 The fixed parts, interviews and work samples, don't shrink much and shouldn't: that is where you learn who to hire. The variable part is reading applicants, which grows with every application. That is the step to automate first.
 
@@ -62,7 +62,7 @@ The cheapest workable stack is an ATS plus the tools you already pay for. Here i
 |---|---|---|---|
 | Dover | ATS with unlimited users, jobs and candidates | $0; Premium $199/month adds AI resume review and a notetaker | You have no budget and want room to add recruiting help |
 | Wellfound | Job posts with a built-in ATS and a startup job-seeker audience | $0 job posts (November 2026) | You hire early engineers and generalists |
-| Binary | ATS with unlimited seats, $1 of AI credits a month, 3 interview schedules a month | No-cost plan; Starter $49/month; Business $149 | You want the lowest flat price |
+| Binary | ATS with unlimited seats, $1 of AI credits a month, 3 interview schedules a month | No-cost plan; Starter $49/month billed yearly ($69 monthly) | You want the lowest flat price |
 | Zliptal | Every applicant scored 0 to 10 with written reasons; careers page, pipeline, Google Calendar interviews, offers by link | {{price:pro:monthly}}/month | Applicants outnumber the hours you have to read them |
 | Workable | Posts to 200+ job boards; 15-day trial | $299/month billed annually, 1 to 20 employees (November 2026) | Job-board reach matters most |
 
@@ -118,7 +118,7 @@ If reading applicants is eating your week, Zliptal scores every one with the rea
 
 ### What is the best hiring software for solo founders?
 
-For a solo founder on no budget, Dover or Wellfound, which have $0 ATS options. For a founder with more applicants than time, an ATS that screens for you: Zliptal scores every applicant with written reasons at a flat monthly price, and Binary has flat plans from $49 a month.
+For a solo founder on no budget, Dover or Wellfound, which have $0 ATS options. For a founder with more applicants than time, an ATS that screens for you: Zliptal scores every applicant with written reasons at a flat monthly price, and Binary has flat plans from $49 a month billed yearly.
 
 ### How do you hire as a solo founder with no recruiter?
 
@@ -126,7 +126,7 @@ Write a job with clear outcomes and three to five criteria, post it on your care
 
 ### How many hours a week does hiring take for a founder?
 
-Plan on about 4 to 9 hours a week per open role for the first three weeks, depending on applicant volume and whether software screens for you. Reading applicants is the part that grows with volume; interviews and work samples stay roughly fixed.
+Plan on about 4 to 6 hours a week per open role for the first three weeks, depending on applicant volume and whether software screens for you. Reading applicants is the part that grows with volume; interviews and work samples stay roughly fixed.
 
 ### Does a solo founder need an ATS?
 

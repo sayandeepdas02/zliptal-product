@@ -16,7 +16,7 @@ takeaways:
   - 'B2B companies hire in waves of sales, solutions and customer roles tied to revenue targets, so the best hiring platform is the one that keeps time to fill short and turns employee networks into referrals.'
   - 'Pricing basis matters more than the entry price: headcount-priced tools such as Ashby ($300 to $900 a month up to 100 employees) and Workable step up as the company grows, while flat plans stay level.'
   - 'Ashby suits B2B SaaS companies of 25 to 100 people with a recruiter. Workable suits teams hiring across many job boards and includes referrals on Premier. Greenhouse and Lever suit larger sales orgs with many interviewers.'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members, with referrals on Max.'
+  - 'Zliptal suits founder-led B2B hiring under 50 people: every applicant is scored 0 to 10 with written reasons, team members are unlimited on a flat plan, and Max adds candidate referrals.'
 ---
 
 B2B companies hire differently from consumer startups. Headcount plans follow revenue targets, so a quarter can bring six account executives, three SDRs and a solutions engineer at once, and every week a quota-carrying seat sits empty is pipeline nobody is building. The best hiring platform for B2B companies is the one that keeps those roles moving, turns your team's network into referrals, and doesn't charge more each time you grow.
@@ -37,7 +37,7 @@ We make Zliptal, which is on this list. Everything about the other tools comes f
 | Greenhouse | Large sales orgs with structured loops | Quote only | Hiring volume and complexity | Talent Matching on weighted criteria |
 | Lever | Rehiring from a talent pool | Quote only | Team size and needs | AI screening and matching |
 | Gem | Outbound-led hiring | $130/month billed yearly (1 to 10 employees) | Company headcount | Scores inbound; AI sourcing |
-| Binary | The lightest start | $49/month (Starter) | Flat, unlimited seats | Reviews against your criteria |
+| Binary | The lightest start | $0 plan; Starter $49/month billed yearly | Flat, unlimited seats | Reviews against your criteria |
 | Breezy HR | Flat plans and many job boards | $157/month billed annually | Flat per plan | 0 to 10 score on credits |
 
 ## What B2B hiring needs from an ATS
@@ -75,7 +75,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 ### 2. Ashby
 
-Ashby combines an ATS, recruiting CRM, scheduling and analytics, and is the common pick for venture-backed B2B SaaS companies once they hire a recruiter. Its reports answer which channels produce hires and where candidates stall, which a revenue-minded leadership team tends to ask for.
+Ashby combines an ATS, recruiting CRM, scheduling and analytics, and is the most common ATS among venture-backed startups in the counts we know of, including [our check of YC companies](/blog/which-ats-do-yc-startups-use). Its reports answer which channels produce hires and where candidates stall, which a revenue-minded leadership team tends to ask for.
 
 **Best for:** B2B SaaS companies of 25 to 100 people with a recruiter.
 
@@ -99,13 +99,13 @@ Workable posts to 200+ job boards, includes interview kits, and runs an AI agent
 
 ### 4. Greenhouse
 
-Greenhouse is the benchmark for structured hiring. Interview kits and scorecards are on every plan, which suits a sales org where many managers interview and need to score the same competencies. It states 400+ integrations.
+Greenhouse is the benchmark for structured hiring. Interview kits and scorecards are on every plan, which suits a sales org where many managers interview and need to score the same competencies. It states over 400 pre-built integrations.
 
 **Best for:** B2B companies of 100+ people with a talent team and many hiring managers.
 
 **Pricing:** Quote only (checked December 2026). Third-party sites estimate roughly $5,000 to $12,000 a year for a small company on Core; Greenhouse has not confirmed those.
 
-**Strengths:** Consistent interview loops; Talent Matching on weighted criteria; the largest integration marketplace.
+**Strengths:** Consistent interview loops; Talent Matching on weighted criteria; 400+ integrations, the most of any tool here.
 
 **Limits:** Demo-led setup; more process than an early team needs.
 
@@ -139,7 +139,7 @@ Binary is a light, AI-first ATS for startups with unlimited seats on every plan.
 
 **Best for:** Early B2B startups that want the lowest flat entry price.
 
-**Pricing:** A no-cost plan, then Starter at $49 a month and Business at $149, flat, with 25% off yearly (checked December 2026). The no-cost plan allows 3 interview schedules and 1 offer letter a month; job board integration needs Business.
+**Pricing:** A no-cost plan, then Starter at $49 a month billed yearly ($69 monthly) and Business at $149 billed yearly ($199 monthly), flat (checked December 2026). The no-cost plan includes $1 of AI credits and 3 interview schedules a month; job board integration and offer letters need Business.
 
 **Strengths:** Unlimited seats; quick start.
 
@@ -164,23 +164,23 @@ Lowest published paid plan, billed monthly unless noted. Ashby and Workable chan
 | Tool and plan | 10 employees | 25 employees | 50 employees |
 |---|---|---|---|
 | Zliptal Pro | {{price:pro:monthly}} | {{price:pro:monthly}} | {{price:pro:monthly}} |
-| Binary Starter | $49 | $49 | $49 |
+| Binary Starter | $69 | $69 | $69 |
 | Breezy HR Startup | $189 | $189 | $189 |
 | Ashby Foundations | $300 | $400 | $500 |
 | Workable Standard | $360 | $500 | $500 |
 | Gem (billed yearly) | $130 | Not published | Not published |
 | Greenhouse, Lever | Quote only | Quote only | Quote only |
 
-Prices checked November 2026 (Ashby bands, Workable, Breezy HR, Gem) and December 2026 (Binary). Our [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) guide works through how each pricing model scales.
+Prices checked November 2026 (Ashby bands, Workable, Breezy HR, Gem) and December 2026 (Binary, which is $49 a month billed yearly). Our [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) guide works through how each pricing model scales.
 
 ## A worked example: what a slow sales hire costs
 
 Take an illustrative B2B SaaS company of 30 people planning six account executive hires this year. The numbers below are made up to show the method; replace them with your own.
 
-- Each AE is expected to close $50,000 of new annual revenue per month once ramped.
+- Each ramped AE is expected to close $50,000 of new annual contract value a month.
 - The current process takes 10 weeks from posting to signed offer; a faster one with every applicant scored and same-week scheduling takes 6.
 - Four weeks saved across six hires is 24 seller-weeks, or about 5.5 seller-months.
-- At $50,000 a month, that is roughly $275,000 of pipeline capacity that starts earlier.
+- At $50,000 a month, that is roughly $275,000 of new contract value closed sooner in the year.
 
 Set against that, the gap between the cheapest and most expensive published plans in the table is a few thousand dollars a year. For a B2B company, the ATS price matters less than whether it shortens time to fill. Measure time in stage for your current sales roles before you buy anything, and pick the tool that removes the slowest stage.
 
@@ -216,7 +216,7 @@ It depends on size. Zliptal and Binary suit B2B startups under 25 people where f
 
 ### What is the best ATS for B2B SaaS companies?
 
-Ashby is the most common choice among venture-backed B2B SaaS companies between Series A and B, because it builds analytics, a CRM and scheduling into one product. Earlier-stage SaaS teams without a recruiter often start on a flat-priced ATS and move to Ashby or Greenhouse later.
+Ashby is a strong fit for B2B SaaS companies of 25 to 100 people with a recruiter, because it builds analytics, a CRM and scheduling into one product, and it is the most common ATS among the YC companies we checked. Earlier-stage SaaS teams without a recruiter often start on a flat-priced ATS and move to Ashby or Greenhouse later.
 
 ### Which ATS has a referral program built in?
 

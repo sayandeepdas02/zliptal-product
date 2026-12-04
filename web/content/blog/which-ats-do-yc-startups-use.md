@@ -68,7 +68,7 @@ Newer YC companies almost all choose Ashby. Among companies from 2024 to 2026 ba
 | 2021 to 2023 | 144 | 77.8% | 3.5% | 6.9% | 4.2% | 2.8% |
 | 2020 and earlier | 147 | 49.0% | 26.5% | 0.7% | 5.4% | 8.8% |
 
-The pattern suggests companies pick an ATS early and rarely switch. Greenhouse and Lever were the startup defaults in the 2010s, and older YC companies kept them. Companies founded since 2021 have mostly started on Ashby. For the trade-offs between the two leaders, see [Ashby vs Greenhouse](/blog/ashby-vs-greenhouse).
+The pattern suggests companies pick an ATS early and rarely switch. Greenhouse and Lever were established well before Ashby launched in 2018, and many older YC companies have kept them. Companies from 2021 batches onward have mostly started on Ashby. For the trade-offs between the two leaders, see [Ashby vs Greenhouse](/blog/ashby-vs-greenhouse).
 
 ## Does company size change the answer?
 
@@ -105,9 +105,9 @@ What the data can't tell you is satisfaction. Adoption shows what YC founders pi
 
 If you are a YC company, or one like it, the data gives you a default and a warning.
 
-- **The default is Ashby** once you have a recruiter and hire continuously. It publishes Foundations pricing of $300 to $900 a month by headcount up to 100 employees (checked November 2026), and its analytics answer most hiring questions without a spreadsheet.
+- **The default is Ashby** once you have a recruiter and hire continuously. It publishes Foundations pricing of $300 to $900 a month by headcount up to 100 employees (checked November 2026), and its built-in analytics cover funnel reporting without a spreadsheet.
 - **Greenhouse** is the established choice for larger and older companies that run structured interview loops. It is quote-only.
-- **Gem and Dover** show up most among the smallest teams, Gem for outbound-heavy hiring and Dover for its $0 core ATS.
+- **Gem and Dover** show up most among the smallest teams, Gem for outbound-heavy hiring and Dover for its $0 core ATS (Dover Premium, with AI resume review, is $199 a month, checked December 2026).
 - **The warning:** popularity reflects what funded startups with recruiters buy. A five-person YC company with no recruiter may not need any of them yet.
 
 Our [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) comparison covers the three established tools, and our guides to [Ashby alternatives](/blog/ashby-alternatives) and [Greenhouse alternatives](/blog/greenhouse-alternatives) cover the rest of the field.
