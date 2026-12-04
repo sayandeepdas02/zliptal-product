@@ -139,7 +139,7 @@ Manatal is a low-cost ATS and recruiting CRM that scores candidates automaticall
 
 ### 6. Binary
 
-Binary is an AI-first ATS for startups with unlimited seats on every plan and a no-cost plan. It offers to migrate your data in about 48 hours.
+Binary is an AI-first ATS for startups with unlimited seats on every plan and a no-cost plan. Its pricing page says migrating a big database typically takes about 48 hours (December 2026).
 
 **Best for:** Pre-seed and seed teams that want a light ATS with no cost to start.
 
@@ -151,15 +151,15 @@ Binary is an AI-first ATS for startups with unlimited seats on every plan and a 
 
 ### 7. Dover
 
-Dover says its core ATS costs nothing, with unlimited users, jobs and candidates, and sells Premium and fractional recruiting on top.
+Dover's core ATS costs nothing, with unlimited users, jobs and candidates and no card needed, per its pricing page.
 
-**Best for:** Founders on a $0 budget who may want recruiting help later.
+**Best for:** Founders on a $0 budget who may want AI scoring later.
 
-**Pricing:** $0 core ATS; Premium is $199 a month flat and adds AI scoring and notetaking.
+**Pricing:** $0 core ATS; Premium is $199 a month flat and adds AI resume scoring and an AI notetaker; Enterprise by quote (December 2026).
 
 **Why it's easy:** no cost and no seat limits to start.
 
-**Where it's harder:** the AI features most teams want are behind Premium.
+**Where it's harder:** AI scoring is behind Premium, and the $0 plan limits extras such as scorecards (up to 5) and email templates.
 
 ### 8. Greenhouse (for contrast)
 
@@ -171,7 +171,7 @@ Greenhouse is not easy to start, and it doesn't try to be. It is the benchmark f
 
 **Why it's easy:** once configured, interviewers get clear kits and scorecards for every stage.
 
-**Where it's harder:** a demo, a quote and an implementation before your first job. Greenhouse's own customer story puts a typical rollout for a fast-growing company at about 15 weeks.
+**Where it's harder:** a demo, a quote and an implementation before your first job. One Greenhouse customer story calls about 15 weeks typical for a fast-growing company's rollout.
 
 ## The setup checklist that makes any ATS easy
 
@@ -230,7 +230,7 @@ The simplest options publish their prices and let you sign up without a demo: Br
 
 ### How long does it take to set up an ATS?
 
-A self-serve ATS can have a job live on the day you sign up once you know the role, questions and stages. Demo-led tools take weeks: Ashby says most growth customers go live in 6 to 8 weeks, and Greenhouse has described about 15 weeks for a fast-growing company.
+A self-serve ATS can have a job live on the day you sign up once you know the role, questions and stages. Demo-led tools take weeks: Ashby says most growth customers go live in 6 to 8 weeks, and a Greenhouse customer story calls about 15 weeks typical for a fast-growing company.
 
 ### Is easy ATS software good enough for a growing company?
 

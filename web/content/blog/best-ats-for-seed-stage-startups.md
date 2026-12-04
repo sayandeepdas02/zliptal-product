@@ -48,7 +48,7 @@ Seed hiring has a shape: 5 to 20 people, no recruiter, founders and team leads r
 3. **Seats that don't cost extra.** The CTO, a lead engineer and a designer will all review someone. Per-seat pricing quietly discourages inviting them.
 4. **A careers page.** Candidates check it, and it makes a four-person company look organized.
 
-What a seed team doesn't need yet: approval chains, interview kits for 15 interviewers, HRIS integrations and custom reporting. Those come with a recruiter, which is usually a Series A decision. Our guide to [the best ATS for Series A startups](/blog/best-ats-for-series-a-startups) covers that step.
+What a seed team doesn't need yet: approval chains, interview kits for 15 interviewers, HRIS integrations and custom reporting. Those come with a recruiter, which is often a Series A decision. Our guide to [the best ATS for Series A startups](/blog/best-ats-for-series-a-startups) covers that step.
 
 ## How we chose
 
@@ -83,25 +83,25 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 ### 2. Binary
 
-Binary is an AI-first ATS built for startups, with unlimited seats on every plan, a no-cost plan and an MCP server for Claude and ChatGPT.
+Binary is an AI-first ATS built for startups, with unlimited seats on every plan, a no-cost plan and an MCP server for Claude and ChatGPT. Its AI review checks each candidate against criteria you set and writes a reason for each.
 
 **Best for:** Pre-seed and early seed teams that want a light ATS for nothing or $49 a month.
 
 **Pricing:** No-cost plan; Starter at $49 a month; Business at $149 a month; 25% off yearly (December 2026).
 
-**Strengths:** unlimited seats; hiring forms with video questions; criteria-based AI screening with reasons.
+**Strengths:** unlimited seats; hiring forms with video questions; $49 a month for the paid tier.
 
 **Limits:** the no-cost plan caps interview scheduling at 3 a month, offer letters at 1 and AI credits at $1; job-board posting needs Business. See [Zliptal vs Binary](/comparisons/zliptal-vs-binary).
 
 ### 3. Dover
 
-Dover says its core ATS costs nothing, with unlimited users, jobs and candidates, and sells Premium and fractional recruiting on top.
+Dover's core ATS costs nothing, with unlimited users, jobs and candidates and no card needed, per its pricing page.
 
-**Best for:** Founders on a $0 software budget who may want recruiting help for a push.
+**Best for:** Founders on a $0 software budget for their first few hires.
 
-**Pricing:** $0 core ATS; Premium is $199 a month flat and adds AI scoring and notetaking.
+**Pricing:** $0 core ATS; Premium is $199 a month flat and adds AI resume scoring against your own prompt and an AI notetaker; Enterprise by quote (December 2026).
 
-**Strengths:** no seat limits; Premium can be switched on for a hiring push, per Dover.
+**Strengths:** no seat limits; up to 5 interview scorecards even on the $0 plan.
 
 **Limits:** the AI screening most seed teams want is in Premium, which is over the $100 budget.
 

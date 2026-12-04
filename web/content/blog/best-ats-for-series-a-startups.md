@@ -11,10 +11,10 @@ keywords:
   - 'best ats for series a startups'
   - 'recruiting software series a'
   - 'series a hiring tools'
-  - 'whats the best ats for companies with 50 to 500 employees'
+  - 'ats for startups after series a'
 takeaways:
   - 'Series A is when hiring needs structure: a first recruiter, several hiring managers, consistent interviews and numbers for the board. The ATS should support that without a months-long rollout.'
-  - 'Ashby is the most common Series A pick for analytics and CRM, at $400 to $700 a month for 11 to 75 employees on Foundations (November 2026); Greenhouse fits teams that want structured interviewing and integrations, by quote.'
+  - 'Ashby is our pick for Series A teams that want analytics and CRM, at $400 to $700 a month for 11 to 75 employees on Foundations (November 2026); Greenhouse fits teams that want structured interviewing and integrations, by quote.'
   - 'Headcount pricing rises as you grow even if you hire less: Ashby moves from $400 at 25 employees to $700 at 75, while flat plans such as Breezy HR and Zliptal stay level.'
   - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It lacks scorecards, interview kits and approvals, which many Series A teams need.'
 ---
@@ -41,7 +41,7 @@ Starting prices checked November to December 2026 on each vendor's own pages.
 
 ## When does hiring structure start to matter?
 
-Structure starts to matter when more than one person interviews for the same role and you hire more than one person a month. That usually happens between 25 and 40 employees, often right after a Series A. At that point, inconsistent interviews and missing data cost you good candidates and make hiring hard to explain to the board.
+Structure starts to matter when more than one person interviews for the same role and you hire more than one person a month. For many startups that coincides with a Series A, when the hiring plan aims to double the team. At that point, inconsistent interviews and missing data cost you good candidates and make hiring hard to explain to the board.
 
 Watch for these signs:
 
@@ -69,7 +69,7 @@ Demo-only products (Greenhouse, Lever) are described from their public pages; we
 
 ### 1. Ashby
 
-Ashby bundles the ATS, a recruiting CRM, scheduling and analytics, and is the tool most often recommended to venture-backed startups between Series A and B. Its AI-Assisted Application Review checks applications against criteria you write, with citations, and gives no numerical ratings.
+Ashby bundles the ATS, a recruiting CRM, scheduling and analytics, and sells a Foundations plan priced for growth companies up to 100 employees. Its AI-Assisted Application Review checks applications against criteria you write, with citations, and gives no numerical ratings.
 
 **Best for:** Series A startups of 25 to 100 people with a recruiter and a data habit.
 
@@ -89,7 +89,7 @@ Greenhouse is the benchmark for structured hiring: interview plans, question kit
 
 **Strengths:** the deepest structured-interview tooling; the largest integration marketplace; an AI Notetaker on Core.
 
-**Limits:** a demo-led implementation; Greenhouse's own customer story puts a typical rollout for a fast-growing company at about 15 weeks.
+**Limits:** a demo-led implementation; one Greenhouse customer story calls about 15 weeks typical for a fast-growing company's rollout.
 
 ### 3. Lever
 
@@ -137,7 +137,7 @@ Breezy HR has flat monthly plans, posting to 50+ job boards, and Applicant Insig
 
 **Strengths:** flat pricing however many people join; a 14-day trial.
 
-**Limits:** lighter analytics and CRM than Ashby or Lever; API access needs Custom Pro.
+**Limits:** lighter analytics and CRM than Ashby or Lever; API access is an extra-cost option on Custom Pro (checked December 2026).
 
 ### 7. Zliptal
 
@@ -167,11 +167,11 @@ Published monthly prices, billed monthly unless noted, checked November and Dece
 
 The useful pattern: growing from 25 to 75 people raises Ashby's bill by $300 a month even if you hire the same number of people, while flat plans stay where they are. That isn't a reason to avoid Ashby; its analytics often justify it. It is a reason to budget for the band you'll be in at renewal, not the one you're in today. Our [ATS pricing guide](/blog/ats-pricing) and [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) explain the models in more depth.
 
-## What's the best ATS for companies with 50 to 500 employees?
+## Which ATS still fits after Series A, at 100 employees and beyond?
 
-For 50 to 500 employees, Ashby and Greenhouse are the strongest picks: Ashby for analytics, CRM and published pricing up to 100 employees, Greenhouse for structured interviews and 400+ integrations. Lever suits teams that nurture a talent pool. Below 50 employees without a recruiter, a flat-priced ATS such as Zliptal or Breezy HR costs less.
+Past 100 employees, Ashby moves from published Foundations pricing to quote-only Plus and Enterprise plans, and Greenhouse's structured interviews and 400+ integrations matter more as interviewer counts grow. Lever suits teams that nurture a talent pool. A flat-priced ATS such as Zliptal or Breezy HR fits best below 50 employees without a recruiter.
 
-At the top of that range, enterprise suites such as iCIMS, Workday Recruiting and SmartRecruiters enter the shortlist too; our guide to [iCIMS alternatives](/blog/icims-alternatives) compares their contracts and setup time.
+Further up, enterprise suites such as iCIMS, Workday Recruiting and SmartRecruiters enter the shortlist too; our guide to [iCIMS alternatives](/blog/icims-alternatives) compares their contracts and setup time.
 
 ## How to choose at Series A
 
@@ -236,4 +236,4 @@ Ashby usually fits better at Series A: published pricing up to 100 employees, an
 
 ### Do Series A startups need scorecards?
 
-Yes, once several people interview for the same role. Scorecards make interviewers rate the same attributes, which leads to fairer, faster decisions and clearer debriefs. Ashby, Greenhouse, Lever and Workable include them. Zliptal doesn't yet, so teams using it keep scorecards in a shared document.
+Yes, once several people interview for the same role. Scorecards make interviewers rate the same attributes, which leads to fairer, faster decisions and clearer debriefs. Ashby, Greenhouse, Lever and Workable include them. Zliptal doesn't, so teams using it keep scorecards in a shared document.

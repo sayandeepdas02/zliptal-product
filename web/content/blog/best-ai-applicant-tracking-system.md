@@ -13,7 +13,7 @@ keywords:
   - 'which ai applicant tracking system is best for small and mid-sized teams'
   - 'ai powered ats'
 takeaways:
-  - 'Every AI applicant tracking system now claims AI screening, but the output differs: a numeric score (Zliptal, Breezy HR, Manatal), a match category (Greenhouse), a criteria check with citations (Ashby, Binary), or an agent that acts on credits (Workable, iCIMS).'
+  - 'Every AI applicant tracking system now claims AI screening, but the output differs: a numeric score (Zliptal, Breezy HR, Manatal), a match category (Greenhouse), a criteria check (Ashby with citations, Binary with a reason per criterion), or an agent that takes actions (Workable, iCIMS).'
   - 'Explainability is the test that matters: can you see which criteria drove a result, who set them, and does a person make every advance or reject decision.'
   - 'For small teams with no recruiter, a flat-priced ATS that scores and explains every applicant (Zliptal, Breezy HR) saves the most time; mid-sized teams with a recruiter get more from Ashby or Greenhouse.'
   - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. Its weights are fixed, not configurable.'
@@ -36,9 +36,9 @@ This is the table we couldn't find anywhere else. "Output" is what a reviewer se
 | Ashby | Criteria met or not, with citations | Yes, citations from the application | You write the criteria | Credits; 1,500 a month on Foundations |
 | Breezy HR | 0 to 10 score | Partly, against the job and up to 5 criteria | You pick up to 5 criteria | Credits, about 500 per applicant |
 | Manatal | Automatic candidate score | Partly, with Copilot fit and gap analysis | Matched against the job | Included on all plans |
-| Workable | Screening Agent score on up to 14 criteria | Yes, with reasoning | Job-specific criteria | Credits; 1 credit per screened candidate |
+| Workable | Screening Agent score out of 100 across up to 14 criteria | Yes, each criterion marked met, partly met or not met | Job-specific criteria | Credits; 1 credit per screened candidate |
 | Lever | Matching and screening in the core platform | Not detailed publicly | Not detailed publicly | Included; VONQ screening add-on sold separately |
-| Binary | Criteria check with a reason per criterion; video answers scored | Yes, a reason per criterion | You set the criteria | Credits; $1 a month on the no-cost plan |
+| Binary | Yes, no or maybe per criterion, with a tally such as 5/7 | Yes, a written reason per criterion | You set the criteria | Credits; $1 a month on the no-cost plan |
 | iCIMS | Candidate ranking, talent matching, agents | Not detailed publicly | Configured per customer | Quote only |
 | Pinpoint | AI Match Score with a criteria checklist | Yes, checklist beside the score | Configured per job | Not published |
 
@@ -48,8 +48,8 @@ The four designs suit different teams, and each has a trade-off.
 
 - **Numeric score (Zliptal, Breezy HR, Manatal).** Fastest to scan: sort by score and read the top of the list. The risk is false precision, which is why the reasoning beside the number matters. A score without a breakdown is a black box.
 - **Match category (Greenhouse).** Fewer, broader buckets reduce the temptation to treat 7.2 and 7.4 as different. Good for structured teams; less useful when 300 people land in "Good".
-- **Criteria check with citations (Ashby, Binary).** Easiest to audit: each criterion is met or not, with evidence. Ashby says its AI deliberately gives no numerical ratings. You do more work writing criteria up front.
-- **Agent (Workable, iCIMS).** The AI takes steps: screening, adding passive candidates, chatting with applicants. Most powerful, and the one to read most carefully: check which steps it can take without a person.
+- **Criteria check (Ashby, Binary).** Easiest to audit: each criterion is met or not, with evidence or a written reason. Ashby says its AI deliberately gives no numerical ratings. You do more work writing criteria up front.
+- **Agent (Workable, iCIMS).** The AI takes steps: screening, adding passive candidates, chatting with applicants. Most powerful, and the one to read most carefully: Workable says its agent can advance strong fits and route out clear no's on its own, with a person able to override, so check which steps you allow.
 
 A summary (what the applicant has done, in a few lines) is a feature of most of these, not a design on its own. It saves reading time but tells you nothing about fit unless it's tied to the job.
 
@@ -108,7 +108,7 @@ Ashby's AI-Assisted Application Review checks each application against criteria 
 
 ### 4. Workable
 
-Workable sells AI as agents. A Screening Agent scores applicants on up to 14 job-specific criteria with reasoning, a Sourcing Agent finds passive candidates and an Engagement Agent chats with them.
+Workable sells AI as agents. A Screening Agent scores applicants out of 100 across up to 14 job-specific criteria, a Sourcing Agent finds passive candidates and an Engagement Agent chats with them. Workable says strong fits can advance automatically and clear no's are routed out, and a person can override any call (checked December 2026).
 
 **Best for:** Teams of 20 to 200 that want agents and a large job-board network.
 
@@ -118,7 +118,7 @@ Workable sells AI as agents. A Screening Agent scores applicants on up to 14 job
 
 **Strengths:** the broadest set of agents at a published price; a 15-day trial.
 
-**Limits:** agents are credit-based add-ons excluded from the trial. See [Workable pricing](/blog/workable-pricing).
+**Limits:** agents are credit-based add-ons excluded from the trial; automatic advance and reject need careful setup. See [Workable pricing](/blog/workable-pricing).
 
 ### 5. Breezy HR
 
@@ -158,7 +158,7 @@ Lever, owned by Employ, includes AI candidate matching and screening, unlimited 
 
 ### 8. Binary
 
-Binary's AI screens candidates against criteria you set and gives a reason for each, and it can transcribe and score video answers alongside the resume. It also has an MCP server for Claude and ChatGPT.
+Binary's AI review checks each candidate against criteria you set and writes a reason for each, reading the resume, form answers and any video answers. Its docs say the AI scores and explains while a person decides. It also has an MCP server for Claude and ChatGPT.
 
 **Best for:** Pre-seed and seed teams that want AI screening at no cost to start.
 
@@ -170,7 +170,7 @@ Binary's AI screens candidates against criteria you set and gives a reason for e
 
 ### 9. iCIMS
 
-iCIMS lists candidate ranking, talent matching, a GenAI search assistant, AI-generated interview questions, and a Sourcing Agent and Hiring Agent, including one inside Microsoft Teams. Its AI page says recruiters stay in control and choose how much autonomy to enable.
+iCIMS lists candidate ranking and talent matching, a Sourcing Agent that finds and engages people in your existing talent data, and a Hiring Agent that brings candidate reviews, feedback and approvals into Microsoft Teams. iCIMS says admins decide when and how much autonomy its agents get (checked December 2026).
 
 **Best for:** Enterprises hiring at high volume.
 
@@ -190,7 +190,7 @@ Pinpoint is an ATS for in-house talent teams with an AI Match Score shown beside
 
 **Strengths:** a score you can check against criteria.
 
-**Limits:** no published price; sources conflict on whether a trial exists.
+**Limits:** no published price, so you need a demo to compare cost.
 
 ## Which AI applicant tracking system is best for small and mid-sized teams?
 
@@ -248,7 +248,7 @@ An AI ATS is an applicant tracking system that uses machine learning or language
 
 ### Can an AI ATS reject candidates automatically?
 
-Most leading tools say they don't. Greenhouse says Talent Matching never advances or rejects anyone on its own, iCIMS says recruiters stay in control, and Zliptal leaves every decision to a person. Some ATSs offer rule-based auto-reject separately, so check how it is configured.
+Some can. Workable says its agent can advance strong fits and route out clear no's automatically, with a person able to override. Greenhouse says Talent Matching never advances or rejects anyone on its own, Binary's docs leave the decision to a person, and Zliptal leaves every decision to a person. Check what each tool does by default.
 
 ### Is AI resume screening accurate?
 
