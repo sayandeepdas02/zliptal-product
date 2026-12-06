@@ -4,7 +4,7 @@ metaTitle: '9 best Ashby alternatives (2026)'
 description: 'Ashby is powerful but priced and built for scaling teams. Compare 9 Ashby alternatives, including Zliptal, Greenhouse, Lever and Workable, by price and fit.'
 date: '2026-09-17'
 updated: '2026-11-27'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

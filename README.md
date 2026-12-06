@@ -98,11 +98,3 @@ Everything runs on **Vercel** (project Root Directory `web`) with **MongoDB Atla
 ## License
 
 Proprietary software. Copyright (c) 2026 Zliptal. All rights reserved. See [LICENSE](LICENSE).
-
-## Author
-
-Built and maintained by **Sayandeep Das**.
-
-- X: [@deepmaxxing](https://x.com/deepmaxxing)
-- LinkedIn: [sayandeep02](https://www.linkedin.com/in/sayandeep02/)
-- Portfolio: [deepmaxxing.fun](https://www.deepmaxxing.fun/)

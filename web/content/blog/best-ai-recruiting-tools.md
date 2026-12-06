@@ -3,7 +3,7 @@ title: 'The best AI recruiting tools for small teams in 2026, grouped by the job
 metaTitle: 'Best AI recruiting tools for small teams (2026)'
 description: 'The best AI recruiting tools for small teams, grouped by the job they do: screening, sourcing, interview notes and candidate chat. Prices checked November 2026.'
 date: '2026-12-05'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

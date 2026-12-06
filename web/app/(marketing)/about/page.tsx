@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { publicConfig } from '@/lib/config';
-import { COMPANY_PROFILES, FOUNDER } from '@/lib/founder';
+import { COMPANY_PROFILES } from '@/lib/founder';
 import { SCHEMA_IDS, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GradientButton, GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
@@ -10,7 +10,7 @@ import { BRAND } from '@/components/marketing/landing/content';
 import { articleInter } from '@/components/marketing/blog/article-font';
 
 const description =
-  'Zliptal is the simplest ATS for lean teams, built by indie hacker Sayandeep Das. Post jobs, run a careers page and source candidates.';
+  'Zliptal is the simplest ATS for lean teams, built by an indie hacker. Post jobs, run a careers page and source candidates.';
 
 export const metadata: Metadata = publicPageMetadata({
   title: 'About: an indie-built ATS for lean teams',
@@ -32,7 +32,7 @@ const FEATURES = [
   { name: 'Unlimited team members', line: 'Invite everyone who hires, at no extra cost.' },
 ];
 
-const shareText = 'Just tried Zliptal, the simplest ATS for lean teams and founders hiring their first people, built by @deepmaxxing.';
+const shareText = 'Just tried Zliptal, the simplest ATS for lean teams and founders hiring their first people.';
 const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(publicConfig.appUrl)}`;
 
 const jsonLd = {
@@ -83,7 +83,7 @@ export default function AboutPage() {
               The story
             </h2>
             <p>
-              Zliptal is built by an indie hacker, <a href={FOUNDER.xUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>Sayandeep</a>.
+              Zliptal is built by an indie hacker.
             </p>
             <p>
               I had zero idea about coding. In May 2025 I started exploring web development at random, and I taught myself to code from there. Once
@@ -143,7 +143,7 @@ export default function AboutPage() {
           </section>
 
           <p className="text-[15px] text-lp-gray-600">
-            Follow along on <a href={COMPANY_PROFILES.xUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>X</a> or{' '}
+            Follow along on{' '}
             <a href={COMPANY_PROFILES.linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</a>.
           </p>
         </div>

@@ -3,7 +3,7 @@ title: 'How to hire a software engineer: a startup playbook from job post to off
 metaTitle: 'How to hire a software engineer: a playbook'
 description: 'How to hire a software engineer at a startup: define the role, write the post, find candidates, screen, run a structured loop and close, with templates.'
 date: '2026-11-28'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tips'
 featured: false
 keywords:

@@ -3,7 +3,7 @@ title: 'ATS pricing in 2026: what 12 applicant tracking systems cost, and when w
 metaTitle: 'ATS pricing in 2026: 12 systems compared'
 description: 'ATS pricing in 2026: published prices for 12 applicant tracking systems, the five that only quote, how each pricing model scales, and the date we checked.'
 date: '2026-11-27'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

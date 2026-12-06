@@ -7,7 +7,8 @@ import { getAllPosts, getPost, getRelatedPosts, formatPostDate, type Post } from
 import { SCHEMA_IDS, postShareImagePath, publicPageMetadata, toPlainDescription } from '@/lib/seo';
 import { publicConfig } from '@/lib/config';
 import { BRAND } from '@/components/marketing/landing/content';
-import { FOUNDER, FOUNDER_PERSON } from '@/lib/founder';
+import Image from 'next/image';
+import { BLOG_AUTHOR, BLOG_AUTHOR_PERSON } from '@/lib/founder';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
 import { articleInter } from '@/components/marketing/blog/article-font';
@@ -52,8 +53,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      site: FOUNDER.xHandle,
-      creator: FOUNDER.xHandle,
       title: post.title,
       description: toPlainDescription(post.description),
     },
@@ -97,15 +96,11 @@ export default async function BlogPostPage({ params }: Params) {
             <h1 className={cn('mt-2.5 text-balance text-black', TYPE.h2)}>{post.title}</h1>
             <p className={cn('mt-5 max-w-[620px] text-balance text-lp-gray-700', TYPE.body)}>{post.description}</p>
             <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 font-inter text-[14px] leading-5 text-lp-gray-500">
-              {post.author === FOUNDER.name ? (
-                <a
-                  href={FOUNDER.linkedinUrl}
-                  target="_blank"
-                  rel="author noopener noreferrer"
-                  className="rounded-sm text-black outline-none hover:text-lp-blue-500 focus-visible:ring-2 focus-visible:ring-lp-blue-400"
-                >
+              {post.author === BLOG_AUTHOR.name ? (
+                <span className="inline-flex items-center gap-2 text-black">
+                  <Image src={BLOG_AUTHOR.image} alt="" width={24} height={24} className="size-6 rounded-full object-cover" />
                   {post.author}
-                </a>
+                </span>
               ) : (
                 <span className="text-black">{post.author}</span>
               )}
@@ -205,7 +200,7 @@ function articleJsonLd(post: Post) {
       image: `${site}${postShareImagePath(post.slug)}`,
       datePublished: post.date,
       dateModified: post.updated,
-      author: post.author === FOUNDER.name ? FOUNDER_PERSON : { '@type': 'Person', name: post.author },
+      author: post.author === BLOG_AUTHOR.name ? BLOG_AUTHOR_PERSON : { '@type': 'Person', name: post.author },
       publisher: { '@id': SCHEMA_IDS.organization },
       articleSection: post.category,
       ...(post.keywords.length > 0 ? { keywords: post.keywords } : {}),

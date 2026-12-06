@@ -3,7 +3,7 @@ title: 'Greenhouse vs Lever vs Ashby: which ATS fits a startup?'
 metaTitle: 'Greenhouse vs Lever vs Ashby for startups'
 description: 'Greenhouse vs Lever vs Ashby for startups: pricing, AI, CRM, analytics and who each suits, with head-to-heads and when to pick none of them. Nov 2026.'
 date: '2026-12-02'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

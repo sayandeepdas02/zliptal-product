@@ -3,7 +3,7 @@ title: 'AI resume screening: how it works, where it fails and 12 questions for a
 metaTitle: 'AI resume screening: how it works and fails'
 description: 'AI resume screening explained: how tools parse, match and score applicants, where they fail, what the law says, and 12 questions to ask any vendor.'
 date: '2026-12-05'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Guides'
 featured: false
 keywords:

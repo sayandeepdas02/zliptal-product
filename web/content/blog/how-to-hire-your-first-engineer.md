@@ -3,7 +3,7 @@ title: 'How to hire your first engineer: a playbook for non-technical founders'
 metaTitle: 'How to hire your first engineer (non-technical)'
 description: 'How to hire your first engineer without being technical: what to hire for, how to judge a developer from evidence, a scorecard, red flags and trial rules.'
 date: '2026-12-06'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tips'
 featured: false
 keywords:
