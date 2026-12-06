@@ -3,7 +3,7 @@ title: 'The 8 best Workable alternatives for small teams, and when headcount pri
 metaTitle: '8 best Workable alternatives (2026)'
 description: 'Compare 8 Workable alternatives for small teams, including Zliptal, Breezy HR, Manatal, JazzHR and Homerun, by price, AI and fit, as of November 2026.'
 date: '2026-12-04'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { publicConfig } from './config';
-import { COMPANY_PROFILES, FOUNDER, FOUNDER_PERSON } from './founder';
 import { CONTACT } from '@/lib/contact';
 import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
 
@@ -16,7 +15,6 @@ export const SCHEMA_IDS = {
   organization: `${publicConfig.appUrl}/#organization`,
   website: `${publicConfig.appUrl}/#website`,
   software: `${publicConfig.appUrl}/#software`,
-  founder: `${publicConfig.appUrl}/#founder`,
 } as const;
 
 /** The site-wide Organization and WebSite entities, emitted once by the marketing layout. */
@@ -37,8 +35,6 @@ export function siteJsonLd() {
           { '@type': 'ContactPoint', contactType: 'general inquiries', email: CONTACT.query },
         ],
         foundingDate: '2026-10-01',
-        founder: { ...FOUNDER_PERSON, '@id': SCHEMA_IDS.founder },
-        sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl],
       },
       {
         '@type': 'WebSite',
@@ -139,7 +135,6 @@ export function publicPageMetadata({
     // No images here: X inherits the page's final og:image, which may be its own file.
     twitter: {
       card: 'summary_large_image',
-      ...(siteName ? { site: FOUNDER.xHandle, creator: FOUNDER.xHandle } : {}),
       title: shareTitle,
       description,
     },

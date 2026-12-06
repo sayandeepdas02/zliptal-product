@@ -4,7 +4,7 @@ metaTitle: '9 best Metaview alternatives in 2026'
 description: 'Metaview now sources, screens and takes interview notes on top of your ATS. Nine Metaview alternatives, organised by the part of Metaview they replace.'
 date: '2026-09-12'
 updated: '2026-11-27'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

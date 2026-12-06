@@ -1,32 +1,22 @@
 /**
- * Sayandeep Das: Zliptal's founder and the author of the blog. One place for
- * the share metadata (the X handle credits shared links), the structured data
- * (author and founder profiles), the footer's social links and article bylines.
+ * Rhea: the author of the Zliptal blog. One place for article bylines, the author box
+ * under every post and the author's structured data.
  */
-export const FOUNDER = {
-  name: 'Sayandeep Das',
+export const BLOG_AUTHOR = {
+  name: 'Rhea',
   /** Shown in the author box under every article. */
-  role: 'Founder of Zliptal',
-  bio: 'Sayandeep builds Zliptal, an AI native hiring platform for small teams, and writes about applicant tracking systems, recruiting software and running a faster hiring process.',
-  xHandle: '@deepmaxxing',
-  xUrl: 'https://x.com/deepmaxxing',
-  linkedinUrl: 'https://www.linkedin.com/in/sayandeep02/',
+  role: 'Writer at Zliptal',
+  bio: 'Rhea writes the Zliptal blog, covering applicant tracking systems, recruiting software and how small teams can run a faster hiring process.',
+  /** Square headshot, served from /public. */
+  image: '/blog/authors/rhea.jpg',
 } as const;
 
-/** Zliptal's own profiles: the footer's social links and the Organization's `sameAs`. */
-export const COMPANY_PROFILES = {
-  xUrl: FOUNDER.xUrl,
-  linkedinUrl: 'https://www.linkedin.com/company/zliptal',
-} as const;
-
-/** The founder as a schema.org Person, for structured data. */
-export const FOUNDER_PERSON = {
+/** The blog author as a schema.org Person, for structured data. */
+export const BLOG_AUTHOR_PERSON = {
   '@type': 'Person',
-  name: FOUNDER.name,
-  url: FOUNDER.linkedinUrl,
-  jobTitle: 'Founder',
+  name: BLOG_AUTHOR.name,
+  jobTitle: 'Writer',
   worksFor: { '@type': 'Organization', name: 'Zliptal' },
-  sameAs: [FOUNDER.xUrl, FOUNDER.linkedinUrl],
 } as const;
 
 /**

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { publicConfig } from '@/lib/config';
 import { DEFAULT_SHARE_IMAGE, SCHEMA_IDS, faqJsonLd, jsonLdScript } from '@/lib/seo';
 import { LIFETIME_PRICE, PLAN_PRICING } from '@/lib/pricing';
-import { FOUNDER } from '@/lib/founder';
 import { Hero } from '@/components/marketing/landing/hero';
 import { ProductSection } from '@/components/marketing/landing/product-section';
 import { PricingSection } from '@/components/marketing/landing/pricing-section';
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/' },
   openGraph: { title, description, type: 'website', url: '/', siteName: BRAND, locale: 'en_US', images: [DEFAULT_SHARE_IMAGE] },
-  twitter: { card: 'summary_large_image', site: FOUNDER.xHandle, creator: FOUNDER.xHandle, title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 const softwareJsonLd = {

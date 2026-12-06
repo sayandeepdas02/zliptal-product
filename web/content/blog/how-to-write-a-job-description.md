@@ -3,7 +3,7 @@ title: 'How to write a job description that attracts the right applicants'
 metaTitle: 'How to write a job description (with examples)'
 description: 'How to write a job description in seven steps: lead with outcomes, split must-haves from nice-to-haves, add pay and process, and screen with two questions.'
 date: '2026-12-03'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Guides'
 featured: false
 keywords:

@@ -4,7 +4,7 @@ metaTitle: '10 best Greenhouse alternatives (2026)'
 description: 'Greenhouse is the structured-hiring standard, with quote-only pricing. Compare 10 Greenhouse alternatives by price, AI screening and fit for smaller teams.'
 date: '2026-09-20'
 updated: '2026-11-27'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:

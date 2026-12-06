@@ -2,10 +2,7 @@
   "name": "zliptal",
   "private": true,
   "license": "UNLICENSED",
-  "author": {
-    "name": "Sayandeep Das",
-    "url": "https://www.deepmaxxing.fun/"
-  },
+  "author": "Zliptal",
   "version": "0.1.0",
   "description": "Zliptal \u2014 a simple, AI-native applicant tracking system",
   "workspaces": [

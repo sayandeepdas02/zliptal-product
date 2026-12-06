@@ -1,6 +1,5 @@
 import { publicConfig } from '@/lib/config';
 import { getAllPosts } from '@/lib/blog';
-import { COMPANY_PROFILES, FOUNDER } from '@/lib/founder';
 import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/lib/pricing';
 import { SITE_DESCRIPTION } from '@/lib/seo';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
@@ -21,7 +20,7 @@ function header() {
 
 > ${SITE_DESCRIPTION}
 
-${BRAND} is a web app (${site()}) for founders, hiring managers and small, fast-hiring teams who want an applicant tracking system without the setup and per-seat pricing of an enterprise ATS. Plans: Pro at $${PLAN_PRICING.PRO.monthly}/month, Max at $${PLAN_PRICING.MAX.monthly}/month, or Lifetime at $${LIFETIME_PRICE} once, all with unlimited jobs, candidates and team members. There is no free plan or free trial. Built by ${FOUNDER.name}, an indie hacker.`;
+${BRAND} is a web app (${site()}) for founders, hiring managers and small, fast-hiring teams who want an applicant tracking system without the setup and per-seat pricing of an enterprise ATS. Plans: Pro at $${PLAN_PRICING.PRO.monthly}/month, Max at $${PLAN_PRICING.MAX.monthly}/month, or Lifetime at $${LIFETIME_PRICE} once, all with unlimited jobs, candidates and team members. There is no free plan or free trial.`;
 }
 
 function features(detailed: boolean) {
@@ -37,7 +36,7 @@ function pages() {
 
 - [Home](${site()}/): what ${BRAND} does, its features, plans and FAQ
 - [Pricing](${site()}/pricing): Pro, Max and Lifetime plans, billing and FAQ
-- [About](${site()}/about): who builds ${BRAND}, why, and what it does feature by feature
+- [About](${site()}/about): what ${BRAND} does, feature by feature
 - [Careers](${site()}/careers): whether ${BRAND} is hiring, served by its own careers page
 - [Integrations](${site()}/integrations): email, webhooks and careers embeds, plus what is planned
 - [Knowledge base](${site()}/knowledge-base): step-by-step guides for setting up and using ${BRAND}
@@ -91,11 +90,8 @@ Details: [Pricing](${site()}/pricing)`;
 function company() {
   return `## Company and contact
 
-- Founder: ${FOUNDER.name} ([X](${FOUNDER.xUrl}), [LinkedIn](${FOUNDER.linkedinUrl}))
 - Support: ${CONTACT.support}
 - General questions: ${CONTACT_EMAIL}
-- [${BRAND} on LinkedIn](${COMPANY_PROFILES.linkedinUrl})
-- [${BRAND} on X](${COMPANY_PROFILES.xUrl})
 
 ## Legal
 

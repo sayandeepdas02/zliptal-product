@@ -4,7 +4,7 @@ metaTitle: '12 best SAP SuccessFactors integrations'
 description: 'SAP is moving recruiting to SmartRecruiters. Here are 12 tools that integrate with SAP SuccessFactors for sourcing, assessment, screening and onboarding.'
 date: '2026-09-27'
 updated: '2026-11-27'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Integrations'
 featured: false
 keywords:

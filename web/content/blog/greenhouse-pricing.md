@@ -3,7 +3,7 @@ title: 'Greenhouse pricing in 2026: what is public, what is not, and what teams 
 metaTitle: 'Greenhouse pricing in 2026: what is public'
 description: 'Greenhouse pricing is quote-only. See what is public (Core, Plus, Pro), what third parties estimate for small teams, and how to get a fair quote.'
 date: '2026-12-02'
-author: 'Sayandeep Das'
+author: Rhea
 category: 'Hiring Tools'
 featured: false
 keywords:
