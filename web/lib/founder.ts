@@ -11,11 +11,6 @@ export const BLOG_AUTHOR = {
   image: '/blog/authors/rhea.jpg',
 } as const;
 
-/** Zliptal's own profiles: the footer's social links and the Organization's `sameAs`. */
-export const COMPANY_PROFILES = {
-  linkedinUrl: 'https://www.linkedin.com/company/zliptal',
-} as const;
-
 /** The blog author as a schema.org Person, for structured data. */
 export const BLOG_AUTHOR_PERSON = {
   '@type': 'Person',

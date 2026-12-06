@@ -1,6 +1,5 @@
 import { publicConfig } from '@/lib/config';
 import { getAllPosts } from '@/lib/blog';
-import { COMPANY_PROFILES } from '@/lib/founder';
 import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/lib/pricing';
 import { SITE_DESCRIPTION } from '@/lib/seo';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
@@ -37,7 +36,7 @@ function pages() {
 
 - [Home](${site()}/): what ${BRAND} does, its features, plans and FAQ
 - [Pricing](${site()}/pricing): Pro, Max and Lifetime plans, billing and FAQ
-- [About](${site()}/about): who builds ${BRAND}, why, and what it does feature by feature
+- [About](${site()}/about): what ${BRAND} does, feature by feature
 - [Careers](${site()}/careers): whether ${BRAND} is hiring, served by its own careers page
 - [Integrations](${site()}/integrations): email, webhooks and careers embeds, plus what is planned
 - [Knowledge base](${site()}/knowledge-base): step-by-step guides for setting up and using ${BRAND}
@@ -93,7 +92,6 @@ function company() {
 
 - Support: ${CONTACT.support}
 - General questions: ${CONTACT_EMAIL}
-- [${BRAND} on LinkedIn](${COMPANY_PROFILES.linkedinUrl})
 
 ## Legal
 

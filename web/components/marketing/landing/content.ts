@@ -1,6 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
 import { CONTACT } from '@/lib/contact';
-import { COMPANY_PROFILES } from '@/lib/founder';
 import { Blocks, BookOpen, BriefcaseBusiness, Newspaper, Scale } from 'lucide-react';
 
 /*
@@ -251,7 +250,6 @@ export const FOOTER = {
         { label: 'About', href: '/about' },
         navResource('Careers'),
         { label: 'Contact', href: `mailto:${CONTACT_EMAIL}` },
-        { label: 'LinkedIn', href: COMPANY_PROFILES.linkedinUrl },
         { label: 'Log in', href: '/sign-in' },
         { label: 'Get started', href: '/sign-up' },
       ],

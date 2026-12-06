@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { publicConfig } from './config';
-import { COMPANY_PROFILES } from './founder';
 import { CONTACT } from '@/lib/contact';
 import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
 
@@ -36,7 +35,6 @@ export function siteJsonLd() {
           { '@type': 'ContactPoint', contactType: 'general inquiries', email: CONTACT.query },
         ],
         foundingDate: '2026-10-01',
-        sameAs: [COMPANY_PROFILES.linkedinUrl],
       },
       {
         '@type': 'WebSite',

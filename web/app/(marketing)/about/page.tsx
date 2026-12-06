@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { publicConfig } from '@/lib/config';
-import { COMPANY_PROFILES } from '@/lib/founder';
 import { SCHEMA_IDS, jsonLdScript, publicPageMetadata } from '@/lib/seo';
 import { Appear } from '@/components/marketing/landing/motion';
 import { GradientButton, GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primitives';
@@ -10,10 +9,10 @@ import { BRAND } from '@/components/marketing/landing/content';
 import { articleInter } from '@/components/marketing/blog/article-font';
 
 const description =
-  'Zliptal is the simplest ATS for lean teams, built by an indie hacker. Post jobs, run a careers page and source candidates.';
+  'Zliptal is the simplest ATS for lean teams, built for hiring teams. Post jobs, run a careers page and source candidates.';
 
 export const metadata: Metadata = publicPageMetadata({
-  title: 'About: an indie-built ATS for lean teams',
+  title: 'About: a simple ATS for lean teams',
   description,
   path: '/about',
   ownImage: true,
@@ -32,9 +31,6 @@ const FEATURES = [
   { name: 'Unlimited team members', line: 'Invite everyone who hires, at no extra cost.' },
 ];
 
-const shareText = 'Just tried Zliptal, the simplest ATS for lean teams and founders hiring their first people.';
-const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(publicConfig.appUrl)}`;
-
 const jsonLd = {
   '@graph': [
     {
@@ -44,7 +40,7 @@ const jsonLd = {
       url: `${publicConfig.appUrl}/about`,
       description,
       isPartOf: { '@id': SCHEMA_IDS.website },
-      // The Organization itself (founder, founding date, profiles) is declared once, in the marketing layout.
+      // The Organization itself (founding date) is declared once, in the marketing layout.
       mainEntity: { '@id': SCHEMA_IDS.organization },
     },
     {
@@ -57,9 +53,6 @@ const jsonLd = {
   ],
 };
 
-const linkClass =
-  'rounded-sm text-lp-blue-500 underline decoration-lp-blue-500/30 underline-offset-[3px] outline-none transition-colors hover:text-lp-blue-600 hover:decoration-lp-blue-600 focus-visible:ring-2 focus-visible:ring-lp-blue-400';
-
 /** About page: who builds Zliptal, why, what it does, and how to try it. */
 export default function AboutPage() {
   return (
@@ -69,7 +62,7 @@ export default function AboutPage() {
         <GridBackdrop />
         <Appear className="relative mx-auto flex max-w-[760px] flex-col items-center text-center">
           <Pill>About</Pill>
-          <h1 className={cn('mt-2.5 text-balance text-black', TYPE.h2)}>Built by an indie hacker, for lean teams</h1>
+          <h1 className={cn('mt-2.5 text-balance text-black', TYPE.h2)}>The simplest ATS, built for lean teams</h1>
           <p className={cn('mt-6 max-w-[560px] text-pretty text-lp-gray-700', TYPE.body)}>
             Zliptal is the simplest ATS you’ll come across, made for founders hiring their early teams.
           </p>
@@ -83,15 +76,12 @@ export default function AboutPage() {
               The story
             </h2>
             <p>
-              Zliptal is built by an indie hacker.
+              Zliptal started with a simple frustration: most applicant tracking systems are built for large HR departments, priced per seat and
+              slow to set up. Founders and hiring managers filling their first roles just need a clean pipeline and a careers page.
             </p>
             <p>
-              I had zero idea about coding. In May 2025 I started exploring web development at random, and I taught myself to code from there. Once
-              AI agents made building software much simpler, I decided in February 2026 to work on Zliptal.
-            </p>
-            <p>
-              It took six months of monthly iteration: talking to recruiters and testing multiple products. Zliptal went live on 1 October 2026.
-              It’s my first SaaS. I hope everyone likes it, and I’ll keep pushing updates and improving the platform.
+              We spent months talking to recruiters and testing existing products, then built Zliptal around what small teams actually need. It went
+              live on 1 October 2026, and we keep shipping updates and improving the platform.
             </p>
           </section>
 
@@ -119,33 +109,12 @@ export default function AboutPage() {
               Give it a try
             </h2>
             <p>
-              If you’re a founder or a recruiter, I’d love for you to try it. And if you like the product, I’d really appreciate a small post on X
-              sharing your experience.
+              If you’re a founder or a recruiter, we’d love for you to try it.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <GradientButton href="/sign-up">Sign up</GradientButton>
-              <a
-                href={shareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  'inline-flex items-center justify-center gap-2 rounded-[40px] bg-black px-[18px] py-[10px] text-white outline-none',
-                  'focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2',
-                  TYPE.button,
-                )}
-              >
-                <svg viewBox="0 0 24 24" width={14} height={14} aria-hidden className="fill-current">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                Share on X
-              </a>
             </div>
           </section>
-
-          <p className="text-[15px] text-lp-gray-600">
-            Follow along on{' '}
-            <a href={COMPANY_PROFILES.linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>LinkedIn</a>.
-          </p>
         </div>
       </div>
     </article>
