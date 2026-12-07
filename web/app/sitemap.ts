@@ -23,7 +23,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${publicConfig.appUrl}/careers` },
     { url: `${publicConfig.appUrl}/integrations` },
     { url: `${publicConfig.appUrl}/knowledge-base` },
-    ...getAllArticles().map((a) => ({ url: `${publicConfig.appUrl}/knowledge-base/${a.slug}` })),
+    ...getAllArticles().map((a) => ({
+      url: `${publicConfig.appUrl}/knowledge-base/${a.slug}`,
+      lastModified: a.updated ? new Date(a.updated) : undefined,
+    })),
     { url: `${publicConfig.appUrl}/comparisons` },
     ...COMPETITORS.map((c) => ({ url: `${publicConfig.appUrl}${comparePath(c.slug)}` })),
     ...LEGAL_LINKS.map((link) => ({ url: `${publicConfig.appUrl}${link.href}` })),
