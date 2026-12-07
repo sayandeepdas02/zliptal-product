@@ -72,6 +72,56 @@ It is a weaker fit if you want to know the price before you talk to anyone, or i
 
 If budget is the deciding factor, start from published prices. Breezy HR and Manatal publish low prices, and Zliptal is a flat {{price:pro:monthly}} a month with unlimited team members. Zliptal scores every applicant with written reasoning. It has no native integrations, no interview scorecards and no interview recording yet, and there is no trial. Plans are on the [pricing page](/pricing).
 
+## What else Lever's pages show
+
+We read Lever's pricing page and homepage on 7 December 2026. Neither shows a price. They do show what the quote covers.
+
+- **One core platform.** The page lists "ATS & CRM in one", powerful reporting, AI-powered screening, unlimited AI interview transcripts and summaries, and AI-powered fraud prevention signals.
+- **Add-ons.** Candidate Insights, AI Screening by VONQ and Onboarding.
+- **Implementation.** Lever says most customers are fully implemented within weeks, not months.
+- **Scale.** The pricing page cites 26k+ hiring teams.
+- **Security and AI governance.** Lever says it is SOC 2 Type II certified and that its AI is built with IBM's watsonx.governance.
+- **Reporting.** Out-of-the-box dashboards and customizable reports.
+
+What the pages do not show: a trial, a contract length, support tiers, an integration count, or any scheduling detail. Lever says only that it integrates with leading HRIS, sourcing, assessment, background check and productivity tools.
+
+## A checklist for comparing a Lever quote
+
+A quote is only useful if it is itemised. Send this list before the call.
+
+| Item | Why it matters |
+|---|---|
+| Core platform price at your headcount | The base number everything else adds to |
+| Each add-on, priced separately | Candidate Insights, AI Screening by VONQ and Onboarding can change the total |
+| Users included | Whether hiring managers and interviewers need paid seats |
+| Contract term and renewal uplift | A cheap year one can end in a larger year two |
+| Implementation and support | Whether onboarding is included |
+| Integrations you need | Lever lists categories, not a count |
+| Scheduling | Not described on the pricing page, so confirm it |
+
+## A worked yearly-cost comparison
+
+Because Lever has no public price, build the comparison from the quote. **Illustrative example.** Suppose a 20-person company receives a Lever quote and a published price from three other tools.
+
+1. Write the Lever quote as a yearly figure, including add-ons you would actually use.
+2. Take Ashby Foundations at $400 a month for 11 to 25 employees, or $4,800 a year before the 10% annual discount.
+3. Take Breezy HR Startup on annual billing at $157 a month, or $1,884 a year, plus AI credits if you score applicants.
+4. Take Zliptal Pro at {{price:pro:annual}} a year.
+
+The point is not the winner. It is that three of the four numbers are public and one is not, so the Lever figure must come from a written quote, not an estimate. Our [Ashby pricing guide](/blog/ashby-pricing) and [ATS pricing guide](/blog/ats-pricing) show how those other prices behave as you grow.
+
+## When Lever's price is worth paying
+
+Lever is a reasonable buy when the CRM is central to how you hire, when you want a vendor that has been implemented by many hiring teams, and when a sales-led process is fine with you. It is harder to justify when you hire a few roles a year and could run on a pipeline and a careers page. If that sounds like you, see [Lever alternatives](/blog/lever-alternatives).
+
+## The short version
+
+Lever does not publish a price, so the only reliable number is a written quote. Ask for the core platform and each add-on itemised, get the contract term and renewal terms, and convert everything to a yearly cost before you compare it with Ashby, Breezy HR or Zliptal. If budget certainty matters more than a CRM, a published-price tool will save you a sales cycle. See [Greenhouse vs Lever](/blog/greenhouse-vs-lever) if you are choosing between the two quote-only platforms.
+
+## How we checked these facts
+
+We read Lever's pricing page and homepage on 7 December 2026, and our earlier figures come from the vendors' pages in November 2026. We did not speak to any vendor, use reseller guides or rely on review sites. Where a page did not show something, we say "not shown" and do not guess. Pricing and features change often, so confirm anything you plan to budget against on the vendor's own page. We make Zliptal, so treat our comparisons as one vendor's view and check them against your own trial or demo.
+
 ## Frequently asked questions
 
 ### How much does Lever cost?
@@ -89,3 +139,11 @@ Lever's page lists Candidate Insights, AI Screening by VONQ and Onboarding as ad
 ### Is Lever cheaper than Greenhouse?
 
 We cannot say, because neither publishes a price. See our [Greenhouse vs Lever comparison](/blog/greenhouse-vs-lever) for the product differences, and get a written quote from both.
+
+### Is Lever SOC 2 certified?
+
+Lever says it is SOC 2 Type II certified, on its pricing page as read on 7 December 2026. Ask for the report during procurement.
+
+### How long does Lever take to implement?
+
+Lever says most customers are fully implemented within weeks, not months. Ask what that means for your data and integrations.

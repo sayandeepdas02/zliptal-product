@@ -102,6 +102,49 @@ Foundations is $300 to $900 a month by company size. It is the most expensive he
 | Hiring in bursts | Flat or monthly term |
 | Growing past 100 people | Quote or company-size band |
 
+## What the cheapest tools do not tell you
+
+Five things change the real cost. Our November 2026 [ATS pricing guide](/blog/ats-pricing) lists them for 12 tools, and our re-read of several vendors on 7 December 2026 adds specifics.
+
+- **Job caps.** JazzHR's Hero plan starts at 3 job postings a month, and Plus allows up to 200 active jobs.
+- **Metered usage.** Ashby includes 200 sourcing email lookups and 1,000 outbound candidate messages a month, with extra messages at $90 per 1,000.
+- **Plan-gated features.** On JazzHR, AI candidate matching starts at Plus and offers and eSignatures at Pro.
+- **Billing term.** JazzHR bills annually, and Homerun's annual plan is a 12-month commitment.
+- **Eligibility.** JazzHR's standard pricing excludes agencies, franchises and organizations over 250 employees.
+
+## Three cost scenarios
+
+**Illustrative examples**, using published prices from November 2026.
+
+| Scenario | Likely cheapest | Why |
+|---|---|---|
+| One founder, 2 hires a year | Manatal Professional at $15 per user a month | One login, low volume |
+| 10-person team, 3 people recruiting | A flat plan such as Zliptal Pro ({{price:pro:annual}} a year) or Breezy HR Startup ($1,884 a year on annual billing) | Per-user costs rise with each login |
+| 40-person company, 5 hiring managers | A flat plan, or Ashby Foundations at $500 a month if you want analytics | Per-user and band pricing climb |
+
+## Free and trial options
+
+Several tools offer trials: Manatal and Breezy HR (14 days), Homerun and Workable (15 days). Zliptal has no trial or free plan. Trials are a cheap way to test fit, but compare the paid plan, because limits on a trial often differ from the plan you buy.
+
+## A buying checklist for a small team
+
+1. Count the people who need a login.
+2. Count the roles you will have open at once.
+3. Estimate applicants per month, and ask how AI is metered.
+4. Check job caps on the plan you would buy.
+5. Ask about contract length and renewal.
+6. Confirm the integrations and job boards you rely on.
+7. Convert every quote into a yearly cost.
+
+When you are ready to compare features beyond price, see [best ATS for startups](/blog/best-ats-for-startups) and [Breezy HR alternatives](/blog/breezy-hr-alternatives).
+
+## Common mistakes when buying on price
+
+- **Choosing per user, then adding users.** The cheapest plan for two logins is rarely cheapest for ten.
+- **Overlooking AI metering.** Credits and add-ons can double the effective price.
+- **Ignoring the cap.** A job or candidate limit can force an upgrade mid-hire.
+- **Buying annually too soon.** A trial or a monthly term lets you test fit before a long commitment.
+
 ## Frequently asked questions
 
 ### What is the cheapest ATS for a small business?
@@ -119,3 +162,11 @@ For a small team, usually yes: a pipeline, a careers page and applicant scoring 
 ### How much should a small business spend on an ATS?
 
 Published entry prices run from about $15 per user a month to $300 a month. Compare yearly cost, including AI credits and add-ons.
+
+### Is the cheapest ATS the best choice?
+
+Not always. The cheapest tool can cost more once you add AI credits, extra users or a higher plan for a missing feature. Compare yearly cost at your real usage.
+
+### Do cheap ATS tools limit candidates or jobs?
+
+Some do. Manatal's Professional plan caps jobs at 15 and candidates at 10,000, and JazzHR's Hero plan starts at three job postings a month.

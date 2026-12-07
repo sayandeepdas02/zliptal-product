@@ -77,6 +77,56 @@ The newsletter Recruiting from Scratch published a study in October 2026 of 967 
 
 Both cost more than a small team may need. If you hire a handful of people a year and want every applicant scored with reasons at a flat price, Zliptal is built for that. Pro is {{price:pro:monthly}} a month with unlimited team members. It has no native integrations, no interview scorecards and no interview recording, and AI screening uses a monthly credit allowance. See the [pricing page](/pricing), or read our [Lever alternatives](/blog/lever-alternatives) and [Ashby alternatives](/blog/ashby-alternatives).
 
+## Side by side, from the vendors' own pages
+
+We re-read both vendors on 7 December 2026. This table sticks to what each page shows.
+
+| Detail | Ashby | Lever |
+|---|---|---|
+| Plans | Foundations (up to 100 employees), Plus, Enterprise | One core platform plus add-ons |
+| Price shown | Foundations from $400 by default, $300 to $900 by size | None, quote only |
+| Annual discount | 10% | Not shown |
+| Integrations | 250+ marketplace, API, Workday | Categories named, no count |
+| Scheduling | AI auto-scheduler, direct booking, visual scheduling | Not detailed |
+| Reporting | Unlimited custom dashboards, scheduled PDF or CSV | Out-of-the-box dashboards, customizable reports |
+| AI | Candidate search, assisted application review, summaries, notetaker and interviewer as add-ons | AI screening, interview transcripts and summaries, fraud signals |
+| Security | SSO via SAML or OIDC, SCIM, audit logs, SOC 2 badge | SOC 2 Type II, AI governance statement |
+| Scale claim | 2,700+ customers at its July 2025 funding announcement | 26k+ hiring teams |
+
+## Where each wins
+
+**Ashby wins on transparency and depth of tooling.** You see a price, a feature list and the limits on each plan. Its scheduling and reporting are described in detail, and the integration marketplace is large.
+
+**Lever wins on the relationship model.** The ATS and CRM are one platform from the start, and its AI sorts applicants and flags fraud signals in the core product.
+
+## A decision framework
+
+Answer five questions.
+
+1. Do you hire from a pool built over months, or mostly from inbound applicants?
+2. Do you want to see a price before a sales call?
+3. Do you want AI to rank applicants, or to assist without scoring them?
+4. Do you need an integration marketplace, or just a few connections?
+5. Will you grow past 100 people in the next two years?
+
+Mostly "pool", "sort" and "no price needed" points to Lever. Mostly "inbound", "price first" and "analytics" points to Ashby. Past 100 people, both become quote-based, so ask each for a quote on your projected size.
+
+## Implementation and migration
+
+Lever says most customers are implemented within weeks. Ashby's pricing page lists an implementation question but does not display its answer. Ask both for a written plan, who migrates your data, and what a rollback looks like. If you are leaving one for the other, see [Lever alternatives](/blog/lever-alternatives) and [Ashby alternatives](/blog/ashby-alternatives).
+
+## The cost question
+
+Ashby's published price makes a comparison easy, and Lever's absence makes it hard. Use our [Lever pricing guide](/blog/lever-pricing) to build a like-for-like quote, and [Ashby pricing](/blog/ashby-pricing) for the bands.
+
+## The short version
+
+Choose Ashby if you want a published price, deep reporting, a large integration marketplace and AI that assists without ranking applicants. Choose Lever if your hiring runs on a talent pool you nurture over months and you want AI to sort applicants. If you hire a few people a year and need a pipeline, a careers page and scored applicants at a flat price, neither may be the right size. See [Greenhouse vs Lever](/blog/greenhouse-vs-lever) for the other half of the market.
+
+## How we checked these facts
+
+We read Ashby's and Lever's pricing pages and homepages on 7 December 2026, and our earlier figures come from the vendors' pages in November 2026. We did not speak to any vendor, use reseller guides or rely on review sites. Where a page did not show something, we say "not shown" and do not guess. Ashby's headline price opened at $400, which differs from our November figures by size, so we quote both. Pricing and features change often, so confirm anything you plan to budget against on the vendor's own page. We make Zliptal, so treat our comparisons as one vendor's view and check them against your own trial or demo.
+
 ## Frequently asked questions
 
 ### Is Ashby better than Lever?
@@ -94,3 +144,11 @@ Yes. Lever's CRM is the centre of the product, and Ashby's is one module in a wi
 ### Can I switch from Lever to Ashby?
 
 Yes. The two cover similar ground, so most stages and scorecards map across. Export your candidates and jobs, rebuild your stages, and run both for a short overlap.
+
+### Which has better analytics, Ashby or Lever?
+
+Ashby describes unlimited custom dashboards and scheduled delivery. Lever lists out-of-the-box dashboards and customizable reports. On the pages, Ashby is more detailed.
+
+### Are both SOC 2 compliant?
+
+Lever says it is SOC 2 Type II certified. Ashby shows a SOC 2 badge in its footer. Ask each for its report.

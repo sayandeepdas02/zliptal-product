@@ -88,6 +88,43 @@ It is a weaker fit for a very small team that wants every applicant scored again
 
 Zliptal is built for that smaller case: it scores every applicant with written reasoning, at a flat price with unlimited team members. It has no native integrations, no interview scorecards and no interview recording yet, and AI screening uses a monthly credit allowance. See the [pricing page](/pricing) for the current plans.
 
+## What the pricing page shows today
+
+We re-read Ashby's pricing page on 7 December 2026. Three details help you read the number correctly.
+
+- **The default is $400.** The Foundations card opens at $400 a month before you pick a company size, then changes with your headcount.
+- **Limits sit inside the plan.** Foundations lists up to 5 brands, 3 custom permission roles, 1 offer template and 1 survey. The comparison shows higher figures or unlimited on the higher plans, so a company with several brands or approval roles may outgrow it earlier than its headcount suggests.
+- **Usage is metered in more places than AI.** Sourcing includes 200 email lookups, with more sold as an add-on. Candidate texting includes 1,000 outbound messages a month on Foundations, and extra messages cost $90 per 1,000.
+
+The page also says 10% off for annual commitments and mentions emerging-market pricing. It does not show a trial, a contract length or implementation fees, and its FAQ questions on implementation and support do not display answers in what we could read. Ask for those in writing.
+
+## What you get for the money
+
+Ashby's pricing page lists a broad feature set, so it helps to see which parts you would use.
+
+- **Integrations.** A 250+ integration marketplace, two-way Google Workspace and Microsoft 365, an API and a Workday integration.
+- **Scheduling.** An AI auto-scheduler, direct booking links, visual scheduling and interviewer limits.
+- **Reporting.** Unlimited custom dashboards, scheduled delivery as PDF or CSV by email or Slack, and AI report interpretations.
+- **Job distribution.** Postings go to your Ashby job board and to third-party boards including LinkedIn, Indeed and Google Jobs.
+- **Security.** SSO through SAML or OIDC, SCIM directory sync and audit logs, with a SOC 2 badge in the footer.
+
+A team that uses most of this list is paying for a platform, and the price is reasonable for that. A team that uses a pipeline and a careers page is paying for breadth it will not touch.
+
+## Questions to ask Ashby before you sign
+
+1. Which of the metered items (AI credits, email lookups, texting) will we exhaust at our hiring volume, and what do overages cost?
+2. Is there an implementation fee, and who does the data migration?
+3. What is the contract length, and is the 10% discount tied to a term?
+4. What happens to the price when we cross a headcount band mid-contract?
+5. Which of the limits (brands, permission roles, offer templates, surveys) apply to us on Foundations?
+6. Are the AI Notetaker and AI Interviewer priced per seat or per interview?
+
+## Comparing Ashby with a flat-priced tool
+
+Ashby's cost moves with company size. A flat-priced tool does not. Take a 30-person company, which sits in the 26 to 50 band at $500 a month, or about $6,000 a year, or about $5,400 with the annual discount. A flat plan such as Zliptal Pro costs {{price:pro:annual}} a year with unlimited team members. The gap buys you Ashby's analytics, CRM, scheduling and integrations, and whether it is worth it depends on whether you use them. Zliptal has no native integrations, interview scorecards or interview recording, so it is not a like-for-like swap.
+
+If you are weighing this move, read [Ashby alternatives](/blog/ashby-alternatives) and the [cheapest ATS for small business](/blog/cheapest-ats-for-small-business) guide.
+
 ## Frequently asked questions
 
 ### How much does Ashby cost per month?
@@ -105,3 +142,11 @@ No. Ashby prices by company size, not by the number of recruiters or logins. Eve
 ### What does Ashby cost for a startup?
 
 A startup with 1 to 10 employees pays $300 a month on Foundations, or $400 for 11 to 25 people. Our [Greenhouse vs Lever vs Ashby comparison](/blog/greenhouse-vs-lever-vs-ashby) shows how that compares with the other two.
+
+### Does Ashby charge for implementation?
+
+Ashby's FAQ lists the question, but the answer did not display when we read the page on 7 December 2026. Ask sales for implementation costs in writing.
+
+### Does Ashby charge extra for texting or email lookups?
+
+Yes, beyond the included amounts. The page lists 200 sourcing email lookups on every plan and 1,000 outbound candidate messages a month on Foundations, with extra messages at $90 per 1,000.

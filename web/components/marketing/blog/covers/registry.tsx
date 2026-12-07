@@ -51,6 +51,19 @@ const GREENHOUSE_PICKS: readonly SwitchPick[] = [
   { name: 'Workable', tag: 'Job-board reach', hue: 'orange', icon: Megaphone },
 ];
 
+const LEVER_PICKS: readonly SwitchPick[] = [
+  { name: 'Zliptal', tag: 'Flat price', hue: 'blue', icon: Sparkles },
+  { name: 'Ashby', tag: 'Analytics-led', hue: 'violet', icon: ChartNoAxesColumn },
+  { name: 'Greenhouse', tag: 'Structured hiring', hue: 'teal', icon: ClipboardList },
+  { name: 'Workable', tag: 'Job-board reach', hue: 'orange', icon: Megaphone },
+];
+const BUDGET_PICKS: readonly SwitchPick[] = [
+  { name: 'Zliptal', tag: 'Flat price', hue: 'blue', icon: Sparkles },
+  { name: 'Breezy HR', tag: 'Flat plans', hue: 'teal', icon: HeartHandshake },
+  { name: 'Manatal', tag: 'Per user', hue: 'violet', icon: ClipboardList },
+  { name: 'Workable', tag: 'Job-board reach', hue: 'orange', icon: Megaphone },
+];
+
 /** Covers by post slug. A post without one gets `fallbackCover`. */
 export const COVERS: Record<string, CoverSpec> = {
   'how-to-improve-recruitment-process': {
@@ -107,6 +120,56 @@ export const COVERS: Record<string, CoverSpec> = {
     lines: ['12 tools for', 'SuccessFactors.'],
     sky: { x: 85, y: 0, zoom: 1.5 },
     Scene: SystemOfRecordScene,
+  },
+  'lever-alternatives': {
+    lines: ['Life after', 'Lever.'],
+    sky: { x: 20, y: 0, zoom: 1.5, flip: true },
+    Scene: ({ v }) => <SwitchScene v={v} from="Lever" note="ATS · CRM-led" picks={LEVER_PICKS} />,
+  },
+  'breezy-hr-alternatives': {
+    lines: ['Beyond', 'Breezy HR.'],
+    sky: { x: 45, y: 0, zoom: 1.5 },
+    Scene: ({ v }) => <SwitchScene v={v} from="Breezy HR" note="ATS · flat plans" picks={BUDGET_PICKS} />,
+  },
+  'jazzhr-alternatives': {
+    lines: ['Past the', 'job cap.'],
+    sky: { x: 70, y: 0, zoom: 1.5, flip: true },
+    Scene: ({ v }) => <SwitchScene v={v} from="JazzHR" note="ATS · annual plans" picks={BUDGET_PICKS} />,
+  },
+  'teamtailor-alternatives': {
+    lines: ['Brand-led,', 'or lean?'],
+    sky: { x: 35, y: 0, zoom: 1.5 },
+    Scene: ({ v }) => <SwitchScene v={v} from="Teamtailor" note="ATS · employer brand" picks={LEVER_PICKS} />,
+  },
+  'ashby-pricing': {
+    lines: ['Ashby, priced', 'by headcount.'],
+    sky: { x: 60, y: 0, zoom: 1.45 },
+    Scene: ShortlistScene,
+  },
+  'lever-pricing': {
+    lines: ['Quote only,', 'so ask well.'],
+    sky: { x: 15, y: 0, zoom: 1.45, flip: true },
+    Scene: ToolSortScene,
+  },
+  'cheapest-ats-for-small-business': {
+    lines: ['Cheap, then', 'real cost.'],
+    sky: { x: 80, y: 0, zoom: 1.45 },
+    Scene: ShortlistScene,
+  },
+  'ashby-vs-lever': {
+    lines: ['Two ATS,', 'one CRM question.'],
+    sky: { x: 50, y: 0, zoom: 1.45 },
+    Scene: HubScene,
+  },
+  'greenhouse-vs-lever': {
+    lines: ['Structure or', 'relationships.'],
+    sky: { x: 95, y: 0, zoom: 1.45, flip: true },
+    Scene: HubScene,
+  },
+  'ats-vs-crm': {
+    lines: ['Applicants,', 'then prospects.'],
+    sky: { x: 25, y: 0, zoom: 1.45 },
+    Scene: StackTypesScene,
   },
 };
 

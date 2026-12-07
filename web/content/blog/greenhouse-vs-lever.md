@@ -76,6 +76,59 @@ Many startups choose neither. Ashby publishes a price and includes a CRM, and it
 
 Both are sales-led platforms built for teams with real hiring volume. A small team that hires a few people a year may want something simpler. Zliptal scores every applicant against the job with written reasoning, runs a pipeline and a careers page, and costs a flat {{price:pro:monthly}} a month with unlimited team members. It has no native integrations, no interview scorecards or kits and no interview recording, and AI screening uses a monthly credit allowance. See the [pricing page](/pricing).
 
+## Plan structure, from Greenhouse's pricing page
+
+We re-read both pages on 7 December 2026. Greenhouse has three tiers, each building on the one before.
+
+- **Core.** Sourcing and CRM, structured interview kits and scorecards, an AI Notetaker, scheduling, reporting and analytics, SSO and Talent Matching.
+- **Plus.** Adds AI-powered report filters, a business intelligence connector, sourcing automation, texting and fraud and spam detection.
+- **Pro.** Adds unlimited CRM events, enterprise-level data configuration and security, an audit log and a developer sandbox.
+
+Greenhouse says you can upgrade at any time, and that its price depends on the plan, your hiring volume and your organizational complexity. It cites 7,500+ companies and says it offers hundreds of pre-built integrations and an open API.
+
+Lever has no tiers on its page. It has one core platform (ATS and CRM in one, reporting, AI screening, interview transcripts and summaries, fraud signals) and three add-ons. It cites 26k+ hiring teams and says it is SOC 2 Type II certified.
+
+## What the structure means for you
+
+Greenhouse's tiers let you start on Core and add capability as your hiring gets complex. The risk is that the features you need, such as fraud detection or texting, sit in Plus. Lever's single platform is simpler to understand, but the add-ons are priced separately, so the total depends on which you take.
+
+## Interviewing, in practice
+
+Greenhouse's structured interview kits and scorecards are the centre of its design. Every interviewer gets the same questions and scores against the same criteria. If your problem is inconsistent interviews, this is the strongest reason to choose it. Lever's pages emphasise the CRM and AI screening instead, and do not describe interview kits. If you run structured interviews, confirm in a demo how Lever handles them.
+
+## Relationships, in practice
+
+Greenhouse includes sourcing and CRM in Core, so both tools cover talent pools. Lever's difference is that the CRM is not a module: it is the same system as the ATS. If you rely on re-engaging past candidates, ask both to show you the workflow from a rejected applicant to a new role.
+
+## Security and compliance
+
+Lever says it is SOC 2 Type II certified and that its AI is built with IBM's watsonx.governance. Greenhouse links to a security page, a bias audit statement and AI principles, and lists an audit log on Pro. Ask both for their reports and for how AI features are governed in your region.
+
+## Questions to put to both vendors
+
+1. What is the yearly cost at our headcount, itemised by module?
+2. What is the contract term, and what is the renewal uplift?
+3. Which features we need sit in a higher tier or an add-on?
+4. How do you handle structured interviews and scorecards?
+5. How long does implementation take, and who migrates our data?
+
+Pair this with our [ATS pricing guide](/blog/ats-pricing) and [Ashby vs Lever](/blog/ashby-vs-lever).
+
+## The short version
+
+Pick Greenhouse when your problem is inconsistent interviewing and you want kits, scorecards and tiers you can grow into. Pick Lever when your hiring depends on relationships with candidates over time, and you want AI sorting built into one platform. Neither publishes a price, so get itemised quotes and compare yearly cost. If you want a price before a call, look at [Ashby vs Lever](/blog/ashby-vs-lever) and [Lever alternatives](/blog/lever-alternatives).
+
+## How we checked these facts
+
+We read Greenhouse's and Lever's pricing pages and homepages on 7 December 2026, and our earlier figures come from the vendors' pages in November 2026. We did not speak to any vendor, use reseller guides or rely on review sites. Where a page did not show something, we say "not shown" and do not guess. Pricing and features change often, so confirm anything you plan to budget against on the vendor's own page. We make Zliptal, so treat our comparisons as one vendor's view and check them against your own trial or demo.
+
+## Common mistakes when choosing between them
+
+- **Choosing on the demo alone.** A demo shows the best path. Ask to run a real role from application to offer.
+- **Ignoring the add-ons.** Lever's add-ons and Greenhouse's higher tiers can change the total, so price the features you need, not the base plan.
+- **Skipping references.** Ask each vendor for a customer of your size and speak to them about implementation and support.
+- **Forgetting the exit.** Ask how you export your data if you leave, and in what format.
+
 ## Frequently asked questions
 
 ### Is Greenhouse better than Lever?
@@ -93,3 +146,11 @@ Lever's pricing page does not mention scheduling, so confirm what you get in a d
 ### Who owns Lever?
 
 Employ, which also owns Jobvite and JazzHR.
+
+### Does Greenhouse have a free trial?
+
+We found no trial mentioned on Greenhouse's pricing page on 7 December 2026.
+
+### What does Greenhouse Plus add?
+
+AI-powered report filters, a business intelligence connector, sourcing automation, texting and fraud and spam detection, according to its pricing page.
