@@ -3,7 +3,7 @@ title: 'Workable pricing in 2026: plans, headcount tiers and the add-ons that ch
 metaTitle: 'Workable pricing in 2026: plans and add-ons'
 description: 'Workable pricing in 2026: Standard $299, Premier $599, Enterprise $719 a month, employee bands, add-ons, AI credits and worked bill examples for small teams.'
 date: '2026-12-04'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

@@ -4,7 +4,7 @@ metaTitle: 'Best recruiting software by type (2026)'
 description: 'What recruiting software does, the 8 types from sourcing to background checks, what each costs, and the best tools for each, for teams building a hiring stack.'
 date: '2026-09-28'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
 keywords:

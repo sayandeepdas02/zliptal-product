@@ -1,8 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import type { Heading } from '@/lib/blog-types';
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
-import { BLOG_AUTHOR } from '@/lib/founder';
+import { FOUNDER } from '@/lib/founder';
 
 /*
  * The blocks around an article's body: the answer-first summary and the table
@@ -64,26 +63,39 @@ export function ArticleToc({ headings }: { headings: Heading[] }) {
 
 /**
  * Who wrote the post and why they know the subject: the byline's fuller form,
- * with the author's photo, role and a short bio.
+ * linked to the same profiles the author's structured data lists.
  */
 export function AuthorBox({ author }: { author: string }) {
-  if (author !== BLOG_AUTHOR.name) return null;
+  if (author !== FOUNDER.name) return null;
+  const initials = FOUNDER.name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('');
 
   return (
     <section aria-label="About the author" className="mt-14 flex gap-4 rounded-[15px] border border-lp-gray-150 p-6">
-      <Image
-        src={BLOG_AUTHOR.image}
-        alt={`${BLOG_AUTHOR.name}, ${BLOG_AUTHOR.role}`}
-        width={48}
-        height={48}
-        className="size-12 shrink-0 rounded-full object-cover"
-      />
+      <span
+        aria-hidden
+        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-lp-blue-50 font-manrope text-[16px] font-semibold text-lp-blue-500"
+      >
+        {initials}
+      </span>
       <div className="min-w-0">
         <p className="font-manrope text-[18px] font-semibold leading-6 text-black">
-          {BLOG_AUTHOR.name}
+          <a href={FOUNDER.linkedinUrl} target="_blank" rel="author noopener noreferrer" className={cn(linkClass, 'text-black no-underline')}>
+            {FOUNDER.name}
+          </a>
         </p>
-        <p className="text-[14px] leading-5 text-lp-gray-500">{BLOG_AUTHOR.role}</p>
-        <p className="mt-3 text-[16px] leading-[26px] text-lp-gray-700">{BLOG_AUTHOR.bio}</p>
+        <p className="text-[14px] leading-5 text-lp-gray-500">{FOUNDER.role}</p>
+        <p className="mt-3 text-[16px] leading-[26px] text-lp-gray-700">{FOUNDER.bio}</p>
+        <p className="mt-3 flex gap-4 text-[14px] leading-5">
+          <a href={FOUNDER.linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            LinkedIn
+          </a>
+          <a href={FOUNDER.xUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            X (Twitter)
+          </a>
+        </p>
       </div>
     </section>
   );

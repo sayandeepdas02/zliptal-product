@@ -4,7 +4,7 @@ metaTitle: '10 best BambooHR integrations for recruiting'
 description: 'Already on BambooHR? Here are 10 tools that integrate with it for AI screening, job boards, assessments, background checks, scheduling and onboarding.'
 date: '2026-09-18'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
 keywords:

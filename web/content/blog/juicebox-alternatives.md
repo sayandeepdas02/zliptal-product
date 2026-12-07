@@ -3,7 +3,7 @@ title: 'The 8 best Juicebox alternatives for startups, by price and use case'
 metaTitle: '8 best Juicebox alternatives (2026)'
 description: 'Juicebox alternatives for startups: 8 AI sourcing tools compared by price and fit, including Gem, SeekOut, hireEZ, Findem and Zliptal TalentGPT.'
 date: '2026-11-29'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

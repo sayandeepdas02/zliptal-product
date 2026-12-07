@@ -3,7 +3,7 @@ title: 'What is an applicant tracking system? A plain-English guide for 2026'
 metaTitle: 'What is an applicant tracking system? (2026)'
 description: 'What is an applicant tracking system? A plain-English guide to what an ATS does, how it works, ATS vs CRM vs HRIS, what AI adds, and how to choose one.'
 date: '2026-11-29'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
 keywords:

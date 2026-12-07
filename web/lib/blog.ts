@@ -130,7 +130,7 @@ function parse(slug: string, raw: string): Post {
     description: String(data.description ?? ''),
     date,
     updated: String(data.updated ?? date),
-    author: String(data.author ?? 'Rhea'),
+    author: String(data.author ?? 'Sayandeep Das'),
     category: String(data.category ?? 'Product'),
     keywords: stringList(data.keywords),
     featured: Boolean(data.featured),

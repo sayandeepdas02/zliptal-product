@@ -3,7 +3,7 @@ title: 'GTM engineer job description: a copy-paste template and the lines that d
 metaTitle: 'GTM engineer job description template'
 description: 'A GTM engineer job description you can copy: full template, the five lines that decide who applies, early-stage and scaleup variants, and pay-range rules.'
 date: '2026-11-30'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
 keywords:

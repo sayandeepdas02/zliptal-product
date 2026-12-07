@@ -3,7 +3,7 @@ title: 'The best candidate sourcing tools for small teams, by how you actually s
 metaTitle: 'Best candidate sourcing tools (2026)'
 description: 'The best candidate sourcing tools for small teams, grouped by job: people search, startup marketplaces, outreach CRMs and DIY. Prices checked November 2026.'
 date: '2026-12-01'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

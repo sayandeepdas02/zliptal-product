@@ -3,7 +3,7 @@ title: 'The best hiring tools for startups: full stacks priced for 1, 10 and 50 
 metaTitle: 'Best hiring tools for startups (2026)'
 description: 'The best hiring tools for startups in 2026: an ATS, sourcing, interview notes, skills tests and background checks, with real prices and three sample stacks.'
 date: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

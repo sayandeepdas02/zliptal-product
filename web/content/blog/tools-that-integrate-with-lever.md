@@ -4,7 +4,7 @@ metaTitle: '9 best Lever integrations for hiring teams'
 description: 'Lever connects with hundreds of tools. Here are 9 Lever integrations across sourcing, scheduling, assessment and background checks, and what to check first.'
 date: '2026-09-24'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
 keywords:

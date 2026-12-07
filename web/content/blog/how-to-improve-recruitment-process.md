@@ -4,7 +4,7 @@ metaTitle: 'How to improve your hiring process in 7 steps'
 description: 'Seven ways to improve your hiring process: benchmarks, a worked time-to-hire audit, structured interviews and four metrics to track, for small teams.'
 date: '2026-09-29'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: true
 keywords:

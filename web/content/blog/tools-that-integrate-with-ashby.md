@@ -4,7 +4,7 @@ metaTitle: '10 best Ashby integrations for hiring teams'
 description: "Ashby lists 250+ integrations and has a public API. Here are 10 that fill real gaps in sourcing, assessment, background checks, HRIS and chat."
 date: '2026-09-15'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
 keywords:

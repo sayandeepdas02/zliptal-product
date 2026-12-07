@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
-  "author": "Zliptal",
+  "author": {
+    "name": "Sayandeep Das",
+    "url": "https://www.deepmaxxing.fun/"
+  },
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

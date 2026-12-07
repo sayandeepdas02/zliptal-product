@@ -3,7 +3,7 @@ title: 'How to hire a founding engineer: equity, scope and the search plan'
 metaTitle: 'How to hire a founding engineer: equity and scope'
 description: 'How to hire a founding engineer: what the role is, founding engineer equity and vesting explained, what to look for, a search plan and common pitfalls.'
 date: '2026-12-06'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false
 keywords:

@@ -4,7 +4,7 @@ metaTitle: '10 best ATS for small businesses (2026)'
 description: 'The 10 best applicant tracking systems for small teams in 2026, compared on price, AI screening and setup, with a buyer’s guide to choosing the right one.'
 date: '2026-09-26'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
 keywords:
