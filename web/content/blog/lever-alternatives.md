@@ -94,6 +94,49 @@ What it lacks: native integrations (signed webhooks and an automation tool conne
 
 Most ATS tools map stages, jobs and candidates in a similar way, so plan three steps: export your candidates and jobs, rebuild your stages and templates in the new tool, and run both in parallel for a short time. Check which integrations you rely on. See [tools that integrate with Lever](/blog/tools-that-integrate-with-lever) for what sits around it.
 
+## What to check before you leave Lever
+
+Before you move, list what you actually use. Lever's pricing page lists an ATS and CRM in one, reporting dashboards, AI-powered screening, unlimited AI interview transcripts and summaries, and AI-powered fraud prevention signals, with add-ons for Candidate Insights, AI Screening by VONQ and Onboarding (read 7 December 2026). Mark each as used, unused or unknown. The unused items are what you can safely lose.
+
+| Lever feature | If you use it, look for |
+|---|---|
+| CRM and talent pools | Ashby, Greenhouse (sourcing and CRM module), Teamtailor (talent pools and candidate CRM) |
+| AI screening | Zliptal, Workable, Breezy HR, Manatal |
+| Interview transcripts and summaries | Ashby (AI summaries), Greenhouse (AI Notetaker) |
+| Fraud signals | Ashby, Greenhouse (fraud and spam detection on Plus) |
+| Reporting | Ashby (custom dashboards), Greenhouse (reporting in Core) |
+
+## Greenhouse, Ashby and Teamtailor, in more detail
+
+We re-read three vendors' pages on 7 December 2026.
+
+**Greenhouse** lists three tiers. Core includes sourcing and CRM, structured interview kits and scorecards, an AI Notetaker, scheduling, reporting, SSO and Talent Matching. Plus adds AI-powered report filters, a business intelligence connector, sourcing automation, texting and fraud and spam detection. Pro adds unlimited CRM events, enterprise data configuration, audit log and a developer sandbox. It cites 7,500+ companies.
+
+**Ashby** shows Foundations at $400 a month by default (varying by company size up to 100 employees), a 250+ integration marketplace, an AI auto-scheduler, unlimited custom dashboards and SSO. Its AI Notetaker and AI Interviewer are paid add-ons.
+
+**Teamtailor** says unlimited job postings and users, and marks AI, structured interviews, smart scheduling, advanced analytics, talent pools and a candidate CRM, career sites and 550+ integrations as included. Requisitions and approval flows, and multi-brand management, are premium. It cites 13,000+ companies, holds SOC 2 and ISO 27001, and publishes no price.
+
+## A migration plan from Lever
+
+A move takes four steps and a couple of weeks for a small team.
+
+1. **Inventory.** Export jobs, candidates, notes and stage names, and list integrations and email templates.
+2. **Map.** Match your Lever stages and scorecards to the new tool, and decide what not to carry over.
+3. **Pilot.** Move one open role first and run both tools for a short overlap.
+4. **Cut over.** Redirect your careers page and job-board feeds, then archive Lever once offers in flight are done.
+
+Ask the new vendor whether migration help is included. JazzHR, for example, says data migration from your current ATS is included in select plans. Our [tools that integrate with Lever](/blog/tools-that-integrate-with-lever) guide lists what sits around it.
+
+## Which Lever alternative for which reason
+
+| Your reason for leaving | Best next step |
+|---|---|
+| No published price | Ashby, Breezy HR, Workable, Zliptal |
+| CRM you do not use | Breezy HR, Manatal, Zliptal |
+| Want structure over relationships | Greenhouse |
+| Want branding and careers pages | Teamtailor |
+| Want one flat price for the team | Zliptal, Breezy HR |
+
 ## Frequently asked questions
 
 ### What is the best alternative to Lever?
@@ -111,3 +154,11 @@ Yes. Lever pairs an ATS with a recruiting CRM so past applicants and sourced pro
 ### Which ATS has the best AI screening?
 
 It depends on what you want. Zliptal, Lever, Workable, Breezy HR and Manatal score or sort applicants. Ashby says its AI never ranks them. Our [AI resume screening guide](/blog/ai-resume-screening) explains what to check.
+
+### How many teams use Lever?
+
+Lever's pricing page cites 26k+ hiring teams, as read on 7 December 2026.
+
+### Is Teamtailor a good Lever alternative?
+
+It can be, if employer branding and careers pages matter. It includes a candidate CRM and talent pools but publishes no price. See [Teamtailor alternatives](/blog/teamtailor-alternatives).

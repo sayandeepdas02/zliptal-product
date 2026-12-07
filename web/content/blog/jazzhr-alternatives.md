@@ -91,6 +91,60 @@ Recruiterflow shows $149 per user a month and is built for agencies, which JazzH
 
 Export candidates and jobs, rebuild stages and templates in the new tool, and run both briefly. Check which job boards and tools you rely on first. Our [best ATS for startups](/blog/best-ats-for-startups) guide covers selection criteria.
 
+## What JazzHR's pricing page shows
+
+We re-read JazzHR on 7 December 2026.
+
+- **Hero, $1,000 a year.** An applicant tracking system, email message templates, a LinkedIn Recruiter integration and premium job listings, with job postings starting at 3 a month.
+- **Plus, $3,480 a year.** Adds AI-powered candidate matching, structured interviews and assessments, configurable task automation and standard reporting, with up to 200 active jobs.
+- **Pro, $5,508 a year.** Adds offers and eSignatures, advanced visual reporting, a custom reports builder, workflow reports and all-access support.
+
+JazzHR says you can save up to 24% by paying yearly, that consumption-based pricing applies to some add-ons, and that data migration from your current ATS is included in select plans. It says it integrates with over a dozen free job boards and offers premium syndication to hundreds more. Its interface is mobile-optimized, but it says the product is primarily accessed on a desktop or laptop.
+
+## Which JazzHR features you may be paying for
+
+Pro's extras, such as offers and eSignatures and the custom reports builder, matter to teams with a formal hiring process. If you only post jobs, collect applications and move candidates, Hero covers it, but with a cap on postings.
+
+| Need | JazzHR plan | Alternative |
+|---|---|---|
+| Post a few jobs | Hero | Zliptal, Breezy HR |
+| AI matching | Plus | Zliptal, Manatal |
+| Structured interviews | Plus | Greenhouse, Teamtailor |
+| Offers and eSignatures | Pro | Ashby, Greenhouse |
+| Agency use | Excluded from standard pricing | Recruiterflow |
+
+## Compare yearly cost, not the headline
+
+JazzHR bills annually, so compare yearly totals.
+
+| Tool | Yearly cost |
+|---|---|
+| JazzHR Plus | $3,480 |
+| Workable Standard, annual billing | $3,588 |
+| Breezy HR Startup, annual billing | $1,884 |
+| Zliptal Pro | {{price:pro:annual}} |
+
+JazzHR's Hero at $1,000 is the cheapest entry, but its three-postings-a-month starting point is the limit. See the [cheapest ATS for small business](/blog/cheapest-ats-for-small-business) guide.
+
+## Moving off JazzHR
+
+Plan the move around three items: your active jobs, your candidate history and your job-board feeds. JazzHR's own page says its LinkedIn Recruiter integration and calendar sync (Google Calendar and Outlook) are part of the product, so check the new tool covers the ones you use. Our [Lever alternatives](/blog/lever-alternatives) migration steps apply here too.
+
+## The short version
+
+JazzHR is a straightforward, lower-cost ATS, but annual-only pricing, job limits on Hero and AI above the entry plan are the usual reasons to look elsewhere. If you want monthly billing and a trial, look at Breezy HR or Manatal. If you want one flat price for the whole team and scored applicants, look at Zliptal. If you need more depth, look at Ashby or Workable. See [Breezy HR alternatives](/blog/breezy-hr-alternatives) for a closer look at the nearest like-for-like.
+
+## How we checked these facts
+
+We read JazzHR's pricing page and homepage on 7 December 2026, and our earlier figures come from the vendors' pages in November 2026. We did not speak to any vendor, use reseller guides or rely on review sites. Where a page did not show something, we say "not shown" and do not guess. Pricing and features change often, so confirm anything you plan to budget against on the vendor's own page. We make Zliptal, so treat our comparisons as one vendor's view and check them against your own trial or demo.
+
+## Common mistakes when leaving JazzHR
+
+- **Comparing monthly with annual.** JazzHR bills annually, so convert every other quote to a yearly total.
+- **Missing the job cap.** Check how many active jobs the new plan allows.
+- **Forgetting your integrations.** List the job boards, calendar and LinkedIn Recruiter connections you use before you switch.
+- **Assuming migration is included.** Ask the new vendor who moves your data and what it costs.
+
 ## Frequently asked questions
 
 ### What is the best alternative to JazzHR?
@@ -108,3 +162,11 @@ We found no trial mentioned on its pricing page.
 ### Does JazzHR have AI?
 
 AI-powered candidate matching appears from the Plus plan. See our [AI resume screening guide](/blog/ai-resume-screening) for what to check.
+
+### Does JazzHR charge more for add-ons?
+
+Its page says consumption-based pricing applies to certain add-on features, billed by use.
+
+### Is data migration included?
+
+JazzHR says data migration from your current ATS is included in select plans.
