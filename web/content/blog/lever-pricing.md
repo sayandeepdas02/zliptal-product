@@ -34,7 +34,7 @@ Lever does not explain the choice on its page. Quote-only pricing is common amon
 
 Greenhouse, Teamtailor and Pinpoint also publish no price, so Lever is in good company. Published-price tools in our [ATS pricing guide](/blog/ats-pricing) include Ashby, Workable and Breezy HR.
 
-## Why we do not quote a Lever price
+## Lever pricing: why we do not quote a figure
 
 Buyer guides and review sites publish estimates for Lever. Those numbers come from resellers and reviewers, not from Lever, and they go out of date quickly. We did not use them. A figure we cannot trace to Lever is not worth budgeting against.
 

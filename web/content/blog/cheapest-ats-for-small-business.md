@@ -49,7 +49,7 @@ Four numbers: people who need a login, roles open at once, applicants per month,
 
 At ten logins, Manatal's middle plan is $350 a month, or $4,200 a year, so the per-user tool is no longer cheapest. See our [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) guide for the crossover.
 
-## The eight tools
+## The cheapest ATS for small business, tool by tool
 
 ### 1. Manatal
 
