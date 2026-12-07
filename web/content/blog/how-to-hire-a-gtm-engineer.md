@@ -3,7 +3,7 @@ title: 'How to hire a GTM engineer: scope, scorecard and a two-hour work sample'
 metaTitle: 'How to hire a GTM engineer: scope and scorecard'
 description: 'How to hire a GTM engineer: what the role is, when you need one, a hiring scorecard, a two-hour work sample brief and an interview loop that tests real skill.'
 date: '2026-11-30'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false
 keywords:

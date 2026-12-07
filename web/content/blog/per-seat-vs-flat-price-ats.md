@@ -3,7 +3,7 @@ title: 'Per-seat vs flat-price ATS: what hiring really costs at 3, 10 and 25 use
 metaTitle: 'Per-seat vs flat-price ATS cost at 3, 10, 25 users'
 description: 'Per-seat vs flat-price ATS compared with worked arithmetic: yearly cost at 3, 10 and 25 users, who needs a paid seat, and when per-seat pricing is cheaper.'
 date: '2026-11-28'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

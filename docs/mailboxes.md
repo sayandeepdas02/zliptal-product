@@ -15,7 +15,7 @@ Every address people can write to, why it exists, and where it appears. Code rea
 
 ## Also set up (not shown on the site)
 
-- `abuse@` and `postmaster@`: required or expected by mail providers and anti-abuse reporters. Forward to the team's admin inbox.
+- `abuse@` and `postmaster@`: required or expected by mail providers and anti-abuse reporters. Forward to the founder.
 - A mailbox for DMARC reports (for example `dmarc@`), if the DMARC record asks for them.
 
 ## Routing

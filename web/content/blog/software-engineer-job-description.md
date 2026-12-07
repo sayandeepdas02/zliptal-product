@@ -3,7 +3,7 @@ title: 'Software engineer job description: a template that attracts real enginee
 metaTitle: 'Software engineer job description template'
 description: 'A software engineer job description template you can copy, with backend, frontend and full-stack variants, startup vs growth versions and mistakes to avoid.'
 date: '2026-12-03'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
 keywords:

@@ -3,7 +3,7 @@ title: 'Juicebox vs Gem: which sourcing tool fits a team of five?'
 metaTitle: 'Juicebox vs Gem: which fits a small team?'
 description: 'Juicebox vs Gem compared for small teams: what each does, what each costs for one, five and fifty people, and which to pick. Checked November 2026.'
 date: '2026-12-01'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:

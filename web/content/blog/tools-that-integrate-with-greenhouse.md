@@ -4,7 +4,7 @@ metaTitle: '11 best Greenhouse integrations by category'
 description: 'Greenhouse states 400+ integrations across sourcing, scheduling, assessment, background checks and HRIS. Here are the 11 strongest tools by category.'
 date: '2026-09-21'
 updated: '2026-11-27'
-author: Rhea
+author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
 keywords:
