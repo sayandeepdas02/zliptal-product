@@ -12,6 +12,7 @@ keywords:
   - 'ashby competitors'
   - 'ashby pricing'
   - 'ashby vs greenhouse'
+  - 'ashby vs lever'
   - 'cheaper alternative to ashby'
 takeaways:
   - "Ashby is one of the strongest all-in-one ATS platforms, with its CRM, scheduling and analytics built in. Most teams that leave it do so over price, admin depth or AI that doesn't score applicants."

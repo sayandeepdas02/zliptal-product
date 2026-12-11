@@ -1,149 +1,149 @@
 ---
-title: 'Lever pricing in 2026: what is public and what teams pay'
-metaTitle: 'Lever pricing in 2026: what is public'
-description: 'Lever pricing is quote-only. See what Lever publishes, what drives a quote, what third parties report teams pay, and cheaper ATS options with public prices.'
-date: '2026-12-08'
+title: 'Lever pricing in 2026: what we can and cannot say it costs'
+metaTitle: 'Lever pricing in 2026: what it costs'
+description: 'Lever pricing is quote only. What Lever says it charges for, which add-ons are quoted separately, and how to compare it with published-price ATS tools.'
+date: '2026-12-07'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:
   - 'lever pricing'
-  - 'lever ats cost'
-  - 'lever pricing per user'
-  - 'how much does lever cost'
   - 'lever ats pricing'
+  - 'how much does lever cost'
+  - 'lever recruiting software cost'
 takeaways:
-  - "Lever does not publish a price. Its pricing page says pricing is available on request and scales with team size and hiring needs (checked December 2026)."
-  - 'The core platform includes the ATS and CRM, reporting, AI screening and matching, unlimited AI interview transcripts and fraud signals. Candidate Insights, AI Screening by VONQ and Onboarding are quoted add-ons.'
-  - 'Third-party sites report Lever contracts from roughly $6,700 to $52,000 a year, with medians they put between $15,400 and $24,500. These are unverified estimates that disagree with each other, not Lever figures.'
-  - 'Lever has no published per-user price. Third parties report that quotes track company headcount rather than recruiter seats, so ask for the pricing basis in writing.'
+  - 'Lever does not publish a price. Its page says pricing is available on request and scales with team size and hiring needs (read November 2026).'
+  - 'Lever sells one core platform plus quoted add-ons: Candidate Insights, AI Screening by VONQ and Onboarding.'
+  - 'We give no dollar figure because third-party estimates come from resellers and reviewers, not Lever. Ask for a written quote with the add-ons itemised.'
+  - 'To compare fairly, turn every quote into a yearly cost for your real headcount, open roles and billing term.'
 ---
 
-**Lever pricing** is not published. Lever, the applicant tracking system (ATS) and recruiting CRM owned by Employ, asks you to request a quote, and its pricing page says price scales with your team size and hiring needs. So the honest answer to "how much does Lever cost" is: whatever your quote says, and you will not see it before a sales call.
+**Lever pricing** is not published. Lever says its price is available on request and depends on your team size and hiring needs. So the honest answer to "how much does Lever cost" is that Lever sets it after a sales conversation, and we will not guess a number.
 
-This guide separates what Lever itself publishes from what other people report, explains what drives a Lever quote, and compares cheaper tools that do show a price. We make Zliptal, an ATS with published flat pricing, so we have an interest here. Everything attributed to Lever comes from its own pricing page, read in December 2026. Anything else is labeled as reported.
+This page explains what we can verify, what we cannot, and how to compare a Lever quote with tools that do publish a price. We make Zliptal, an applicant tracking system (ATS), so we compete with Lever. Everything about Lever below comes from Lever's own pricing page, read in November 2026.
 
-## How much does Lever cost?
+## What Lever says about its pricing
 
-Lever does not publish a price. Its pricing page says pricing is "available upon request" and scales with team size and hiring needs, and every route leads to a demo or quote form. Third-party buyer-data sites report annual Lever contracts from roughly $6,700 to $52,000, with medians between $15,400 and $24,500, but those figures are unverified and conflict.
+Lever's page describes a core platform with add-ons priced separately. The core platform is an ATS and recruiting CRM in one, with AI-powered screening that sorts applicants by fit, a short AI note explaining each score, and unlimited AI interview transcripts and summaries. The page also lists reporting dashboards.
 
-Here is the split between what is confirmed and what is not:
+It names three add-ons you quote on top: Candidate Insights, AI Screening by VONQ and Onboarding. It does not state prices for any of them, and it does not mention a free trial. Lever is owned by Employ, which also owns Jobvite and JazzHR.
 
-| Claim | Status | Source |
+## Why Lever does not publish prices
+
+Lever does not explain the choice on its page. Quote-only pricing is common among older enterprise-leaning ATS vendors, and it means the vendor sets the price from your headcount, hiring volume and chosen modules. The practical effect for you is that you cannot compare it with published-price tools until you have a quote, and quotes often assume an annual contract.
+
+Greenhouse, Teamtailor and Pinpoint also publish no price, so Lever is in good company. Published-price tools in our [ATS pricing guide](/blog/ats-pricing) include Ashby, Workable and Breezy HR.
+
+## Lever pricing: why we do not quote a figure
+
+Buyer guides and review sites publish estimates for Lever. Those numbers come from resellers and reviewers, not from Lever, and they go out of date quickly. We did not use them. A figure we cannot trace to Lever is not worth budgeting against.
+
+## How to get a useful Lever quote
+
+Ask for these items in writing, so the quote is comparable.
+
+1. **The core platform price** for your headcount and for the number of recruiters you expect.
+2. **Each add-on, itemised.** Candidate Insights, AI Screening by VONQ and Onboarding.
+3. **The contract term.** Is it annual, and what is the renewal uplift?
+4. **Seat or usage limits.** Are hiring managers and interviewers included?
+5. **Implementation and support.** Is onboarding a separate fee?
+
+Then convert the quote to a yearly cost. Our guide to [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) shows the arithmetic.
+
+## How Lever compares on price transparency
+
+| Tool | Published price | Basis |
 |---|---|---|
-| Price is available on request | Confirmed | Lever pricing page, December 2026 |
-| Price scales with team size and hiring needs | Confirmed | Lever pricing page FAQ |
-| Core platform plus three quoted add-ons | Confirmed | Lever pricing page |
-| No trial; demo and quote instead | Confirmed (no trial mentioned) | Lever pricing page |
-| Median contract of about $15,400 a year | Reported, unverified | Truffle, citing Vendr data from 318 purchases |
-| Contracts from about $6,700 to $52,000 a year | Reported, unverified | Truffle, citing Vendr data |
-| Median contract of about $24,500 a year | Reported, unverified | CostBench, from 4 buyer reports |
-| Quotes track total company headcount | Reported, unverified | Several third-party sites |
+| Lever | Not published | Quote, with add-ons |
+| Greenhouse | Not published | Quote, three tiers |
+| Ashby | $300 to $900 a month up to 100 employees | Company size |
+| Breezy HR | From $157 a month on annual billing | Flat, unlimited users |
+| Zliptal | Pro {{price:pro:monthly}} a month, Max {{price:max:monthly}} a month | Flat, unlimited team members |
 
-We tried to open Vendr's own Lever page to confirm the figures at the source and could not, so treat every number in the "reported" rows as a rough benchmark.
+Published as of November 2026. Prices change, so check each vendor.
 
-## What does Lever include in its core platform?
+## Who Lever suits
 
-Lever's pricing page lists one core platform, which it calls an AI-powered hiring platform, and three add-ons. The core includes the ATS and CRM in one product, out-of-the-box and customizable reporting, AI-powered candidate screening and matching, unlimited AI interview transcripts and summaries, and AI-powered fraud prevention signals.
+Lever suits a team that hires from a pool of people it has already spoken to, because the CRM is the centre of the product. Candidates and sourced prospects can be nurtured until the right role opens. It also suits companies that are comfortable with a sales process and an annual contract.
 
-| Part | What it covers | Priced |
-|---|---|---|
-| Core platform | ATS and CRM, reporting, AI screening and matching, AI interview transcripts and summaries, fraud signals | In the quote |
-| Candidate Insights | Add-on | Quoted separately |
-| AI Screening by VONQ | Add-on | Quoted separately |
-| Onboarding | Add-on | Quoted separately |
+It is a weaker fit if you want to know the price before you talk to anyone, or if you hire a few people a year and do not need a CRM. Our [Lever alternatives guide](/blog/lever-alternatives) covers the options.
 
-Lever's AI-Powered Screening shows each applicant with a percentage fit, a label such as Strong Fit and a written justification, as covered in our guide to [Lever integrations](/blog/tools-that-integrate-with-lever). That is in the core platform, so you should not need an add-on for basic AI screening. Ask your rep to confirm which AI features are in your quote.
+## A cheaper way to start
 
-## What drives Lever pricing?
+If budget is the deciding factor, start from published prices. Breezy HR and Manatal publish low prices, and Zliptal is a flat {{price:pro:monthly}} a month with unlimited team members. Zliptal scores every applicant with written reasoning. It has no native integrations, no interview scorecards and no interview recording yet, and there is no trial. Plans are on the [pricing page](/pricing).
 
-Lever names two drivers: team size and hiring needs. In practice, a quote for any quote-only ATS usually moves with five things: company headcount, the add-ons you choose, contract length, implementation and data migration, and how hard you negotiate. Lever publishes none of these rates, so each one is a line to ask about.
+## What else Lever's pages show
 
-1. **Company size.** Lever says price scales with team size. Third-party sites report that it tracks total employees rather than recruiter seats, which means the bill can rise as the company grows even if hiring slows.
-2. **Add-ons.** Candidate Insights, AI Screening by VONQ and Onboarding are quoted separately. One third-party site says add-ons can add 10% to 30% to a contract; we could not verify that.
-3. **Contract length.** Third-party sites report annual contracts as the norm, with auto-renewal. Ask for the term in writing.
-4. **Implementation and migration.** Third-party sites report one-time setup and data migration fees. Ask whether they are in your quote or billed separately.
-5. **Renewal.** Reported annual increases vary widely by source. Ask for a renewal cap in the contract.
+We read Lever's pricing page and homepage on 7 December 2026. Neither shows a price. They do show what the quote covers.
 
-## Does Lever charge per user?
+- **One core platform.** The page lists "ATS & CRM in one", powerful reporting, AI-powered screening, unlimited AI interview transcripts and summaries, and AI-powered fraud prevention signals.
+- **Add-ons.** Candidate Insights, AI Screening by VONQ and Onboarding.
+- **Implementation.** Lever says most customers are fully implemented within weeks, not months.
+- **Scale.** The pricing page cites 26k+ hiring teams.
+- **Security and AI governance.** Lever says it is SOC 2 Type II certified and that its AI is built with IBM's watsonx.governance.
+- **Reporting.** Out-of-the-box dashboards and customizable reports.
 
-No published per-user price exists for Lever. Its pricing page says pricing scales with team size and hiring needs, and does not list a seat price. Third-party sites report that Lever quotes are based on total company headcount rather than recruiter seats. Ask for the pricing basis in writing, because it decides how your bill changes as you grow.
+What the pages do not show: a trial, a contract length, support tiers, an integration count, or any scheduling detail. Lever says only that it integrates with leading HRIS, sourcing, assessment, background check and productivity tools.
 
-The difference matters. Under a per-seat model, adding hiring managers costs more. Under a headcount model, adding hiring managers costs nothing, but growing the company does. Our guide to [per-seat vs flat-price ATS pricing](/blog/per-seat-vs-flat-price-ats) walks through which model suits which team.
+## A checklist for comparing a Lever quote
 
-## Why is Lever quote-only?
+A quote is only useful if it is itemised. Send this list before the call.
 
-Lever doesn't say why. The likely reason is that it sells to companies of very different sizes, and a quote lets it price each one by headcount, hiring volume and add-ons. Quote-only pricing is common among established ATS vendors: Greenhouse, Teamtailor and Pinpoint are also quote-only. The cost to you is time, since you can't compare Lever with anything until you have sat through a demo.
+| Item | Why it matters |
+|---|---|
+| Core platform price at your headcount | The base number everything else adds to |
+| Each add-on, priced separately | Candidate Insights, AI Screening by VONQ and Onboarding can change the total |
+| Users included | Whether hiring managers and interviewers need paid seats |
+| Contract term and renewal uplift | A cheap year one can end in a larger year two |
+| Implementation and support | Whether onboarding is included |
+| Integrations you need | Lever lists categories, not a count |
+| Scheduling | Not described on the pricing page, so confirm it |
 
-Our [ATS pricing guide](/blog/ats-pricing) explains the three pricing models in the market (per seat, by company size and flat) and which vendors use each. For a direct comparison with another quote-only vendor, see [Greenhouse pricing](/blog/greenhouse-pricing).
+## A worked yearly-cost comparison
 
-## A worked example: what Lever might cost per hire
+Because Lever has no public price, build the comparison from the quote. **Illustrative example.** Suppose a 20-person company receives a Lever quote and a published price from three other tools.
 
-Using the reported figures only as a range, here is what Lever could cost a 60-person company planning 8 hires this year. These are not Lever prices; they show how to turn a quote into a per-hire number.
+1. Write the Lever quote as a yearly figure, including add-ons you would actually use.
+2. Take Ashby Foundations at $400 a month for 11 to 25 employees, or $4,800 a year before the 10% annual discount.
+3. Take Breezy HR Startup on annual billing at $157 a month, or $1,884 a year, plus AI credits if you score applicants.
+4. Take Zliptal Pro at {{price:pro:annual}} a year.
 
-| Scenario | Annual contract | Per hire (8 hires) | Per month |
-|---|---|---|---|
-| Low end of reported range | $6,700 | $838 | $558 |
-| Reported median (Truffle, citing Vendr) | $15,400 | $1,925 | $1,283 |
-| Reported median (CostBench) | $24,500 | $3,063 | $2,042 |
+The point is not the winner. It is that three of the four numbers are public and one is not, so the Lever figure must come from a written quote, not an estimate. Our [Ashby pricing guide](/blog/ashby-pricing) and [ATS pricing guide](/blog/ats-pricing) show how those other prices behave as you grow.
 
-The math: $15,400 ÷ 8 = $1,925 per hire, and $15,400 ÷ 12 = $1,283 a month. Do the same with your real quote. If the per-hire figure is above what you would pay an agency for one placement's worth of sourcing help, ask whether you need every module in the quote.
+## When Lever's price is worth paying
 
-## Cheaper alternatives to Lever with published prices
+Lever is a reasonable buy when the CRM is central to how you hire, when you want a vendor that has been implemented by many hiring teams, and when a sales-led process is fine with you. It is harder to justify when you hire a few roles a year and could run on a pipeline and a careers page. If that sounds like you, see [Lever alternatives](/blog/lever-alternatives).
 
-If you want to know the price before a call, several applicant tracking systems publish theirs. Prices at the lowest paid plan for a 25-person company, billed monthly unless noted, from each vendor's pricing page, checked November and December 2026:
+## The short version
 
-| Tool | Monthly price at 25 employees | Pricing basis | Trial or no-cost plan |
-|---|---|---|---|
-| Zliptal Pro | {{price:pro:monthly}} | Flat, unlimited team members | No |
-| Binary Starter | $49 | Flat, unlimited seats | No-cost plan |
-| Dover Premium | $199 | Flat; core ATS at $0 | No-cost core ATS |
-| Breezy HR Startup | $189 ($157 billed annually) | Flat per plan | 14-day trial |
-| Ashby Foundations | $400 | Company headcount | None mentioned |
-| Workable Standard | $419 billed annually (21 to 50 employees) | Company headcount | 15-day trial |
-| Manatal Professional, 2 users | $38 | Per user | 14-day trial |
+Lever does not publish a price, so the only reliable number is a written quote. Ask for the core platform and each add-on itemised, get the contract term and renewal terms, and convert everything to a yearly cost before you compare it with Ashby, Breezy HR or Zliptal. If budget certainty matters more than a CRM, a published-price tool will save you a sales cycle. See [Greenhouse vs Lever](/blog/greenhouse-vs-lever) if you are choosing between the two quote-only platforms.
 
-None of these is a like-for-like Lever replacement. Ashby is the closest in scope, with an ATS, CRM and analytics in one product. Workable and Breezy HR are simpler all-round tools. Binary and Dover suit early teams. Our guides to [Ashby vs Lever](/blog/ashby-vs-lever) and [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) compare the closest options in depth.
+## How we checked these facts
 
-Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It is far narrower than Lever: it has no CRM nurture sequences, interview kits, scorecards or approval workflows, no interview recording and no native integrations (hires reach other tools through webhooks and an automation tool). Pro includes 300 AI-screened applicants per billing period; Max adds TalentGPT sourcing, outreach and referrals.
-
-## What to ask before you sign a Lever contract
-
-Use this checklist in the demo and when you receive the quote. Get every answer in writing.
-
-- What is the total annual price at my current headcount?
-- What is the pricing basis: total employees, recruiter seats or hiring volume?
-- What happens to the price if headcount grows 50% during the term?
-- Which AI features are in the core platform, and which need AI Screening by VONQ?
-- Are Candidate Insights or Onboarding included, and do I need them?
-- Is there a one-time implementation or migration fee?
-- What is the contract length, and does it auto-renew?
-- Is the renewal increase capped, and at what percentage?
-- What can I export on my plan if I leave, and in what format?
-- Can I run a pilot on one role before committing?
-
-## Try Zliptal if you want a price before a demo
-
-If you would rather know the cost up front, Zliptal publishes it: {{price:pro:monthly}}/month or {{price:pro:annual}}/year for Pro, with unlimited jobs, candidates and team members, and every applicant scored with written reasoning. [Create your Zliptal workspace](/sign-up) and post your first role today.
+We read Lever's pricing page and homepage on 7 December 2026, and our earlier figures come from the vendors' pages in November 2026. We did not speak to any vendor, use reseller guides or rely on review sites. Where a page did not show something, we say "not shown" and do not guess. Pricing and features change often, so confirm anything you plan to budget against on the vendor's own page. We make Zliptal, so treat our comparisons as one vendor's view and check them against your own trial or demo.
 
 ## Frequently asked questions
 
-### How much does Lever ATS cost?
+### How much does Lever cost?
 
-Lever does not publish a price; its pricing page says pricing is available on request and scales with team size and hiring needs. Third-party sites report annual contracts from about $6,700 to $52,000, with medians they put at $15,400 to $24,500, but these are unverified estimates.
+Lever does not publish a price. It says pricing is available on request and scales with team size and hiring needs, so you need a quote. We do not give an estimate, because outside figures do not come from Lever.
 
 ### Does Lever have a free trial?
 
-Lever's pricing page does not mention a trial. It offers a demo and a custom quote instead. Ask your rep whether a pilot on one role is possible before you sign.
+We found no trial mentioned on Lever's pricing page as of November 2026. Ask sales whether a pilot is possible.
 
-### What is the Lever pricing per user?
+### What add-ons does Lever charge for?
 
-Lever does not publish a per-user price. Its page says price scales with team size and hiring needs, and third-party sites report that quotes track total company headcount rather than recruiter seats. Ask for the pricing basis in writing.
+Lever's page lists Candidate Insights, AI Screening by VONQ and Onboarding as add-ons to the core platform. It does not show their prices.
 
 ### Is Lever cheaper than Greenhouse?
 
-Neither publishes a price, so there is no reliable answer. Both quote by company size and needs, and third-party estimates for both overlap in the low-to-mid five figures a year for small and mid-size companies. Get written quotes from both at your headcount and compare like for like.
+We cannot say, because neither publishes a price. See our [Greenhouse vs Lever comparison](/blog/greenhouse-vs-lever) for the product differences, and get a written quote from both.
 
-### What is a cheaper alternative to Lever?
+### Is Lever SOC 2 certified?
 
-Ashby is the closest in scope and publishes a price: Foundations runs $300 to $900 a month by headcount, up to 100 employees. For smaller teams, Binary, Breezy HR and Zliptal publish flat prices, and Dover has a $0 core ATS.
+Lever says it is SOC 2 Type II certified, on its pricing page as read on 7 December 2026. Ask for the report during procurement.
+
+### How long does Lever take to implement?
+
+Lever says most customers are fully implemented within weeks, not months. Ask what that means for your data and integrations.
