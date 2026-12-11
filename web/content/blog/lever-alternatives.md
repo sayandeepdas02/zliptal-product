@@ -1,7 +1,7 @@
 ---
 title: 'The 8 best Lever alternatives for startups and small teams'
 metaTitle: '8 best Lever alternatives (2026)'
-description: 'Lever alternatives for startups and small teams in 2026: Ashby, Greenhouse, Gem, Workable, Breezy HR, Manatal, Teamtailor and Zliptal, compared on price.'
+description: 'Lever alternatives for 2026: Ashby, Greenhouse, Workable, Breezy HR, Manatal, JazzHR and Zliptal compared by price, CRM, AI and who each suits.'
 date: '2026-12-07'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
@@ -10,259 +10,155 @@ keywords:
   - 'lever alternatives'
   - 'lever competitors'
   - 'alternatives to lever ats'
-  - 'lever vs gem'
   - 'cheaper alternative to lever'
 takeaways:
-  - 'Lever is an applicant tracking system with a recruiting CRM at its centre, so it pays off for teams that nurture talent for months and is easy to overpay for if you mostly hire from inbound applications.'
-  - 'Lever does not publish prices: the core platform is quoted on request, and add-ons such as Candidate Insights, AI Screening by VONQ and onboarding are quoted separately.'
-  - 'Ashby and Gem are the closest like-for-like swaps for a CRM-led process; Greenhouse suits structured interviewing; Workable, Breezy HR and Manatal publish prices; Teamtailor suits employer branding.'
-  - 'Zliptal suits small teams that want every applicant scored with written reasoning at a flat price, but it has no recruiting CRM sequences, no native integrations, no interview scorecards and no trial.'
+  - 'Teams leave Lever mostly over a quote-only price, a CRM they do not use, or a wish for a different kind of AI. Lever publishes no price (read November 2026).'
+  - 'Ashby is the closest like-for-like option and shows a price. Greenhouse suits structured interviewing. Workable, Breezy HR and Manatal publish lower entry prices.'
+  - 'Zliptal suits small teams that want every applicant scored with written reasoning at a flat price. It has no native integrations or interview scorecards yet.'
+  - 'Pick on the job you hire for: a CRM-led pipeline stays with Lever or Ashby, structured hiring points to Greenhouse, and a small budget points to published-price tools.'
 ---
 
-**Lever** is an applicant tracking system (ATS) with a recruiting CRM built into the same product, so past applicants and sourced prospects sit in one pipeline and can be nurtured until the right role opens. That design is Lever's real strength. If you do not nurture talent for months, though, you are paying for a feature you do not use, and that is the usual reason startups go looking for Lever alternatives.
+**Lever alternatives** fall into three groups: all-in-one platforms like Ashby, structured-hiring tools like Greenhouse, and cheaper published-price tools like Breezy HR and Zliptal. Lever combines an applicant tracking system (ATS) with a recruiting CRM, so the right replacement depends on whether you actually use the CRM.
 
-This guide compares eight Lever competitors on price, AI screening and fit for startups and small teams. We make Zliptal, which is one of the eight. Every other tool is described from its own pricing and product pages, checked in November 2026, and we say where we could not confirm a figure.
+We make Zliptal, so it appears in the list and we say where it falls short. Facts about other tools come from each vendor's own pages, read in November 2026.
+
+## Why teams look for a Lever alternative
+
+Three reasons come up most.
+
+- **No published price.** Lever says pricing is available on request, so you cannot budget before a sales call. See our [Lever pricing page](/blog/lever-pricing).
+- **A CRM you do not use.** If you hire a few roles a year, nurturing a talent pool may be more product than you need.
+- **Different AI.** Lever's screening sorts applicants by fit with a short AI note. Some teams want more explanation, or none at all.
 
 ## The 8 best Lever alternatives at a glance
 
-| Tool | Best for | Starting price | Pricing basis |
+| Tool | Best for | Published price | AI applicant scoring |
 |---|---|---|---|
-| Zliptal | Small teams that want explained AI scoring at a flat price | {{price:pro:monthly}}/month | Flat, unlimited team members |
-| Ashby | Analytics-led startups that want a CRM built in | $300/month at 1-10 employees (Foundations) | Company headcount |
-| Greenhouse | Structured interviewing at scale | Quote only | Plan and volume |
-| Gem | Sourcing-heavy teams | $130/month, billed yearly (1-10 employees, startup program) | Company headcount |
-| Workable | Wide job-board reach and a trial | $299/month (1-20 employees) | Company headcount |
-| Breezy HR | Budget teams that want flat pricing | $157/month, billed annually | Flat per plan |
-| Manatal | Tiny teams and agencies that want cheap per-user pricing | $15 per user/month, billed annually | Per user |
-| Teamtailor | Employer-brand-led hiring | Quote only | Not published |
+| Ashby | Analytics and all-in-one | $300 to $900 a month (up to 100 employees) | No, says its AI never ranks applicants |
+| Greenhouse | Structured interviews | Quote only | Talent Matching |
+| Workable | Job-board reach | From $299 a month | Yes, with credits |
+| Breezy HR | Small budgets | From $157 a month, annual | Yes, credits sold separately |
+| Manatal | One or two recruiters | $15 to $55 per user a month | Yes, on every plan |
+| JazzHR | Basic ATS on a budget | $1,000 to $5,508 a year | From Plus |
+| Teamtailor | Employer branding | Quote only | Included |
+| Zliptal | Explained scoring at a flat price | {{price:pro:monthly}} a month | Yes, every applicant |
 
-## Why teams look for Lever alternatives
+Prices as published in November 2026. Check each vendor before you buy.
 
-Lever has strengths worth naming first. It treats every candidate as a long-term relationship, its core platform includes AI-powered candidate matching and screening, and it includes unlimited AI interview transcripts and summaries, according to its pricing page. Teams that leave usually do so for one of four reasons.
+## 1. Ashby
 
-1. **The price is a conversation.** Lever's pricing page says pricing is available on request and describes a core platform plus add-ons. You cannot compare a number against alternatives before you book time with sales, and the pricing page mentions no trial.
-2. **Add-ons are quoted separately.** Candidate Insights, AI Screening by VONQ and onboarding are listed as add-ons, so the quote for the platform you need may be higher than the quote for the platform you saw in the demo.
-3. **The CRM is more than you hire for.** A recruiting CRM earns its keep when you keep a talent pool warm across many roles. A startup opening two roles a year may simply need a pipeline, a careers page and a score.
-4. **Ownership and direction.** Lever is owned by Employ, which also owns Jobvite, JazzHR and Pillar, according to Employ's announcements and trade coverage. That is not a reason to leave on its own. It does mean Lever is one product in a portfolio, so ask what is on its roadmap.
+Ashby is the closest like-for-like replacement. It combines an ATS, a CRM, scheduling and unusually deep analytics, and it publishes a price: Foundations runs $300 to $900 a month by company size. Its CRM is one module of a wider platform, where Lever's CRM is the centre. Ashby's AI does not rank or rate applicants. See [Ashby pricing](/blog/ashby-pricing) and [Ashby vs Lever](/blog/ashby-vs-lever).
 
-None of this makes Lever a poor product. Lever is simply built for a team with a sourcing motion, and the alternatives below are sorted by what you want to keep from it.
+## 2. Greenhouse
 
-## How we chose these Lever alternatives
+Greenhouse is built around structured hiring. Its Core plan lists interview kits and scorecards, scheduling, reporting, SSO, an AI Notetaker, Talent Matching and a sourcing and CRM module. Like Lever, it publishes no price. It suits teams whose hiring managers need a consistent way to interview and score. Our [Greenhouse vs Lever guide](/blog/greenhouse-vs-lever) covers the split.
 
-We looked for ATSs that a startup or small team could realistically move to from Lever, and compared them on five things: how much of Lever's CRM you can keep, how AI screening works, what the published price is at 10 people, how quickly you can start, and how easily your data leaves. Prices, trials and AI features come from each vendor's own pages, checked in November 2026. We have not used the demo-only products ourselves. Where a price changes with a toggle or region, such as Workable, Ashby and Zoho, we say "published from" and tell you to confirm it on the page, because pricing in this category moves often.
+## 3. Workable
 
-For context on what startups actually run, Recruiting from Scratch analysed the careers pages of 967 seed to Series C companies in October 2026. It found Ashby at 39% and Greenhouse at 13%, with Gem at 8%, Workable at 7% and Lever at 4%. That counts which ATS a company uses to post jobs, not how happy it is with it, but it shows where startup buyers have been heading.
+Workable is strong on job-board distribution. Standard is $299 a month on annual billing for 1 to 20 employees. Its AI agents are metered: each plan includes credits, and extra bundles are sold separately. It is a good fit if posting to many boards matters most.
 
-## The best Lever alternatives
+## 4. Breezy HR
 
-### 1. Zliptal
+Breezy publishes flat plans: Startup at $189 a month, or $157 on annual billing, with unlimited users and positions. Its AI scores applicants from 0 to 10 using credits you buy separately, about $0.15 per applicant by its own credit rates. See our [Breezy HR alternatives](/blog/breezy-hr-alternatives) for the other side.
 
-Zliptal is an AI-native applicant tracking system for small teams. Every applicant is parsed and scored against your job the moment they apply, on a 0-10 scale built from fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), with a written summary, strengths and concerns. You open a ranked shortlist instead of a pile.
+## 5. Manatal
 
-**Best for:** Startups and small teams that want applicants scored, with the reasoning written out, at one flat monthly price.
+Manatal charges per user: $15 to $55 a month on annual billing. It is the cheapest published entry point for one or two recruiters, and automatic AI scoring is on every plan. Costs rise with every added user, so it gets expensive when hiring managers need accounts.
 
-Compared with Lever, Zliptal is much narrower. It has no recruiting CRM with multi-step sequences and no structured interview kits. What it adds is a visible score breakdown on every applicant, and one price however many people join the hiring team. On the Max plan it also adds TalentGPT, a plain-English people search with a transparent match score and outreach from the same screen, which covers some of the proactive sourcing people use Lever for.
+## 6. JazzHR
 
-**Key features:**
-- A weighted AI score with summary, strengths and concerns for every applicant
-- Custom pipeline stages, video application forms and a branded careers page
-- Interviews scheduled on Google Calendar, plus offers and candidate email
-- Analytics on pipeline conversion, time in stage and source quality
-- Talent sourcing and candidate referrals on the Max plan
+JazzHR, owned by Employ like Lever, publishes annual prices of $1,000 (Hero), $3,480 (Plus) and $5,508 (Pro). Job limits start at three a month on the lowest plan, and AI matching appears from Plus. It is a basic, lower-cost ATS. See [JazzHR alternatives](/blog/jazzhr-alternatives).
 
-**Pros:**
-- Flat price with unlimited jobs, candidates and team members
-- Scores are explained, not just ranked
-- You can publish a job and collect applications the same day
+## 7. Teamtailor
 
-**Cons:**
-- No native integrations; hires reach other systems through signed webhooks and an automation tool such as Zapier
-- No interview kits, scorecards or approval chains yet, and no interview recording
-- Paid-only, with no trial, and no self-serve bulk import yet
-- AI screening is metered: a set number of applicants per billing period is included, then each applicant uses one credit from your monthly allowance
-- A young product with no customer logos to show you
+Teamtailor leans toward employer branding and careers pages. Its price is quote only, and its AI is listed as included. It suits brand-led teams more than a startup with one open role. See [Teamtailor alternatives](/blog/teamtailor-alternatives).
 
-**Pricing:** Pro is {{price:pro:monthly}}/month or {{price:pro:annual}}/year and includes 250 AI credits a month. Max, which adds talent sourcing, referrals, 500 credits and priority support, is {{price:max:monthly}}/month or {{price:max:annual}}/year. There is also a one-time {{price:lifetime}} Lifetime plan, a launch offer for the first 1,000 users. See the [Zliptal vs Lever comparison](/comparisons/zliptal-vs-lever) for a feature-by-feature view.
+## 8. Zliptal
 
-**Switching from Lever:** Start new roles in Zliptal and let open roles finish in Lever.
+Zliptal scores every applicant against your job, with written reasoning, and runs a pipeline and a careers page. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members.
 
-### 2. Ashby
+What it lacks: native integrations (signed webhooks and an automation tool connect it to other systems), interview scorecards, interview recording and fraud signals. There is no trial, and AI screening uses a monthly credit allowance. It also has no customer logos to show yet.
 
-Ashby is the closest like-for-like swap if you want to keep a CRM. It puts the ATS, sourcing and CRM, scheduling and analytics in one product, and its reporting is among the deepest in this category. Ashby's AI-Assisted Application Review checks each application against criteria you write, with citations; Ashby says the AI never ranks applicants or gives them numerical ratings.
+## How to choose
 
-**Best for:** Startups and scale-ups that want analytics and a CRM without bolting on other tools.
+| If you need... | Look at |
+|---|---|
+| A CRM-led talent pipeline | Ashby, or stay with Lever |
+| Structured interviews and scorecards | Greenhouse |
+| Published price and a bigger platform | Ashby, Workable |
+| The lowest entry price for one recruiter | Manatal |
+| A flat price for the whole team | Breezy HR, Zliptal |
+| Written reasons behind every applicant score | Zliptal |
 
-Compared with Lever, Ashby is stronger on built-in analytics and publishes a price, though the price tracks company headcount. Lever's CRM sits more centrally in the product.
+## Switching from Lever
 
-**Pros:** Deep reporting; scheduling and sourcing in the same tool; a published entry price up to 100 employees.
+Most ATS tools map stages, jobs and candidates in a similar way, so plan three steps: export your candidates and jobs, rebuild your stages and templates in the new tool, and run both in parallel for a short time. Check which integrations you rely on. See [tools that integrate with Lever](/blog/tools-that-integrate-with-lever) for what sits around it.
 
-**Cons:** Priced by headcount; AI usage is metered by credits (1,500 a month on Foundations); the AI Notetaker, AI Interviewer and Advanced Scheduling are paid add-ons; no trial is mentioned on the pricing page.
+## What to check before you leave Lever
 
-**Pricing:** Foundations (up to 100 employees) costs $300 a month at 1-10 employees, rising to $900 at 76-100, with 10% off for annual commitments (as of November 2026). Plus and Enterprise are quote-only. See our full guide to [Ashby pricing](/blog/ashby-pricing) and the [Ashby alternatives](/blog/ashby-alternatives) post.
+Before you move, list what you actually use. Lever's pricing page lists an ATS and CRM in one, reporting dashboards, AI-powered screening, unlimited AI interview transcripts and summaries, and AI-powered fraud prevention signals, with add-ons for Candidate Insights, AI Screening by VONQ and Onboarding (read 7 December 2026). Mark each as used, unused or unknown. The unused items are what you can safely lose.
 
-### 3. Greenhouse
+| Lever feature | If you use it, look for |
+|---|---|
+| CRM and talent pools | Ashby, Greenhouse (sourcing and CRM module), Teamtailor (talent pools and candidate CRM) |
+| AI screening | Zliptal, Workable, Breezy HR, Manatal |
+| Interview transcripts and summaries | Ashby (AI summaries), Greenhouse (AI Notetaker) |
+| Fraud signals | Ashby, Greenhouse (fraud and spam detection on Plus) |
+| Reporting | Ashby (custom dashboards), Greenhouse (reporting in Core) |
 
-Greenhouse is the standard for structured hiring: a defined interview plan, question kit and scorecard for every role. Its Talent Matching, part of Real Talent, is included on its Core plan according to its pricing page, and higher plans add fraud and spam detection and CLEAR identity verification. Greenhouse also includes an AI Notetaker on Core.
+## Greenhouse, Ashby and Teamtailor, in more detail
 
-**Best for:** Companies that want a rigorous, repeatable interview process and a mature product.
+We re-read three vendors' pages on 7 December 2026.
 
-Compared with Lever, Greenhouse is the stronger choice for structured interviews and approval flows, and the weaker one for a relationship-led talent pool.
+**Greenhouse** lists three tiers. Core includes sourcing and CRM, structured interview kits and scorecards, an AI Notetaker, scheduling, reporting, SSO and Talent Matching. Plus adds AI-powered report filters, a business intelligence connector, sourcing automation, texting and fraud and spam detection. Pro adds unlimited CRM events, enterprise data configuration, audit log and a developer sandbox. It cites 7,500+ companies.
 
-**Pros:** Mature structured-hiring tools; AI matching and notetaking on every plan; identity verification and fraud detection on higher plans.
+**Ashby** shows Foundations at $400 a month by default (varying by company size up to 100 employees), a 250+ integration marketplace, an AI auto-scheduler, unlimited custom dashboards and SSO. Its AI Notetaker and AI Interviewer are paid add-ons.
 
-**Cons:** Quote-only pricing and no trial mentioned; weighted toward larger teams, so setup takes more effort.
+**Teamtailor** says unlimited job postings and users, and marks AI, structured interviews, smart scheduling, advanced analytics, talent pools and a candidate CRM, career sites and 550+ integrations as included. Requisitions and approval flows, and multi-brand management, are premium. It cites 13,000+ companies, holds SOC 2 and ISO 27001, and publishes no price.
 
-**Pricing:** Quote only. See our [Greenhouse alternatives](/blog/greenhouse-alternatives) guide, and [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) for a three-way comparison.
+## A migration plan from Lever
 
-### 4. Gem
+A move takes four steps and a couple of weeks for a small team.
 
-Gem began as a sourcing and CRM layer that sat on top of other ATSs and now sells an all-in-one platform with its own ATS, scheduling, analytics and AI sourcing. It is the nearest match to the part of Lever that people love most, the outbound pipeline.
+1. **Inventory.** Export jobs, candidates, notes and stage names, and list integrations and email templates.
+2. **Map.** Match your Lever stages and scorecards to the new tool, and decide what not to carry over.
+3. **Pilot.** Move one open role first and run both tools for a short overlap.
+4. **Cut over.** Redirect your careers page and job-board feeds, then archive Lever once offers in flight are done.
 
-**Best for:** Teams whose hiring depends on proactive sourcing and outreach.
+Ask the new vendor whether migration help is included. JazzHR, for example, says data migration from your current ATS is included in select plans. Our [tools that integrate with Lever](/blog/tools-that-integrate-with-lever) guide lists what sits around it.
 
-Compared with Lever, Gem is built sourcing-first and the ATS came second. Lever is the more established ATS, and Gem's is younger. A G2 reviewer in January 2026 called Gem's ATS early-stage; treat that as one opinion and test it on a live role.
+## Which Lever alternative for which reason
 
-**Pros:** Sourcing, CRM and ATS in one; a startup program for companies under 30 employees that gives the all-in-one platform at no cost for six months, then 50% off a paid plan.
-
-**Cons:** Custom pricing beyond the startup band; the program is a promotion, not a permanent plan.
-
-**Pricing:** The startup program lists $130 a month, billed yearly, for 1-10 employees. Larger bands are custom (as of November 2026). For the sourcing side, see our guide to [best candidate sourcing tools](/blog/best-candidate-sourcing-tools).
-
-### 5. Workable
-
-Workable is an all-round ATS for growing companies, with posting to 200+ job boards, a careers page builder and an optional HR suite. Its newer AI agents handle sourcing, screening and engagement and run on credits.
-
-**Best for:** Growing teams that want broad job-board reach and a real trial.
-
-Compared with Lever, Workable is simpler to run and has a 15-day trial without a card. Lever's CRM is deeper.
-
-**Pros:** 15-day trial, no card; unlimited active jobs on a fair-usage basis; wide job-board reach.
-
-**Cons:** Priced by company size, so even a small team pays about $299 a month; the AI agents are not part of the trial; AI is billed in credits on top of the plan.
-
-**Pricing:** Standard is published from $299 a month for 1-20 employees, with Premier at $599 and Enterprise at $719 on annual billing ($360 a month for Standard billed monthly). Each plan includes 3,000 AI credits, and extra credits are sold in packs from $0.095 to $0.12 each (as of November 2026). More in our [Workable alternatives](/blog/workable-alternatives) guide.
-
-### 6. Breezy HR
-
-Breezy HR is a straightforward ATS with flat monthly plans, unlimited users and positions, and a drag-and-drop pipeline. Its Breezy Intelligence add-on scores applicants 0-10 against the job description and up to five criteria.
-
-**Best for:** Budget-conscious small teams that want flat pricing and AI scoring.
-
-Compared with Lever, Breezy is far simpler and cheaper, with much less CRM and reporting.
-
-**Pros:** Flat pricing, not per user; a 14-day trial with 100,000 AI credits and no card; AI scoring built in.
-
-**Cons:** No free plan; AI runs on credits (scoring one applicant uses about 500, so 100,000 credits covers roughly 200 applicants, according to Breezy); credits cost from $30 per 100,000 after the trial.
-
-**Pricing:** Startup is $157 a month billed annually or $189 monthly. Growth is $273 or $329, and Business is $439 or $529 (as of November 2026).
-
-### 7. Manatal
-
-Manatal is a low-cost, per-user ATS and recruitment CRM popular with small teams and agencies. Automatic AI candidate scoring and recommendations are included on every plan, plus an AI Copilot for summaries and fit analysis.
-
-**Best for:** A one- to five-person recruiting team that wants a CRM and scoring at the lowest per-user price.
-
-Compared with Lever, Manatal is much cheaper and more basic, with a CRM aimed at recruiters rather than hiring managers.
-
-**Pros:** Per-user prices from $15; AI scoring on all plans; a 14-day trial with no card.
-
-**Cons:** Per-user pricing grows with your team; Professional caps you at 15 jobs and 10,000 candidates; no free plan.
-
-**Pricing:** Professional is $15 per user a month billed annually ($19 monthly). Enterprise is $35 ($39 monthly) and Enterprise Plus is $55 ($59 monthly) (as of November 2026).
-
-### 8. Teamtailor
-
-Teamtailor is built around employer branding: a career site builder, content that shows off your team and a talent CRM for people who are not ready to apply. Its pricing page lists Teamtailor AI as included.
-
-**Best for:** Companies whose hiring depends on standing out to candidates, especially in Europe.
-
-Compared with Lever, Teamtailor puts more weight on the candidate-facing side; the CRM is lighter.
-
-**Pros:** A strong career site out of the box; a talent pool for passive candidates; AI listed as included.
-
-**Cons:** Quote-only pricing and no advertised trial; requisition and approval flows and multi-brand management are Premium features.
-
-**Pricing:** Quote only.
-
-## What Lever alternatives cost at 10 employees
-
-Price per month is only the start, because the pricing basis decides how the bill moves as you hire. The table uses prices the vendors publish at the lowest plan, as of November 2026. Greenhouse, Lever and Teamtailor publish none, so they are left out.
-
-| Tool and plan | Monthly price | Annual cost | What changes the price |
-|---|---|---|---|
-| Zliptal Pro | {{price:pro:monthly}} | {{price:pro:annual}} | Nothing: flat |
-| Breezy HR Startup | $189 | $157 × 12 = $1,884 | Nothing: flat per plan |
-| Manatal Professional, 3 users (illustrative) | $19 × 3 = $57 | $15 × 3 × 12 = $540 | Each added user |
-| Gem startup program | $130 | Billed yearly | Headcount band |
-| Workable Standard | $299 | $299 × 12 = $3,588 | Headcount band (1-20, 21-50) |
-| Ashby Foundations (1-10 band) | $300 | $300 × 12 × 0.9 = $3,240 | Headcount band |
-
-The Manatal row assumes three recruiters, chosen only as an example; at ten users the same plan would be $19 × 10 = $190 a month. These are entry plans, so compare features too: Ashby's SSO is $100 a month extra, Workable's AI agents use credits, and Zliptal has none of Lever's CRM sequences.
-
-## Lever alternatives by use case
-
-| If you want... | Consider | Why |
-|---|---|---|
-| Every applicant scored, at a flat price | Zliptal | 0-10 score with written reasoning, unlimited team members |
-| To keep a CRM and gain analytics | Ashby | CRM, scheduling and reporting in one product |
-| The most rigorous structured interviews | Greenhouse | Interview kits, scorecards and approvals |
-| Outbound sourcing at the core | Gem | Sourcing, CRM and ATS together |
-| Wide job-board reach with a trial | Workable | 200+ boards and a 15-day trial |
-| The lowest published flat price | Breezy HR | Flat plans from $157 a month billed annually |
-| Cheap per-user pricing for a small recruiting team | Manatal | Scoring on every plan from $15 per user |
-| A standout career site | Teamtailor | Employer branding is the product's centre |
-
-## What to match before you leave Lever
-
-List what your team uses every week, then check each shortlisted tool against it:
-
-- **CRM and nurture:** which talent pools and sequences are still running, and how many people in them turn into hires?
-- **AI screening:** how Lever's matching works for you today, so you can compare scoring methods and whether each tool shows its reasoning.
-- **Interview notes:** the transcripts and summaries Lever includes, since Ashby, Greenhouse and others treat the notetaker differently.
-- **Integrations:** your HRIS, calendar, assessments and background checks. Our guide to [tools that integrate with Lever](/blog/tools-that-integrate-with-lever) lists what teams usually connect.
-- **Reports:** the two or three numbers you actually review, such as pipeline conversion and time in stage.
-
-If the honest answer is "all of it", Lever may still be the right tool.
-
-## How to switch from Lever
-
-1. **Ask what exports.** Ask Lever support what you can export on your plan, including candidate records and resumes in bulk. We have not verified Lever's export features, so get the answer in writing before you plan a date.
-2. **Rebuild, don't copy.** Recreate stages, forms and any templates in the new tool, and cut the stages nobody uses.
-3. **Run both for two to three weeks.** Open every new role in the new ATS and let roles already in Lever finish there, so no candidate is left mid-process.
-4. **Close out before renewal.** Move anyone still in play, keep the export for your records and cancel before the renewal date.
-
-With Zliptal specifically, there is no self-serve import screen yet, so the side-by-side run above is the simplest path: new roles start in Zliptal the day you sign up.
-
-## When to stay on Lever
-
-Stay if your team runs a sourcing motion that depends on CRM sequences, if your talent pool produces real hires, or if your process, reports and integrations are already built around Lever. Moving costs time, and the alternatives above make the most sense for teams that are paying for CRM depth they do not use. For the wider picture, see our guide to the [best applicant tracking systems for small businesses](/blog/best-applicant-tracking-systems).
-
-## Try Zliptal as your Lever alternative
-
-If your real problem is reading every application, Zliptal scores each one with the reasoning written out, at one flat price for your whole team. [Create your Zliptal workspace](/sign-up) and run it on your next role.
+| Your reason for leaving | Best next step |
+|---|---|
+| No published price | Ashby, Breezy HR, Workable, Zliptal |
+| CRM you do not use | Breezy HR, Manatal, Zliptal |
+| Want structure over relationships | Greenhouse |
+| Want branding and careers pages | Teamtailor |
+| Want one flat price for the team | Zliptal, Breezy HR |
 
 ## Frequently asked questions
 
 ### What is the best alternative to Lever?
 
-It depends on what you want to keep. Ashby is the closest swap if you want a CRM with deeper analytics, Gem if sourcing is central, and Greenhouse for structured interviews. For a small team that wants every applicant scored at a flat price, Zliptal starts at {{price:pro:monthly}} a month.
+For a like-for-like replacement, Ashby, because it combines an ATS and CRM and publishes a price. For structured hiring, Greenhouse. For a small budget, Breezy HR, Manatal or Zliptal.
 
-### How much does Lever cost?
+### Is there a cheaper alternative to Lever?
 
-Lever does not publish prices. Its pricing page says pricing is available on request and describes a core platform plus add-ons such as Candidate Insights, AI Screening by VONQ and onboarding (as of November 2026). Expect a quote based on your team's size and needs, so ask for the add-on costs in writing.
+Lever publishes no price, so we cannot compare directly. Breezy HR ($157 a month on annual billing), Manatal ($15 to $55 per user) and Zliptal ({{price:pro:monthly}} a month) publish low entry prices.
 
-### Is Lever an ATS or a CRM?
+### Does Lever have a CRM?
 
-Lever is both. It is an applicant tracking system for managing inbound applications and a recruiting CRM for nurturing prospects and past applicants, in one product. Employ, the company that owns Lever, also owns Jobvite, JazzHR and Pillar.
+Yes. Lever pairs an ATS with a recruiting CRM so past applicants and sourced prospects can be nurtured over time.
 
-### What is the cheapest Lever alternative?
+### Which ATS has the best AI screening?
 
-Among tools that publish prices, Manatal starts lowest at $15 per user a month billed annually, and Breezy HR is the lowest flat plan at $157 a month billed annually. Zliptal is {{price:pro:monthly}} a month flat. Compare features as well, because entry plans leave out things Lever includes.
+It depends on what you want. Zliptal, Lever, Workable, Breezy HR and Manatal score or sort applicants. Ashby says its AI never ranks them. Our [AI resume screening guide](/blog/ai-resume-screening) explains what to check.
 
-### Does Lever have AI screening?
+### How many teams use Lever?
 
-Yes. Lever's pricing page lists AI-powered candidate matching and screening that prioritises top candidates, unlimited AI interview transcripts and summaries, and fraud signals. An add-on called AI Screening by VONQ is quoted separately. We could not confirm from the page how each match is explained.
+Lever's pricing page cites 26k+ hiring teams, as read on 7 December 2026.
 
-### Can I move my candidates from Lever to another ATS?
+### Is Teamtailor a good Lever alternative?
 
-Usually yes, but plan it. Ask Lever what you can export on your plan, and ask the new vendor what it can import. Many small teams run both systems side by side for a few weeks instead of migrating every past candidate.
+It can be, if employer branding and careers pages matter. It includes a candidate CRM and talent pools but publishes no price. See [Teamtailor alternatives](/blog/teamtailor-alternatives).

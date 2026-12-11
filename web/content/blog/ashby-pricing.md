@@ -1,136 +1,152 @@
 ---
-title: 'Ashby pricing in 2026: what Foundations costs and what it does not include'
-metaTitle: 'Ashby pricing in 2026: what Foundations costs'
-description: 'Ashby pricing in 2026: what the Foundations plan costs by headcount, how AI credits work, which add-ons cost extra, and who the plan suits.'
+title: 'Ashby pricing in 2026: what the ATS costs by company size'
+metaTitle: 'Ashby pricing in 2026: cost by company size'
+description: 'Ashby pricing for 2026: Foundations runs $300 to $900 a month by headcount, what the plan includes, which add-ons cost extra, and who it suits.'
 date: '2026-12-07'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:
   - 'ashby pricing'
+  - 'ashby ats cost'
   - 'how much does ashby cost'
   - 'ashby foundations plan'
-  - 'is ashby worth it for startups'
-  - 'ashby ai credits'
 takeaways:
-  - 'Ashby pricing for companies up to 100 employees is the Foundations plan, which costs $300 to $900 a month by headcount band (1-10 employees $300, 11-25 $400, 26-50 $500, 51-75 $700, 76-100 $900) with 10% off annual; Plus and Enterprise are by contact.'
-  - 'The pricing page shows one band at a time and defaults to $400, which is why some pages quote $400 flat; pick your company size on the page to see your own number.'
-  - 'Foundations includes 1,500 AI credits a month; the AI Notetaker, AI Interviewer and Advanced Scheduling are paid add-ons, and SSO is $100 a month.'
-  - 'Ashby is worth it for startups that will use its analytics and CRM; it is hard to justify for a small team that opens a couple of roles a year.'
+  - 'Ashby publishes its Foundations price by company size: $300 a month at 1 to 10 employees, rising to $900 at 76 to 100 (Ashby pricing page, read 27 November 2026).'
+  - 'Price follows total headcount, not recruiters or logins, so a growing company pays more even if hiring stays flat. Annual commitments take 10% off.'
+  - 'Plus (101 to 1,000 employees) and Enterprise are quote only. Custom fields, custom reports and approvals sit in Plus, not Foundations.'
+  - 'Ashby meters AI with credits (1,500 a month on Foundations) and sells its AI Notetaker and AI Interviewer as paid add-ons, so the sticker price is not the whole bill.'
 ---
 
-**Ashby pricing** depends on two things: a headcount band and a credit meter. For companies with up to 100 employees, Ashby sells one plan, Foundations. The price follows company size: $300 a month for 1 to 10 employees, $400 for 11 to 25, $500 for 26 to 50, $700 for 51 to 75 and $900 for 76 to 100, with 10% off for annual commitments (checked on Ashby's pricing page, 27 November 2026). Plus (101 to 1,000 employees) and Enterprise (1,000+) are priced by contact.
+**Ashby pricing** is published, which sets it apart from Greenhouse and Lever. Its Foundations plan costs between $300 and $900 a month, depending on how many people work at your company. This page sets out each price band, what the plan includes, what costs extra, and how to decide whether the number fits your team.
 
-Many articles quote a single $400, which is only the default shown before you choose a size. This guide shows how to read the real bands. We make Zliptal, an ATS that competes with Ashby at the small-team end; everything about Ashby here comes from Ashby's own pricing page unless we say otherwise.
+We make Zliptal, an applicant tracking system (ATS), so we compete with Ashby. Every Ashby figure below comes from Ashby's own pricing page, read on 27 November 2026. Prices change, so confirm yours on the vendor's page before you budget.
 
-## How much does Ashby cost?
+## Ashby pricing by company size
 
-Ashby's Foundations plan is priced by company size, per month: $300 for 1 to 10 employees, $400 for 11 to 25, $500 for 26 to 50, $700 for 51 to 75 and $900 for 76 to 100. Paying annually takes 10% off. The page offers a monthly or yearly term and says emerging-market pricing is available. It does not mention a free trial.
+Ashby's Foundations plan is for companies of up to 100 employees. The price depends on your total headcount.
 
-The pricing page opens on $400 before you select a size. That is only a default display, which is why some sources quote $400 flat. Select your headcount to see your own price. Note that the price follows total company headcount, not the number of recruiters.
+| Company size | Foundations, per month |
+|---|---|
+| 1 to 10 employees | $300 |
+| 11 to 25 employees | $400 |
+| 26 to 50 employees | $500 |
+| 51 to 75 employees | $700 |
+| 76 to 100 employees | $900 |
 
-## Ashby plans at a glance
+Paying annually takes 10% off. Plus, for 101 to 1,000 employees, and Enterprise are "get in touch", so they have no published price.
 
-| Plan | Company size | Price | AI credits |
-|---|---|---|---|
-| Foundations | Up to 100 employees | $300 to $900/month by band; 10% off annual | 1,500 per month |
-| Plus | 101 to 1,000 employees | By contact (company size, usage, commitment) | 2,500 per seat per year |
-| Enterprise | 1,000+ employees | By contact | 12,500 per seat per year |
-| Ashby Analytics | 100+ employees, on top of another ATS | Usage-based, not published | Not listed |
+One quirk matters. Ashby's page opens on $400 before you choose a company size, which is why some articles quote $400 as a flat price. Select your own headcount to see your real number.
 
-## What does the Foundations plan include?
+## What the Foundations plan includes
 
-Foundations covers the core of the product: the ATS, scheduling, sourcing and reporting, with limits on some features. Ashby's feature comparison lists, for example, basic report filtering and grouping, up to five brands, one offer template, one candidate survey, 1,000 outbound candidate texts a month and 200 sourcing email lookups a month. Offers, e-signature and EEOC or diversity surveys are unlimited.
+Ashby combines an ATS, a recruiting CRM, scheduling and analytics in one product, and Foundations covers the core of it. The plan includes 1,500 AI credits a month. Ashby says its AI does not rank or rate applicants, which is a design choice: the AI helps with tasks around the work instead of scoring candidates against the job.
 
-Several things are not on Foundations. Custom saved reports, dashboards and approval workflows are not included, and custom dashboards, scheduled dashboard delivery, custom alerts and calculated fields appear to start at Plus, and advanced report filtering is Plus and above. Check the feature comparison on Ashby's page for the exact rows you rely on. Our own reading was limited because the comparison table does not render tier markers in text.
+Features that need the Plus plan include custom fields, custom reports and approvals. If your hiring process depends on approval chains or bespoke reporting, plan for Plus, whose price is only available through sales.
 
-## How do Ashby AI credits work?
+## What costs extra
 
-Ashby meters some of its AI with credits. Foundations includes 1,500 a month, or 18,000 a year. Ashby's help documentation, as reported by trackers such as Yardstick, says AI-assisted application review, candidate fraud detection and talent rediscovery use credits. The pricing page says you can buy more credits as needed but lists no price for them.
+Three items sit outside the headline price.
 
-Ask your account rep two questions before you sign. How many credits does a typical application review use, and what does a top-up cost? Without those numbers you cannot tell whether 1,500 a month covers a busy hiring month.
+1. **AI add-ons.** The AI Notetaker and AI Interviewer are paid add-ons, not part of Foundations.
+2. **AI credits.** Foundations includes 1,500 credits a month. If you use AI heavily, ask what happens once they run out.
+3. **The jump to Plus.** The price band ends at 100 employees. A company that passes 100 people moves to a quote-based plan, and the step in cost is not published.
 
-## Which Ashby features cost extra?
+## How Ashby pricing compares with other ATS tools
 
-| Add-on | What it does | Price |
-|---|---|---|
-| AI Notetaker | Records and summarises interviews | Paid add-on; not listed |
-| AI Interviewer | Runs job-specific interviews from criteria you set | Paid add-on; not listed |
-| Advanced Scheduling | Scheduling requests, calendar holds, declined-interviewer replacement | Paid add-on; not listed |
-| SSO | Single sign-on | $100/month |
-| Extra candidate texting | Beyond 1,000 outbound messages a month | $90 per 1,000 |
-| Advanced Diversity Analytics | Extra diversity reporting | Paid add-on; not listed |
-| Extra sourcing email lookups | Beyond the included 200 a month | Paid add-on; not listed |
+The pricing basis differs by tool, and the basis decides how the bill moves as you grow. In November 2026 we compared published prices from 12 applicant tracking systems in our [ATS pricing guide](/blog/ats-pricing).
 
-Because the page publishes no prices for most add-ons, the real bill is a quote conversation, even though the base plan has a number.
+- **Ashby:** company-size bands, $300 to $900 a month up to 100 employees.
+- **Workable:** company-size bands too. Standard is $299 a month on annual billing for 1 to 20 employees.
+- **Breezy HR:** flat per plan, from $157 a month on annual billing, with unlimited users.
+- **Greenhouse and Lever:** quote only, so you cannot compare them until you have a quote.
+- **Zliptal:** flat. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, with unlimited team members.
 
-## What would Ashby actually cost? Worked examples
+For a 10-person company, Ashby's $300 sits close to Workable and above Breezy and Zliptal. At 80 people it is $900, because the band is set by headcount.
 
-These are illustrative bills built only from numbers Ashby publishes. They are not quotes.
+## Is Ashby worth the price?
 
-**Example 1: a 12-person startup (11 to 25 band), annual term.** $400 a month becomes $400 × 12 = $4,800, or $4,320 after the 10% discount. If the team needs SSO, add $100 × 12 = $1,200. The total is $5,520 before any add-on.
+It depends on what you will use. Ashby is one of the strongest all-in-one platforms, with analytics deeper than most competitors, and it reported more than 2,700 customers when it announced a $50M Series D in July 2025. Teams that pay for it usually use the analytics, the CRM and the scheduling together.
 
-**Example 2: an 8-person startup (1 to 10 band), annual term.** $300 × 12 = $3,600, or $3,240 after the discount ($3,600 × 0.9).
+It is harder to justify if you hire a handful of people a year and need a pipeline, a careers page and clear applicant scores. In that case you are paying for depth you may not use. Our [Ashby alternatives guide](/blog/ashby-alternatives) compares eight other options by price and fit.
 
-**Example 3: price per hire at 12 people.** The plan costs the same whether you hire one person or ten. Two hires a year costs $2,160 per hire on the annual term ($4,320 divided by two). Ten hires costs $432 per hire.
+## How to estimate your Ashby bill
 
-**Example 4: crossing a band.** Growing from 25 to 26 employees moves you from $400 to $500 a month, so the annual price rises from $4,320 to $5,400 ($500 × 12 × 0.9).
+Use three steps.
 
-The pattern: Ashby's price per hire falls as you hire more. That favours teams with steady hiring and punishes teams with occasional hiring. For a longer look at this trade, see our guide to [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) and the [ATS pricing](/blog/ats-pricing) overview.
+1. Find your total headcount, including part-time staff you count as employees, and read the matching band.
+2. Add the AI add-ons you want (Notetaker, Interviewer) once you have a quote for them.
+3. Multiply by 12, then apply the 10% annual discount if you can commit.
 
-## Is Ashby worth it for startups?
+**Illustrative example.** A 40-person startup is in the 26 to 50 band at $500 a month. Billed annually that is $6,000 a year before the 10% discount, so about $5,400 a year, before any add-ons.
 
-Ashby is worth it when you will use what you pay for: reporting that answers hiring questions without a separate BI tool, a CRM for sourcing, and scheduling that removes coordination work. Recruiting from Scratch's October 2026 analysis of 967 seed to Series C companies found Ashby on 39% of their careers pages, ahead of Greenhouse at 13%. That counts usage, not satisfaction, but it shows many startups judge it worth the price.
+## Who Ashby suits, and who it does not
 
-It is harder to justify when you have no recruiter, open one or two roles a year, and mainly need a pipeline, a careers page and help reading applications. There the base plan plus add-ons may exceed what a flat-priced tool costs. Our [Ashby alternatives](/blog/ashby-alternatives) guide compares nine options, and the [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) page covers it feature by feature.
+Ashby suits a scaling company that wants one platform for the ATS, CRM, scheduling and reporting, and expects to keep growing past 100 people. It also suits teams that value analytics, such as source quality and time in stage.
 
-## What Ashby pricing does not tell you
+It is a weaker fit for a very small team that wants every applicant scored against the job, because Ashby's AI does not rank applicants. It also costs more than flat-priced tools once your company is above about 25 people.
 
-Four gaps matter when you budget.
+Zliptal is built for that smaller case: it scores every applicant with written reasoning, at a flat price with unlimited team members. It has no native integrations, no interview scorecards and no interview recording yet, and AI screening uses a monthly credit allowance. See the [pricing page](/pricing) for the current plans.
 
-- **No trial.** Neither the pricing page nor the feature comparison mentions one, so you usually evaluate through a demo.
-- **Implementation.** The page's FAQ asks whether Ashby charges for implementation, but the answer was not in the text we could read. Ask directly.
-- **Contract terms.** The page says you can choose monthly or yearly terms. It does not state a minimum commitment.
-- **Plus pricing.** Once you pass 100 employees, or need Plus features, the number changes and is not published.
+## What the pricing page shows today
 
-## How Ashby compares on price
+We re-read Ashby's pricing page on 7 December 2026. Three details help you read the number correctly.
 
-| Tool | Published starting price | Basis |
-|---|---|---|
-| Ashby Foundations | $300/month (1-10 employees), up to $900 (76-100) | Company headcount |
-| Zliptal Pro | {{price:pro:monthly}}/month | Flat, unlimited team members |
-| Workable Standard | $299/month (1-20 employees) | Company headcount |
-| Breezy HR Startup | $189/month monthly, $157 billed annually | Flat per plan |
-| Greenhouse | Quote only | Plan and volume |
+- **The default is $400.** The Foundations card opens at $400 a month before you pick a company size, then changes with your headcount.
+- **Limits sit inside the plan.** Foundations lists up to 5 brands, 3 custom permission roles, 1 offer template and 1 survey. The comparison shows higher figures or unlimited on the higher plans, so a company with several brands or approval roles may outgrow it earlier than its headcount suggests.
+- **Usage is metered in more places than AI.** Sourcing includes 200 email lookups, with more sold as an add-on. Candidate texting includes 1,000 outbound messages a month on Foundations, and extra messages cost $90 per 1,000.
 
-Prices as of November 2026. Greenhouse publishes no figure; see our [Greenhouse pricing](/blog/greenhouse-pricing) guide. These are entry plans with different features: Zliptal has no interview scorecards, approval chains, native integrations or interview recording, while Ashby is far deeper. For a comparison of three other tools, see our [Lever alternatives](/blog/lever-alternatives).
+The page also says 10% off for annual commitments and mentions emerging-market pricing. It does not show a trial, a contract length or implementation fees, and its FAQ questions on implementation and support do not display answers in what we could read. Ask for those in writing.
 
-## Try Zliptal if Ashby is more than you need
+## What you get for the money
 
-If your problem is reading every application rather than reporting depth, Zliptal scores each applicant with the reasoning written out, at one flat price for your whole team. It is paid-only, with no trial. [Create your Zliptal workspace](/sign-up) and run it on your next role.
+Ashby's pricing page lists a broad feature set, so it helps to see which parts you would use.
+
+- **Integrations.** A 250+ integration marketplace, two-way Google Workspace and Microsoft 365, an API and a Workday integration.
+- **Scheduling.** An AI auto-scheduler, direct booking links, visual scheduling and interviewer limits.
+- **Reporting.** Unlimited custom dashboards, scheduled delivery as PDF or CSV by email or Slack, and AI report interpretations.
+- **Job distribution.** Postings go to your Ashby job board and to third-party boards including LinkedIn, Indeed and Google Jobs.
+- **Security.** SSO through SAML or OIDC, SCIM directory sync and audit logs, with a SOC 2 badge in the footer.
+
+A team that uses most of this list is paying for a platform, and the price is reasonable for that. A team that uses a pipeline and a careers page is paying for breadth it will not touch.
+
+## Questions to ask Ashby before you sign
+
+1. Which of the metered items (AI credits, email lookups, texting) will we exhaust at our hiring volume, and what do overages cost?
+2. Is there an implementation fee, and who does the data migration?
+3. What is the contract length, and is the 10% discount tied to a term?
+4. What happens to the price when we cross a headcount band mid-contract?
+5. Which of the limits (brands, permission roles, offer templates, surveys) apply to us on Foundations?
+6. Are the AI Notetaker and AI Interviewer priced per seat or per interview?
+
+## Comparing Ashby with a flat-priced tool
+
+Ashby's cost moves with company size. A flat-priced tool does not. Take a 30-person company, which sits in the 26 to 50 band at $500 a month, or about $6,000 a year, or about $5,400 with the annual discount. A flat plan such as Zliptal Pro costs {{price:pro:annual}} a year with unlimited team members. The gap buys you Ashby's analytics, CRM, scheduling and integrations, and whether it is worth it depends on whether you use them. Zliptal has no native integrations, interview scorecards or interview recording, so it is not a like-for-like swap.
+
+If you are weighing this move, read [Ashby alternatives](/blog/ashby-alternatives) and the [cheapest ATS for small business](/blog/cheapest-ats-for-small-business) guide.
 
 ## Frequently asked questions
 
 ### How much does Ashby cost per month?
 
-Ashby's Foundations plan, for companies up to 100 employees, costs $300 a month at 1 to 10 employees, $400 at 11 to 25, $500 at 26 to 50, $700 at 51 to 75 and $900 at 76 to 100, with 10% off annual (as of 27 November 2026). Plus and Enterprise are priced by contact.
+Ashby's Foundations plan costs $300 a month for 1 to 10 employees, $400 for 11 to 25, $500 for 26 to 50, $700 for 51 to 75 and $900 for 76 to 100, as read on 27 November 2026. Annual billing takes 10% off. Plus and Enterprise are quote only.
 
-### Does Ashby have a free plan or trial?
+### Does Ashby have a free plan or free trial?
 
-Ashby's pricing page mentions neither a free plan nor a free trial. The page offers Foundations at a monthly or yearly term and routes larger companies to a sales conversation. Ask Ashby directly whether a pilot is possible before you commit to a term.
+We found no free plan or trial mentioned on Ashby's pricing page. Ask Ashby's sales team whether a trial or pilot is available for your size.
 
-### What are Ashby AI credits?
+### Is Ashby priced per user?
 
-Ashby AI credits meter some AI features, including AI-assisted application review, fraud detection and talent rediscovery. Foundations includes 1,500 credits a month, Plus 2,500 per seat per year, and Enterprise 12,500 per seat per year. Ashby says you can buy more, but the pricing page lists no price.
+No. Ashby prices by company size, not by the number of recruiters or logins. Everyone on your hiring team can use it within the plan.
 
-### Is Ashby priced per seat?
+### What does Ashby cost for a startup?
 
-No for Foundations. The Foundations price follows company headcount bands rather than the number of recruiters or hiring managers. Plus and Enterprise list AI credits per seat per year, so seats matter there. Confirm how Ashby defines a seat when you get a Plus quote.
+A startup with 1 to 10 employees pays $300 a month on Foundations, or $400 for 11 to 25 people. Our [Greenhouse vs Lever vs Ashby comparison](/blog/greenhouse-vs-lever-vs-ashby) shows how that compares with the other two.
 
-### What does Ashby cost extra?
+### Does Ashby charge for implementation?
 
-SSO is $100 a month and extra outbound texts are $90 per 1,000 beyond the 1,000 included. The AI Notetaker, AI Interviewer, Advanced Scheduling, Advanced Diversity Analytics and extra sourcing email lookups are paid add-ons with no published price. Candidate Data Enrichment is a paid add-on on Foundations and Plus.
+Ashby's FAQ lists the question, but the answer did not display when we read the page on 7 December 2026. Ask sales for implementation costs in writing.
 
-### Is Ashby worth it for a small startup?
+### Does Ashby charge extra for texting or email lookups?
 
-It is worth it if you will use its analytics, CRM and scheduling. For a team under about 25 people that hires only occasionally, the price per hire is high, and a simpler or flat-priced tool may fit better. Count how many roles you will open this year before you decide.
+Yes, beyond the included amounts. The page lists 200 sourcing email lookups on every plan and 1,000 outbound candidate messages a month on Foundations, with extra messages at $90 per 1,000.
