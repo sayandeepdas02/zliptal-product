@@ -84,7 +84,7 @@ The ATS is the system of record for hiring. It publishes jobs to your careers pa
 - **Ashby** bundles CRM, scheduling and deep analytics, from $300 a month for companies with 1–10 employees.
 - **Workable** posts to 200+ job boards and has a 15-day trial, from $299 a month billed annually.
 
-We compare ten of them in detail in our guide to the [best applicant tracking systems for small businesses](/blog/best-applicant-tracking-systems).
+We compare ten of them in detail in our guide to the [best applicant tracking systems for small businesses](/blog/best-applicant-tracking-systems). If you are weighing an enterprise platform against these, our [SmartRecruiters alternatives](/blog/smartrecruiters-alternatives) guide compares costs at 10, 25 and 50 employees.
 
 **When you need it:** as soon as you have more than one open role, or more applicants than you can reply to within a few days.
 
