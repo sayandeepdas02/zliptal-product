@@ -2,12 +2,11 @@ from build import page
 rows = [
   ('Zliptal', 'Pro, flat price, unlimited users', 39, True),
   ('Manatal', 'Professional, $19 per recruiter', 57, False),
-  ('Zoho Recruit', 'Standard, $30 per recruiter', 90, False),
-  ('JazzHR', 'Hero, flat price', 110, False),
+  ('JazzHR', 'Hero, $1,000 a year, flat', 83, False),
+  ('Gem', '1–10 employees, billed yearly', 130, False),
   ('Breezy HR', 'Startup, flat price', 189, False),
+  ('Workable', 'Standard, 1–20 employees', 299, False),
   ('Ashby', 'Foundations, 1–10 employees', 300, False),
-  ('Gem', 'Startup program, 1–10 employees', 300, False),
-  ('Workable', 'Standard, 1–20 employees', 360, False),
 ]
 W, left, right, rowh, bar = 1440, 400, 90, 62, 24
 plotw = W - left - right
@@ -28,8 +27,8 @@ for i,(name,basis,v,hl) in enumerate(rows):
     svg.append(f'<text x="{left+w+12}" y="{y+18}" font-family="Manrope" font-weight="700" font-size="20" fill="{"#0d6eff" if hl else "#333"}">${v}</text>')
 svg.append('</svg>')
 body = f'<div style="margin-top:48px">{"".join(svg)}</div>'
-note = 'Lowest published price on each vendor&rsquo;s pricing page, billed monthly, checked September 2026. Entry plans differ in features and limits. Greenhouse, Lever, Teamtailor, Pinpoint and Recruitee publish no prices.'
-html = page(body, 'What an ATS costs a 10-person company with 3 recruiters', 'Monthly price, billed monthly, in US dollars', note)
+note = 'Lowest published price on each vendor&rsquo;s pricing page, checked November 2026. JazzHR (annual) and Gem (yearly) are shown as a monthly equivalent. Entry plans differ in features and limits. Greenhouse, Lever, Teamtailor and Pinpoint publish no prices.'
+html = page(body, 'What an ATS costs a 10-person company with 3 recruiters', 'Lowest published monthly price, in US dollars', note)
 html = html.replace('<p class="note">', '<p class="note" style="max-width:1150px;line-height:1.5">')
 open('ats-monthly-cost-comparison.html','w').write(html)
 print('ok')

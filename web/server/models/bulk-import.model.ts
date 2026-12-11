@@ -34,6 +34,8 @@ const bulkImportSchema = new Schema(
     workspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace', required: true },
     entityType: { type: String, enum: BULK_IMPORT_ENTITY_TYPES, required: true },
     status: { type: String, enum: BULK_IMPORT_STATUSES, default: 'UPLOADED' },
+    /** Candidate imports add every row to this job. */
+    jobId: { type: Schema.Types.ObjectId, ref: 'Job', default: null },
     fileRef: { type: fileRefSchema, required: true },
     columnMapping: { type: Schema.Types.Mixed, default: null },
     totalRows: { type: Number, default: 0 },

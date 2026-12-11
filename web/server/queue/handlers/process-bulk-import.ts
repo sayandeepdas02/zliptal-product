@@ -2,6 +2,7 @@ import Papa from 'papaparse';
 import type { BulkImportColumnMapping, BulkImportEntityType, EmploymentType, WorkMode } from '../../../lib/shared';
 import { bulkImportRepository } from '../../repositories/bulk-import.repository';
 import { jobRepository } from '../../repositories/job.repository';
+import { applicationRepository } from '../../repositories/application.repository';
 import { getStorageProvider } from '../../integrations';
 import { candidateService } from '../../services/candidate.service';
 import { jobService } from '../../services/job.service';
@@ -21,6 +22,8 @@ export const processBulkImportHandler: JobHandler = async (payload, ctx) => {
   }
 
   try {
+    // A retry after a crash starts from the top; rows are idempotent, so that is safe.
+    await bulkImportRepository.update(importId, { status: 'PROCESSING', error: null });
     const workspaceId = String(bulkImport.workspaceId);
     const actorUserId = bulkImport.createdBy ? String(bulkImport.createdBy) : '';
     const columnMapping = (bulkImport.columnMapping ?? {}) as BulkImportColumnMapping;
@@ -29,6 +32,10 @@ export const processBulkImportHandler: JobHandler = async (payload, ctx) => {
     const storage = getStorageProvider();
     const buffer = await storage.download(bulkImport.fileRef.storageKey);
     const rows = parseCsv(buffer.toString('utf8'));
+
+    // Candidates are added to the chosen job, so they appear on the Candidates page like any applicant.
+    const targetJob = entityType === 'candidate' && bulkImport.jobId ? await jobRepository.findById(String(bulkImport.jobId)) : null;
+    if (entityType === 'candidate' && !targetJob) throw new Error('The job these candidates were being added to no longer exists');
 
     let processedRows = 0;
     let succeededRows = 0;
@@ -46,7 +53,7 @@ export const processBulkImportHandler: JobHandler = async (payload, ctx) => {
       } else {
         try {
           if (entityType === 'candidate') {
-            await candidateService.findOrCreate(workspaceId, {
+            const candidate = await candidateService.findOrCreate(workspaceId, {
               name: mapped.name,
               email: mapped.email,
               phone: mapped.phone || undefined,
@@ -55,6 +62,19 @@ export const processBulkImportHandler: JobHandler = async (payload, ctx) => {
               expectedSalary: mapped.expectedSalary ? Number(mapped.expectedSalary) : undefined,
               linkedinUrl: mapped.linkedinUrl || undefined,
             });
+            // Re-running an import (or a retry) must not duplicate: one application per job and candidate.
+            const existing = await applicationRepository.findByJobAndCandidate(String(targetJob!._id), String(candidate._id));
+            if (!existing) {
+              // No confirmation email, event or AI screening: imports add people quietly.
+              await applicationRepository.create({
+                workspaceId,
+                jobId: targetJob!._id,
+                candidateId: candidate._id,
+                source: 'IMPORT',
+                stage: 'APPLIED',
+                jobRestrictedTo: (targetJob as any).restrictedTo ?? [],
+              });
+            }
           } else {
             // Idempotency: skip if a job with the same title already exists in
             // this workspace to avoid duplicates on retry or re-import.

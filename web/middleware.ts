@@ -18,6 +18,8 @@ const isPublicRoute = createRouteMatcher([
   '/refund-policy',
   // Marketing pages in the nav's Resources menu (shown as "Coming soon" until each page exists).
   '/careers',
+  '/integrations',
+  '/knowledge-base(.*)',
   '/comparisons(.*)',
   '/knowledge-base(.*)',
   '/integrations(.*)',
@@ -68,8 +70,11 @@ const isSearchableRoute = createRouteMatcher([
   '/',
   '/blog(.*)',
   '/comparisons(.*)',
+  '/knowledge-base(.*)',
+  '/integrations(.*)',
   '/pricing',
   '/about',
+  '/careers',
   '/(.*)/opengraph-image(.*)',
   '/privacy',
   '/terms',
@@ -86,9 +91,9 @@ const isSearchableRoute = createRouteMatcher([
   '/manifest.webmanifest',
 ]);
 
-/** Crawlers, link-preview scrapers and Google's inspection tools. "bot" covers Googlebot, bingbot, Twitterbot, LinkedInBot, Slackbot, GPTBot, ClaudeBot and the like. */
+/** Crawlers, link-preview scrapers and Google's inspection tools. "bot" covers Googlebot, bingbot, Twitterbot, LinkedInBot, Slackbot, GPTBot, ClaudeBot and the like; the "-User" assistants (ChatGPT-User, Claude-User, Perplexity-User, MistralAI-User) have no "bot" in the name. */
 const CRAWLER_USER_AGENT =
-  /bot|crawl|spider|slurp|facebookexternalhit|embedly|whatsapp|pinterest|skypeuripreview|google-inspectiontool|lighthouse|duckduckgo|yandex|baidu/i;
+  /bot|crawl|chatgpt-user|claude-user|perplexity-user|mistralai-user|google-extended|applebot|spider|slurp|facebookexternalhit|embedly|whatsapp|pinterest|skypeuripreview|google-inspectiontool|lighthouse|duckduckgo|yandex|baidu/i;
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // The API authenticates itself (Bearer token in the route kernel) and must answer with JSON errors,

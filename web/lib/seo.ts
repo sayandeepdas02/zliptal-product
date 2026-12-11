@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { publicConfig } from './config';
 import { COMPANY_PROFILES, FOUNDER, FOUNDER_PERSON } from './founder';
+import { CONTACT } from '@/lib/contact';
 import { BRAND, CONTACT_EMAIL } from '@/components/marketing/landing/content';
 
 /** One-sentence description of Zliptal, shared by the Organization and WebSite structured data. */
@@ -31,6 +32,10 @@ export function siteJsonLd() {
         logo: { '@type': 'ImageObject', url: `${publicConfig.appUrl}/logo-mark.png`, width: 512, height: 512 },
         description: SITE_DESCRIPTION,
         email: CONTACT_EMAIL,
+        contactPoint: [
+          { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT.support },
+          { '@type': 'ContactPoint', contactType: 'general inquiries', email: CONTACT.query },
+        ],
         foundingDate: '2026-10-01',
         founder: { ...FOUNDER_PERSON, '@id': SCHEMA_IDS.founder },
         sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl],

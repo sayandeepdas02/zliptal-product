@@ -2,6 +2,7 @@ import { candidateRepository } from '../../repositories/candidate.repository';
 import { gdprRequestRepository } from '../../repositories/gdpr-request.repository';
 import { ApplicationModel } from '../../models/application.model';
 import { MessageModel } from '../../models/message.model';
+import { eraseAnswers, eraseSourcing, loadScope, purgeOperationalCopies, redactRelatedText } from '../../services/gdpr-data';
 import { getStorageProvider } from '../../integrations';
 import { eventBus } from '../../events/event-bus';
 import { auditService } from '../../services/audit.service';
@@ -32,6 +33,8 @@ export const anonymizeCandidateHandler: JobHandler = async (payload, ctx) => {
   }
 
   try {
+    if (gdprRequestId) await gdprRequestRepository.update(gdprRequestId, { status: 'PROCESSING' });
+    const scope = await loadScope(workspaceId, candidateId);
     // Loaded for audit visibility into how much linked data this candidate has
     // — anonymization intentionally leaves these records in place.
     const applicationIds = (
@@ -43,11 +46,13 @@ export const anonymizeCandidateHandler: JobHandler = async (payload, ctx) => {
       await getStorageProvider().delete(candidate.resume.storageKey);
     }
 
-    // TODO(gdpr-v2): Candidate PII may still exist in related collections —
-    // e.g. candidate name embedded in Message bodies, InterviewFeedback notes,
-    // or ScheduledInterview descriptions. A future pass should scrub or redact
-    // PII references in those models as well. The candidate-level scrub below
-    // is the critical path for V1.
+    // The pipeline stays for reporting; everything that identifies the person is removed or blanked.
+    if (scope) {
+      await eraseAnswers(scope.applicationIds);
+      await eraseSourcing(scope);
+      await purgeOperationalCopies(scope);
+      await redactRelatedText(scope);
+    }
     await candidateRepository.update(candidateId, {
       name: 'Anonymized',
       email: `deleted-${candidateId}@anonymized.zliptal.invalid`,
@@ -59,6 +64,9 @@ export const anonymizeCandidateHandler: JobHandler = async (payload, ctx) => {
       resume: null,
       resumeText: null,
       parsedProfile: null,
+      parseError: null,
+      avScanDetails: null,
+      gdprDeletionReason: null,
       gdprStatus: 'ANONYMIZED',
       gdprAnonymizedAt: new Date(),
     });

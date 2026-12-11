@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { CONTACT } from '@/lib/contact';
 import { COMPANY_PROFILES } from '@/lib/founder';
 import { Blocks, BookOpen, BriefcaseBusiness, Newspaper, Scale } from 'lucide-react';
 
@@ -135,7 +136,7 @@ export const FAQ = {
     },
     {
       q: 'Do you offer customer support?',
-      a: 'Yes. Email us anytime and we’ll help you get set up. Max plans include priority support.',
+      a: `Yes. Email ${CONTACT.support} anytime and we’ll help you get set up. Max plans include priority support.`,
     },
   ] satisfies FaqItem[],
 };
@@ -162,16 +163,16 @@ export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
     label: 'Resources',
     items: [
       { label: 'Blog', href: '/blog', icon: Newspaper },
-      { label: 'Careers', href: '/careers', icon: BriefcaseBusiness, comingSoon: true },
+      { label: 'Careers', href: '/careers', icon: BriefcaseBusiness },
       { label: 'Comparisons', href: '/comparisons', icon: Scale },
-      { label: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen, comingSoon: true },
-      { label: 'Integrations', href: '/integrations', icon: Blocks, comingSoon: true },
+      { label: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen },
+      { label: 'Integrations', href: '/integrations', icon: Blocks },
     ],
   },
 ];
 
-/** The address for support, privacy and refund requests (also listed on the legal pages). */
-export const CONTACT_EMAIL = 'reachshayandeep@gmail.com';
+/** The general contact address (footer, structured data, integration requests). Other reasons have their own mailbox in lib/contact.ts. */
+export const CONTACT_EMAIL = CONTACT.query;
 
 /** Legal pages, each backed by a markdown file in `content/legal`. */
 export const LEGAL_LINKS: NavLinkItem[] = [
@@ -191,7 +192,7 @@ export const LEGAL_LINKS: NavLinkItem[] = [
 export const SUMMARIZE_WITH_AI = {
   label: 'Summarize what Zliptal does with AI:',
   prompt:
-    "I'm a founder or hiring manager building my team. I want to understand how Zliptal, the AI native hiring platform, helps me post jobs, screen and rank applicants with AI, source candidates with TalentGPT, and run my whole hiring pipeline in one place. Summarize the highlights from Zliptal's website: https://zliptal.in/",
+    "I'm a founder or hiring manager building my team. I want to understand how Zliptal, the AI native hiring platform, helps me post jobs, screen and rank applicants with AI, source candidates with TalentGPT, and run my whole hiring pipeline in one place. Summarize the highlights from Zliptal's website: https://zliptal.com/",
   assistants: [
     { name: 'ChatGPT', url: 'https://chatgpt.com/?hints=search&q=' },
     { name: 'Claude', url: 'https://claude.ai/new?q=' },

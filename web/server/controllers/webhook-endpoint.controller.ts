@@ -1,12 +1,13 @@
 import type { HandlerContext } from '../api';
 import { created } from '../api';
 import { webhookEndpointService } from '../services/webhook-endpoint.service';
+import { toWebhookDeliveryDto, toWebhookEndpointDto } from '../serializers/webhook.serializer';
 import type { CreateWebhookEndpointInput, UpdateWebhookEndpointInput } from '../../lib/shared';
 
 export const webhookEndpointController = {
   list: async (c: HandlerContext) => {
     const endpoints = await webhookEndpointService.list(c.auth.workspaceId!);
-    return (endpoints);
+    return endpoints.map(toWebhookEndpointDto);
   },
 
   create: async (c: HandlerContext) => {
@@ -15,7 +16,8 @@ export const webhookEndpointController = {
       c.auth.user.id,
       c.body as CreateWebhookEndpointInput,
     );
-    return created({ ...endpoint.toObject(), secret });
+    // The secret is shown once, here; every other response carries only its last four characters.
+    return created({ ...toWebhookEndpointDto(endpoint.toObject()), secret });
   },
 
   update: async (c: HandlerContext) => {
@@ -24,7 +26,7 @@ export const webhookEndpointController = {
       c.params.endpointId,
       c.body as UpdateWebhookEndpointInput,
     );
-    return (endpoint);
+    return toWebhookEndpointDto(endpoint.toObject());
   },
 
   remove: async (c: HandlerContext) => {
@@ -50,6 +52,6 @@ export const webhookEndpointController = {
       c.params.endpointId,
       { page, limit },
     );
-    return (deliveries);
+    return deliveries.map((d) => toWebhookDeliveryDto(d.toObject()));
   },
 };

@@ -7,7 +7,10 @@ import { cn } from '@/lib/utils';
 const TABS = [
   { href: '/app/settings', label: 'General', exact: true },
   { href: '/app/settings/members', label: 'Members' },
+  { href: '/app/settings/scorecards', label: 'Scorecards' },
   { href: '/app/settings/integrations', label: 'Integrations' },
+  { href: '/app/settings/data-requests', label: 'Data requests' },
+  { href: '/app/settings/webhooks', label: 'Webhooks' },
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
