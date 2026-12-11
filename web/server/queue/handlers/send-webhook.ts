@@ -1,10 +1,11 @@
 import crypto from 'node:crypto';
 import { webhookEndpointRepository, webhookDeliveryRepository } from '../../repositories/webhook-endpoint.repository';
-import { signPayload } from '../../services/webhook-endpoint.service';
+import { signPayload, validateUrlNotSSRF } from '../../services/webhook-endpoint.service';
+import { WEBHOOK_AUTO_DISABLE_AFTER } from '../../../lib/shared';
 import type { JobHandler } from './index';
 
 export const sendWebhookHandler: JobHandler = async (payload, ctx) => {
-  const { webhookEndpointId, workspaceId, eventType, payload: eventPayload, entityType, entityId, occurredAt } = payload;
+  const { webhookEndpointId, workspaceId, eventType, eventId, payload: eventPayload, entityType, entityId, occurredAt } = payload;
 
   const endpoint = await webhookEndpointRepository.findById(webhookEndpointId);
   if (!endpoint || !endpoint.enabled) {
@@ -12,7 +13,8 @@ export const sendWebhookHandler: JobHandler = async (payload, ctx) => {
     return;
   }
 
-  const deliveryId = crypto.randomBytes(12).toString('hex');
+  // The same id on every retry of an event, so receivers can de-duplicate by `X-Zliptal-Delivery`.
+  const deliveryId = eventId ? `evt_${eventId}` : crypto.randomBytes(12).toString('hex');
   const envelope = {
     id: deliveryId,
     type: eventType,
@@ -32,7 +34,18 @@ export const sendWebhookHandler: JobHandler = async (payload, ctx) => {
     requestPayload: envelope,
   });
 
+  /** Counts a failure and switches the endpoint off once it has failed too many times in a row. */
+  const recordFailure = async () => {
+    const updated = await webhookEndpointRepository.incrementStats(webhookEndpointId, false);
+    if ((updated?.stats?.consecutiveFailures ?? 0) >= WEBHOOK_AUTO_DISABLE_AFTER) {
+      const disabled = await webhookEndpointRepository.autoDisable(webhookEndpointId);
+      if (disabled) ctx.logger.warn({ webhookEndpointId }, 'webhook endpoint switched off after repeated failures');
+    }
+  };
+
   try {
+    // Checked again at send time: the address can change after the URL was first accepted.
+    await validateUrlNotSSRF(endpoint.url);
     const response = await fetch(endpoint.url, {
       method: 'POST',
       headers: {
@@ -77,7 +90,7 @@ export const sendWebhookHandler: JobHandler = async (payload, ctx) => {
         responseBodySnippet: responseBody.slice(0, 2048),
         deliveredAt: new Date(),
       });
-      await webhookEndpointRepository.incrementStats(webhookEndpointId, false);
+      await recordFailure();
       throw new Error(`Webhook delivery failed: HTTP ${response.status}`);
     }
   } catch (err) {
@@ -87,7 +100,7 @@ export const sendWebhookHandler: JobHandler = async (payload, ctx) => {
         error: (err as Error).message,
         deliveredAt: new Date(),
       });
-      await webhookEndpointRepository.incrementStats(webhookEndpointId, false);
+      await recordFailure();
     }
     throw err;
   }

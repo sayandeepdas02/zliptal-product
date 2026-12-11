@@ -1,238 +1,155 @@
 ---
-title: 'Breezy HR alternatives and pricing: what to pick when the free trial ends'
-metaTitle: 'Breezy HR alternatives and pricing (2026)'
-description: 'Breezy HR alternatives and pricing compared: Manatal, JazzHR, Homerun, Workable, Recruitee and Zliptal, with what Breezy costs once AI credits are counted.'
-date: '2026-12-15'
+title: 'The 7 best Breezy HR alternatives for small teams in 2026'
+metaTitle: '7 best Breezy HR alternatives (2026)'
+description: 'Breezy HR alternatives for 2026: Workable, Manatal, JazzHR, Ashby, Homerun and Zliptal compared by price, AI credits and who each suits.'
+date: '2026-12-07'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:
   - 'breezy hr alternatives'
-  - 'breezy hr pricing'
-  - 'breezy vs jazzhr'
-  - 'breezy vs workable'
   - 'breezy hr competitors'
+  - 'alternatives to breezy hr'
+  - 'breezy hr pricing'
 takeaways:
-  - "Breezy HR is one of the few small-team applicant tracking systems with published flat plans, unlimited users and positions, and AI scoring of applicants from 0 to 10."
-  - "Breezy has no free plan. Its Startup plan is $189 a month, or $157 a month billed annually, and AI credits are bought separately from $30 per 100,000."
-  - "Scoring one applicant uses about 500 Breezy credits, so the 100,000 credits in the 14-day trial cover roughly 200 applicants."
-  - "Manatal, JazzHR, Homerun, Workable, Recruitee and Zliptal are the closest alternatives; Zliptal suits teams that want scoring with written reasoning at one flat price, but has no trial."
+  - 'Breezy HR is a flat-priced ATS: Startup is $189 a month, or $157 on annual billing, with unlimited users and positions (read November 2026).'
+  - 'Its AI scores applicants from 0 to 10 using credits bought separately, at roughly $0.15 per applicant by its own rates, so AI cost grows with volume.'
+  - 'Teams leave Breezy over AI credit costs, plan limits or a wish for deeper analytics. Manatal and Zliptal are cheaper for small teams; Ashby and Workable go further.'
+  - 'Zliptal has a flat price with AI credits included in the plan, but no trial, native integrations or interview scorecards.'
 ---
 
-**Breezy HR** is an applicant tracking system (ATS) for small teams with flat monthly plans, unlimited users and positions, and AI that scores applicants from 0 to 10. That combination is rare in this price band, so most Breezy HR alternatives lose on one point and win on another. This guide shows where, and what Breezy really costs once the trial ends.
+**Breezy HR alternatives** make sense when the flat price still adds up to more than you expected, usually because of AI credits, or when you outgrow the plan's features. Breezy is a solid applicant tracking system (ATS) for small teams, so the aim is to find what fits your reason for leaving.
 
-We make Zliptal, which is on the list. Everything about the other tools comes from their own pricing and product pages, checked in November 2026. Where a page was unclear or contradicted itself, we say so.
+We make Zliptal, so it is on the list, with its gaps. Facts about other tools come from each vendor's pages, read in November 2026.
 
-## Breezy HR alternatives at a glance
+## What Breezy HR charges
 
-| Tool | Best for | Starting price (November 2026) | Pricing basis | Trial |
-|---|---|---|---|---|
-| Zliptal | Scored applicants with written reasoning, one flat price | {{price:pro:monthly}}/month | Flat, unlimited team members | None |
-| Manatal | The lowest per-user price | $15 per user/month, billed annually | Per user | 14 days |
-| JazzHR | Annual plans for US small businesses | $1,000/year (Hero) | Flat per plan, job limits | None mentioned |
-| Homerun | A handful of open roles, many viewers | About EUR 99/month | Job slots and seats | 15 days |
-| Workable | Job-board reach and AI agents | $299/month (1 to 20 employees) | Company headcount | 15 days |
-| Recruitee | Plan-based collaborative hiring | Quote only | Plan, headcount and billing period | Offered |
+Breezy lists Startup at $189 a month, or $157 a month on annual billing, Growth at $329 or $273, and Business at $529 or $439, with a Custom Pro tier on request. Users and positions are unlimited on every plan. Breezy says it has no free plan, and its 14-day trial includes full features with no card.
 
-## What Breezy HR does well
+Its AI scores applicants from 0 to 10 using credits you buy separately. Credits start at $30 per 100,000, and one applicant score takes about 500 credits, so 100,000 credits score roughly 200 applicants, which is $0.15 each. The trial includes 100,000 credits. For a team that scores 200 applicants a month, that is about $30 a month on top of the plan. See our [ATS pricing guide](/blog/ats-pricing) for the full comparison.
 
-Breezy deserves credit first. Its plans have unlimited users and positions, so hiring managers and interviewers never cost extra. It posts to 50+ job boards in one click and has a drag-and-drop pipeline and self-scheduling. Its AI features, called Breezy Intelligence, include Applicant Insights, which scores applicants against the job description and up to five criteria, and Resume Audit, which flags auto-generated or keyword-stuffed resumes.
+## Why teams look elsewhere
 
-It also tells you what it costs. Most tools at this level hide the price behind a demo. If Breezy fits, stay.
+- **AI cost at volume.** Metered scoring adds to the plan price when applications spike.
+- **Plan tiers.** Features and limits step up at Growth and Business.
+- **Depth.** Teams that want custom reporting or an integrated CRM may want a bigger platform.
 
-## How much does Breezy HR cost?
+## The 7 best Breezy HR alternatives at a glance
 
-Breezy HR has no free plan, and its pricing page says so. Startup is $189 a month, or $157 a month billed annually. Growth is $329 or $273, and Business is $529 or $439. A Custom plan is quoted. Annual billing equals two months free, and all plans include unlimited users and positions (as of November 2026).
-
-| Plan | Monthly | Annual, per month | Annual total |
+| Tool | Best for | Published price | Basis |
 |---|---|---|---|
-| Startup | $189 | $157 | $1,884 |
-| Growth | $329 | $273 | $3,276 |
-| Business | $529 | $439 | $5,268 |
+| Zliptal | Flat price with explained scoring | {{price:pro:monthly}} a month | Flat, unlimited team |
+| Manatal | One or two recruiters | $15 to $55 per user a month | Per user |
+| Workable | Job-board reach | From $299 a month | Company size |
+| JazzHR | Basic ATS | $1,000 to $5,508 a year | Plan with job limits |
+| Homerun | Job-slot pricing | From about EUR 99 a month | Job slots |
+| Ashby | Analytics and all-in-one | $300 to $900 a month | Company size |
+| Recruiterflow | Agencies | $149 per user a month | Per user |
 
-The annual totals are our arithmetic: $157 x 12 = $1,884, $273 x 12 = $3,276 and $439 x 12 = $5,268.
+## 1. Zliptal
 
-### What do Breezy's AI credits cost?
+Zliptal scores every applicant against your job with written reasoning, and runs a pipeline and careers page. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members. Pro includes 250 AI credits a month, and Max adds talent sourcing, candidate referrals and 500 credits.
 
-Breezy's AI features run on credits, and credits are the part of the bill that moves. The pricing page lists credits from $30 per 100,000, and scoring one applicant uses about 500 of them. Credits never expire. The 14-day trial includes 100,000 credits and needs no card.
+It has no native integrations, no interview scorecards, no interview recording and no trial. It is a young product with no customer logos yet. Plans are on the [pricing page](/pricing).
 
-Here is the arithmetic, using Breezy's published figures:
+## 2. Manatal
 
-- 100,000 credits / 500 per applicant = 200 applicants scored
-- $30 / 200 applicants = $0.15 per applicant scored
-- A role with 300 applicants uses 300 x 500 = 150,000 credits, which is two 100,000 blocks, or $60 if you buy in blocks
+Manatal charges $15 to $55 per user a month on annual billing, with automatic AI scoring on every plan. It is cheapest for one or two recruiters and costs more as hiring managers need accounts. Professional is limited to 15 jobs and 10,000 candidates.
 
-We could not confirm how many credits each plan includes, so ask before you assume AI scoring is covered by the monthly price. Other features, such as Interview Analysis, are a separate subscription with no published price.
+## 3. Workable
 
-## Why teams look for Breezy HR alternatives
+Workable's Standard plan is $299 a month on annual billing for 1 to 20 employees, with a 15-day trial and no card. Its AI agents are metered with credit bundles. It suits teams that want wide job-board posting.
 
-Four reasons come up most:
+## 4. JazzHR
 
-1. **The trial ends and there is no free plan.** Older listings mention a free Bootstrap tier. The pricing page now says there is no free plan, so the first paid month is $189 or $157 on annual billing.
-2. **AI is metered.** Scoring every applicant on a busy role draws down credits. A flood of applicants costs real money.
-3. **It is priced for a team, not a tiny team.** For one founder hiring twice a year, $189 a month is a lot of software.
-4. **You want a different scoring design.** Breezy scores against criteria you set. Some teams want a fixed, published breakdown with written strengths and concerns.
+JazzHR offers Hero at $1,000 a year, Plus at $3,480 and Pro at $5,508. Job limits start at three a month, and AI matching comes from Plus. See [JazzHR alternatives](/blog/jazzhr-alternatives).
 
-## How we chose these Breezy HR alternatives
+## 5. Homerun
 
-We looked for applicant tracking systems a small team could realistically move to from Breezy and compared them on published price, trial, how AI screening works, and whether pricing scales by seat, by headcount or flat. Facts come from vendor pages in November 2026. We have not used every tool ourselves. Confirm any price with the vendor, since this category reprices often. Our guide to [ATS pricing](/blog/ats-pricing) explains the common models.
+Homerun prices in euros, from EUR 99 a month for 3 job slots, with seats included and extra seats at EUR 4 a month. Slots suit a company with one or two roles open at a time, and punish a hiring burst.
 
-## The best Breezy HR alternatives
+## 6. Ashby
 
-### 1. Zliptal
+Ashby's Foundations plan runs $300 to $900 a month by company size, with deep analytics and a CRM. It costs more than Breezy at small sizes and is the step up if you want reporting. See [Ashby pricing](/blog/ashby-pricing).
 
-Zliptal is an AI-native ATS for small teams. Every applicant is parsed and scored against the job when they apply, on a 0 to 10 scale from fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), with a written summary, strengths and concerns.
+## 7. Recruiterflow
 
-**Best for:** Small teams that want scoring with the reasoning written out, and one flat price.
+Recruiterflow shows $149 per user a month and is built for recruitment agencies, so a startup hiring for itself may pay for CRM depth it will not use.
 
-Compared with Breezy, Zliptal scores against fixed, published weights rather than criteria you pick, and it has no trial. Breezy is more mature on job-board posting and has Resume Audit for flagging generated resumes.
+## How to choose
 
-**Pros:**
-- Flat price with unlimited jobs, candidates and team members
-- Every applicant gets a score, summary, strengths and concerns
-- Careers page, Google Calendar interviews, video application forms and analytics included
+| If your reason is... | Consider |
+|---|---|
+| AI credit cost at volume | Zliptal (credits in the plan), Manatal |
+| Lower price for one recruiter | Manatal |
+| Deeper analytics | Ashby |
+| Job-board reach | Workable |
+| Few open roles at a time | Homerun |
 
-**Cons:**
-- No free plan or trial, so you pay before you try
-- No native integrations yet; webhooks and an automation tool such as Zapier connect other systems
-- No interview kits, scorecards, approval chains or interview recording
-- No self-serve bulk import
-- AI screening is metered: Pro includes 300 screened applicants a month and Max 750, then each applicant uses one AI credit
-- A young product with no customer logos
+## What to check before you leave Breezy
 
-**Pricing:** Pro is {{price:pro:monthly}}/month or {{price:pro:annual}}/year, with 250 AI credits a month. Max adds talent sourcing and referrals with 500 credits, at {{price:max:monthly}}/month or {{price:max:annual}}/year.
+Breezy's flat price is its strength, so check that your reason for leaving is real. We could not re-read Breezy's site on 7 December 2026 (its pricing and home pages returned an error that day), so the Breezy figures in this post come from our November 2026 read. Confirm them on Breezy's page before you decide.
 
-**Switching from Breezy:** Run new roles in Zliptal while open roles finish in Breezy. Our [Zliptal and Workable comparison](/comparisons/zliptal-vs-workable) shows how we describe a head-to-head.
+Work through four checks.
 
-### 2. Manatal
+1. **Add up your real AI spend.** At Breezy's stated credit rates (about 500 credits per score, credits from $30 per 100,000), scoring 400 applicants a month costs about $60 on top of the plan. If that is small next to your plan price, AI cost is not your problem.
+2. **Check your plan limits.** Breezy's features and limits step up at Growth and Business. List what you use.
+3. **Decide whether you need depth.** Custom reporting and a CRM point to Ashby or Greenhouse. A pipeline and careers page do not.
+4. **Check your hiring volume.** A tool priced per user or per job slot can cost more than a flat plan as you grow.
 
-Manatal is a per-user ATS and recruiting CRM. Automatic AI candidate scoring and recommendations are on all plans, with an AI Copilot for summaries and fit and gap analysis.
+## The alternatives, with what each page shows
 
-**Best for:** One to three recruiters on a tight budget.
+We re-read three vendors on 7 December 2026.
 
-Compared with Breezy, Manatal is far cheaper at one or two users, but it charges per user, so hiring managers add cost.
+- **Ashby.** Foundations shows $400 a month by default and varies by company size up to 100 employees. It lists a 250+ integration marketplace, an AI auto-scheduler and unlimited custom dashboards. The AI Notetaker and AI Interviewer are paid add-ons.
+- **JazzHR.** Hero is $1,000 a year with job postings starting at three a month, Plus is $3,480 with up to 200 active jobs, and Pro is $5,508. It offers more than a dozen free job-board integrations and says standard pricing excludes organizations over 250 employees.
+- **Teamtailor.** It says unlimited job postings and users, includes AI, structured interviews and a candidate CRM, and publishes no price.
 
-**Pros:** Scoring on every plan; 14-day trial with no card; low entry price.
+## Flat price versus per user, at three team sizes
 
-**Cons:** Per-user pricing; Professional is capped at 15 jobs and 10,000 candidates; the AI Interviewer is an add-on with no published price.
+**Illustrative example.** Compare a flat plan with per-user pricing at $35 a user, a mid-tier Manatal rate.
 
-**Pricing:** Professional is $15 per user a month billed annually, or $19 monthly. Enterprise is $35 or $39, and Enterprise Plus is $55 or $59 (as of November 2026). With 3 users on Professional billed monthly: 3 x $19 = $57 a month.
-
-**Switching from Breezy:** Count everyone who will log in first.
-
-### 3. JazzHR
-
-JazzHR, owned by Employ (which also owns Lever and Jobvite), sells flat annual plans for small businesses. Plus includes AI-powered candidate matching.
-
-**Best for:** US small businesses happy to commit annually and post a few jobs at a time.
-
-Compared with Breezy, JazzHR is cheaper on the annual total but limits jobs on lower plans and does not list monthly prices.
-
-**Pros:** Flat annual plans; AI candidate matching on Plus.
-
-**Cons:** Job limits (starting at 3 a month on the entry plan); no trial mentioned; standard pricing excludes agencies, franchises, multi-location and 250+ employee organisations.
-
-**Pricing:** Hero is $1,000 a year, Plus $3,480 and Pro $5,508, billed annually (as of November 2026). $1,000 / 12 is about $83 a month.
-
-**Switching from Breezy:** Check the job cap against your busiest quarter.
-
-### 4. Homerun
-
-Homerun is a small-team ATS priced by job slots and seats. Light has 3 slots and 25 seats, Basic 6 and 75, and Plus 10 and 150. Extra seats are EUR 4 a month.
-
-**Best for:** Teams with a few open roles and many people who need to see them.
-
-Compared with Breezy, Homerun caps open jobs where Breezy does not, but has a simple model and a trial. We did not confirm any AI scoring.
-
-**Pros:** Published prices; 15-day trial with no card; generous seats.
-
-**Cons:** Job-slot caps; its page shows two sets of plan cards that disagree; no AI scoring confirmed.
-
-**Pricing:** Light is EUR 99 a month or EUR 89 annually, Basic EUR 179 or EUR 159, and Plus EUR 289 or EUR 249, excluding VAT. Treat these as "from" prices (as of November 2026).
-
-**Switching from Breezy:** Fine if you rarely have more than three roles open.
-
-### 5. Workable
-
-Workable posts to 200+ job boards and has AI agents for sourcing, screening and engagement. Each plan includes 3,000 AI credits, and 1 credit screens one candidate.
-
-**Best for:** Teams that want wide job-board reach and are comfortable with credit-based AI.
-
-Compared with Breezy, Workable is pricier and sized by headcount, and its AI is credit-based too. Our [Workable alternatives guide](/blog/workable-alternatives) goes deeper.
-
-**Pros:** 15-day trial with no card; broad posting.
-
-**Cons:** Headcount bands; the trial excludes Workable Agent.
-
-**Pricing:** Standard is published from $299 a month for 1 to 20 employees, Premier from $599, Enterprise from $719 (as of November 2026).
-
-**Switching from Breezy:** Expect a higher bill at 20 employees or fewer than Breezy's Startup plan.
-
-### 6. Recruitee
-
-Recruitee sells Start, Advance and Optimize plans. Start covers up to 5 active jobs with an AI email and feedback writer. Advance adds a Screening Assistant with 100 credits a month and 3 matching searches. Optimize gives fuller screening and 65 matching searches a month.
-
-**Best for:** Teams that want shared hiring workflows with AI scaled by plan.
-
-Compared with Breezy, Recruitee shows plan limits clearly but not prices.
-
-**Pros:** Clear AI allowances per plan; a trial is offered.
-
-**Cons:** No published amounts; a one-year minimum contract, though you can pay monthly; trial length not stated.
-
-**Pricing:** Not published; annual billing is 20% cheaper according to its page.
-
-**Switching from Breezy:** Ask about the minimum term before a trial.
-
-## Breezy HR alternatives by situation
-
-| If you want... | Pick | Why |
+| Logins | Per user at $35 | Flat plan at $157 a month |
 |---|---|---|
-| Scoring with written reasoning, flat price | Zliptal | Fixed published weights; unlimited team members |
-| The lowest cost for 1 to 3 recruiters | Manatal | $15 per user, scoring on all plans |
-| Annual billing and few jobs | JazzHR | $1,000 a year to start |
-| A simple tool, few roles | Homerun | Slots and generous seats |
-| Job-board reach and a trial | Workable | 200+ boards |
-| Staying put | Breezy HR | Published flat plans, trial |
+| 2 | $70 a month | $157 a month |
+| 5 | $175 a month | $157 a month |
+| 10 | $350 a month | $157 a month |
 
-## Breezy HR vs JazzHR and Workable
+The crossover is at about five logins. Below it, per-user pricing is cheaper. Above it, flat pricing wins. See [per-seat vs flat-price ATS](/blog/per-seat-vs-flat-price-ats) for more.
 
-**Breezy vs JazzHR:** Breezy is monthly and flat with unlimited positions. JazzHR is cheaper in total on annual billing but caps jobs on lower plans. If you post often, Breezy wins; if you post rarely, JazzHR's $1,000 may suit.
+## Switching from Breezy
 
-**Breezy vs Workable:** Both use credits for AI. Workable posts to more boards and costs more at small sizes ($299 versus $189 monthly). Breezy has unlimited users at every size.
+Export candidates and jobs, rebuild stages and email templates, and run both for a short overlap. Move your careers page last. Ask the new vendor whether migration is included.
 
-See also [best applicant tracking systems](/blog/best-applicant-tracking-systems) and our guide to the [cheapest ATS with AI screening](/blog/cheapest-ats-with-ai-screening).
+## Common mistakes when switching ATS
 
-## When to stay on Breezy HR
-
-Stay if the credit costs are modest, you like the pipeline and job-board posting, and you want a trial-tested tool. A cheaper tool that costs you a month of migration is not a saving. If you are leaving a different tool, see our [Teamtailor alternatives](/blog/teamtailor-alternatives).
-
-## Try Zliptal for scored applicants at a flat price
-
-If you want every applicant scored with the reasoning written out and a flat price for the whole team, Zliptal covers it, though without a trial. [Create your Zliptal workspace](/sign-up) and publish a role today.
+- **Moving for price alone.** A cheaper plan with job caps or per-user costs can end up costing more.
+- **Forgetting AI costs.** If you score applicants, price the credits or the plan that includes them.
+- **Skipping a pilot.** Move one open role first before you migrate everything.
+- **Leaving the careers page for last.** Plan the redirect and job-board feeds early so applicants are not lost.
 
 ## Frequently asked questions
 
-### How much does Breezy HR cost?
+### What is the best alternative to Breezy HR?
 
-Breezy HR's Startup plan is $189 a month, or $157 a month billed annually. Growth is $329 or $273 and Business is $529 or $439. All plans have unlimited users and positions. AI credits are separate, from $30 per 100,000, and there is no free plan (as of November 2026).
+For a flat price with explained scoring, Zliptal. For one or two recruiters, Manatal. For more depth, Ashby or Workable.
 
-### Does Breezy HR have a free plan or trial?
+### Does Breezy HR have a free plan?
 
-Breezy has no free plan. It offers a 14-day trial with full features, no card needed, and 100,000 AI credits. Older listings that show a free Bootstrap tier are out of date, so check the pricing page before you plan around one.
+No. Breezy says it has no free plan, and offers a 14-day trial with no card.
 
-### What is the best Breezy HR alternative?
+### How much does Breezy HR's AI cost?
 
-It depends on your constraint. Manatal is cheapest for one to three recruiters, JazzHR for annual billing, Workable for job-board reach, and Zliptal for scored applicants with written reasoning at a flat price. Homerun suits teams with few open roles.
+Credits start at $30 per 100,000, and one applicant score takes about 500, roughly $0.15 per applicant by Breezy's own rates.
 
-### Does Breezy HR score applicants with AI?
+### Is Breezy HR cheaper than Ashby?
 
-Yes. Its Applicant Insights feature scores applicants from 0 to 10 against the job description and up to five criteria. It uses credits: scoring one applicant takes about 500, so 100,000 credits cover roughly 200 applicants.
+Yes, at small sizes. Breezy Startup is $157 to $189 a month, and Ashby's Foundations starts at $300. See [best ATS for startups](/blog/best-ats-for-startups) for the wider list.
 
-### Breezy HR vs JazzHR: which is better?
+### Can I still read Breezy's pricing page?
 
-Breezy suits teams that post often, with unlimited positions and monthly billing. JazzHR can be cheaper per year, from $1,000, but limits jobs on lower plans and lists no monthly prices. Compare your busiest hiring month against JazzHR's job cap.
+Breezy's pricing and home pages returned an error when we tried on 7 December 2026, so check its site directly. Our figures are from November 2026.
 
-### Can I move from Breezy HR to another ATS?
+### Which alternative has no job caps?
 
-Yes, but plan it. Export candidates and job data, run open roles to completion in Breezy, and start new roles in the new tool. Check whether the new tool offers bulk import, since Zliptal does not yet have a self-serve one.
+Zliptal and Breezy HR have unlimited jobs or positions on their entry plans. JazzHR's lowest plan starts at three job postings a month.

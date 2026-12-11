@@ -1,10 +1,12 @@
 import { publicConfig } from '@/lib/config';
 import { getAllPosts } from '@/lib/blog';
+import { getAllArticles } from '@/lib/kb';
 import { COMPANY_PROFILES, FOUNDER } from '@/lib/founder';
 import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/lib/pricing';
 import { SITE_DESCRIPTION } from '@/lib/seo';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
 import { fill } from '@/components/marketing/compare/fill';
+import { CONTACT } from '@/lib/contact';
 import { BRAND, CONTACT_EMAIL, FAQ, LEGAL_LINKS, PRODUCT } from '@/components/marketing/landing/content';
 
 /**
@@ -37,6 +39,9 @@ function pages() {
 - [Home](${site()}/): what ${BRAND} does, its features, plans and FAQ
 - [Pricing](${site()}/pricing): Pro, Max and Lifetime plans, billing and FAQ
 - [About](${site()}/about): who builds ${BRAND}, why, and what it does feature by feature
+- [Careers](${site()}/careers): whether ${BRAND} is hiring, served by its own careers page
+- [Integrations](${site()}/integrations): email, webhooks and careers embeds, plus what is planned
+- [Knowledge base](${site()}/knowledge-base): step-by-step guides for setting up and using ${BRAND}
 - [Blog](${site()}/blog): ATS guides, comparisons and alternatives
 - [Comparisons](${site()}/comparisons): how ${BRAND} compares with other ATS and recruiting tools
 - [Sign up](${site()}/sign-up): create an account`;
@@ -57,6 +62,14 @@ function blog() {
 
 ${getAllPosts()
   .map((post) => `- [${post.title}](${site()}/blog/${post.slug}): ${post.description}`)
+  .join('\n')}`;
+}
+
+function knowledgeBase() {
+  return `## Knowledge base
+
+${getAllArticles()
+  .map((a) => `- [${a.title}](${site()}/knowledge-base/${a.slug}): ${a.description}`)
   .join('\n')}`;
 }
 
@@ -88,7 +101,8 @@ function company() {
   return `## Company and contact
 
 - Founder: ${FOUNDER.name} ([X](${FOUNDER.xUrl}), [LinkedIn](${FOUNDER.linkedinUrl}))
-- Email: ${CONTACT_EMAIL}
+- Support: ${CONTACT.support}
+- General questions: ${CONTACT_EMAIL}
 - [${BRAND} on LinkedIn](${COMPANY_PROFILES.linkedinUrl})
 - [${BRAND} on X](${COMPANY_PROFILES.xUrl})
 
@@ -98,9 +112,9 @@ ${LEGAL_LINKS.map((link) => `- [${link.label}](${site()}${link.href})`).join('\n
 }
 
 export function llmsTxt(): string {
-  return [header(), pages(), features(false), faq(false), comparisons(false), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), features(false), faq(false), comparisons(false), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }
 
 export function llmsFullTxt(): string {
-  return [header(), pages(), features(true), plans(), faq(true), comparisons(true), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), features(true), plans(), faq(true), comparisons(true), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }

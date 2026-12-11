@@ -1,10 +1,10 @@
 ---
 title: Cookie Policy
 description: The cookies and similar technologies Zliptal uses, what each one is for, and how to control them.
-updated: '2026-11-09'
+updated: '2026-11-29'
 ---
 
-This Cookie Policy explains how Zliptal ("we", "us") uses cookies and similar technologies, such as browser local storage, on zliptal.in. It should be read together with our [Privacy Policy](/privacy).
+This Cookie Policy explains how Zliptal ("we", "us") uses cookies and similar technologies, such as browser local storage, on zliptal.com. It should be read together with our [Privacy Policy](/privacy).
 
 ## What cookies are
 
@@ -47,7 +47,7 @@ Recruiting outreach emails sent through Zliptal's Talent Sourcing contain a smal
 
 ## How to control cookies
 
-You can block or delete cookies in your browser settings. If you block the strictly necessary cookies, you will not be able to sign in. Blocking the PostHog cookie does not affect how careers pages work. You can also clear local storage by clearing your browser's site data for zliptal.in.
+You can block or delete cookies in your browser settings. If you block the strictly necessary cookies, you will not be able to sign in. Blocking the PostHog cookie does not affect how careers pages work. You can also clear local storage by clearing your browser's site data for zliptal.com.
 
 ## Changes
 
@@ -55,4 +55,4 @@ If we add or change the cookies we use, we will update this page and the "last u
 
 ## Contact
 
-Questions about cookies? Email [reachshayandeep@gmail.com](mailto:reachshayandeep@gmail.com).
+Questions about cookies? Email [privacy@zliptal.com](mailto:privacy@zliptal.com).

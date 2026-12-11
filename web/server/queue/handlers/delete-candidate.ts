@@ -3,6 +3,10 @@ import { gdprRequestRepository } from '../../repositories/gdpr-request.repositor
 import { CandidateModel } from '../../models/candidate.model';
 import { ApplicationModel } from '../../models/application.model';
 import { MessageModel } from '../../models/message.model';
+import { InterviewModel } from '../../models/interview.model';
+import { InterviewFeedbackModel } from '../../models/interview-feedback.model';
+import { OfferModel } from '../../models/offer.model';
+import { detachReferrals, eraseAnswers, eraseSourcing, loadScope, purgeOperationalCopies } from '../../services/gdpr-data';
 import { ScreeningResultModel } from '../../models/screening-result.model';
 import { getStorageProvider } from '../../integrations';
 import { eventBus } from '../../events/event-bus';
@@ -52,17 +56,29 @@ export const deleteCandidateHandler: JobHandler = async (payload, ctx) => {
   }
 
   try {
-    const applicationIds = (
-      await ApplicationModel.find({ candidateId }).select('_id').lean()
-    ).map((a) => a._id);
+    if (gdprRequestId) await gdprRequestRepository.update(gdprRequestId, { status: 'PROCESSING' });
+    const scope = await loadScope(workspaceId, candidateId);
+    const applicationIds = scope?.applicationIds ?? [];
 
     if (candidate.resume?.storageKey) {
       await getStorageProvider().delete(candidate.resume.storageKey);
     }
 
+    // Everything that points at this person, before the records that let us find it are removed.
+    if (scope) {
+      await eraseAnswers(applicationIds);
+      await eraseSourcing(scope);
+      await detachReferrals(scope);
+      await purgeOperationalCopies(scope);
+    }
+    await OfferModel.deleteMany({ candidateId });
+
     await Promise.all([
       MessageModel.deleteMany({ applicationId: { $in: applicationIds } }),
       ScreeningResultModel.deleteMany({ candidateId }),
+      // Interview feedback is about the candidate, so full erasure removes it too.
+      InterviewModel.deleteMany({ candidateId }),
+      InterviewFeedbackModel.deleteMany({ applicationId: { $in: applicationIds } }),
     ]);
     await ApplicationModel.deleteMany({ candidateId });
     await CandidateModel.findByIdAndDelete(candidateId);

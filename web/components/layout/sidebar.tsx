@@ -19,9 +19,11 @@ import {
   Mail,
   UserSearch,
   CreditCard,
+  CalendarClock,
 } from 'lucide-react';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
+import { CONTACT } from '@/lib/contact';
 import { publicConfig } from '@/lib/config';
 import { CreditMeter } from '@/components/billing/credit-meter';
 import { WorkspaceSwitcher } from './workspace-switcher';
@@ -51,6 +53,7 @@ const NAV: NavItem[] = [
   { href: '/app/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/app/candidates', label: 'Candidates', icon: Users },
   { href: '/app/talent-sourcing', label: 'Talent Sourcing', icon: UserSearch },
+  { href: '/app/interviews', label: 'Interviews', icon: CalendarClock },
   { href: '/app/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/app/referrals', label: 'Referrals', icon: Gift },
 ];
@@ -205,11 +208,11 @@ function HelpPopover({ side }: { side: PopSide }) {
         </div>
         <div className="space-y-2">
           <a
-            href="mailto:reachshayandeep@gmail.com"
+            href={`mailto:${CONTACT.support}`}
             className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <Mail className="size-4 shrink-0" />
-            reachshayandeep@gmail.com
+            {CONTACT.support}
           </a>
           <a
             href="https://x.com/deepmaxxing"

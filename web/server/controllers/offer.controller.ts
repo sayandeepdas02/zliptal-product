@@ -1,7 +1,7 @@
 import type { HandlerContext } from '../api';
 import { created } from '../api';
 import { offerService } from '../services/offer.service';
-import type { CreateOfferInput } from '../../lib/shared';
+import type { CreateOfferInput, UpdateOfferInput } from '../../lib/shared';
 
 function actor(c: HandlerContext) {
   return { userId: c.auth.user.id, label: c.auth.user.name };
@@ -16,6 +16,9 @@ export const offerController = {
       c.body as CreateOfferInput,
     );
     return created(offer);
+  },
+  update: async (c: HandlerContext) => {
+    return await offerService.update(c.auth.workspaceId!, c.params.offerId, c.body as UpdateOfferInput);
   },
   send: async (c: HandlerContext) => {
     return (await offerService.send(c.auth.workspaceId!, c.params.offerId, actor(c)));

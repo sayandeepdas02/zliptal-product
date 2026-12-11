@@ -122,6 +122,8 @@ export const CANDIDATE_SOURCES = [
   'EMBED',
   /** Added to a job from the Talent Sourcing module (outbound-sourced lead). */
   'SOURCED',
+  /** Brought in from a CSV bulk import. */
+  'IMPORT',
   'OTHER',
 ] as const;
 export type CandidateSource = (typeof CANDIDATE_SOURCES)[number];
@@ -294,6 +296,11 @@ export const EVENT_TYPES = [
   'offer.accepted',
   'offer.declined',
   'offer.rescinded',
+  'interview.scheduled',
+  'interview.rescheduled',
+  'interview.cancelled',
+  'interview.completed',
+  'interview.feedback_submitted',
   'sourcing.search.completed',
   'sourcing.contact.added_to_list',
   'sourcing.contact.converted',

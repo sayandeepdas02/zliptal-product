@@ -10,12 +10,21 @@ import { logger } from '../server/utils/logger';
 async function main() {
   await connectDatabase();
   const names = Object.keys(mongoose.models);
+  const failed: string[] = [];
   for (const name of names) {
-    // eslint-disable-next-line no-await-in-loop
-    await mongoose.models[name].syncIndexes();
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      await mongoose.models[name].syncIndexes();
+    } catch (err) {
+      // One model's index conflict must not stop the rest from being synced (e.g. Offer declares two
+      // `applicationId` indexes with the same auto-generated name). Keep going, report, and fail at the end.
+      failed.push(name);
+      logger.error({ err, model: name }, 'Index sync failed');
+    }
   }
-  logger.info({ models: names }, 'Indexes synced');
+  logger.info({ models: names, failed }, 'Indexes synced');
   await disconnectDatabase();
+  if (failed.length) process.exit(1);
 }
 
 main().catch((err) => {
