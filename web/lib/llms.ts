@@ -1,5 +1,6 @@
 import { publicConfig } from '@/lib/config';
 import { getAllPosts } from '@/lib/blog';
+import { getAllArticles } from '@/lib/kb';
 import { COMPANY_PROFILES, FOUNDER } from '@/lib/founder';
 import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/lib/pricing';
 import { SITE_DESCRIPTION } from '@/lib/seo';
@@ -64,6 +65,14 @@ ${getAllPosts()
   .join('\n')}`;
 }
 
+function knowledgeBase() {
+  return `## Knowledge base
+
+${getAllArticles()
+  .map((a) => `- [${a.title}](${site()}/knowledge-base/${a.slug}): ${a.description}`)
+  .join('\n')}`;
+}
+
 function faq(detailed: boolean) {
   return detailed
     ? `## Frequently asked questions\n\n${FAQ.items.map(({ q, a }) => `### ${q}\n\n${a}`).join('\n\n')}`
@@ -103,9 +112,9 @@ ${LEGAL_LINKS.map((link) => `- [${link.label}](${site()}${link.href})`).join('\n
 }
 
 export function llmsTxt(): string {
-  return [header(), pages(), features(false), faq(false), comparisons(false), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), features(false), faq(false), comparisons(false), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }
 
 export function llmsFullTxt(): string {
-  return [header(), pages(), features(true), plans(), faq(true), comparisons(true), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), features(true), plans(), faq(true), comparisons(true), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }
