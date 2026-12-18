@@ -18,6 +18,8 @@ export const COMPANY_PROFILES = {
   xUrl: FOUNDER.xUrl,
   linkedinUrl: 'https://www.linkedin.com/company/ziptal',
   crunchbaseUrl: 'https://www.crunchbase.com/organization/zliptal',
+  /** The newsletter (beehiiv). */
+  newsletterUrl: 'https://zliptal.beehiiv.com/',
 } as const;
 
 /** The founder as a schema.org Person, for structured data. */
