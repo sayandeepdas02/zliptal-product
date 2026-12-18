@@ -3,32 +3,40 @@ import type { CareersPageDto, UpdateCareersInput, PublicCareersDto } from '../..
 import { careersRepository } from '../repositories/careers.repository';
 import { workspaceRepository } from '../repositories/workspace.repository';
 import { jobRepository } from '../repositories/job.repository';
+import { companyService } from './company.service';
+import { AccountModel } from '../models/account.model';
 import { toCareersPageDto, toPublicJob } from '../serializers/careers.serializer';
 import { auditService } from './audit.service';
-import { conflict, notFound } from '../utils/errors';
+import { notFound } from '../utils/errors';
 import { config } from '../config/env';
 import { getStorageProvider } from '../integrations';
 import { assertValidImage } from '../utils/file-validation';
 
 export const careersService = {
+  /**
+   * A company has one careers page, whatever its workspaces: the builder in any workspace edits the
+   * page held by the account's careers workspace, and the public URL comes from the account's
+   * company profile. (Callers pass their own workspace id; it is mapped to the careers workspace.)
+   */
   async getForWorkspace(workspaceId: string): Promise<CareersPageDto> {
-    const workspace = await workspaceRepository.findById(workspaceId);
-    if (!workspace) throw notFound('Workspace not found');
-    let page = await careersRepository.findByWorkspace(workspaceId);
+    const { company } = await companyService.resolveWorkspace(workspaceId);
+    const homeId = await companyService.careersWorkspaceId(workspaceId);
+    let page = await careersRepository.findByWorkspace(homeId);
     if (!page) {
       page = await careersRepository.create({
-        workspaceId,
-        headline: workspace.name,
+        workspaceId: homeId,
+        headline: company.name,
         tagline: '',
         about: { enabled: true, content: '' },
         jobs: { enabled: true, heading: 'Open roles' },
       });
     }
-    return toCareersPageDto(page.toObject(), workspace.careersSlug ?? null);
+    return toCareersPageDto(page.toObject(), company.careersSlug);
   },
 
   async update(workspaceId: string, actorId: string, input: UpdateCareersInput): Promise<CareersPageDto> {
     await this.getForWorkspace(workspaceId); // ensure exists
+    const homeId = await companyService.careersWorkspaceId(workspaceId);
     const patch: Record<string, any> = {};
     for (const k of ['headline', 'tagline', 'published', 'about', 'links', 'team', 'benefits', 'sectionOrder', 'accentColor', 'coverImageUrl'] as const) {
       if (input[k] !== undefined) patch[k] = input[k];
@@ -36,37 +44,28 @@ export const careersService = {
     // Dotted paths so a partial `jobs` update never overwrites a sibling field with a stale value.
     if (input.jobs?.enabled !== undefined) patch['jobs.enabled'] = input.jobs.enabled;
     if (input.jobs?.heading !== undefined) patch['jobs.heading'] = input.jobs.heading;
-    const page = await careersRepository.update(workspaceId, patch);
-    const workspace = await workspaceRepository.findById(workspaceId);
+    const page = await careersRepository.update(homeId, patch);
+    const { company } = await companyService.resolveWorkspace(workspaceId);
     await auditService.log({
       workspaceId, userId: actorId, action: 'careers.updated', resourceType: 'careers_page', resourceId: String(page!._id),
       metadata: { published: page!.published },
     });
-    return toCareersPageDto(page!.toObject(), workspace?.careersSlug ?? null);
+    return toCareersPageDto(page!.toObject(), company.careersSlug);
   },
 
-  async checkSlug(workspaceId: string, slug: string): Promise<{ available: boolean }> {
-    const taken = await workspaceRepository.careersSlugTaken(slug, workspaceId);
-    return { available: !taken };
+  async checkSlug(workspaceId: string, userId: string, slug: string): Promise<{ available: boolean }> {
+    return companyService.checkSlug(workspaceId, userId, slug);
   },
 
   async setSlug(workspaceId: string, actorId: string, slug: string): Promise<{ slug: string }> {
-    if (await workspaceRepository.careersSlugTaken(slug, workspaceId)) {
-      throw conflict('That careers URL is already taken');
-    }
-    try {
-      await workspaceRepository.setCareersSlug(workspaceId, slug);
-    } catch (err) {
-      if (isDup(err)) throw conflict('That careers URL is already taken');
-      throw err;
-    }
-    await auditService.log({ workspaceId, userId: actorId, action: 'careers.slug_set', resourceType: 'workspace', resourceId: workspaceId, metadata: { slug } });
-    return { slug };
+    return companyService.setSlug(workspaceId, actorId, slug);
   },
 
-  generatePreviewToken(workspaceId: string): { token: string; expiresAt: number } {
+  /** The preview link is signed for the careers workspace, so it works from any workspace of the account. */
+  async generatePreviewToken(workspaceId: string): Promise<{ token: string; expiresAt: number }> {
+    const homeId = await companyService.careersWorkspaceId(workspaceId);
     const expiresAt = Math.floor(Date.now() / 1000) + 3600;
-    const payload = `${workspaceId}:${expiresAt}`;
+    const payload = `${homeId}:${expiresAt}`;
     const sig = crypto.createHmac('sha256', config.careersPreviewSecret).update(payload).digest('hex');
     return { token: Buffer.from(`${payload}:${sig}`).toString('base64url'), expiresAt };
   },
@@ -109,28 +108,35 @@ export const careersService = {
     const storage = getStorageProvider();
     const fileRef = await storage.upload({ key, body: file.buffer, contentType: file.mimetype, fileName: file.originalname });
     const coverImageUrl = storage.getPublicUrl(fileRef.storageKey);
-    const page = await careersRepository.update(workspaceId, { coverImageUrl });
-    const workspace = await workspaceRepository.findById(workspaceId);
-    return toCareersPageDto(page!.toObject(), workspace?.careersSlug ?? null);
+    await this.getForWorkspace(workspaceId); // ensure the page exists
+    const page = await careersRepository.update(await companyService.careersWorkspaceId(workspaceId), { coverImageUrl });
+    const { company } = await companyService.resolveWorkspace(workspaceId);
+    return toCareersPageDto(page!.toObject(), company.careersSlug);
   },
 
   async getPublicCareers(careersSlug: string, previewToken?: string): Promise<PublicCareersDto> {
-    const workspace = await workspaceRepository.findByCareersSlug(careersSlug);
-    if (!workspace) throw notFound('Careers page not found');
-    const page = await careersRepository.findByWorkspace(String(workspace._id));
+    const found = await companyService.findBySlug(careersSlug);
+    if (!found) throw notFound('Careers page not found');
+    const { account } = found;
+    const company = { name: account.company?.name || account.name, logoUrl: account.company?.logoUrl ?? null, careersSlug: account.company?.careersSlug ?? careersSlug };
+    const homeId = String(account.company?.careersWorkspaceId ?? '');
+    const page = homeId ? await careersRepository.findByWorkspace(homeId) : null;
     if (!page) throw notFound('Careers page not found');
     if (!page.published) {
-      if (!previewToken || !this.validatePreviewToken(previewToken, String(workspace._id))) {
+      if (!previewToken || !this.validatePreviewToken(previewToken, homeId)) {
         throw notFound('Careers page not found');
       }
     }
 
-    const jobs = await careersRepository.publishedJobs(String(workspace._id));
-    const dto = toCareersPageDto(page.toObject(), workspace.careersSlug ?? null);
+    // One careers page lists the open roles of every workspace in the account.
+    const workspaces = await workspaceRepository.findByAccountId(String(account._id));
+    const slugById = new Map(workspaces.map((w) => [String(w._id), w.slug]));
+    const jobs = await careersRepository.publishedJobs([...slugById.keys()]);
+    const dto = toCareersPageDto(page.toObject(), company.careersSlug);
 
     return {
-      company: { name: workspace.name, logoUrl: workspace.logoUrl ?? null, careersSlug: workspace.careersSlug! },
-      headline: dto.headline || workspace.name,
+      company,
+      headline: dto.headline || company.name,
       tagline: dto.tagline,
       about: dto.about.enabled ? dto.about : { enabled: false, content: '' },
       links: dto.links.enabled ? dto.links : { enabled: false, items: [] },
@@ -140,7 +146,9 @@ export const careersService = {
       sectionOrder: dto.sectionOrder,
       accentColor: dto.accentColor,
       coverImageUrl: dto.coverImageUrl,
-      openings: dto.jobs.enabled ? jobs.map((j) => toPublicJob(j, workspace.slug)) : [],
+      openings: dto.jobs.enabled ? jobs.map((j) => toPublicJob(j, slugById.get(String(j.workspaceId)) ?? '')) : [],
+      // The URL asked for is an old one (the admin changed it): the page redirects to the current one.
+      ...(found.canonical ? {} : { redirectToSlug: company.careersSlug }),
     };
   },
 
@@ -159,10 +167,20 @@ export const careersService = {
     const workspaces = await workspaceRepository.findByIds(workspaceIds);
     const byId = new Map(workspaces.map((w) => [String(w._id), w]));
 
-    const careers = pages
-      .map((p) => byId.get(String(p.workspaceId)))
-      .filter((w): w is NonNullable<typeof w> => Boolean(w?.careersSlug))
-      .map((w) => ({ slug: w.careersSlug as string, updatedAt: w.updatedAt as Date }));
+    // The careers URL is the account's (legacy accounts still carry it on a workspace).
+    const accounts = await AccountModel.find({ _id: { $in: workspaces.map((w) => w.accountId).filter(Boolean) } }).select('company').lean();
+    const accountById = new Map(accounts.map((a) => [String(a._id), a]));
+    const seen = new Set<string>();
+    const careers: { slug: string; updatedAt: Date }[] = [];
+    for (const p of pages) {
+      const w = byId.get(String(p.workspaceId));
+      if (!w) continue;
+      const company = w.accountId ? accountById.get(String(w.accountId))?.company : undefined;
+      const slug = company?.initializedAt ? company.careersSlug : w.careersSlug;
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      careers.push({ slug, updatedAt: w.updatedAt as Date });
+    }
 
     const jobUrls = jobs
       .map((j) => {
@@ -175,7 +193,3 @@ export const careersService = {
     return { careers, jobs: jobUrls };
   },
 };
-
-function isDup(err: unknown): boolean {
-  return typeof err === 'object' && err !== null && 'code' in err && (err as any).code === 11000;
-}

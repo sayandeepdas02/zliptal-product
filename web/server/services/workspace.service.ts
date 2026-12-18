@@ -89,7 +89,7 @@ export const workspaceService = {
     // the plan, subscription and the AI-credit pool, and every workspace the user
     // creates joins that same account. Only a user who owns no account yet (first
     // signup, or an invitee creating their own workspace) gets a new one.
-    const account = await accountRepository.findOrCreateForOwner(userId, input.name);
+    const account = await accountRepository.findOrCreateForOwner(userId, input.name, input.logoUrl);
     const ws = await workspaceRepository.create({
       name: input.name,
       slug,
@@ -127,9 +127,15 @@ export const workspaceService = {
 
   async listForUser(userId: string): Promise<WorkspaceDto[]> {
     const memberships = await memberRepository.listByUser(userId);
-    const workspaces = await workspaceRepository.findByIds(
-      memberships.map((m) => String(m.workspaceId)),
-    );
+    const ids = memberships.map((m) => String(m.workspaceId));
+    let workspaces = await workspaceRepository.findByIds(ids);
+    // A workspace showing FREE may just sit on a never-used duplicate account (legacy data); resolving
+    // its account folds it into the owner's real one, so the switcher shows the right plan straight away.
+    const unpaid = workspaces.filter((w) => w.plan === 'FREE');
+    if (unpaid.length) {
+      await Promise.all(unpaid.map((w) => accountRepository.ensureForWorkspace(String(w._id)).catch(() => null)));
+      workspaces = await workspaceRepository.findByIds(ids);
+    }
     const roleByWs = new Map(memberships.map((m) => [String(m.workspaceId), m.role as Role]));
     const ownerByAccount = await accountRepository.ownersByAccountIds(
       workspaces.filter((w) => w.accountId).map((w) => String(w.accountId)),

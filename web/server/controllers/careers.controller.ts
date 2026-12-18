@@ -17,9 +17,8 @@ export const careersController = {
     const parsed = careersSlugSchema.safeParse(String(c.query.slug ?? ''));
     if (!parsed.success) {
       return ({ available: false, reason: parsed.error.issues[0]?.message ?? 'Invalid URL' });
-      return;
     }
-    const result = await careersService.checkSlug(c.auth.workspaceId!, parsed.data);
+    const result = await careersService.checkSlug(c.auth.workspaceId!, c.auth.user.id, parsed.data);
     return (result);
   },
 
@@ -45,7 +44,7 @@ export const careersController = {
   },
 
   generatePreview: async (c: HandlerContext) => {
-    return (careersService.generatePreviewToken(c.auth.workspaceId!));
+    return (await careersService.generatePreviewToken(c.auth.workspaceId!));
   },
 
   // ---- public ----

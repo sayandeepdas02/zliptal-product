@@ -1,3 +1,4 @@
+import { companyService } from './company.service';
 import { Types } from 'mongoose';
 import { randomBytes } from 'crypto';
 import type {
@@ -704,13 +705,13 @@ export const sourcingService = {
   /** AI draft (or refine) for the composer — free, rate-limited by aiLimiter. */
   /** AI outreach draft/refine — spends OUTREACH_DRAFT credits (refunded if the AI call fails). */
   async draftEmail(workspaceId: string, input: DraftCampaignInput, userId: string | null = null): Promise<CampaignDraftDto> {
-    const ws = await WorkspaceModel.findById(workspaceId).select('name').lean();
+    const company = await companyService.forWorkspace(workspaceId);
     const accountId = await resolveAccountId(workspaceId);
     const charge = await creditsService.charge(accountId, 'OUTREACH_DRAFT', 1, { actorUserId: userId });
     try {
       const { subject, body } = await getAIProvider().draftOutreachEmail({
         role: input.role,
-        company: ws?.name ?? 'our team',
+        company: company.name || 'our team',
         tone: input.tone,
         brief: input.brief,
         refine: input.refine,

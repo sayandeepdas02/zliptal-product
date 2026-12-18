@@ -16,7 +16,8 @@ export const FOUNDER = {
 /** Zliptal's own profiles: the footer's social links and the Organization's `sameAs`. */
 export const COMPANY_PROFILES = {
   xUrl: FOUNDER.xUrl,
-  linkedinUrl: 'https://www.linkedin.com/company/zliptal',
+  linkedinUrl: 'https://www.linkedin.com/company/ziptal',
+  crunchbaseUrl: 'https://www.crunchbase.com/organization/zliptal',
 } as const;
 
 /** The founder as a schema.org Person, for structured data. */

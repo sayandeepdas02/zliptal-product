@@ -78,10 +78,14 @@ export default function GeneralSettingsPage() {
         <CardTitle as="h2">Workspace</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="rounded-md bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+          The workspace name and logo are for your team: they label this workspace in the switcher. What candidates see (company name, logo and
+          careers URL) is set once for your company{currentWorkspace.isAccountOwner ? ' under the Company tab' : ' by the account admin'}.
+        </p>
         <Field label="Workspace name">
           <Input value={name} onChange={(e) => setName(e.target.value)} disabled={!canEdit} />
         </Field>
-        <Field label="Logo" hint="Optional. Shown on your public application pages. PNG, JPEG, or WEBP, up to 1MB.">
+        <Field label="Logo" hint="Optional. Shown in the workspace switcher. PNG, JPEG, or WEBP, up to 1MB.">
           <div className="flex items-center gap-3">
             {logoUrl && (
               // eslint-disable-next-line @next/next/no-img-element

@@ -9,6 +9,7 @@ export * from './pipeline-stages';
 // Domain contract schemas (added per slice)
 export * from './schemas/auth';
 export * from './schemas/workspace';
+export * from './schemas/company';
 export * from './schemas/job';
 export * from './schemas/form';
 export * from './schemas/application';

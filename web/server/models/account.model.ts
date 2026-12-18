@@ -53,6 +53,32 @@ const creditsSchema = new Schema(
   { _id: false },
 );
 
+/**
+ * The company's public identity: the name, logo and careers URL that candidates see on the
+ * careers page, application pages and emails. It belongs to the account (one company, however
+ * many workspaces it organises its hiring into), so renaming or re-branding a workspace never
+ * changes it. Only the account owner (the admin) can edit it.
+ *
+ * Existing accounts start without it: the first read adopts their current public identity
+ * (see company.service `ensure`) and stamps `initializedAt`, after which workspace edits no
+ * longer flow through.
+ */
+const companySchema = new Schema(
+  {
+    name: { type: String, default: null, trim: true },
+    logoUrl: { type: String, default: null },
+    /** The one public careers URL, /{careersSlug}/careers. Unique across accounts. */
+    careersSlug: { type: String, default: null },
+    /** Earlier careers URLs (changed, or inherited from sibling workspaces): they keep resolving and redirect to the current one. */
+    careersSlugAliases: { type: [String], default: [] },
+    /** The workspace whose careers-page content (headline, sections) is the account's careers page. */
+    careersWorkspaceId: { type: Schema.Types.ObjectId, ref: 'Workspace', default: null },
+    /** Set once the account's identity has been adopted or chosen. Null on accounts that predate this field. */
+    initializedAt: { type: Date, default: null },
+  },
+  { _id: false },
+);
+
 const accountSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -64,6 +90,7 @@ const accountSchema = new Schema(
     plan: { type: String, enum: WORKSPACE_PLANS, default: 'FREE' },
     billing: { type: billingSchema, default: () => ({}) },
     credits: { type: creditsSchema, default: () => ({}) },
+    company: { type: companySchema, default: () => ({}) },
     /**
      * Set when this account was a duplicate (legacy: one account per workspace)
      * folded into its owner's surviving account by consolidate-accounts. The row
@@ -80,6 +107,9 @@ const accountSchema = new Schema(
 // Partial (not sparse) so multiple accounts with clerkOrgId === null never
 // collide — only real string org ids are indexed for uniqueness.
 accountSchema.index({ clerkOrgId: 1 }, { unique: true, partialFilterExpression: { clerkOrgId: { $type: 'string' } } });
+// One careers URL per account, unique across accounts (partial so unset slugs never collide).
+accountSchema.index({ 'company.careersSlug': 1 }, { unique: true, partialFilterExpression: { 'company.careersSlug': { $type: 'string' } } });
+accountSchema.index({ 'company.careersSlugAliases': 1 });
 // One live account per owner (a person signs up once; all their workspaces share
 // it). Merged-away duplicates (mergedIntoAccountId set) are exempt. Build it with
 // `npm run db:indexes` only after consolidate:accounts has merged legacy duplicates

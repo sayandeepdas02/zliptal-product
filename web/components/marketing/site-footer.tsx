@@ -6,7 +6,7 @@ import { ProductHuntBadge } from './landing/product-hunt-badge';
 import { Reveal } from './landing/motion';
 import { TYPE } from './landing/primitives';
 import { BRAND, FOOTER, type FooterItem } from './landing/content';
-import { publicConfig } from '@/lib/config';
+import { COMPANY_PROFILES } from '@/lib/founder';
 
 function FooterEntry({ item }: { item: FooterItem }) {
   if (item.comingSoon) {
@@ -47,6 +47,33 @@ function FooterEntry({ item }: { item: FooterItem }) {
  * full content width at every size. Re-measure if the word or its style changes.
  */
 const WORDMARK_EM_WIDTH = 4.1345;
+
+/** The company's own profiles, as icons in the bottom bar. Brand glyphs are inline: lucide has no X or Crunchbase mark. */
+const SOCIAL_LINKS = [
+  {
+    label: 'X (Twitter)',
+    href: COMPANY_PROFILES.xUrl,
+    icon: <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />,
+  },
+  {
+    label: 'LinkedIn',
+    href: COMPANY_PROFILES.linkedinUrl,
+    icon: <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />,
+  },
+  {
+    label: 'Crunchbase',
+    href: COMPANY_PROFILES.crunchbaseUrl,
+    // A rounded square with the "cb" monogram, drawn as text so the glyph needs no brand artwork.
+    icon: (
+      <>
+        <rect x="1" y="1" width="22" height="22" rx="4" />
+        <text x="12" y="16.2" textAnchor="middle" fontSize="11" fontWeight="700" fontFamily="Manrope, Arial, sans-serif" className="fill-lp-blue-100">
+          cb
+        </text>
+      </>
+    ),
+  },
+] as const;
 
 const SITE_FILES = ['sitemap.xml', 'robots.txt', 'llms.txt'] as const;
 
@@ -93,7 +120,25 @@ export function SiteFooter() {
                 TYPE.pill,
               )}
             >
-              <p>© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <p>© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
+                <nav aria-label="Social profiles" className="flex items-center gap-3.5">
+                  {SOCIAL_LINKS.map(({ label, href, icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${BRAND} on ${label}`}
+                      className="rounded-sm text-black outline-none transition-colors hover:text-lp-blue-600 focus-visible:ring-2 focus-visible:ring-lp-blue-400"
+                    >
+                      <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden className="fill-current">
+                        {icon}
+                      </svg>
+                    </a>
+                  ))}
+                </nav>
+              </div>
               {/* Machine-readable site files: plain anchors, they are not app routes. */}
               <nav aria-label="Site files" className="flex items-center gap-5">
                 {SITE_FILES.map((file) => (
