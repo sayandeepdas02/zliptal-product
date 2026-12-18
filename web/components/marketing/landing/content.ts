@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import { CONTACT } from '@/lib/contact';
 import { COMPANY_PROFILES } from '@/lib/founder';
-import { Blocks, BookOpen, BriefcaseBusiness, Newspaper, Scale } from 'lucide-react';
+import { Blocks, BookOpen, BriefcaseBusiness, Megaphone, Newspaper, Scale } from 'lucide-react';
 import { GROUP_META, pagePath, pagesIn, type PageGroup } from '@/components/marketing/pages/data';
 
 /*
@@ -147,6 +147,9 @@ export interface NavLinkItem {
   href: string;
 }
 
+/** The public changelog, hosted on Headway (where the posts are written). */
+export const CHANGELOG_URL = 'https://headwayapp.co/zliptal-changelog';
+
 export interface NavGroup {
   label: string;
   /** `comingSoon` items show a locked "Coming soon" row instead of a link until their page launches. */
@@ -174,6 +177,7 @@ export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
       { label: 'Comparisons', href: '/comparisons', icon: Scale },
       { label: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen },
       { label: 'Integrations', href: '/integrations', icon: Blocks },
+      { label: 'Changelog', href: CHANGELOG_URL, icon: Megaphone },
     ],
   },
 ];
@@ -250,6 +254,7 @@ export const FOOTER = {
         navResource('Knowledge Base'),
         navResource('Comparisons'),
         navResource('Integrations'),
+        navResource('Changelog'),
       ],
     },
     {
