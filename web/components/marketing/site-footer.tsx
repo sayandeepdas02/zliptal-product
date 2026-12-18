@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { ComingSoon, Logo } from './site-header';
 import { SummarizeWithAI } from './summarize-with-ai';
 import { GoodAiToolsBadge } from './landing/good-ai-tools-badge';
+import { PeerPushBadge } from './landing/peerpush-badge';
 import { ProductHuntBadge } from './landing/product-hunt-badge';
 import { Reveal } from './landing/motion';
 import { TYPE } from './landing/primitives';
@@ -126,9 +127,10 @@ export function SiteFooter() {
                 <div className="flex flex-col items-start gap-2.5">
                   <Logo />
                   <p className={cn('text-pretty text-lp-gray-800', TYPE.body)}>{FOOTER.tagline}</p>
-                  <div className="mt-2.5 flex flex-wrap items-center gap-3">
-                    <ProductHuntBadge />
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+                    <ProductHuntBadge small />
                     <GoodAiToolsBadge />
+                    <PeerPushBadge />
                   </div>
                 </div>
                 <SummarizeWithAI />

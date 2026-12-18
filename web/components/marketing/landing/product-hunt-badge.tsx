@@ -8,9 +8,10 @@ const PRODUCT_HUNT = {
 
 /**
  * Product Hunt's "Find us on Product Hunt" badge, served live by Product Hunt (its vote count
- * updates itself). It is a remote SVG at a fixed 250×54, so a plain <img> rather than next/image.
+ * updates itself). It is a remote SVG at a fixed 250×54 (`small` makes it 32px tall for the footer), so a
+ * plain <img> rather than next/image.
  */
-export function ProductHuntBadge({ className }: { className?: string }) {
+export function ProductHuntBadge({ className, small }: { className?: string; small?: boolean }) {
   return (
     <a
       href={PRODUCT_HUNT.url}
@@ -25,7 +26,7 @@ export function ProductHuntBadge({ className }: { className?: string }) {
         width={250}
         height={54}
         loading="lazy"
-        className="block h-[54px] w-[250px]"
+        className={small ? 'block h-8 w-auto' : 'block h-[54px] w-[250px]'}
       />
     </a>
   );

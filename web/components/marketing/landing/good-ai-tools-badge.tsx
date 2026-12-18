@@ -8,15 +8,15 @@ export function GoodAiToolsBadge({ className }: { className?: string }) {
   return (
     <a
       href="https://goodaitools.com/ai/zliptal"
-      className={cn('inline-block rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-lp-blue-400 focus-visible:ring-offset-2', className)}
+      className={cn('inline-block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-lp-blue-400 focus-visible:ring-offset-2', className)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="https://goodaitools.com/assets/images/badge.png"
         alt="Listed on Good AI Tools"
-        height={54}
+        height={32}
         loading="lazy"
-        className="block h-[54px] w-auto"
+        className="block h-8 w-auto"
       />
     </a>
   );
