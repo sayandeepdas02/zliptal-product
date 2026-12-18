@@ -6,8 +6,9 @@ import { LIFETIME_PRICE, PLAN_PRICING, lifetimeFeatures, planFeatures } from '@/
 import { SITE_DESCRIPTION } from '@/lib/seo';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
 import { fill } from '@/components/marketing/compare/fill';
+import { GROUP_META, pagePath, pagesIn, type PageGroup } from '@/components/marketing/pages/data';
 import { CONTACT } from '@/lib/contact';
-import { BRAND, CONTACT_EMAIL, FAQ, LEGAL_LINKS, PRODUCT } from '@/components/marketing/landing/content';
+import { BRAND, CHANGELOG_URL, CONTACT_EMAIL, FAQ, LEGAL_LINKS, PRODUCT } from '@/components/marketing/landing/content';
 
 /**
  * /llms.txt and /llms-full.txt, in the llmstxt.org format. Both are built from the same content
@@ -43,8 +44,18 @@ function pages() {
 - [Integrations](${site()}/integrations): email, webhooks and careers embeds, plus what is planned
 - [Knowledge base](${site()}/knowledge-base): step-by-step guides for setting up and using ${BRAND}
 - [Blog](${site()}/blog): ATS guides, comparisons and alternatives
+- [Changelog](${CHANGELOG_URL}): what shipped and when
+- [Newsletter](${COMPANY_PROFILES.newsletterUrl}): product updates and hiring notes
 - [Comparisons](${site()}/comparisons): how ${BRAND} compares with other ATS and recruiting tools
 - [Sign up](${site()}/sign-up): create an account`;
+}
+
+function pageGroup(group: PageGroup, detailed: boolean) {
+  return `## ${GROUP_META[group].label}
+
+${pagesIn(group)
+  .map((p) => `- [${p.name}](${site()}${pagePath(p)}): ${p.metaDescription}${detailed && p.plan ? ` (${p.plan} plan)` : ''}`)
+  .join('\n')}`;
 }
 
 function comparisons(detailed: boolean) {
@@ -105,6 +116,9 @@ function company() {
 - General questions: ${CONTACT_EMAIL}
 - [${BRAND} on LinkedIn](${COMPANY_PROFILES.linkedinUrl})
 - [${BRAND} on X](${COMPANY_PROFILES.xUrl})
+- [${BRAND} on Instagram](${COMPANY_PROFILES.instagramUrl})
+- [${BRAND} on YouTube](${COMPANY_PROFILES.youtubeUrl})
+- [${BRAND} on Crunchbase](${COMPANY_PROFILES.crunchbaseUrl})
 
 ## Legal
 
@@ -112,9 +126,9 @@ ${LEGAL_LINKS.map((link) => `- [${link.label}](${site()}${link.href})`).join('\n
 }
 
 export function llmsTxt(): string {
-  return [header(), pages(), features(false), faq(false), comparisons(false), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), pageGroup('product', false), pageGroup('use-cases', false), pageGroup('features', false), features(false), faq(false), comparisons(false), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }
 
 export function llmsFullTxt(): string {
-  return [header(), pages(), features(true), plans(), faq(true), comparisons(true), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
+  return [header(), pages(), pageGroup('product', true), pageGroup('use-cases', true), pageGroup('features', true), features(true), plans(), faq(true), comparisons(true), knowledgeBase(), blog(), company()].join('\n\n') + '\n';
 }
