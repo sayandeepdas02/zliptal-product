@@ -6,6 +6,9 @@ const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',
   '/sign-up(.*)',
   '/blog(.*)',
+  '/product/(.*)',
+  '/use-cases/(.*)',
+  '/features/(.*)',
   '/pricing',
   '/about',
   // A page's own share image (e.g. /pricing/opengraph-image-15m7k7): '/pricing' alone doesn't
@@ -69,6 +72,9 @@ const authMiddleware = clerkMiddleware(async (auth, req) => {
 const isSearchableRoute = createRouteMatcher([
   '/',
   '/blog(.*)',
+  '/product/(.*)',
+  '/use-cases/(.*)',
+  '/features/(.*)',
   '/comparisons(.*)',
   '/knowledge-base(.*)',
   '/integrations(.*)',

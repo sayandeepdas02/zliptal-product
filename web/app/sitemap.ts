@@ -4,6 +4,7 @@ import { getAllPosts } from '@/lib/blog';
 import { getAllArticles } from '@/lib/kb';
 import { fetchSitemapEntries } from '@/lib/public-api';
 import { COMPETITORS, comparePath } from '@/components/marketing/compare/data';
+import { ALL_PAGES, pagePath } from '@/components/marketing/pages/data';
 import { LEGAL_LINKS } from '@/components/marketing/landing/content';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: blogUpdated ? new Date(blogUpdated) : undefined,
     },
     { url: `${publicConfig.appUrl}/pricing` },
+    ...ALL_PAGES.map((p) => ({ url: `${publicConfig.appUrl}${pagePath(p)}` })),
     { url: `${publicConfig.appUrl}/about` },
     { url: `${publicConfig.appUrl}/careers` },
     { url: `${publicConfig.appUrl}/integrations` },
