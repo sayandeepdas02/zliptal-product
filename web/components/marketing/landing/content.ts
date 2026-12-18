@@ -267,6 +267,7 @@ export const FOOTER = {
         { label: 'LinkedIn', href: COMPANY_PROFILES.linkedinUrl },
         { label: 'X (Twitter)', href: COMPANY_PROFILES.xUrl },
         { label: 'Instagram', href: COMPANY_PROFILES.instagramUrl },
+        { label: 'YouTube', href: COMPANY_PROFILES.youtubeUrl },
         { label: 'Log in', href: '/sign-in' },
         { label: 'Get started', href: '/sign-up' },
       ],
