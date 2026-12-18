@@ -38,7 +38,7 @@ export function siteJsonLd() {
         ],
         foundingDate: '2026-10-01',
         founder: { ...FOUNDER_PERSON, '@id': SCHEMA_IDS.founder },
-        sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl, COMPANY_PROFILES.crunchbaseUrl, COMPANY_PROFILES.newsletterUrl],
+        sameAs: [COMPANY_PROFILES.xUrl, COMPANY_PROFILES.linkedinUrl, COMPANY_PROFILES.instagramUrl, COMPANY_PROFILES.crunchbaseUrl, COMPANY_PROFILES.newsletterUrl],
       },
       {
         '@type': 'WebSite',
