@@ -73,6 +73,19 @@ const SOCIAL_LINKS = [
       </>
     ),
   },
+  {
+    label: 'Newsletter',
+    href: COMPANY_PROFILES.newsletterUrl,
+    // beehiiv: a rounded square with its "b" initial, drawn as text so it needs no brand artwork.
+    icon: (
+      <>
+        <rect x="1" y="1" width="22" height="22" rx="4" />
+        <text x="12" y="17.2" textAnchor="middle" fontSize="15" fontWeight="700" fontFamily="Manrope, Arial, sans-serif" className="fill-lp-blue-100">
+          b
+        </text>
+      </>
+    ),
+  },
 ] as const;
 
 const SITE_FILES = ['sitemap.xml', 'robots.txt', 'llms.txt'] as const;

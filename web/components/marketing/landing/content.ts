@@ -255,6 +255,7 @@ export const FOOTER = {
         navResource('Comparisons'),
         navResource('Integrations'),
         navResource('Changelog'),
+        { label: 'Newsletter', href: COMPANY_PROFILES.newsletterUrl },
       ],
     },
     {
