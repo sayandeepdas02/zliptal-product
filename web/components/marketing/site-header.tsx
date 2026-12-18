@@ -46,6 +46,22 @@ function NavLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+/** A menu link: an in-app route, or an external page (the changelog) opened in a new tab. */
+function MenuLink({ href, className, onClick, children }: { href: string; className?: string; onClick?: () => void; children: React.ReactNode }) {
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} onClick={onClick} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 function Chevron({ open }: { open: boolean }) {
   return (
     <ChevronDown
@@ -174,7 +190,7 @@ function NavDropdown({ group }: { group: NavGroup }) {
                       <ComingSoon className="ml-auto" />
                     </div>
                   ) : (
-                    <Link
+                    <MenuLink
                       href={href}
                       onClick={() => setOpen(false)}
                       className={cn(
@@ -187,7 +203,7 @@ function NavDropdown({ group }: { group: NavGroup }) {
                         <Icon aria-hidden className="size-4" strokeWidth={2} />
                       </span>
                       {label}
-                    </Link>
+                    </MenuLink>
                   )}
                 </li>
               ))}
@@ -235,13 +251,13 @@ function MobileNavGroup({ group, onNavigate }: { group: NavGroup; onNavigate: ()
                     <ComingSoon />
                   </span>
                 ) : (
-                  <Link
+                  <MenuLink
                     href={href}
                     onClick={onNavigate}
                     className="block rounded-sm font-manrope text-lp-nav-sm text-lp-gray-600 outline-none focus-visible:ring-2 focus-visible:ring-lp-blue-400"
                   >
                     {label}
-                  </Link>
+                  </MenuLink>
                 )}
               </li>
             ))}
