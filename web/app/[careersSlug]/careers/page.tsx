@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { fetchPublicCareers } from '@/lib/public-api';
 import { publicConfig } from '@/lib/config';
 import { toPlainDescription, publicPageMetadata } from '@/lib/seo';
@@ -27,6 +27,10 @@ export default async function PublicCareersPage({ params, searchParams }: { para
   const { preview } = await searchParams;
   const data = await fetchPublicCareers(careersSlug, preview);
   if (!data) notFound();
+  // The company changed its careers URL: old links land on the current one.
+  if (data.redirectToSlug && data.redirectToSlug !== careersSlug) {
+    permanentRedirect(`/${data.redirectToSlug}/careers${preview ? `?preview=${encodeURIComponent(preview)}` : ''}`);
+  }
 
   // A list of links into the individual job pages, which each already carry the
   // full JobPosting schema — avoids emitting partial JobPosting stubs here (this

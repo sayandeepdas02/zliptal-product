@@ -4,6 +4,7 @@ import { applicationRepository } from '../repositories/application.repository';
 import { candidateRepository } from '../repositories/candidate.repository';
 import { jobRepository } from '../repositories/job.repository';
 import { workspaceRepository } from '../repositories/workspace.repository';
+import { companyService } from './company.service';
 import { toOfferDto, toPublicOfferDto } from '../serializers/offer.serializer';
 import { eventBus } from '../events/event-bus';
 import { auditService } from './audit.service';
@@ -143,7 +144,7 @@ export const offerService = {
     const email = emailTemplates.offerSent({
       candidateName: candidate.name,
       jobTitle: job.title,
-      companyName: workspace.name,
+      companyName: (await companyService.forWorkspace(String(workspace._id))).name,
       offerLink: link,
     });
     try {
@@ -247,7 +248,7 @@ export const offerService = {
 
     return toPublicOfferDto(plain, {
       jobTitle: job.title,
-      companyName: workspace.name,
+      companyName: (await companyService.forWorkspace(String(workspace._id))).name,
       candidateName: candidate.name,
     });
   },
@@ -307,7 +308,7 @@ export const offerService = {
       });
       return toPublicOfferDto(updated!.toObject(), {
         jobTitle: job.title,
-        companyName: workspace.name,
+        companyName: (await companyService.forWorkspace(String(workspace._id))).name,
         candidateName: candidate.name,
       });
     }
@@ -338,7 +339,7 @@ export const offerService = {
 
     return toPublicOfferDto(updated!.toObject(), {
       jobTitle: job.title,
-      companyName: workspace.name,
+      companyName: (await companyService.forWorkspace(String(workspace._id))).name,
       candidateName: candidate.name,
     });
   },

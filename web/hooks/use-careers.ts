@@ -26,7 +26,10 @@ export function useSetCareersSlug() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (slug: string) => api.post<{ slug: string }>('/api/v1/careers/slug', { slug }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['careers'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['careers'] });
+      queryClient.invalidateQueries({ queryKey: ['company'] });
+    },
   });
 }
 

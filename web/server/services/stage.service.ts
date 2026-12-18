@@ -1,3 +1,4 @@
+import { companyService } from './company.service';
 import type { ApplicationDto, RejectionReason, PipelineStage } from '../../lib/shared';
 import { defaultPipelineStages } from '../../lib/shared';
 import { applicationRepository } from '../repositories/application.repository';
@@ -99,10 +100,10 @@ export const stageService = {
     if (NOTIFY_STAGES.has(targetStage)) {
       await (async () => {
         try {
-          const [cand, job, workspace] = await Promise.all([
+          const [cand, job, company] = await Promise.all([
             CandidateModel.findById(app.candidateId).select('name email').lean(),
             JobModel.findById(app.jobId).select('title').lean(),
-            WorkspaceModel.findById(workspaceId).select('name').lean(),
+            companyService.forWorkspace(workspaceId),
           ]);
           if (!cand?.email || !job?.title) return;
           let tmpl: { subject: string; html: string; text: string };
@@ -110,13 +111,13 @@ export const stageService = {
             tmpl = emailTemplates.candidateRejected({
               candidateName: cand.name,
               jobTitle: job.title,
-              companyName: workspace?.name ?? '',
+              companyName: company.name,
             });
           } else if (targetStage === 'HIRED') {
             tmpl = emailTemplates.candidateHired({
               candidateName: cand.name,
               jobTitle: job.title,
-              companyName: workspace?.name ?? '',
+              companyName: company.name,
             });
           } else {
             tmpl = emailTemplates.candidateAdvanced({ candidateName: cand.name, jobTitle: job.title, stage: targetStage });

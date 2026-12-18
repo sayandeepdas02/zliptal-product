@@ -67,6 +67,8 @@ An **Account** is the customer: one per person who signs up (`ownerUserId`, uniq
 - `Workspace.plan` is a read cache of `Account.plan`, refreshed for all of an account's workspaces by the billing webhook. Gate on the account.
 - Access stays per workspace (`WorkspaceMember` + role). `AccountMember` records who is in any of the account's workspaces.
 - Paying (checkout, credit top-ups, the billing portal) is reserved for the account owner (`'accountOwner'` guard; `WorkspaceDto.isAccountOwner` for the UI). Workspace owners and admins can see billing but not pay.
+- **The company's public identity belongs to the account too** (`Account.company`: name, logo, careers URL, `company.service.ts`). Candidates see it on the careers page, job pages and emails; a workspace's own name and logo are internal labels (switcher, invites) and never reach candidates. Only the account owner (the admin) can change it (`'accountOwner'` guard, Settings → Company). One careers URL per account: it lists open roles from every workspace, its content lives on the account's `careersWorkspaceId`, and a changed URL keeps the old one as an alias that redirects.
+- Accounts that predate `company` adopt their current public identity on first read (`initializedAt`), then freeze it. A workspace sitting on its own never-used FREE account while its owner has a paying one is folded into the paying account on first resolve (`reconcileDuplicate`); `npm run backfill:company-profiles` does both for every workspace at once.
 - Legacy duplicates (one account per workspace, from before this model) are folded in by `npm run consolidate:accounts` and kept as tombstones (`mergedIntoAccountId`), so late webhooks can be redirected to the surviving account.
 
 ## Providers

@@ -102,4 +102,6 @@ export type PublicCareersDto = {
   accentColor: string | null;
   coverImageUrl: string | null;
   openings: PublicCareersJob[];
+  /** Set when the requested URL was an old one: the page redirects here (the company's current careers slug). */
+  redirectToSlug?: string | null;
 };

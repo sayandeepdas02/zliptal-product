@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import type { PublicApplicationInput, PublicJobDto, FormQuestion, PublicUploadPresignInput, PublicUploadPresignDto, FileRef } from '../../lib/shared';
 import { PUBLIC_UPLOAD_LIMITS } from '../../lib/shared';
 import { workspaceRepository } from '../repositories/workspace.repository';
+import { companyService } from './company.service';
 import { jobRepository } from '../repositories/job.repository';
 import { candidateRepository } from '../repositories/candidate.repository';
 import { applicationRepository, answersRepository } from '../repositories/application.repository';
@@ -70,11 +71,13 @@ export const applicationService = {
     if (!job || job.status !== 'PUBLISHED') throw notFound('Job not found');
 
     const questions = await formService.getPublicQuestions(String(job._id));
+    // Candidates see the company's identity, not the (internal) workspace's name and logo.
+    const company = await companyService.forWorkspace(String(workspace._id));
     return {
       job: toPublicJobDto(job.toObject(), {
-        name: workspace.name,
+        name: company.name,
         slug: workspace.slug,
-        logoUrl: workspace.logoUrl,
+        logoUrl: company.logoUrl,
       }),
       questions,
     };
@@ -247,7 +250,7 @@ export const applicationService = {
       const confirmEmail = emailTemplates.applicationConfirmation({
         candidateName: candidate.name,
         jobTitle: job.title,
-        companyName: workspace.name,
+        companyName: (await companyService.forWorkspace(String(workspace._id))).name,
       });
       await jobQueue.enqueue(
         'SEND_EMAIL',

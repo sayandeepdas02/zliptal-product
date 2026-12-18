@@ -148,19 +148,31 @@ export default function CareersEmbedPage() {
         </div>
       )}
 
-      {/* URL */}
+      {/* URL: one per company, shared by all its workspaces; only the account admin can change it. */}
       <Card>
         <CardHeader><CardTitle as="h2">Public URL</CardTitle></CardHeader>
         <CardContent className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="shrink-0 text-sm text-muted-foreground">{publicConfig.appUrl}/</span>
-            <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="your-company" className="max-w-[220px]" />
-            <span className="shrink-0 text-sm text-muted-foreground">/careers</span>
-            <SlugIndicator status={slugStatus} />
-          </div>
-          <Button size="sm" onClick={claimSlug} loading={setSlugMut.isPending} disabled={slugStatus !== 'available'}>
-            Save URL
-          </Button>
+          {currentWorkspace.isAccountOwner ? (
+            <>
+              <div className="flex items-center gap-2">
+                <span className="shrink-0 text-sm text-muted-foreground">{publicConfig.appUrl}/</span>
+                <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="your-company" className="max-w-[220px]" />
+                <span className="shrink-0 text-sm text-muted-foreground">/careers</span>
+                <SlugIndicator status={slugStatus} />
+              </div>
+              <Button size="sm" onClick={claimSlug} loading={setSlugMut.isPending} disabled={slugStatus !== 'available'}>
+                Save URL
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                This is your company&apos;s one careers URL, shared by all your workspaces. If you change it, the old link redirects to the new one.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-sm">{currentSlug ? `${publicConfig.appUrl}/${currentSlug}/careers` : 'Not set yet'}</p>
+              <p className="text-xs text-muted-foreground">Only the account admin can change the company&apos;s careers URL.</p>
+            </>
+          )}
         </CardContent>
       </Card>
 

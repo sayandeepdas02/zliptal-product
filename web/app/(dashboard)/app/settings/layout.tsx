@@ -3,9 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { useWorkspace } from '@/components/providers/workspace-provider';
 
 const TABS = [
   { href: '/app/settings', label: 'General', exact: true },
+  // The company's public identity belongs to the account, so only its admin (owner) sees this tab.
+  { href: '/app/settings/company', label: 'Company', ownerOnly: true },
   { href: '/app/settings/members', label: 'Members' },
   { href: '/app/settings/scorecards', label: 'Scorecards' },
   { href: '/app/settings/integrations', label: 'Integrations' },
@@ -15,12 +18,14 @@ const TABS = [
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { currentWorkspace } = useWorkspace();
+  const tabs = TABS.filter((t) => !('ownerOnly' in t) || currentWorkspace.isAccountOwner);
   return (
     <div className="space-y-6">
       <h1 className="text-page-title">Settings</h1>
       <div className="flex items-center gap-1 border-b border-border">
-        {TABS.map((t) => {
-          const active = t.exact ? pathname === t.href : pathname.startsWith(t.href);
+        {tabs.map((t) => {
+          const active = 'exact' in t && t.exact ? pathname === t.href : pathname.startsWith(t.href);
           return (
             <Link
               key={t.href}

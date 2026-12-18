@@ -1,8 +1,9 @@
+import type { HydratedDocument } from 'mongoose';
 import { AccountModel, type AccountDoc } from '../models/account.model';
 import { WorkspaceModel } from '../models/workspace.model';
 import { WorkspaceMemberModel } from '../models/workspace-member.model';
 import { AccountMemberModel } from '../models/account-member.model';
-import { PLAN_CREDIT_ALLOWANCE } from '../../lib/shared';
+import { ACTIVE_BILLING_STATUSES, PLAN_CREDIT_ALLOWANCE } from '../../lib/shared';
 import type { WorkspacePlan, BillingSubscriptionStatus, BillingCycle } from '../../lib/shared';
 
 export interface ApplySubscriptionInput {
@@ -17,6 +18,70 @@ export interface ApplySubscriptionInput {
   cancelAtPeriodEnd: boolean;
 }
 
+type LiveAccount = HydratedDocument<AccountDoc>;
+
+/** Paying (or Lifetime): the account that must win when a person ended up with several. */
+function isEntitled(a: Pick<AccountDoc, 'plan' | 'billing'>): boolean {
+  return (
+    a.plan !== 'FREE' ||
+    Boolean(a.billing?.lifetime?.purchasedAt) ||
+    ACTIVE_BILLING_STATUSES.includes((a.billing?.subscriptionStatus ?? 'none') as (typeof ACTIVE_BILLING_STATUSES)[number])
+  );
+}
+
+/** A never-used duplicate: unpaid, no Dodo customer or subscription, no purchased credits. Safe to fold into the owner's real account. */
+function isEmptyDuplicate(a: Pick<AccountDoc, 'plan' | 'billing' | 'credits'>): boolean {
+  return (
+    !isEntitled(a) &&
+    !a.billing?.customerId &&
+    !a.billing?.subscriptionId &&
+    (a.credits?.purchasedBalance ?? 0) === 0
+  );
+}
+
+/**
+ * The account that represents a person: a paying one if they have any, else the oldest.
+ * Deterministic, so every caller agrees on which one workspaces should hang off.
+ */
+async function pickPrimaryForOwner(ownerUserId: unknown) {
+  const live = await AccountModel.find({ ownerUserId, mergedIntoAccountId: null }).sort({ _id: 1 });
+  return live.find((a) => isEntitled(a)) ?? live[0] ?? null;
+}
+
+/**
+ * Self-heal for legacy data: a workspace created before accounts were shared can sit on its
+ * own empty, unpaid account (so it shows the paywall even though its owner pays). When the
+ * workspace's account is such a duplicate and the same person owns a better one, fold the
+ * duplicate into it: workspaces and members move over and the duplicate becomes a tombstone
+ * (the same shape consolidate-accounts leaves). Entitled accounts cost nothing here.
+ * Idempotent and race-safe: every step is a conditional update that a second caller repeats harmlessly.
+ */
+async function reconcileDuplicate(account: LiveAccount): Promise<LiveAccount> {
+  if (isEntitled(account) || account.mergedIntoAccountId) {
+    if (!account.mergedIntoAccountId) return account;
+    return (await AccountModel.findById(account.mergedIntoAccountId)) ?? account;
+  }
+  const primary = await pickPrimaryForOwner(account.ownerUserId);
+  if (!primary || primary._id.equals(account._id) || !isEmptyDuplicate(account)) return account;
+
+  const lifetime = Boolean(primary.billing?.lifetime?.purchasedAt);
+  await WorkspaceModel.updateMany({ accountId: account._id }, { $set: { accountId: primary._id, plan: primary.plan, lifetime } });
+  const members = await AccountMemberModel.find({ accountId: account._id }).lean();
+  if (members.length) {
+    await AccountMemberModel.bulkWrite(
+      members.map((m) => ({
+        updateOne: {
+          filter: { accountId: primary._id, userId: m.userId },
+          update: { $setOnInsert: { accountId: primary._id, userId: m.userId, role: m.role, clerkMembershipId: m.clerkMembershipId ?? null } },
+          upsert: true,
+        },
+      })),
+    );
+  }
+  await AccountModel.updateOne({ _id: account._id, mergedIntoAccountId: null }, { $set: { mergedIntoAccountId: primary._id } });
+  return primary;
+}
+
 export const accountRepository = {
   create: (data: Partial<AccountDoc>) => AccountModel.create(data),
   findById: (id: string) => AccountModel.findById(id),
@@ -29,8 +94,7 @@ export const accountRepository = {
    * Accounts already merged into another (tombstones) are never returned: their
    * owner's live account may well be a newer one.
    */
-  findByOwner: (userId: string) =>
-    AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 }),
+  findByOwner: (userId: string) => pickPrimaryForOwner(userId),
 
   /**
    * Return the user's account, creating it only if they own none. Creating a
@@ -42,14 +106,20 @@ export const accountRepository = {
    * in an environment, a post-insert re-read does the same job — if a concurrent
    * call also created one, keep the oldest and discard ours (brand new, empty).
    */
-  findOrCreateForOwner: async (userId: string, name: string) => {
-    const live = () => AccountModel.findOne({ ownerUserId: userId, mergedIntoAccountId: null }).sort({ _id: 1 });
+  findOrCreateForOwner: async (userId: string, name: string, logoUrl?: string | null) => {
+    const live = () => pickPrimaryForOwner(userId);
     const existing = await live();
     if (existing) return existing;
 
     let created;
     try {
-      created = await AccountModel.create({ name, ownerUserId: userId as unknown as AccountDoc['ownerUserId'] });
+      // A new account's public identity is chosen now (the first workspace's name and logo) and
+      // then belongs to the company, not to that workspace.
+      created = await AccountModel.create({
+        name,
+        ownerUserId: userId as unknown as AccountDoc['ownerUserId'],
+        company: { name, logoUrl: logoUrl || null, initializedAt: new Date() },
+      });
     } catch (err) {
       if ((err as { code?: number }).code === 11000) {
         const winner = await live();
@@ -96,11 +166,17 @@ export const accountRepository = {
    */
   ensureForWorkspace: async (workspaceId: string) => {
     const fast = await WorkspaceModel.findById(workspaceId).select('accountId').lean();
-    if (fast?.accountId) return AccountModel.findById(fast.accountId);
+    if (fast?.accountId) {
+      const linked = await AccountModel.findById(fast.accountId);
+      return linked ? reconcileDuplicate(linked) : null;
+    }
 
     const ws = await WorkspaceModel.findById(workspaceId);
     if (!ws) return null;
-    if (ws.accountId) return AccountModel.findById(ws.accountId);
+    if (ws.accountId) {
+      const linked = await AccountModel.findById(ws.accountId);
+      return linked ? reconcileDuplicate(linked) : null;
+    }
 
     // Link the workspace to an account that already exists (re-read after the
     // claim so a concurrent winner is honoured).
@@ -112,7 +188,7 @@ export const accountRepository = {
 
     // An unlinked workspace belongs to its creator's account — never mint a second
     // one (that would hand them a second, empty billing account and a second paywall).
-    const ownerAccount = await AccountModel.findOne({ ownerUserId: ws.createdBy, mergedIntoAccountId: null }).sort({ _id: 1 });
+    const ownerAccount = await pickPrimaryForOwner(ws.createdBy);
     if (ownerAccount) return linkWorkspace(String(ownerAccount._id));
 
     const plan = ((ws.plan as WorkspacePlan) ?? 'FREE') as WorkspacePlan;
