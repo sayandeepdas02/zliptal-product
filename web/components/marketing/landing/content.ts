@@ -266,6 +266,7 @@ export const FOOTER = {
         { label: 'Contact', href: `mailto:${CONTACT_EMAIL}` },
         { label: 'LinkedIn', href: COMPANY_PROFILES.linkedinUrl },
         { label: 'X (Twitter)', href: COMPANY_PROFILES.xUrl },
+        { label: 'Instagram', href: COMPANY_PROFILES.instagramUrl },
         { label: 'Log in', href: '/sign-in' },
         { label: 'Get started', href: '/sign-up' },
       ],
