@@ -4,6 +4,7 @@ import { Appear } from './motion';
 import { HeroDashboard } from './hero-dashboard';
 import { GradientButton, Pill, TYPE } from './primitives';
 import { HERO } from './content';
+import { ProductHuntBadge } from './product-hunt-badge';
 
 /** Bootstrap's "people-fill", the glyph the Framer design uses in its hero badge (16×12). Takes the text colour. */
 export function PeopleIcon() {
@@ -79,6 +80,7 @@ export function Hero() {
           <GradientButton href={HERO.cta.href} tone="light">
             {HERO.cta.label}
           </GradientButton>
+          <ProductHuntBadge />
         </Appear>
 
         {/* The shot's column: SHOT_CUT's percentage resolves against its width. */}

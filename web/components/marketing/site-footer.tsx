@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { ComingSoon, Logo } from './site-header';
 import { SummarizeWithAI } from './summarize-with-ai';
+import { ProductHuntBadge } from './landing/product-hunt-badge';
 import { Reveal } from './landing/motion';
 import { TYPE } from './landing/primitives';
 import { BRAND, FOOTER, type FooterItem } from './landing/content';
@@ -66,6 +67,7 @@ export function SiteFooter() {
                 <div className="flex flex-col items-start gap-2.5">
                   <Logo />
                   <p className={cn('text-pretty text-lp-gray-800', TYPE.body)}>{FOOTER.tagline}</p>
+                  <ProductHuntBadge className="mt-2.5" />
                 </div>
                 <SummarizeWithAI />
               </div>
