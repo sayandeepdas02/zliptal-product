@@ -20,7 +20,7 @@ export const BRAND = 'Zliptal';
 
 export const HERO = {
   badge: 'Built for fast moving teams',
-  title: 'The #1 AI Native Hiring Platform',
+  title: 'Simplest ATS for Hiring Teams',
   lead: ['Zliptal is an AI native hiring tool that is fast and simple.', 'Built for founders & hiring managers.'],
   cta: { label: 'Get Started', href: '/sign-up' },
   /**
