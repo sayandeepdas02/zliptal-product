@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 /*
  * Social share images (1200×630), in the landing hero's look: its painted sky
  * (public/og/sky.jpg, the upper sky of hero-landscape.webp), a deep-blue wash
- * behind white text, and the F-mark with the "Zliptal" wordmark. Set in the
+ * behind white text, and the Z mark with the "Zliptal" wordmark. Set in the
  * marketing fonts, Manrope and Inter, loaded from assets/og-fonts (the image
  * renderer can't use next/font). Node.js runtime only: everything is read from disk.
  */
@@ -85,7 +85,7 @@ function Frame({ wordmark = 'Zliptal', top = 58, children }: { wordmark?: string
 
 /**
  * A page's share image: a headline and an optional line under it. `wordmark` is the
- * name beside the F-mark: the brand by default; the app's pages pass their configured name.
+ * name beside the Z mark: the brand by default; the app's pages pass their configured name.
  */
 export function OGLayout({ headline, subtitle, wordmark }: { headline: string; subtitle?: string; wordmark?: string }) {
   return (
