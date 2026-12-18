@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { CONTACT } from '@/lib/contact';
 import { COMPANY_PROFILES } from '@/lib/founder';
 import { Blocks, BookOpen, BriefcaseBusiness, Newspaper, Scale } from 'lucide-react';
+import { GROUP_META, pagePath, pagesIn, type PageGroup } from '@/components/marketing/pages/data';
 
 /*
  * Landing page copy. The layout (card counts, line lengths) is the Framer
@@ -156,8 +157,14 @@ export interface NavGroup {
  * Nav links (desktop pill + mobile menu). A group opens as a dropdown in the
  * pill and expands in place in the phone menu.
  */
+/** A dropdown's rows: one per page of a marketing group (product, use-cases, features). */
+function groupItems(...groups: PageGroup[]): NavGroup['items'] {
+  return groups.flatMap((g) => pagesIn(g)).map((p) => ({ label: p.name, href: pagePath(p), icon: p.icon }));
+}
+
 export const NAV_LINKS: (NavLinkItem | NavGroup)[] = [
-  { label: 'Product', href: '/#product' },
+  { label: 'Product', items: groupItems('product', 'features') },
+  { label: 'Use cases', items: groupItems('use-cases') },
   { label: 'Pricing', href: '/pricing' },
   {
     label: 'Resources',
@@ -223,16 +230,16 @@ export const FOOTER = {
   /** The link directory: four columns, only pages that exist (or are locked as coming soon). */
   columns: [
     {
-      title: 'Product',
-      // The six cards of the landing's Product section; none has its own page yet.
-      links: [
-        { label: 'Applicant Tracking & Job Board', href: '/#product' },
-        { label: 'Analytics', href: '/#product' },
-        { label: 'Video Application Forms', href: '/#product' },
-        { label: 'Talent Sourcing (TalentGPT)', href: '/#product' },
-        { label: 'Careers Website', href: '/#product' },
-        { label: 'Referrals', href: '/#product' },
-      ],
+      title: GROUP_META.product.label,
+      links: pagesIn('product').map((p) => ({ label: p.name, href: pagePath(p) })),
+    },
+    {
+      title: GROUP_META.features.label,
+      links: pagesIn('features').map((p) => ({ label: p.name, href: pagePath(p) })),
+    },
+    {
+      title: GROUP_META['use-cases'].label,
+      links: pagesIn('use-cases').map((p) => ({ label: p.name, href: pagePath(p) })),
     },
     {
       title: 'Resources',

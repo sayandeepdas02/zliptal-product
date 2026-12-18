@@ -61,7 +61,7 @@ export function SiteFooter() {
         <Reveal className="flex flex-col gap-[100px] px-5 py-[30px] tablet:px-10 tablet:py-[50px] desktop:gap-[130px] desktop:px-[60px]">
           <div className="flex flex-col gap-[60px] tablet:gap-[50px]">
             {/* The brand row (with the ask-an-AI buttons on its right from desktop), then the four link columns. */}
-            <div className="grid grid-cols-2 gap-x-5 gap-y-[50px] tablet:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-[50px] tablet:grid-cols-3 desktop:grid-cols-6">
               <div className="col-span-full flex flex-col gap-[30px] desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-10">
                 <div className="flex flex-col items-start gap-2.5">
                   <Logo />

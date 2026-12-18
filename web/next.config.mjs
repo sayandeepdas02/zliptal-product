@@ -50,6 +50,8 @@ const nextConfig = {
       // Billing moved onto the pricing page. Keeps old links, bookmarks and in-flight
       // checkout returns working (the query string, e.g. ?checkout=success, carries over).
       { source: '/app/settings/billing', destination: '/app/pricing', permanent: false },
+      // The first brief's spelling of the sourcing feature page.
+      { source: '/features/soucing-talent-and-outbound', destination: '/features/sourcing-talent-and-outbound', permanent: true },
     ];
   },
 };
