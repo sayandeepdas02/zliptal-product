@@ -1,6 +1,6 @@
 # Architecture
 
-Zliptal is **one Next.js app** (`web/`, TypeScript) deployed on Vercel, with MongoDB Atlas as the only datastore. The UI and the API share a codebase, a deploy and an origin: there is no separate backend service and no always-on worker.
+Zliptal is **one Next.js app** (`web/`, TypeScript) deployed as a Cloudflare Worker, with MongoDB Atlas as the only datastore. The UI and the API share a codebase, a deploy and an origin: there is no separate backend service and no always-on worker.
 
 ```
 web/
@@ -38,12 +38,12 @@ Route files contain no logic. The kernel (`web/server/api/route.ts`) replaced th
 Anything slow is enqueued in the `jobs_queue` collection (atomic claim, retry with backoff, dead-letter, idempotency keys), never done in the request:
 
 - **Immediately:** a request that enqueues work schedules one background drain for itself with Next's `after()`, so resume parsing, screening, emails and webhooks start right after the response.
-- **Safety net:** a Vercel Schedule (`web/vercel.json`, every 15 minutes) calls `GET /api/internal/queue/drain` to pick up retries, delayed jobs and anything a crashed invocation left behind. The endpoint requires `Authorization: Bearer $CRON_SECRET`.
+- **Safety net:** the Worker's cron trigger (`web/worker/index.ts`, every 15 minutes) calls `GET /api/internal/queue/drain` to pick up retries, delayed jobs and anything a crashed invocation left behind. The endpoint requires `Authorization: Bearer $CRON_SECRET`.
 - **Events:** `EventBus.publish` writes to `events` and notifies in-process subscribers (registered once per instance by `events/bootstrap.ts`).
 
 ## Uploads
 
-Vercel caps request bodies at 4.5MB, so candidates' files go **directly to object storage** (Cloudflare R2 / S3):
+Request bodies are kept small on purpose (serverless platforms cap them, and the Worker has a CPU budget), so candidates' files go **directly to object storage** (Cloudflare R2 / S3):
 
 1. `POST /api/v1/public/jobs/:ws/:job/uploads/presign` returns presigned PUT URLs (type and size pinned);
 2. the browser PUTs each file to storage;

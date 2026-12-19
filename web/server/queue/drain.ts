@@ -51,7 +51,7 @@ export interface DrainResult {
 
 /**
  * Runs due jobs until `budgetMs` is spent or the queue is empty. Replaces the always-on Render
- * worker: it is called right after requests that enqueue work (Next.js `after()`) and by a Vercel
+ * worker: it is called right after requests that enqueue work (Next.js `after()`) and by the Worker's
  * Schedule as a safety net for retries, delayed jobs and stuck jobs. Claiming is atomic, so
  * overlapping drains never run the same job twice.
  */

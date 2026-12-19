@@ -103,7 +103,7 @@ const envSchema = z.object({
   CLERK_SECRET_KEY: z.string().optional().default(''),
   CLERK_PUBLISHABLE_KEY: z.string().optional().default(''),
   CLERK_WEBHOOK_SECRET: z.string().optional().default(''),
-  /** Shared secret Vercel (Schedules/Cron) sends as `Authorization: Bearer …` to /api/internal/queue/drain. */
+  /** Shared secret the Worker's cron sends as `Authorization: Bearer …` to /api/internal/queue/drain. */
   CRON_SECRET: z.string().optional().default(''),
 
   SENTRY_DSN: z.string().optional().default(''),
@@ -213,7 +213,7 @@ function buildConfig() {
         clientSecret: e.GOOGLE_CLIENT_SECRET,
         redirectUri: e.GOOGLE_CALENDAR_REDIRECT_URI || `${e.PUBLIC_APP_URL}/api/v1/integrations/google-calendar/callback`,
       },
-      /** Virus scanning needs a raw TCP clamd and is not available on Vercel; the flag stays off. */
+      /** Virus scanning needs a raw TCP clamd and is not available on Workers; the flag stays off. */
       avScan: { host: '', port: 3310 },
       sourcing: { apiKey: e.MONID_API_KEY, maxResults: e.MONID_MAX_RESULTS },
     },
