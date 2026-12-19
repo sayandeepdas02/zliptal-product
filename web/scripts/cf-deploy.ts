@@ -109,7 +109,7 @@ function main(): number {
 
   const target = arg('target');
   if (target !== 'staging' && target !== 'production') {
-    console.error('Usage: cf-deploy --target staging|production [--env-file <dotenv>] [--dry-run] | --check');
+    console.error('Usage: cf-deploy --target staging|production [--env-file <dotenv>] [--dry-run] [--force] | --check');
     return 2;
   }
   const envFile = arg('env-file');
@@ -141,7 +141,7 @@ function main(): number {
   const file = join(dir, 'secrets.json');
   try {
     writeFileSync(file, JSON.stringify(secrets), { mode: 0o600 });
-    const args = ['cf', 'deploy', '--secrets-file', file, ...(flag('dry-run') ? ['--dry-run'] : []), ...(arg('message') ? ['--message', arg('message')!] : [])];
+    const args = ['cf', 'deploy', '--secrets-file', file, ...(flag('dry-run') ? ['--dry-run'] : []), ...(flag('force') ? ['--force'] : []), ...(arg('message') ? ['--message', arg('message')!] : [])];
     // The build and the config read the settings (and NEXT_PUBLIC_* values) from the child's environment.
     const childEnv: NodeJS.ProcessEnv = { ...process.env };
     for (const n of [...ALL_SETTINGS, ...ALL_SECRETS, ...BUILD_PUBLIC, ...DEPLOY_VARS]) if (env[n]) childEnv[n] = env[n]!;
