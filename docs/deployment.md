@@ -9,7 +9,8 @@ The app runs as one Worker (vinext build of the Next.js app, `web/worker/index.t
 | Worker config (bindings, cron, placement) | `web/cloudflare.config.ts` |
 | Deploy + checks | `web/scripts/cf-deploy.ts` (`npm run cf:deploy`, `npm run cf:check`) |
 | CI deploys | `.github/workflows/deploy-cloudflare.yml` (manual: Actions → Run workflow) |
-| Build guard on every PR | `cloudflare` job in `.github/workflows/ci.yml` |
+| Build guard on every non-draft PR | the Cloudflare build step of the `verify` job in `.github/workflows/ci.yml` |
+| Actions minutes | docs-only changes and drafts run nothing; a squash-merged PR is not re-run on main; a newer push cancels the older run; one install per run. Set Billing > Budgets and alerts > Actions to $0 and keep a valid payment method (a failed payment blocks every run). |
 
 `npm run cf:check` fails when `server/config/env.ts`, `cloudflare.env.ts` and the deploy workflow disagree, so a new env var cannot silently be undefined in production.
 
