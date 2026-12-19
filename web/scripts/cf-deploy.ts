@@ -170,8 +170,9 @@ async function main(): Promise<number> {
     // The build and the config read the settings (and NEXT_PUBLIC_* values) from the child's environment.
     const childEnv: NodeJS.ProcessEnv = { ...process.env };
     for (const n of [...ALL_SETTINGS, ...ALL_SECRETS, ...BUILD_PUBLIC, ...DEPLOY_VARS]) if (env[n]) childEnv[n] = env[n]!;
+    // Before the deploy, so a stale secret cannot shadow a plain-text setting of the same name.
+    if (!flag('dry-run')) await pruneUndeclaredSecrets(childEnv, Object.keys(secrets));
     const r = spawnSync('npx', args, { cwd: webDir, stdio: 'inherit', env: childEnv });
-    if (r.status === 0 && !flag('dry-run')) await pruneUndeclaredSecrets(childEnv, Object.keys(secrets));
     return r.status ?? 1;
   } finally {
     rmSync(dir, { recursive: true, force: true });

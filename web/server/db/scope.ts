@@ -7,11 +7,11 @@ import { logger } from '../utils/logger';
  * Per-request database connections.
  *
  * Cloudflare Workers forbid using an I/O object (a socket, a stream) created in one request from
- * another request, so the process-wide pooled connection that works on Node and Vercel fails there
+ * another request, so the process-wide pooled connection that works on Node fails there
  * ("Cannot perform I/O on behalf of a different request"). In per-request mode each request opens
  * its own short-lived connection, `withDatabase()` makes it the connection every model resolves to
  * (via AsyncLocalStorage, see ./model), and it is closed when the request and its background work
- * are done. On Node and Vercel the shared pool is kept (mode "shared"): nothing changes there.
+ * are done. On Node the shared pool is kept (mode "shared"): nothing changes there.
  *
  *   DB_MODE=per-request | shared   (default: per-request on Workers, shared everywhere else)
  */

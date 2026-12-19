@@ -38,7 +38,7 @@ web/
 ```
 
 - **Database:** MongoDB + Mongoose
-- **Background jobs:** MongoDB-backed `jobs_queue` (atomic claim, retry/backoff, dead-letter) drained right after requests via Next's `after()`, with a Vercel Schedule as a safety net. No worker process, no Redis.
+- **Background jobs:** MongoDB-backed `jobs_queue` (atomic claim, retry/backoff, dead-letter) drained right after requests via Next's `after()`, with the Worker's 15-minute cron as a safety net. No worker process, no Redis.
 - **Rate limits:** MongoDB counters with a TTL index
 - **Files:** Cloudflare R2 / S3, uploaded directly from the browser with presigned URLs
 - **Providers behind interfaces** (real adapter when keys are present, mock only in dev/test): AI (OpenRouter/Anthropic/OpenAI), email (Resend), storage (S3/R2), billing (Dodo), calendar (Google), sourcing (Monid)
@@ -93,7 +93,7 @@ npm run db:seed        # seed dev data
 
 ## Deployment
 
-Everything runs on **Vercel** (project Root Directory `web`) with **MongoDB Atlas**, **Cloudflare R2/S3**, **Clerk**, **Dodo Payments**, **Resend** and **OpenRouter**. There is no separate backend or worker. Step-by-step setup, webhook URLs and the post-deploy checklist are in [`docs/deployment.md`](docs/deployment.md).
+Everything runs on a **Cloudflare Worker** (built from `web`) with **MongoDB Atlas**, **Cloudflare R2/S3**, **Clerk**, **Dodo Payments**, **Resend** and **OpenRouter**. There is no separate backend or worker. Step-by-step setup, webhook URLs and the post-deploy checklist are in [`docs/deployment.md`](docs/deployment.md).
 
 ## License
 

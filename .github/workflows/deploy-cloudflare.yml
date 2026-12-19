@@ -1,8 +1,7 @@
 name: Deploy to Cloudflare
 
-# Deploys the app to a Cloudflare Worker. Runs only on request (Actions tab > Run workflow), so the
-# Vercel deployment stays live until the cutover. Each target is a GitHub Environment (cf-staging, cf-production) holding its own
-# secrets and variables: see docs/deployment-cloudflare.md for the list and how to create them.
+# Deploys the app to a Cloudflare Worker. Runs only on request (Actions tab > Run workflow). Each target is a GitHub Environment (cf-staging, cf-production) holding its own
+# secrets and variables: see docs/deployment.md for the list and how to create them.
 on:
   workflow_dispatch:
     inputs:

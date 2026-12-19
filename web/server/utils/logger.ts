@@ -2,7 +2,7 @@ import pino from 'pino';
 import { config } from '../config/env';
 
 /**
- * Structured logger: JSON lines on stdout (Vercel collects them), silent in tests.
+ * Structured logger: JSON lines on stdout (Workers observability collects them), silent in tests.
  * No `pino-pretty` transport: it spawns a worker thread, which does not survive Next.js bundling.
  * Pipe through `npx pino-pretty` locally if you want readable output.
  * Never log secrets, tokens, or full candidate PII / resume content (spec §64).

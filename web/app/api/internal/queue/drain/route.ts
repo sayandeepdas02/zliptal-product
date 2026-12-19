@@ -20,7 +20,7 @@ function authorised(req: Request): boolean {
 
 /**
  * Runs due background jobs (resume parsing, screening, emails, webhooks, billing events, campaigns).
- * Called by a Vercel Schedule as a safety net, and by drain passes that chain themselves. Normally jobs
+ * Called by the Worker's cron as a safety net, and by drain passes that chain themselves. Normally jobs
  * run right after the request that enqueued them (see the route kernel).
  */
 async function handle(req: Request): Promise<Response> {

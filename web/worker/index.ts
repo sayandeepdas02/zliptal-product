@@ -3,9 +3,9 @@ import handler from 'vinext/server/fetch-handler';
 export * from 'vinext/server/fetch-handler';
 
 /**
- * The Worker entry: vinext's request handler plus the cron that replaces the Vercel Schedule in
- * vercel.json. Every 15 minutes it calls the queue drain route (retries and delayed jobs), which
- * checks the CRON_SECRET bearer exactly as it did for Vercel.
+ * The Worker entry: vinext's request handler plus the 15-minute cron (cron trigger in
+ * cloudflare.config.ts). Every 15 minutes it calls the queue drain route (retries and delayed jobs), which
+ * checks the CRON_SECRET bearer as for any caller.
  */
 interface Env {
   CRON_SECRET: string;

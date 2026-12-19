@@ -21,7 +21,7 @@ export default defineConfig({
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
-    // Replaces the Vercel Schedule in vercel.json: retries and delayed jobs.
+    // The Worker's cron (see triggers) drains retries and delayed jobs.
     observability: { enabled: true },
     // Run next to the database: each request makes many sequential Mongo round trips on a fresh
     // connection, so the Worker-to-Atlas distance matters far more than the visitor-to-Worker one.
@@ -33,7 +33,10 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       ...Object.fromEntries(secrets.map((name) => [name, bindings.secret()])),
-      ...Object.fromEntries(settings.map((name) => [name, bindings.text(process.env[name] ?? "")])),
+      ...Object.fromEntries(settings.map((name) => [name, bindings.text(process.env[name] ?? (name === "AUTH_ALLOW_TEST_TOKENS" ? "false" : ""))])),
+      // Workers do not set NODE_ENV, and the app treats an unset value as development (test tokens on,
+      // stack traces in errors, mock fallbacks). Every deployed Worker, staging included, runs as production.
+      NODE_ENV: bindings.text("production"),
     },
   }),
 });
