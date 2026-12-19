@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { WORKSPACE_PLANS, BILLING_SUBSCRIPTION_STATUSES, BILLING_CYCLES } from '../../lib/shared';
 
 const billingSchema = new Schema(

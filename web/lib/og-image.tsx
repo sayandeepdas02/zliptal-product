@@ -1,34 +1,39 @@
 import { ImageResponse } from 'next/og';
 import type { ReactElement, ReactNode } from 'react';
+import { OG_ASSETS } from './og-assets.generated';
 
 /*
  * Social share images (1200×630), in the landing hero's look: its painted sky
  * (public/og/sky.jpg, the upper sky of hero-landscape.webp), a deep-blue wash
  * behind white text, and the Z mark with the "Zliptal" wordmark. Set in the
  * marketing fonts, Manrope and Inter, loaded from assets/og-fonts (the image
- * renderer can't use next/font). Node.js runtime only: everything is read from disk.
+ * renderer can't use next/font). Fonts and artwork are inlined as base64 (og-assets.generated.ts) so this
+ * runs without a filesystem, e.g. on Cloudflare Workers.
  */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-/** Read a file from the project and return its bytes. */
-function readProjectFile(...segments: string[]): Buffer {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { readFileSync } = require('fs') as typeof import('fs');
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { join } = require('path') as typeof import('path');
-  return readFileSync(join(process.cwd(), ...segments));
+/** An inlined asset (lib/og-assets.generated.ts, built by `npm run og:assets`) as bytes. */
+function assetBytes(key: string): Uint8Array {
+  const b64 = OG_ASSETS[key];
+  if (!b64) throw new Error(`og-image: ${key} is not in og-assets.generated.ts; add it to scripts/gen-og-assets.mjs`);
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
-/** Read a file from /public and return a base64 data URI. */
+/** A /public image as a base64 data URI. */
 export function publicAssetDataUri(filename: string): string {
   const ext = filename.split('.').pop() ?? 'png';
   const mime = ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/png';
-  return `data:${mime};base64,${readProjectFile('public', filename).toString('base64')}`;
+  const b64 = OG_ASSETS[`public/${filename}`];
+  if (!b64) throw new Error(`og-image: public/${filename} is not in og-assets.generated.ts; add it to scripts/gen-og-assets.mjs`);
+  return `data:${mime};base64,${b64}`;
 }
 
 function ogFonts() {
-  const font = (file: string) => readProjectFile('assets', 'og-fonts', file);
+  const font = (file: string) => assetBytes(`assets/og-fonts/${file}`).buffer as ArrayBuffer;
   return [
     { name: 'Manrope', data: font('manrope-600.woff'), weight: 600 as const, style: 'normal' as const },
     { name: 'Manrope', data: font('manrope-700.woff'), weight: 700 as const, style: 'normal' as const },

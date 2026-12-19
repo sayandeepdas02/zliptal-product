@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { FORM_QUESTION_TYPES, MULTIPLE_CHOICE_VARIANTS, OTHER_LINK_PLATFORMS } from '../../lib/shared';
 
 const formOptionSchema = new Schema(

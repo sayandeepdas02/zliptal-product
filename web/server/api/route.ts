@@ -3,7 +3,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import qs from 'qs';
 import type { ZodType } from 'zod';
 import { config } from '../config/env';
-import { connectDatabase } from '../db/connect';
+import { withDatabase } from '../db/connect';
 import { ensureEventSubscribers } from '../events/bootstrap';
 import { setEnqueueHook } from '../queue/job-queue';
 import { runDrainPass } from '../queue/trigger';
@@ -162,8 +162,7 @@ export function route<B = any, Q = any, P = any>(opts: RouteOptions<B, Q, P>, ha
     let response: Response;
 
     try {
-      response = await requestState.run(state, async () => {
-        await connectDatabase();
+      response = await requestState.run(state, () => withDatabase(async () => {
         ensureEventSubscribers();
         const ip = clientIp(req);
 
@@ -200,7 +199,7 @@ export function route<B = any, Q = any, P = any>(opts: RouteOptions<B, Q, P>, ha
           requestId,
         };
         return toResponse(await handler(c as HandlerContext<B, Q, P>), baseHeaders);
-      });
+      }));
     } catch (err) {
       response = errorToResponse(err, {
         requestId,

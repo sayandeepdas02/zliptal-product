@@ -1,6 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import matter from 'gray-matter';
+import { LEGAL } from './content.generated';
 
 /**
  * Legal pages (privacy, terms, cookies, refunds). Like the blog, each is a
@@ -8,7 +7,6 @@ import matter from 'gray-matter';
  * edited without touching components. Server-only by virtue of `node:fs`.
  */
 
-const LEGAL_DIR = path.join(process.cwd(), 'content/legal');
 
 export type LegalSlug = 'privacy' | 'terms' | 'cookies' | 'refund-policy';
 
@@ -21,7 +19,7 @@ export interface LegalDoc {
 }
 
 export function getLegalDoc(slug: LegalSlug): LegalDoc {
-  const { data, content } = matter(fs.readFileSync(path.join(LEGAL_DIR, `${slug}.md`), 'utf8'));
+  const { data, content } = matter(LEGAL[`${slug}.md`] ?? '');
   return {
     title: String(data.title),
     description: String(data.description),

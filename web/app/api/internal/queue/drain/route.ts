@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { config } from '@/server/config/env';
-import { connectDatabase } from '@/server/db/connect';
+import { withDatabase } from '@/server/db/connect';
 import { drain } from '@/server/queue/drain';
 import { logger } from '@/server/utils/logger';
 
@@ -28,8 +28,7 @@ async function handle(req: Request): Promise<Response> {
     return Response.json({ success: false, error: { code: 'UNAUTHORIZED', message: 'Unauthorized' } }, { status: 401 });
   }
   try {
-    await connectDatabase();
-    const result = await drain();
+    const result = await withDatabase(() => drain());
     return Response.json({ success: true, data: result });
   } catch (err) {
     logger.error({ err }, 'queue drain failed');

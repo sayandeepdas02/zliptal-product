@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { JOB_STATUSES, EMPLOYMENT_TYPES, WORK_MODES } from '../../lib/shared';
 
 const jobSkillSchema = new Schema(

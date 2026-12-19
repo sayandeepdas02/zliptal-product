@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { REFERRAL_REWARD_STATUSES } from '../../lib/shared';
 
 const referralSchema = new Schema(

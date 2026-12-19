@@ -1,5 +1,7 @@
 # Deployment (Vercel + MongoDB Atlas)
 
+> Moving to Cloudflare Workers? See [deployment-cloudflare.md](deployment-cloudflare.md). This page describes the Vercel setup that is live until the cutover.
+
 Everything runs on one Vercel project (Root Directory `web`). MongoDB Atlas is the database; Cloudflare R2 (or S3) holds files; Clerk, Dodo Payments, Resend, OpenRouter and Monid are external services.
 
 ## Vercel project settings

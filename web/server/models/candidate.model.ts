@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { PROCESSING_STATUSES, AV_SCAN_STATUSES, GDPR_STATUSES } from '../../lib/shared';
 
 const resumeSchema = new Schema(

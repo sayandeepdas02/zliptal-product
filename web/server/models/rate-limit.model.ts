@@ -1,4 +1,5 @@
-import mongoose, { Schema } from 'mongoose';
+import { Schema } from 'mongoose';
+import { model } from '../db/model';
 
 /** One counter per (bucket, client key, time window); a TTL index removes finished windows. See ratelimit/mongo-limiter.ts. */
 const schema = new Schema(
@@ -7,4 +8,4 @@ const schema = new Schema(
 );
 schema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
 
-export const RateLimitModel = mongoose.models.RateLimit || mongoose.model('RateLimit', schema);
+export const RateLimitModel = model('RateLimit', schema);

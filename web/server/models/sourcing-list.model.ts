@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 
 /** A talent pool: a named, workspace-scoped bucket of sourced contacts. */
 const sourcingListSchema = new Schema(
