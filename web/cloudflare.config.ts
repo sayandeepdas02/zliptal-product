@@ -27,6 +27,8 @@ export default defineConfig({
     // connection, so the Worker-to-Atlas distance matters far more than the visitor-to-Worker one.
     // Set CF_PLACEMENT_REGION to the Atlas cluster's cloud region, e.g. "aws:ap-south-1".
     ...(process.env.CF_PLACEMENT_REGION ? { placement: { region: process.env.CF_PLACEMENT_REGION } } : {}),
+    // Custom domains (comma-separated, e.g. "zliptal.com,www.zliptal.com"); the zone must be on this account.
+    ...(process.env.CF_DOMAINS ? { domains: process.env.CF_DOMAINS.split(",").map((d) => d.trim()).filter(Boolean) } : {}),
     triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
     env: {
       ASSETS: bindings.assets(),

@@ -88,7 +88,7 @@ export const BUILD_PUBLIC = [
 ] as const;
 
 /** Deploy-time knobs (not bindings). */
-export const DEPLOY_VARS = ['CF_WORKER_NAME', 'CF_PLACEMENT_REGION', 'CF_BASE_URL'] as const;
+export const DEPLOY_VARS = ['CF_WORKER_NAME', 'CF_PLACEMENT_REGION', 'CF_BASE_URL', 'CF_DOMAINS'] as const;
 
 export const ALL_SECRETS: readonly string[] = [...REQUIRED_SECRETS, ...OPTIONAL_SECRETS];
 export const ALL_SETTINGS: readonly string[] = [...REQUIRED_SETTINGS, ...OPTIONAL_SETTINGS];

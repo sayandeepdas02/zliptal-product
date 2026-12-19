@@ -86,13 +86,38 @@ function productionProblems(env: Record<string, string | undefined>): string[] {
   return p;
 }
 
+/**
+ * A deploy never removes secrets it does not declare, so a value from an earlier deploy (for example a
+ * test MOCK_EXTERNAL_SERVICES=true) would silently stay live. Delete every secret binding that is not in
+ * this deploy's list. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; without them it only warns.
+ */
+async function pruneUndeclaredSecrets(env: NodeJS.ProcessEnv, declared: string[]): Promise<void> {
+  const token = env.CLOUDFLARE_API_TOKEN;
+  const account = env.CLOUDFLARE_ACCOUNT_ID;
+  const worker = env.CF_WORKER_NAME || 'zliptal-web';
+  if (!token || !account) {
+    console.warn('Skipping the stale-secret check: set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to enable it.');
+    return;
+  }
+  const base = `https://api.cloudflare.com/client/v4/accounts/${account}/workers/scripts/${worker}`;
+  const headers = { authorization: `Bearer ${token}` };
+  const res = await fetch(`${base}/settings`, { headers });
+  const body = (await res.json()) as { result?: { bindings?: { name: string; type: string }[] } };
+  const stale = (body.result?.bindings ?? []).filter((b) => b.type === 'secret_text' && !declared.includes(b.name)).map((b) => b.name);
+  for (const name of stale) {
+    const r = await fetch(`${base}/secrets/${name}`, { method: 'DELETE', headers });
+    console.log(`Removed stale secret ${name}: ${r.ok ? 'ok' : `failed (${r.status})`}`);
+  }
+  if (!stale.length) console.log('No stale secrets on the Worker.');
+}
+
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
   return i === -1 ? undefined : (process.argv[i + 1] ?? '');
 }
 const flag = (name: string) => process.argv.includes(`--${name}`);
 
-function main(): number {
+async function main(): Promise<number> {
   const contract = contractProblems();
   if (flag('check')) {
     if (contract.length) {
@@ -146,10 +171,11 @@ function main(): number {
     const childEnv: NodeJS.ProcessEnv = { ...process.env };
     for (const n of [...ALL_SETTINGS, ...ALL_SECRETS, ...BUILD_PUBLIC, ...DEPLOY_VARS]) if (env[n]) childEnv[n] = env[n]!;
     const r = spawnSync('npx', args, { cwd: webDir, stdio: 'inherit', env: childEnv });
+    if (r.status === 0 && !flag('dry-run')) await pruneUndeclaredSecrets(childEnv, Object.keys(secrets));
     return r.status ?? 1;
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) process.exit(main());
+if (import.meta.url === `file://${process.argv[1]}`) main().then((code) => process.exit(code));
