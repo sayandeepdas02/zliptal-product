@@ -22,6 +22,7 @@ jobs:
   deploy:
     name: Deploy (${{ inputs.target }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Production: add "required reviewers" to cf-production if the plan allows it.
     environment: cf-${{ inputs.target }}
     steps:

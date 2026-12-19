@@ -1,22 +1,47 @@
 name: CI
-
+# Built to stay inside the free Actions allowance (private repos share one monthly pool of minutes across the account).
+#  - Pull requests run one job: typecheck, tests, the Next build, the blog check, then the Cloudflare (vinext) build. One install, not two.
+#  - Draft PRs and docs-only changes run nothing.
+#  - A push to main re-runs it only for a direct push; a squash-merged PR (title ends in "(#123)") was already checked on the PR.
+#  - A newer push to the same branch cancels the run in progress.
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft) ||
+      (github.event_name == 'push' && !contains(github.event.head_commit.message, '(#'))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       mongodb:
         image: mongo:7
         ports: ['27017:27017']
+    env:
+      # Placeholder keys: the builds only need a well-formed Clerk publishable key.
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
+      CLERK_SECRET_KEY: sk_live_placeholder
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Node 22 is what the Cloudflare deploy uses; the app supports >=20.
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run typecheck
@@ -24,24 +49,7 @@ jobs:
         env:
           MONGODB_URI: mongodb://127.0.0.1:27017/zliptal_test
       - run: npm run build
-        env:
-          # Placeholder keys: `next build` only needs a well-formed Clerk publishable key.
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
-          CLERK_SECRET_KEY: sk_live_placeholder
       - run: npm run blog:check --workspace @zliptal/web
-
-  cloudflare:
-    # Guards the Cloudflare build: Workers reject some Node APIs that Next.js on Node accepts.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+      # Guards the Cloudflare build: Workers reject some Node APIs that Next.js on Node accepts.
       - run: npm run cf:check --workspace @zliptal/web
       - run: npm run build:vinext --workspace @zliptal/web
-        env:
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
-          CLERK_SECRET_KEY: sk_live_placeholder
