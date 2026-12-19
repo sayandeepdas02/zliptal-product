@@ -27,7 +27,7 @@ import {
 const webDir = resolve(import.meta.dirname, '..');
 const repoDir = resolve(webDir, '..');
 
-function parseDotenv(text: string): Record<string, string> {
+export function parseDotenv(text: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();

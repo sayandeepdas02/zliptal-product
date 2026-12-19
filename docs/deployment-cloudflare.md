@@ -31,6 +31,13 @@ Repo → Settings → Environments: create `cf-staging` and `cf-production` (pre
 
 Use **separate** values for staging: its own Atlas database, Clerk development instance, Dodo test mode, and `DEPLOY_ENV=staging` (so robots.txt blocks crawlers). `NEXT_PUBLIC_*` values are baked into the browser bundle at build time, so changing one needs a redeploy.
 
+**Upload from a dotenv file instead of the web UI.** Put every value in one file outside the repo (`NAME=value` per line, same names as `cloudflare.env.ts`, plus `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`), then:
+```bash
+cd web && npm run cf:env-sync -- --target staging --env-file ~/secrets/staging.env --dry-run   # names only
+cd web && npm run cf:env-sync -- --target staging --env-file ~/secrets/staging.env
+```
+Secrets and variables are split automatically; values are sent to `gh` over stdin and never printed.
+
 ### 3. Deploy
 Actions → Deploy to Cloudflare → Run workflow → choose `staging` (or `production`). It checks the contract, builds, uploads secrets with the new version, deploys, then runs `web/scripts/smoke-prod.sh`.
 

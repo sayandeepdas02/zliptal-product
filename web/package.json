@@ -44,7 +44,8 @@
     "prekb:check": "npm run content:gen",
     "preseo:check": "npm run content:gen",
     "cf:check": "tsx scripts/cf-deploy.ts --check",
-    "cf:deploy": "tsx scripts/cf-deploy.ts"
+    "cf:deploy": "tsx scripts/cf-deploy.ts",
+    "cf:env-sync": "tsx scripts/gh-env-sync.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
