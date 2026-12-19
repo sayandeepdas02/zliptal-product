@@ -1,6 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import matter from 'gray-matter';
+import { KB } from './content.generated';
 import { extractFaqs, extractHeadings, fillPrices } from './blog';
 import { KB_CATEGORY_ORDER, type Article, type ArticleMeta } from './kb-types';
 
@@ -11,7 +10,6 @@ export type { Article, ArticleMeta } from './kb-types';
  * (the filename is the slug), read at build time so every route is static. Prices use the same
  * `{{price:...}}` tokens as blog posts. Server-only (`node:fs`).
  */
-const DIR = path.join(process.cwd(), 'content/kb');
 
 function stringList(value: unknown): string[] {
   return Array.isArray(value) ? value.map(String).filter(Boolean) : [];
@@ -46,11 +44,8 @@ const rank = (category: string) => {
 };
 
 function loadAll(): Article[] {
-  if (!fs.existsSync(DIR)) return [];
-  return fs
-    .readdirSync(DIR)
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => parse(f.replace(/\.md$/, ''), fs.readFileSync(path.join(DIR, f), 'utf8')))
+  return Object.entries(KB)
+    .map(([f, text]) => parse(f.replace(/\.md$/, ''), text))
     .sort((a, b) => rank(a.category) - rank(b.category) || a.order - b.order || a.title.localeCompare(b.title));
 }
 

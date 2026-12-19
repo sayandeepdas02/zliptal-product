@@ -1,4 +1,4 @@
-import pdfParse from 'pdf-parse';
+import { extractText, getDocumentProxy } from 'unpdf';
 import mammoth from 'mammoth';
 import { detectResumeType } from './file-validation';
 
@@ -12,7 +12,9 @@ export async function extractResumeText(buf: Buffer): Promise<string> {
   if (type === 'pdf') {
     let text = '';
     try {
-      const data = await pdfParse(buf);
+      // unpdf is pdf.js built for serverless runtimes (pdf-parse needs a dynamic require that Workers lack).
+      const pdf = await getDocumentProxy(new Uint8Array(buf));
+      const data = await extractText(pdf, { mergePages: true });
       text = (data.text ?? '').trim();
     } catch {
       /* fall back below */

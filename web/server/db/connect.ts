@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import '../models'; // register every model: a route only imports the ones it uses, but populate() needs them all
 import { config } from '../config/env';
 import { logger } from '../utils/logger';
+import { withDatabase as withScope, runInDatabaseScope as runInScope } from './scope';
 
 /**
  * One Mongoose connection per server instance, cached on globalThis so Next.js
@@ -43,6 +44,19 @@ export async function disconnectDatabase(): Promise<void> {
     g.__zliptalMongo = undefined;
     logger.info('MongoDB disconnected');
   }
+}
+
+/**
+ * Wraps one unit of work (a request, a page's data fetch, a queue pass) in its database connection:
+ * a private short-lived one on Cloudflare Workers, the shared pool everywhere else. See ./scope.
+ */
+export function withDatabase<T>(fn: () => Promise<T>): Promise<T> {
+  return withScope(fn, () => connectDatabase());
+}
+
+/** Like withDatabase, for work started after the response (joins the request's connection). */
+export function runInDatabaseScope<T>(fn: () => Promise<T>): Promise<T> {
+  return runInScope(fn, () => connectDatabase());
 }
 
 export { mongoose };

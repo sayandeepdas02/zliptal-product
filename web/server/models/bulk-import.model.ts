@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { BULK_IMPORT_STATUSES, BULK_IMPORT_ENTITY_TYPES } from '../../lib/shared';
 
 /** Object storage pointer (mirrors the shape of shared's fileRefSchema, kept local to avoid a Mixed<->typed mismatch). */

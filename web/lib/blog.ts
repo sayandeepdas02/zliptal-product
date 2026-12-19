@@ -1,6 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import matter from 'gray-matter';
+import { BLOG } from './content.generated';
 import { slugifyHeading, type Faq, type Heading, type Post, type PostMeta } from './blog-types';
 import { LIFETIME_PRICE, PLAN_PRICING } from './pricing';
 import { toPlainDescription } from './seo';
@@ -9,13 +8,11 @@ export type { Faq, Heading, Post, PostMeta } from './blog-types';
 export { slugifyHeading, formatPostDate } from './blog-types';
 
 /**
- * File-based blog. Posts are markdown files in `content/blog`, read at build time
- * (every blog route is statically generated), so there is no CMS, no database
- * call, and no runtime filesystem access in production. Server-only by virtue of
- * `node:fs` — importing it from a client component fails the build.
+ * File-based blog. Posts are markdown files in `content/blog`, bundled into
+ * lib/content.generated.ts by scripts/gen-content.ts, so there is no CMS, no database
+ * call, and no runtime filesystem access in production (Workers have none).
  */
 
-const POSTS_DIR = path.join(process.cwd(), 'content/blog');
 
 /** Strips markdown that would otherwise show up as literal characters in a heading. */
 function cleanInline(text: string): string {
@@ -144,11 +141,8 @@ function parse(slug: string, raw: string): Post {
 }
 
 function loadAll(): Post[] {
-  if (!fs.existsSync(POSTS_DIR)) return [];
-  return fs
-    .readdirSync(POSTS_DIR)
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => parse(file.replace(/\.md$/, ''), fs.readFileSync(path.join(POSTS_DIR, file), 'utf8')))
+  return Object.entries(BLOG)
+    .map(([file, text]) => parse(file.replace(/\.md$/, ''), text))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 

@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { INTERVIEW_STATUSES, INTERVIEW_TYPES } from '../../lib/shared';
 
 const interviewSchema = new Schema(

@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 
 /** Records important workspace actions (spec §65). */
 const auditLogSchema = new Schema(

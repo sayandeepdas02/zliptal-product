@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { ROLES } from '../../lib/shared';
 
 const INVITE_ROLES = ROLES.filter((r) => r !== 'owner');

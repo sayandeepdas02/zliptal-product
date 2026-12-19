@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 
 const linkSchema = new Schema({ label: String, url: String }, { _id: false });
 const memberSchema = new Schema(

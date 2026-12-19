@@ -29,3 +29,19 @@ jobs:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
           CLERK_SECRET_KEY: sk_live_placeholder
       - run: npm run blog:check --workspace @zliptal/web
+
+  cloudflare:
+    # Guards the Cloudflare build: Workers reject some Node APIs that Next.js on Node accepts.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run cf:check --workspace @zliptal/web
+      - run: npm run build:vinext --workspace @zliptal/web
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
+          CLERK_SECRET_KEY: sk_live_placeholder

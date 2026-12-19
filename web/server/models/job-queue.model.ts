@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { JOB_QUEUE_TYPES, JOB_QUEUE_STATUSES } from '../../lib/shared';
 
 /**

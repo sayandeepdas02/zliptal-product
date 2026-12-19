@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 
 /** Versioned screening history — never overwrite prior results (spec §153). */
 const screeningResultSchema = new Schema(

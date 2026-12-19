@@ -29,7 +29,9 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   // Preview and development deployments must never be indexed: they'd compete with the real site.
   // (Vercel also sends X-Robots-Tag: noindex on preview URLs; this covers the robots.txt side.)
-  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') {
+  // DEPLOY_ENV is the Cloudflare equivalent of VERCEL_ENV: set it to 'production' only on the live Worker.
+  const deployEnv = process.env.VERCEL_ENV ?? process.env.DEPLOY_ENV;
+  if (deployEnv && deployEnv !== 'production') {
     return { rules: [{ userAgent: '*', disallow: '/' }] };
   }
 

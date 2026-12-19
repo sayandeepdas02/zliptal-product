@@ -1,0 +1,120 @@
+name: Deploy to Cloudflare
+
+# Deploys the app to a Cloudflare Worker. Runs only on request (Actions tab > Run workflow), so the
+# Vercel deployment stays live until the cutover. Each target is a GitHub Environment (cf-staging, cf-production) holding its own
+# secrets and variables: see docs/deployment-cloudflare.md for the list and how to create them.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: deploy-cloudflare-${{ inputs.target }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy (${{ inputs.target }})
+    runs-on: ubuntu-latest
+    # Production: add "required reviewers" to cf-production if the plan allows it.
+    environment: cf-${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the environment contract
+        run: npm run cf:check --workspace @zliptal/web
+      - name: Deploy
+        run: npm run cf:deploy --workspace @zliptal/web -- --target "${{ inputs.target }}" --message "${{ github.sha }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          # Secrets (Environment secrets)
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          CAREERS_PREVIEW_SECRET: ${{ secrets.CAREERS_PREVIEW_SECRET }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+          CLERK_WEBHOOK_SECRET: ${{ secrets.CLERK_WEBHOOK_SECRET }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DODO_API_KEY: ${{ secrets.DODO_API_KEY }}
+          DODO_WEBHOOK_SECRET: ${{ secrets.DODO_WEBHOOK_SECRET }}
+          STORAGE_ACCESS_KEY: ${{ secrets.STORAGE_ACCESS_KEY }}
+          STORAGE_SECRET_KEY: ${{ secrets.STORAGE_SECRET_KEY }}
+          INBOUND_EMAIL_SECRET: ${{ secrets.INBOUND_EMAIL_SECRET }}
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          # Settings, browser-visible build values and deploy knobs (Environment variables)
+          PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
+          DEPLOY_ENV: ${{ vars.DEPLOY_ENV }}
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          APP_NAME: ${{ vars.APP_NAME }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_MODEL_FAST: ${{ vars.AI_MODEL_FAST }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          INBOUND_EMAIL_DOMAIN: ${{ vars.INBOUND_EMAIL_DOMAIN }}
+          DODO_ENVIRONMENT: ${{ vars.DODO_ENVIRONMENT }}
+          DODO_PRO_PRODUCT_ID: ${{ vars.DODO_PRO_PRODUCT_ID }}
+          DODO_PRO_PRODUCT_ID_ANNUAL: ${{ vars.DODO_PRO_PRODUCT_ID_ANNUAL }}
+          DODO_MAX_PRODUCT_ID: ${{ vars.DODO_MAX_PRODUCT_ID }}
+          DODO_MAX_PRODUCT_ID_ANNUAL: ${{ vars.DODO_MAX_PRODUCT_ID_ANNUAL }}
+          DODO_LIFETIME_PRODUCT_ID: ${{ vars.DODO_LIFETIME_PRODUCT_ID }}
+          DODO_CREDITS_250_PRODUCT_ID: ${{ vars.DODO_CREDITS_250_PRODUCT_ID }}
+          DODO_CREDITS_500_PRODUCT_ID: ${{ vars.DODO_CREDITS_500_PRODUCT_ID }}
+          DODO_CREDITS_1000_PRODUCT_ID: ${{ vars.DODO_CREDITS_1000_PRODUCT_ID }}
+          STORAGE_ENDPOINT: ${{ vars.STORAGE_ENDPOINT }}
+          STORAGE_REGION: ${{ vars.STORAGE_REGION }}
+          STORAGE_BUCKET: ${{ vars.STORAGE_BUCKET }}
+          STORAGE_PUBLIC_BUCKET: ${{ vars.STORAGE_PUBLIC_BUCKET }}
+          STORAGE_PUBLIC_URL: ${{ vars.STORAGE_PUBLIC_URL }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          GOOGLE_CALENDAR_REDIRECT_URI: ${{ vars.GOOGLE_CALENDAR_REDIRECT_URI }}
+          MONID_MAX_RESULTS: ${{ vars.MONID_MAX_RESULTS }}
+          SENTRY_DSN: ${{ vars.SENTRY_DSN }}
+          SENTRY_ENVIRONMENT: ${{ vars.SENTRY_ENVIRONMENT }}
+          SENTRY_RELEASE: ${{ vars.SENTRY_RELEASE }}
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+          FEATURE_ADVANCED_ANALYTICS: ${{ vars.FEATURE_ADVANCED_ANALYTICS }}
+          FEATURE_AV_SCANNING: ${{ vars.FEATURE_AV_SCANNING }}
+          FEATURE_OUTBOUND_WEBHOOKS: ${{ vars.FEATURE_OUTBOUND_WEBHOOKS }}
+          FEATURE_GDPR_TOOLS: ${{ vars.FEATURE_GDPR_TOOLS }}
+          FEATURE_OFFER_MANAGEMENT: ${{ vars.FEATURE_OFFER_MANAGEMENT }}
+          FEATURE_BULK_IMPORT: ${{ vars.FEATURE_BULK_IMPORT }}
+          FEATURE_TALENT_SOURCING: ${{ vars.FEATURE_TALENT_SOURCING }}
+          FEATURE_REFERRALS: ${{ vars.FEATURE_REFERRALS }}
+          WORKER_MAX_ATTEMPTS: ${{ vars.WORKER_MAX_ATTEMPTS }}
+          CLERK_PUBLISHABLE_KEY: ${{ vars.CLERK_PUBLISHABLE_KEY }}
+          MOCK_EXTERNAL_SERVICES: ${{ vars.MOCK_EXTERNAL_SERVICES }}
+          AUTH_ALLOW_TEST_TOKENS: ${{ vars.AUTH_ALLOW_TEST_TOKENS }}
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_APP_NAME: ${{ vars.NEXT_PUBLIC_APP_NAME }}
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: ${{ vars.NEXT_PUBLIC_CLERK_SIGN_IN_URL }}
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: ${{ vars.NEXT_PUBLIC_CLERK_SIGN_UP_URL }}
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL: ${{ vars.NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL }}
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL: ${{ vars.NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL }}
+          NEXT_PUBLIC_AUTH_ALLOW_TEST_TOKENS: ${{ vars.NEXT_PUBLIC_AUTH_ALLOW_TEST_TOKENS }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ vars.NEXT_PUBLIC_SENTRY_ENVIRONMENT }}
+          NEXT_PUBLIC_SENTRY_RELEASE: ${{ vars.NEXT_PUBLIC_SENTRY_RELEASE }}
+          CF_WORKER_NAME: ${{ vars.CF_WORKER_NAME }}
+          CF_PLACEMENT_REGION: ${{ vars.CF_PLACEMENT_REGION }}
+          CF_BASE_URL: ${{ vars.CF_BASE_URL }}
+      - name: Smoke test
+        # Public checks only (no credentials); CF_BASE_URL is the deployed origin.
+        run: |
+          sleep 10
+          BASE="${{ vars.CF_BASE_URL }}" ./web/scripts/smoke-prod.sh

@@ -1,7 +1,7 @@
 import 'server-only';
 import { connection } from 'next/server';
 import type { PublicJobDto, FormQuestion, PublicCareersDto, PublicCareersJob } from '@/lib/shared';
-import { connectDatabase } from '@/server/db/connect';
+import { withDatabase } from '@/server/db/connect';
 import { applicationService } from '@/server/services/application.service';
 import { referralService } from '@/server/services/referral.service';
 import { careersService } from '@/server/services/careers.service';
@@ -21,8 +21,7 @@ export interface PublicJobPayload {
 async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
   await connection();
   try {
-    await connectDatabase();
-    return await fn();
+    return await withDatabase(fn);
   } catch {
     return null;
   }

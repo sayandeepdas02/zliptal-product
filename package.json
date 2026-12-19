@@ -7,7 +7,7 @@
     "url": "https://www.deepmaxxing.fun/"
   },
   "version": "0.1.0",
-  "description": "Zliptal \u2014 a simple, AI-native applicant tracking system",
+  "description": "Zliptal — a simple, AI-native applicant tracking system",
   "workspaces": [
     "web"
   ],
@@ -23,5 +23,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
   }
 }

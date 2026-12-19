@@ -1,5 +1,6 @@
 import { config } from '../config/env';
 import { logger } from '../utils/logger';
+import { withDatabase } from '../db/connect';
 import { drain } from './drain';
 
 /** How many times a drain may re-trigger itself before leaving the rest to the scheduled safety net. */
@@ -10,7 +11,7 @@ const MAX_CHAIN_DEPTH = 4;
  * internal endpoint (each invocation has its own time budget). Used after requests that enqueue work.
  */
 export async function runDrainPass(origin: string, depth = 0): Promise<void> {
-  const { processed, remaining } = await drain();
+  const { processed, remaining } = await withDatabase(() => drain());
   logger.info({ processed, remaining, depth }, 'queue drain pass');
   if (remaining > 0 && depth < MAX_CHAIN_DEPTH && config.cronSecret) {
     try {

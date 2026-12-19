@@ -1,4 +1,5 @@
-import { Schema, model, models, type InferSchemaType, type Model } from 'mongoose';
+import { Schema, type InferSchemaType, type Model } from 'mongoose';
+import { model, models } from '../db/model';
 import { CALENDAR_PROVIDERS } from '../../lib/shared';
 
 /** One recruiter's connected calendar (Settings > Integrations, spec: interview scheduling). */
