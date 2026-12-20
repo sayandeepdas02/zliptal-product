@@ -32,22 +32,22 @@ The tools are grouped by use case, not ranked. For prices at small-team size, se
 
 ## The best applicant tracking systems at a glance
 
-| Tool | Best for | Standout feature | Starting price | Pricing model  G2 rating |
+| Tool | Best for | Standout feature | Starting price | Pricing model | G2 rating |
 |---|---|---|---|---|---|
-| Zliptal | Explained AI screening | 0–10 score with written reasoning for every applicant | {{price:pro:monthly}}/month | Flat, unlimited users  Not rated on G2 |
-| Greenhouse | Structured hiring | Interview kits and scorecards | Quote only | Plan and volume  4.4 (4,099) |
-| Ashby | Analytics-led startups | Built-in analytics and CRM | $300/month | Company headcount  4.7 (328) |
-| Lever | ATS plus CRM | Candidate nurture over time | Quote only | Team size  4.3 (2,130) |
-| Workable | Job-board reach | Posting to 200+ job boards | $299/month, billed annually | Company headcount  4.4 (724) |
-| Teamtailor | Employer branding | Career site builder | Quote only | Not published  4.6 (584) |
-| BambooHR | Hiring inside an HR suite | Hires flow into employee records | $250/month (up to 25 employees) | Flat up to 25 employees, then per employee  4.4 (8,894) |
-| Gem | Sourcing-heavy teams | AI sourcing across 800M+ profiles | $130/month, billed yearly (1–10 employees) | Company headcount  4.7 (317) |
-| Breezy HR | Tight budgets | Flat plans with AI scoring | $157/month, billed annually | Flat per plan  4.4 (704) |
-| Zoho Recruit | Zoho users | Deep customisation | $25 per recruiter/month, billed annually (September 2026) | Per recruiter  4.4 (1,878) |
-| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published  Not available |
-| iCIMS | Large, high-volume employers | Enterprise ATS with CRM and employer branding | Quote only | Not published  4.2 (1,032) |
-| Jobvite | Mid-sized and enterprise teams | Modular suite with 60+ dashboards | Quote only | Modules added as needed  4.0 (681) |
-| Bullhorn | Staffing agencies | ATS and CRM built for agencies | $99 per user/month (Starter) | Per user  4.2 (1,233) |
+| Zliptal | Explained AI screening | 0–10 score with written reasoning for every applicant | {{price:pro:monthly}}/month | Flat, unlimited users | Not rated on G2 |
+| Greenhouse | Structured hiring | Interview kits and scorecards | Quote only | Plan and volume | 4.4 (4,099) |
+| Ashby | Analytics-led startups | Built-in analytics and CRM | $300/month | Company headcount | 4.7 (328) |
+| Lever | ATS plus CRM | Candidate nurture over time | Quote only | Team size | 4.3 (2,130) |
+| Workable | Job-board reach | Posting to 200+ job boards | $299/month, billed annually | Company headcount | 4.4 (724) |
+| Teamtailor | Employer branding | Career site builder | Quote only | Not published | 4.6 (584) |
+| BambooHR | Hiring inside an HR suite | Hires flow into employee records | $250/month (up to 25 employees) | Flat up to 25 employees, then per employee | 4.4 (8,894) |
+| Gem | Sourcing-heavy teams | AI sourcing across 800M+ profiles | $130/month, billed yearly (1–10 employees) | Company headcount | 4.7 (317) |
+| Breezy HR | Tight budgets | Flat plans with AI scoring | $157/month, billed annually | Flat per plan | 4.4 (704) |
+| Zoho Recruit | Zoho users | Deep customisation | $25 per recruiter/month, billed annually (September 2026) | Per recruiter | 4.4 (1,878) |
+| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published | Not available |
+| iCIMS | Large, high-volume employers | Enterprise ATS with CRM and employer branding | Quote only | Not published | 4.2 (1,032) |
+| Jobvite | Mid-sized and enterprise teams | Modular suite with 60+ dashboards | Quote only | Modules added as needed | 4.0 (681) |
+| Bullhorn | Staffing agencies | ATS and CRM built for agencies | $99 per user/month (Starter) | Per user | 4.2 (1,233) |
 
 ## Which ATS fits your company size
 
