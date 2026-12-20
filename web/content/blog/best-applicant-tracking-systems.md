@@ -26,9 +26,9 @@ takeaways:
 
 Most small businesses start hiring in an inbox and a spreadsheet, and it works until the second or third open role. Then applications go unread, candidates wait a week for a reply, and nobody can say where anyone stands. That is the point where an applicant tracking system pays for itself.
 
-This guide covers 14 applicant tracking systems, grouped by the kind of company they suit, with what each costs and how their AI screening works. We make Zliptal, which is one of the 14, and we say where it does not fit. Facts about the other tools come from their own pricing and product pages, read in November and December 2026, so you can check them.
+This guide covers the best applicant tracking systems for each type of company: 14 tools, with what each costs and how their AI screening works. We make Zliptal, which is one of the 14, and we say where it does not fit. Facts about the other tools come from their own pricing and product pages, read in November and December 2026, so you can check them.
 
-The list is grouped by use case, not ranked. For prices at small-team size, see our [best ATS for small business](/blog/best-ats-for-small-business) guide.
+The tools are grouped by use case, not ranked. For prices at small-team size, see our [best ATS for small business](/blog/best-ats-for-small-business) guide.
 
 ## The best applicant tracking systems at a glance
 
