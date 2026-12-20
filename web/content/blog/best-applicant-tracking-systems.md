@@ -26,25 +26,9 @@ takeaways:
 
 Most small businesses start hiring in an inbox and a spreadsheet, and it works until the second or third open role. Then applications go unread, candidates wait a week for a reply, and nobody can say where anyone stands. That is the point where an applicant tracking system pays for itself.
 
-This guide covers the 14 best applicant tracking systems in 2027, grouped by the kind of company they suit: what each costs, how their AI actually works, and how to choose. We make Zliptal, which is one of the 14, and we say plainly where it does not fit. Everything about the others comes from their own pricing and product pages, checked in November 2026 (Bullhorn, SmartRecruiters, iCIMS and Jobvite in December 2026) unless a figure says otherwise, so you can verify it.
+This guide covers 14 applicant tracking systems, grouped by the kind of company they suit, with what each costs and how their AI screening works. We make Zliptal, which is one of the 14, and we say where it does not fit. Facts about the other tools come from their own pricing and product pages, read in November and December 2026, so you can check them.
 
-The list is grouped by use case, not ranked. If you are a small business or startup, our focused guide to the [best ATS for small business](/blog/best-ats-for-small-business) goes deeper on prices at your size.
-
-**Quick picks:**
-- [Zliptal](#1-zliptal) for explained AI screening at a flat price
-- [Greenhouse](#2-greenhouse) for structured hiring
-- [Ashby](#3-ashby) for analytics-led startups
-- [Lever](#4-lever) for an ATS with a built-in CRM
-- [Workable](#5-workable) for wide job-board reach
-- [Teamtailor](#6-teamtailor) for employer branding
-- [BambooHR](#7-bamboohr) for hiring inside an HR suite
-- [Gem](#8-gem) for sourcing-heavy teams
-- [Breezy HR](#9-breezy-hr) for a tight budget
-- [Zoho Recruit](#10-zoho-recruit) for teams on Zoho
-- [SmartRecruiters](#11-smartrecruiters) for enterprise corporate hiring
-- [iCIMS](#12-icims) for large, high-volume employers
-- [Jobvite](#13-jobvite) for mid-sized and enterprise teams
-- [Bullhorn](#14-bullhorn) for staffing agencies
+The list is grouped by use case, not ranked. For prices at small-team size, see our [best ATS for small business](/blog/best-ats-for-small-business) guide.
 
 ## The best applicant tracking systems at a glance
 
@@ -67,7 +51,7 @@ The list is grouped by use case, not ranked. If you are a small business or star
 
 ## Which ATS fits your company size
 
-Most ATS guides rank tools as if every buyer were the same. They are not. A five-person startup and a 2,000-person retailer need different things, and the wrong fit costs you either money or months.
+A five-person startup and a 2,000-person retailer need different tools. Find your row, then read the matching review.
 
 | Your situation | Start with | Why |
 |---|---|---|
@@ -82,7 +66,7 @@ Zliptal is built for small teams hiring without a recruiter. If you need approva
 
 ## What makes a good ATS
 
-We judged each applicant tracking system on six things. The first four matter most when you don't have a recruiting team; the last two decide how well it holds up as you grow:
+We judged each tool on six things:
 
 - **Time to first hire.** Can you post a job and collect applications the same day, or is there an implementation project first?
 - **Screening help.** Does it help you read applications, and can you see why it recommends someone?
@@ -136,7 +120,7 @@ Ashby bundles the ATS, a CRM, scheduling and analytics that other tools sell sep
 
 **Cons:** Custom fields, custom reports and approvals need the quote-only Plus plan; demo only; SSO costs extra on Foundations.
 
-**Pricing:** Foundations costs $300 to $900 a month by headcount, up to 100 employees (as of November 2026). More in our [Ashby alternatives](/blog/ashby-alternatives) guide.
+**Pricing:** Foundations costs $300 to $900 a month by headcount, up to 100 employees (November 2026). The pricing page now shows $400 a month before you pick a size. More in our [Ashby alternatives](/blog/ashby-alternatives) guide.
 
 ## Best ATS with a built-in CRM
 
@@ -160,7 +144,7 @@ Workable covers the whole hiring flow with little setup: posting to 200+ job boa
 
 **Cons:** Priced by company size, from $299/month; texting, video and assessments are add-ons on Standard; the AI agent runs on credits and is not part of the trial.
 
-**Pricing:** Standard is $299/month billed annually ($360 monthly) for 1–20 employees, and $419 annually ($500 monthly) for 21–50 (as of November 2026).
+**Pricing:** Standard is $299/month billed annually for 1–20 employees (December 2026). We last read the $360 monthly rate, and $419 annually or $500 monthly for 21–50 employees, in November 2026.
 
 ## Best ATS for employer branding
 
@@ -184,7 +168,7 @@ BambooHR is an HR system for small and mid-size businesses with applicant tracki
 
 **Cons:** No AI applicant screening is listed in its ATS features; job openings are capped at 5, 25 or 50 by plan; you pay for the whole HR suite to get the ATS.
 
-**Pricing:** Above 25 employees, Core, Pro and Elite start at $10.25, $17.50 and $25 per employee per month, with volume discounts applied automatically; companies with 25 employees or fewer pay a flat $250, $425 or $650 a month (as of November 2026). Our guide to [BambooHR integrations](/blog/tools-that-integrate-with-bamboohr) covers how to fill its hiring gaps.
+**Pricing:** Above 25 employees, Core, Pro and Elite start at $10.25, $17.50 and $25 per employee per month, with volume discounts applied automatically; companies with 25 employees or fewer pay a flat $250, $425 or $650 a month (as of December 2026). Our guide to [BambooHR integrations](/blog/tools-that-integrate-with-bamboohr) covers how to fill its hiring gaps.
 
 ## Best ATS for sourcing-heavy teams
 
@@ -196,7 +180,7 @@ Gem began as a sourcing and CRM tool and now sells an all-in-one platform with i
 
 **Cons:** Custom pricing beyond the smallest startup band; the AI agents need the AI-powered seat.
 
-**Pricing:** The startup program lists $130 a month billed yearly for 1–10 employees, beside a struck-through $270 list price; larger companies' prices are not published (as of November 2026).
+**Pricing:** The startup program lists $130 a month billed yearly for 1–10 employees, beside a struck-through $270 list price; larger companies' prices are not published (as of December 2026).
 
 ## Best ATS on a tight budget
 
@@ -208,7 +192,7 @@ Breezy HR keeps things simple: flat monthly plans, one-click posting to 50+ job 
 
 **Cons:** No free plan; scorecards need the Growth plan; API access and bulk export/import are on Custom Pro; AI credits start at $30 per 100,000.
 
-**Pricing:** Startup is $157/month billed annually ($189 monthly); Growth $273 ($329 monthly); Business $439 ($529 monthly), as of November 2026.
+**Pricing:** Startup is $157/month billed annually ($189 monthly); Growth $273 ($329 monthly); Business $439 ($529 monthly), as of December 2026.
 
 ## Best ATS for Zoho users
 
@@ -323,7 +307,7 @@ For a 10-person company, the published entry prices we found run from {{price:pr
 
 ### What an ATS costs at 10, 25 and 50 employees
 
-Here is the same published pricing worked through at three company sizes, at each tool's lowest plan, billed monthly, as of November 2026. Manatal is shown with 3 recruiters; JazzHR bills annually only.
+Here is the same published pricing worked through at three company sizes, at each tool's lowest plan, billed monthly. Figures are from November 2026, except those we re-confirmed in December (BambooHR, Breezy HR and Workable's annual rate). Manatal is shown with 3 recruiters; JazzHR bills annually only.
 
 | Tool and plan | 10 employees | 25 employees | 50 employees |
 |---|---|---|---|
