@@ -153,7 +153,7 @@ export const COVERS: Record<string, CoverSpec> = {
     Scene: ShortlistScene,
   },
   'recruiting-software': {
-    lines: ['Eight tools,', 'one hiring stack.'],
+    lines: ['One guide to all', 'recruiting software.'],
     sky: { x: 90, y: 0, zoom: 1.35 },
     Scene: StackTypesScene,
   },
