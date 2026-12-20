@@ -122,6 +122,8 @@ Sterling, now a First Advantage company since the October 2024 acquisition, has 
 
 ## HRIS integrations
 
+For a closer look at what syncs, who triggers it and where it breaks, see our guide to [Greenhouse HRIS integrations](/blog/greenhouse-hris-integrations).
+
 ### 10. Workday
 
 Greenhouse has two native Workday connections. Hire Link for Workday exports a candidate when they are marked hired and creates a pre-hire profile to start Workday onboarding; Greenhouse's support center describes it as beta, enabled through your account manager, and it needs a Workday Integration System User. HRIS Link works the other way: with job import enabled, jobs created or updated in Workday sync into Greenhouse, which keeps headcount and recruiting aligned.
