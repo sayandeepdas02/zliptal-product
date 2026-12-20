@@ -26,7 +26,7 @@ takeaways:
 
 Most small businesses start hiring in an inbox and a spreadsheet, and it works until the second or third open role. Then applications go unread, candidates wait a week for a reply, and nobody can say where anyone stands. That is the point where an applicant tracking system pays for itself.
 
-This guide covers the best applicant tracking systems for each type of company: 14 tools, with what each costs and how their AI screening works. We make Zliptal, which is one of the 14, and we say where it does not fit. Facts about the other tools come from their own pricing and product pages, read in November and December 2026, so you can check them.
+This guide compares the best applicant tracking systems for 14 kinds of hiring, from a five-person startup to a staffing agency, with prices and how each tool's AI screening works. We make Zliptal, one of the 14, and we say where it does not fit. Everything about the other tools comes from their own pricing and product pages, read in November and December 2026, so you can check it.
 
 The tools are grouped by use case, not ranked. For prices at small-team size, see our [best ATS for small business](/blog/best-ats-for-small-business) guide.
 
@@ -102,7 +102,7 @@ Zliptal is an AI-native applicant tracking system built for small teams. Each ap
 
 ### 2. Greenhouse
 
-Greenhouse is the benchmark for structured hiring: a defined interview plan, question kit and scorecard for every role, with feedback collected before the debrief. It has over 400 pre-built integrations, and its Talent Matching, which prioritises applicants against weighted criteria you set, is included on every plan. Greenhouse says more than 7,500 companies use it.
+Greenhouse is built around structured hiring: a defined interview plan, question kit and scorecard for every role, with feedback collected before the debrief. It has over 400 pre-built integrations, and its Talent Matching, which prioritises applicants against weighted criteria you set, is included on every plan. Greenhouse says more than 7,500 companies use it.
 
 **Pros:** The most mature structured-interview tools here; a huge integration marketplace; fraud detection on Plus and Pro.
 
@@ -259,7 +259,7 @@ Bullhorn is the one tool here built for staffing and recruitment agencies, not i
 
 ## What is an applicant tracking system?
 
-An **applicant tracking system (ATS)** is software that manages hiring from job post to offer. It publishes your jobs, collects every application in one place, moves candidates through stages you define, schedules interviews, stores the team's feedback and keeps a record of every decision. Modern ATSs also use AI to read and prioritise applications.
+An **applicant tracking system (ATS)** is software that runs hiring from job post to offer. It collects applications in one place, moves candidates through your stages, schedules interviews and keeps the team's feedback and decisions on record. Most now use AI to read and prioritise applications.
 
 ## ATS features by hiring stage
 
@@ -319,7 +319,9 @@ Here is the same published pricing worked through at three company sizes, at eac
 | Ashby Foundations | $300 | $400 | $500 |
 | Workable Standard | $360 | $500 | $500 |
 
-Read the table with care. BambooHR is a full HR system, so you are buying more than an ATS, and its $512.50 at 50 employees ($10.25 × 50) is a list rate before the volume discounts it says it applies. JazzHR's Hero plan limits job postings. Greenhouse, Lever, Teamtailor and Pinpoint don't publish prices, so they can't be compared here. The pattern is the useful part: flat and per-recruiter plans stay level as your company grows, while headcount-based plans step up at each band.
+Two caveats. BambooHR is a full HR system, so you are buying more than an ATS, and its $512.50 at 50 employees ($10.25 × 50) is a list rate before the volume discounts it says it applies. JazzHR's Hero plan limits job postings. Greenhouse, Lever, Teamtailor and Pinpoint don't publish prices, so they can't be compared here.
+
+The takeaway: flat and per-recruiter plans stay level as you grow, while headcount-based plans step up at each band.
 
 Larger employers should plan differently. SmartRecruiters, iCIMS and Jobvite do not publish prices, so budget on a scoped demo rather than a list price, and ask what is included in the first-year quote. Bullhorn is the exception, with $99 and $165 per user per month on its Starter and Core plans.
 
@@ -358,11 +360,11 @@ If you're a small team hiring without a recruiter, Zliptal scores every applican
 
 ### What is the best ATS for a small business?
 
-It depends on how you hire. Our full [small business ATS guide](/blog/best-ats-for-small-business) goes deeper, but in short: For a small team that wants applications scored and explained at a flat price, Zliptal. For structured interviews, Greenhouse. For analytics, Ashby. For job-board reach with a trial, Workable. On a tight budget, Breezy HR for flat monthly plans or JazzHR for annual plans.
+It depends on how you hire. For a small team that wants scored, explained applications at a flat price: Zliptal. Structured interviews: Greenhouse. Analytics: Ashby. Job-board reach with a trial: Workable. A tight budget: Breezy HR (flat monthly) or JazzHR (annual). Our [small business ATS guide](/blog/best-ats-for-small-business) has the detail.
 
 ### How much does an applicant tracking system cost?
 
-For a small business, published entry prices run from {{price:pro:monthly}} to $360 a month at 10 employees. Zliptal is a flat {{price:pro:monthly}}/month with unlimited team members. Breezy HR starts at $157/month billed annually, Ashby at $300/month and Workable at $360/month billed monthly, while Greenhouse and Lever are quote-only. Our cost table shows each at 10, 25 and 50 employees, and [our ATS pricing guide](/blog/ats-pricing) covers pricing models in more detail.
+At 10 employees, published entry prices run from {{price:pro:monthly}} to $360 a month. Zliptal is a flat {{price:pro:monthly}} a month with unlimited team members. Breezy HR starts at $157 billed annually, Ashby at about $300 and Workable at $360 billed monthly. Greenhouse and Lever are quote-only. The cost table above shows each at 10, 25 and 50 employees, and our [ATS pricing guide](/blog/ats-pricing) explains the pricing models.
 
 ### Do small companies need an ATS?
 
@@ -374,7 +376,7 @@ An ATS manages candidates before they're hired: jobs, applications, interviews a
 
 ### Is AI resume screening fair?
 
-It can be, if it's used as decision support. Look for tools that show the reasoning behind every score, strip personal details before scoring, have been independently audited for bias, and leave every decision to a person. Some places, such as New York City, require bias audits and candidate notice by law.
+Yes, if it supports the decision and doesn't make it. Pick a tool that shows the reasoning behind every score, strips personal details before scoring, has an independent bias audit and leaves every decision to a person. Some places, such as New York City, require bias audits and candidate notice by law.
 
 ### What is the easiest ATS to set up?
 
