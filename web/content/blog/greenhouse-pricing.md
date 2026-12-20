@@ -1,12 +1,14 @@
 ---
-title: 'Greenhouse pricing in 2026: what is public, what is not, and what teams report paying'
-metaTitle: 'Greenhouse pricing in 2026: what is public'
+title: 'Greenhouse ATS pricing in 2027: what is public and what teams report paying'
+metaTitle: 'Greenhouse ATS pricing: what is public'
 description: 'Greenhouse pricing is quote-only. See what is public (Core, Plus, Pro), what third parties estimate for small teams, and how to get a fair quote.'
 date: '2026-12-02'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:
+  - 'greenhouse ats pricing'
   - 'greenhouse pricing'
   - 'how much does greenhouse cost'
   - 'greenhouse cost for small business'
@@ -19,7 +21,7 @@ takeaways:
   - 'Before you sign, get a written quote that names the plan, the AI features included, add-ons, implementation fees and the renewal price cap.'
 ---
 
-**Greenhouse** is a structured-hiring applicant tracking system (ATS), and it does not publish a price. If you search for Greenhouse pricing, what you find is a plan list, a demo button and a lot of third-party estimates that disagree with each other. This guide separates what Greenhouse itself says from what other people report, so you can budget without pretending to know more than anyone does.
+**Greenhouse ATS pricing** is quote-only: Greenhouse is a structured-hiring applicant tracking system (ATS) and does not publish a price. If you search for Greenhouse pricing, what you find is a plan list, a demo button and a lot of third-party estimates that disagree with each other. This guide separates what Greenhouse itself says from what other people report, so you can budget without pretending to know more than anyone does.
 
 We make Zliptal, an ATS with published flat pricing, so we have an interest here. Everything attributed to Greenhouse comes from its own pricing page, read in November 2026. Anything else is labelled as reported.
 

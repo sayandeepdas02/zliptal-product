@@ -1,8 +1,9 @@
 ---
 title: 'Greenhouse vs Lever vs Ashby: which ATS fits a startup?'
-metaTitle: 'Greenhouse vs Lever vs Ashby for startups'
-description: 'Greenhouse vs Lever vs Ashby for startups: pricing, AI, CRM, analytics and who each suits, with head-to-heads and when to pick none of them. Nov 2026.'
+metaTitle: 'Greenhouse vs Lever vs Ashby: which to pick'
+description: 'Greenhouse vs Lever vs Ashby compared on price, AI, CRM, analytics and G2 ratings, with head-to-heads, a worked example and when to pick none of the three.'
 date: '2026-12-02'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -31,6 +32,7 @@ We make Zliptal, an ATS for small teams, which we cover in the last section. Eve
 | Price shown | None: quote only | None: quote only | Foundations $300 to $900 a month by company size (up to 100 employees) |
 | Plans | Core, Plus, Pro | Core platform plus add-ons | Foundations, Plus, Enterprise |
 | AI | Talent Matching and AI Notetaker on Core | AI screening and matching, unlimited AI interview transcripts | 1,500 AI credits a month on Foundations; AI Notetaker and AI Interviewer are add-ons |
+| G2 rating (December 2026) | 4.4 from 4,099 reviews | 4.3 from 2,130 reviews | 4.7 from 328 reviews |
 | Trial | None mentioned; demo | None mentioned; demo | None mentioned |
 | Best for | Teams that want a rigorous interview process | Teams that nurture talent over months | Data-driven teams that want built-in analytics |
 

@@ -1,8 +1,9 @@
 ---
-title: 'Ashby pricing in 2026: what the ATS costs by company size'
-metaTitle: 'Ashby pricing in 2026: cost by company size'
+title: 'Ashby pricing in 2027: what the ATS costs by company size'
+metaTitle: 'Ashby pricing in 2027: cost by company size'
 description: 'Ashby pricing for 2026: Foundations runs $300 to $900 a month by headcount, what the plan includes, which add-ons cost extra, and who it suits.'
 date: '2026-12-07'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -87,6 +88,10 @@ Ashby suits a scaling company that wants one platform for the ATS, CRM, scheduli
 It is a weaker fit for a very small team that wants every applicant scored against the job, because Ashby's AI does not rank applicants. It also costs more than flat-priced tools once your company is above about 25 people.
 
 Zliptal is built for that smaller case: it scores every applicant with written reasoning, at a flat price with unlimited team members. It has no native integrations, no interview scorecards and no interview recording yet, and AI screening uses a monthly credit allowance. See the [pricing page](/pricing) for the current plans.
+
+## What do companies actually pay?
+
+Ashby's published price covers Foundations only. For bigger deals, Pin's guide to Ashby pricing cites Vendr's buyer data and reports a median contract of about $21,100 a year, ranging from roughly $8,500 to $115,000. We could not open Vendr to check this, the figures are dated 2025, and Pin sells a competing sourcing tool, so treat them as a rough guide. A second source, Orb, which analyses pricing pages, confirms the $400 figure is the monthly price for the 11 to 25 employee band, not a flat rate for all sizes.
 
 ## What the pricing page shows today
 
