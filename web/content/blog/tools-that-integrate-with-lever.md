@@ -1,9 +1,9 @@
 ---
-title: '9 Lever integrations across the hiring stack'
-metaTitle: '9 best Lever integrations for hiring teams'
-description: 'Lever connects with hundreds of tools. Here are 9 Lever integrations across sourcing, scheduling, assessment and background checks, and what to check first.'
+title: 'Lever integrations: 9 tools worth connecting first'
+metaTitle: 'Lever integrations: 9 tools worth connecting'
+description: 'Lever integrations explained: native, marketplace and API connections, plus 9 tools across sourcing, scheduling, assessment and background checks.'
 date: '2026-09-24'
-updated: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
@@ -121,6 +121,14 @@ Zapier says it connects to 10,000+ apps (its homepage, checked November 2026). W
 
 **Best for:** Teams that need Lever connected to tools without native integrations, or that want custom automations without much engineering.
 
+## What Lever's marketplace lists beyond these nine
+
+Lever's partner marketplace is a browse page with no total count. When we read it in December 2026 it listed well over 100 providers, split into Technology and HR Services, with 27 categories: AI tools, analytics and automation, app connectors, assessments, background checks and I-9s, calendars and scheduling, communication, diversity and inclusion, e-signature, employer branding, HCM, HRIS and payroll, identity verification, job boards, onboarding, reference checks, resume screening, sourcing, video interviews and more.
+
+Each listing carries a "Preferred" or "Integrated" badge, and Lever does not say what separates them. The Preferred partners we saw were ADP, BambooHR, DISA Global Solutions, Endorsed, Indeed, Justworks, LinkedIn and Verified First. Beyond our nine, the listings include HRIS and payroll tools (Gusto, Deel, HiBob, SAP SuccessFactors), job boards (Indeed, Handshake, Appcast), interview-notes tools (Metaview, BrightHire) and DocuSign for offers.
+
+This fills gaps that other guides to Lever integrations skip. Several list only sourcing and scheduling tools and say nothing about HRIS, onboarding or e-signature, which are the connections you need on day one of a hire.
+
 ## How to choose the right Lever integrations
 
 Three questions to guide your stack:
@@ -154,7 +162,7 @@ Most Lever teams have good pipeline management and scheduling. If the pressure i
 
 ### How many integrations does Lever support?
 
-Lever's website says it connects with hundreds of tools and gives no exact count. Its marketplace page lists providers in categories from sourcing and assessments to background checks, HRIS and job boards, and some directory sites quote 300+. The depth varies: some connectors are full bidirectional syncs, others are lightweight one-way transfers.
+Lever's website says it connects with hundreds of tools and gives no exact count. Its marketplace listed well over 100 providers in December 2026, in categories from sourcing and assessments to background checks, HRIS and job boards. Third-party pages quote anything from 70+ to 300+, so treat any single number with care. The depth varies: some connectors are full bidirectional syncs, others are lightweight one-way transfers.
 
 ### Can I use Zliptal as my ATS and replace Lever?
 

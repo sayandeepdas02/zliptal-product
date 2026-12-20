@@ -1,12 +1,14 @@
 ---
-title: 'Per-seat vs flat-price ATS: what hiring really costs at 3, 10 and 25 users'
-metaTitle: 'Per-seat vs flat-price ATS cost at 3, 10, 25 users'
-description: 'Per-seat vs flat-price ATS compared with worked arithmetic: yearly cost at 3, 10 and 25 users, who needs a paid seat, and when per-seat pricing is cheaper.'
+title: 'Per-seat vs headcount-based ATS pricing: what each costs'
+metaTitle: 'Per-seat vs headcount-based ATS pricing'
+description: 'Is per-seat or headcount-based pricing better for an ATS? The answer by team size, with worked costs at 3, 10 and 25 users and contract terms to check.'
 date: '2026-11-28'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
 keywords:
+  - 'per-seat vs headcount-based ats pricing'
   - 'per-seat vs flat-price ats'
   - 'ats total cost of ownership'
   - 'per user ats pricing'
@@ -19,9 +21,13 @@ takeaways:
   - 'Before you compare, count who needs a login: recruiters, hiring managers and interviewers. Ask each vendor whether feedback-only users count as paid seats.'
 ---
 
-Per-seat pricing means an applicant tracking system (ATS) charges for each person who logs in. Flat pricing means one price per plan, whatever the number of users. The difference is small for a solo recruiter and large for a company where every hiring manager reviews candidates.
+Per-seat vs headcount-based ATS pricing comes down to who needs a login. Per-seat pricing means an applicant tracking system (ATS) charges for each person who logs in. Flat pricing means one price per plan, whatever the number of users. The difference is small for a solo recruiter and large for a company where every hiring manager reviews candidates.
 
 This page works through the arithmetic with published prices, as of November 2026, at 3, 10 and 25 users. The numbers are an illustrative model, not measured data, and every assumption is stated. We make Zliptal, a flat-price ATS, so we show per-seat pricing at its best first and say where it wins.
+
+## Per-seat vs headcount-based ATS pricing: which is better?
+
+Neither wins in general. **Per-seat** pricing is cheaper when one or two recruiters run hiring and few other people log in. **Headcount-based** pricing, where the bill follows your total number of employees (Ashby, Workable, BambooHR), is cheaper when many managers and interviewers need access and your company size stays steady. It is worse when you add staff faster than you hire. A **flat** plan avoids both problems.
 
 ## Per-seat vs flat-price ATS: the short answer
 
@@ -142,6 +148,15 @@ The result is a yearly number per vendor, which you can divide by planned hires.
 
 For a wider comparison across features, see the [best applicant tracking systems](/blog/best-applicant-tracking-systems) guide, and for the whole stack around the ATS, [best hiring tools for startups](/blog/best-hiring-tools-for-startups). If you are weighing Ashby specifically, see [Ashby alternatives](/blog/ashby-alternatives).
 
+## What to check in a headcount-based contract
+
+- **Who counts as an employee?** Full-time only, or part-time, contractors, interns and people on leave too.
+- **When is headcount measured?** On one date, as a monthly average or at the maximum.
+- **When do changes bill?** Immediately, at a true-up or only at renewal.
+- **Do rates step down** at higher headcount bands, and is there a cap on renewal increases?
+
+Model each structure against the same three-year headcount and hiring forecast, with a low, expected and high case, before you compare quotes.
+
 ## Questions to ask any vendor about seats
 
 - Does a hiring manager who only reviews candidates and leaves feedback need a paid seat?
@@ -157,6 +172,10 @@ Write the answers next to the quote. Vendors that publish a price page answer mo
 Zliptal charges one flat price whatever the number of hiring managers and interviewers, and scores every applicant with the reasoning written out. See the [pricing page](/pricing) or [create a workspace](/sign-up). It is paid-only with no trial, so if you are a one-person hiring team, a cheap per-user plan may cost less.
 
 ## Frequently asked questions
+
+### Is per-seat or headcount-based pricing better for an ATS?
+
+Per-seat is better for one or two recruiters with few other users. Headcount-based is better when many people need access and company size is steady. If neither fits, a flat plan does not change with users or headcount. The sections above show the arithmetic.
 
 ### Is per-seat or flat-price ATS pricing cheaper?
 
