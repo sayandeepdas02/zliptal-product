@@ -32,22 +32,22 @@ The tools are grouped by use case, not ranked. For prices at small-team size, se
 
 ## The best applicant tracking systems at a glance
 
-| Tool | Best for | Standout feature | Starting price | Pricing model |
-|---|---|---|---|---|
-| Zliptal | Explained AI screening | 0–10 score with written reasoning for every applicant | {{price:pro:monthly}}/month | Flat, unlimited users |
-| Greenhouse | Structured hiring | Interview kits and scorecards | Quote only | Plan and volume |
-| Ashby | Analytics-led startups | Built-in analytics and CRM | $300/month | Company headcount |
-| Lever | ATS plus CRM | Candidate nurture over time | Quote only | Team size |
-| Workable | Job-board reach | Posting to 200+ job boards | $299/month, billed annually | Company headcount |
-| Teamtailor | Employer branding | Career site builder | Quote only | Not published |
-| BambooHR | Hiring inside an HR suite | Hires flow into employee records | $250/month (up to 25 employees) | Flat up to 25 employees, then per employee |
-| Gem | Sourcing-heavy teams | AI sourcing across 800M+ profiles | $130/month, billed yearly (1–10 employees) | Company headcount |
-| Breezy HR | Tight budgets | Flat plans with AI scoring | $157/month, billed annually | Flat per plan |
-| Zoho Recruit | Zoho users | Deep customisation | $25 per recruiter/month, billed annually (September 2026) | Per recruiter |
-| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published |
-| iCIMS | Large, high-volume employers | Enterprise ATS with CRM and employer branding | Quote only | Not published |
-| Jobvite | Mid-sized and enterprise teams | Modular suite with 60+ dashboards | Quote only | Modules added as needed |
-| Bullhorn | Staffing agencies | ATS and CRM built for agencies | $99 per user/month (Starter) | Per user |
+| Tool | Best for | Standout feature | Starting price | Pricing model  G2 rating |
+|---|---|---|---|---|---|
+| Zliptal | Explained AI screening | 0–10 score with written reasoning for every applicant | {{price:pro:monthly}}/month | Flat, unlimited users  Not rated on G2 |
+| Greenhouse | Structured hiring | Interview kits and scorecards | Quote only | Plan and volume  4.4 (4,099) |
+| Ashby | Analytics-led startups | Built-in analytics and CRM | $300/month | Company headcount  4.7 (328) |
+| Lever | ATS plus CRM | Candidate nurture over time | Quote only | Team size  4.3 (2,130) |
+| Workable | Job-board reach | Posting to 200+ job boards | $299/month, billed annually | Company headcount  4.4 (724) |
+| Teamtailor | Employer branding | Career site builder | Quote only | Not published  4.6 (584) |
+| BambooHR | Hiring inside an HR suite | Hires flow into employee records | $250/month (up to 25 employees) | Flat up to 25 employees, then per employee  4.4 (8,894) |
+| Gem | Sourcing-heavy teams | AI sourcing across 800M+ profiles | $130/month, billed yearly (1–10 employees) | Company headcount  4.7 (317) |
+| Breezy HR | Tight budgets | Flat plans with AI scoring | $157/month, billed annually | Flat per plan  4.4 (704) |
+| Zoho Recruit | Zoho users | Deep customisation | $25 per recruiter/month, billed annually (September 2026) | Per recruiter  4.4 (1,878) |
+| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published  Not captured |
+| iCIMS | Large, high-volume employers | Enterprise ATS with CRM and employer branding | Quote only | Not published  4.2 (1,032) |
+| Jobvite | Mid-sized and enterprise teams | Modular suite with 60+ dashboards | Quote only | Modules added as needed  4.0 (681) |
+| Bullhorn | Staffing agencies | ATS and CRM built for agencies | $99 per user/month (Starter) | Per user  4.2 (1,233) |
 
 ## Which ATS fits your company size
 
@@ -75,11 +75,11 @@ We judged each tool on six things:
 - **The basics done well:** a careers page, job-board posting, a clear pipeline, interview scheduling and candidate email.
 - **Getting out.** Whether you can export your candidates if you move on.
 
-Prices and features come from each vendor's own pages, checked in November 2026. Several tools are demo-only, and we haven't used those ourselves; where that matters, we say so, and where we could not re-confirm a figure we have removed it or kept its September date.
+Prices and features come from each vendor's own pages, checked in November 2026. G2 ratings were read from G2 on 21 December 2026; Zliptal has no G2 listing yet, and SmartRecruiters' rating could not be read reliably, so it is left out. Several tools are demo-only, and we haven't used those ourselves; where that matters, we say so, and where we could not re-confirm a figure we have removed it or kept its September date.
 
 ## Best ATS with explainable AI screening
 
-### 1. Zliptal
+### Zliptal
 
 Zliptal is an AI-native applicant tracking system built for small teams. Each applicant is parsed and scored against the job as soon as they apply. The 0–10 score comes from fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), with a written summary, strengths and concerns, so you can see exactly why someone ranks where they do.
 
@@ -100,9 +100,11 @@ Zliptal is an AI-native applicant tracking system built for small teams. Each ap
 
 ## Best ATS for structured hiring
 
-### 2. Greenhouse
+### Greenhouse
 
 Greenhouse is built around structured hiring: a defined interview plan, question kit and scorecard for every role, with feedback collected before the debrief. It has over 400 pre-built integrations, and its Talent Matching, which prioritises applicants against weighted criteria you set, is included on every plan. Greenhouse says more than 7,500 companies use it.
+
+**G2 rating:** 4.4/5 from 4,099 reviews
 
 **Pros:** The most mature structured-interview tools here; a huge integration marketplace; fraud detection on Plus and Pro.
 
@@ -112,9 +114,11 @@ Greenhouse is built around structured hiring: a defined interview plan, question
 
 ## Best ATS for analytics-led startups
 
-### 3. Ashby
+### Ashby
 
 Ashby bundles the ATS, a CRM, scheduling and analytics that other tools sell separately. Its AI-Assisted Application Review analyses applications against criteria you write, and Ashby says the AI never ranks applicants or gives numerical ratings.
+
+**G2 rating:** 4.7/5 from 328 reviews
 
 **Pros:** Reporting that answers most hiring questions without a BI tool; published pricing up to 100 employees; a 250+ integration marketplace.
 
@@ -124,9 +128,11 @@ Ashby bundles the ATS, a CRM, scheduling and analytics that other tools sell sep
 
 ## Best ATS with a built-in CRM
 
-### 4. Lever
+### Lever
 
 Lever treats every candidate as a long-term relationship, so past applicants and sourced prospects can be nurtured until the right role opens. Its core platform includes AI-powered screening that sorts applicants by fit, with a short AI note on each score, and unlimited AI interview transcripts and summaries.
+
+**G2 rating:** 4.3/5 from 2,130 reviews
 
 **Pros:** ATS and CRM in one product; AI screening and interview notes included; an integration marketplace.
 
@@ -136,9 +142,11 @@ Lever treats every candidate as a long-term relationship, so past applicants and
 
 ## Best all-rounder for growing teams
 
-### 5. Workable
+### Workable
 
 Workable covers the whole hiring flow with little setup: posting to 200+ job boards, a careers page builder, interview kits, offers with e-signatures and an optional HR suite. Its newer Workable Agent scores candidates on up to 14 criteria specific to the job and shows the reasoning behind each score.
+
+**G2 rating:** 4.4/5 from 724 reviews
 
 **Pros:** A 15-day trial without a card; unlimited active jobs (subject to fair usage); interview kits and scorecards on every plan.
 
@@ -148,9 +156,11 @@ Workable covers the whole hiring flow with little setup: posting to 200+ job boa
 
 ## Best ATS for employer branding
 
-### 6. Teamtailor
+### Teamtailor
 
 Teamtailor is built around the career site: employer-brand content that shows off your team, and a talent CRM for people who aren't ready to apply yet. Teamtailor AI, listed as included on its pricing page, surfaces matches, drafts job ads and summarises CVs.
+
+**G2 rating:** 4.6/5 from 584 reviews
 
 **Pros:** Unlimited users and job postings; 550+ integrations and an open API; a strong career site with little effort.
 
@@ -160,9 +170,11 @@ Teamtailor is built around the career site: employer-brand content that shows of
 
 ## Best ATS inside an HR suite
 
-### 7. BambooHR
+### BambooHR
 
 BambooHR is an HR system for small and mid-size businesses with applicant tracking built in. Job openings, email and offer-letter templates and e-signatures are included in the Hiring and Onboarding features, and new hires flow straight into employee records.
+
+**G2 rating:** 4.4/5 from 8,894 reviews
 
 **Pros:** One system for hiring and HR; hires need no re-entry; offer letters with e-signature included.
 
@@ -172,9 +184,11 @@ BambooHR is an HR system for small and mid-size businesses with applicant tracki
 
 ## Best ATS for sourcing-heavy teams
 
-### 8. Gem
+### Gem
 
 Gem began as a sourcing and CRM tool and now sells an all-in-one platform with its own ATS. Its AI agents search 800M+ profiles and score and rank every inbound application.
+
+**G2 rating:** 4.7/5 from 317 reviews
 
 **Pros:** Sourcing, outreach and the ATS in one; a startup program for companies under 30 employees that gives the all-in-one platform at no cost for six months, then 50% off when you move to a paid plan.
 
@@ -184,9 +198,11 @@ Gem began as a sourcing and CRM tool and now sells an all-in-one platform with i
 
 ## Best ATS on a tight budget
 
-### 9. Breezy HR
+### Breezy HR
 
 Breezy HR keeps things simple: flat monthly plans, one-click posting to 50+ job boards, a drag-and-drop pipeline and self-scheduling. Its Breezy Intelligence add-on evaluates candidates with AI and summarises interactions, paid for with credits.
+
+**G2 rating:** 4.4/5 from 704 reviews
 
 **Pros:** Flat pricing, not per user; a 14-day trial with 100,000 AI credits and no card.
 
@@ -196,9 +212,11 @@ Breezy HR keeps things simple: flat monthly plans, one-click posting to 50+ job 
 
 ## Best ATS for Zoho users
 
-### 10. Zoho Recruit
+### Zoho Recruit
 
 Zoho Recruit is a highly configurable ATS and recruitment CRM that fits naturally into the Zoho suite, with workflow automation, portals and a branded careers site. AI candidate matching is part of its Enterprise plan.
+
+**G2 rating:** 4.4/5 from 1,878 reviews
 
 **Pros:** Low per-recruiter pricing; a 15-day trial; a Forever Free plan with one active job per recruiter licence; deep customisation.
 
@@ -209,7 +227,7 @@ Zoho Recruit is a highly configurable ATS and recruitment CRM that fits naturall
 
 ## Best ATS for enterprise corporate hiring
 
-### 11. SmartRecruiters
+### SmartRecruiters
 
 SmartRecruiters is an enterprise hiring platform for in-house corporate teams. Its pricing page lists applicant tracking, CRM, an AI talent-matching engine, an AI hiring companion, candidate messaging, dynamic scheduling, job distribution and analytics. The vendor describes it as best suited to organisations with at least 50 employees and a significant number of open requisitions, and its site now shows SmartRecruiters as part of SAP SuccessFactors.
 
@@ -221,9 +239,11 @@ SmartRecruiters is an enterprise hiring platform for in-house corporate teams. I
 
 ## Best ATS for large, high-volume employers
 
-### 12. iCIMS
+### iCIMS
 
 iCIMS describes itself as an enterprise-grade applicant tracking system with AI-powered recruitment software, used by more than 4,400 companies, including a quarter of the Fortune 500. Its products cover hiring (ATS, text recruiting, onboarding and offers, plus a high-volume hiring workflow), candidate relationship management, employer branding and a hiring agent, with more than 800 partner integrations.
+
+**G2 rating:** 4.2/5 from 1,032 reviews
 
 **Pros:** Built for retail, healthcare, manufacturing and other high-volume hiring; text-based candidate engagement; a very large integration ecosystem.
 
@@ -233,9 +253,11 @@ iCIMS describes itself as an enterprise-grade applicant tracking system with AI-
 
 ## Best ATS for mid-sized and enterprise teams
 
-### 13. Jobvite
+### Jobvite
 
 Jobvite sells a modular hiring suite: the core ATS, then recruitment marketing, onboarding, career sites, a CRM, employee referrals and internal mobility, added as you need them. Its site says it is built for mid-sized and enterprise organisations with complex workflows, multiple locations or regulated hiring. It sits in the same company as Lever and JazzHR, which Employ lists together in its footer.
+
+**G2 rating:** 4.0/5 from 681 reviews
 
 **Pros:** Modules you add as you grow; 60+ dashboards and reports; compliance tooling such as audit-ready activity tracking and E-Verify in onboarding.
 
@@ -245,9 +267,11 @@ Jobvite sells a modular hiring suite: the core ATS, then recruitment marketing, 
 
 ## Best ATS for staffing agencies
 
-### 14. Bullhorn
+### Bullhorn
 
 Bullhorn is the one tool here built for staffing and recruitment agencies, not in-house teams. It combines an ATS and recruitment CRM with client management, and says more than 4,500 of its customers are agencies with fewer than 10 users. Higher plans add AI search and match, agentic screening and VMS integrations.
+
+**G2 rating:** 4.2/5 from 1,233 reviews
 
 **Pros:** Client and candidate management in one system; published entry prices; works for solo recruiters up to large agencies.
 
