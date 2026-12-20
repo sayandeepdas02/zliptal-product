@@ -155,6 +155,12 @@ Zliptal is an AI-native ATS for small teams. Every applicant is scored 0 to 10 f
 - No trial and no self-serve bulk import
 - A young product with no customer logos
 
+## What is a recruiting database, and is it the same as a CRM?
+
+A recruiting database is the searchable store of candidate profiles, resumes, notes and history. An ATS keeps one, and so does a CRM. The difference is what sits on top of it. An ATS adds job applications and hiring stages. A CRM adds outreach, tags, pools and reminders so you can contact people who have not applied.
+
+If you are moving from a spreadsheet, clean it before you import it. Remove duplicates, give each person one email address, add a tag for source and role type, and archive anyone you will never contact. A tidy database is worth more than a big one, and importing a messy sheet only moves the mess.
+
 ## Which should you choose: ATS, CRM or both?
 
 | If this describes you | Choose |
@@ -198,3 +204,7 @@ It depends on your use. Gem suits sourcing-heavy startups, with a Startup Progra
 ### Can an ATS act as a CRM?
 
 Partly. Most ATSs keep past applicants searchable and let you tag finalists, which gives basic talent-pool features. Full CRM features, such as automated sequences and relationship tracking for people who never applied, vary by vendor and plan, so check the details before you rely on one. See [best applicant tracking systems](/blog/best-applicant-tracking-systems) for options.
+
+### What is recruiting database software?
+
+It is software that keeps candidate profiles, resumes and notes in one searchable place. Most applicant tracking systems and recruiting CRMs include one. Pick based on whether you mainly track people who applied or build a pool of people you want to hire.

@@ -3,6 +3,7 @@ title: 'AI resume screening: how it works, where it fails and 12 questions for a
 metaTitle: 'AI resume screening: how it works and fails'
 description: 'AI resume screening explained: how tools parse, match and score applicants, where they fail, what the law says, and 12 questions to ask any vendor.'
 date: '2026-12-05'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
@@ -99,6 +100,21 @@ Hiring-AI rules differ by place and are changing, so this is a general map and n
 
 California, Colorado and other places have rules or pending rules too, so check where your candidates live, not only where you are.
 
+## What can you use instead of resume screening?
+
+Some recruiters in community threads skip resume reading altogether and screen on something short and specific. Four alternatives are worth trying:
+
+- **A short application question** that asks for one real example, such as "describe a time you fixed a slow process". It is hard to fake with a template.
+- **A work sample** of 20 to 30 minutes, paid if it is longer.
+- **An asynchronous video answer**, so you hear the person without scheduling a call.
+- **A voice or chat screen** run by software. If you use one, check how recordings are stored and say so in your privacy notice.
+
+None of these remove the need for a person to decide. They change the evidence you decide on, from a resume, which can be polished by AI, to an answer, which shows how someone thinks.
+
+## If you are the applicant: what should you know?
+
+Employers use AI screening more often than they say, and the rules for telling you vary by place. Where a law requires notice, as in New York City and Illinois, the employer should tell you. Beyond that, you usually cannot opt out of screening, but you can ask the recruiter whether a person reviews every application and whether another way to apply exists. The practical advice is the same as before: a clear, single-column resume that uses the language of the job honestly, and concrete results you can explain in an interview.
+
 ## 12 questions to ask any AI resume screening vendor
 
 Put these to every vendor in writing. A vendor that answers them clearly has probably thought about them. Our [best AI recruiting tools](/blog/best-ai-recruiting-tools) guide shows the answers we found for twelve products.
@@ -162,3 +178,11 @@ Not by default. Greenhouse says its AI matching never rejects automatically, tho
 ### What are the best AI resume screening tools?
 
 For small teams, Zliptal, Breezy HR, Greenhouse, Ashby, Manatal and Workable all offer AI screening, with different designs: scores, categories or criteria checks. Choose by how well the tool explains itself and how it prices AI use. Our [best AI recruiting tools](/blog/best-ai-recruiting-tools) guide compares them.
+
+### Should I opt out of AI resume screening?
+
+Usually you cannot, because the choice belongs to the employer. Where the law requires notice, you may be told, and some places let you ask for an alternative. If you are unsure, ask the recruiter whether a person reads every application.
+
+### Do employers check if resumes are AI-generated?
+
+Some try, but detector scores are unreliable and produce false positives. More employers check facts instead: they ask for specifics in a short call, verify jobs and look at work samples. Using AI to edit a resume is common. Inventing experience is the problem.

@@ -3,6 +3,7 @@ title: 'How to spot AI-generated resumes and fake applicants: a checklist for sm
 metaTitle: 'How to spot AI-generated resumes and fakes'
 description: 'How to spot AI-generated resumes and fake job applicants: signals to check, verification steps that work, and why AI-detector scores should never decide.'
 date: '2026-12-12'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false
@@ -71,6 +72,18 @@ No single signal proves anything. Look for clusters, and for patterns across app
 
 Treat each signal as a prompt to ask a question, not a reason to reject. Some are also innocent: a candidate may avoid video because of a poor connection, and a shared phrase may be a common industry term.
 
+## What does an AI-generated resume look like?
+
+A vague bullet and a checkable one say very different things. Here is the same job described both ways:
+
+| Typical AI-polished bullet | What a person with real context writes |
+|---|---|
+| "Spearheaded cross-functional initiatives that drove a 40% increase in efficiency." | "Cut invoice processing from 5 days to 2 by moving approvals into Slack; finance used it for 6 months." |
+| "Leveraged data-driven insights to optimise customer outcomes." | "Found that 30% of churn came from one onboarding step and rewrote the email; churn dropped the next quarter." |
+| "Results-oriented professional with a proven track record." | "Third engineer at a 12-person fintech; owned the payments migration." |
+
+The left column is not proof of AI. Plenty of people write that way. It is a prompt to ask for the numbers behind it. Polish alone is also not a signal: a lack of typos is not a tell, as many recruiters point out. The signal is missing detail you can check.
+
 ## Verify in layers, cheapest first
 
 Verification should cost you little until the evidence warrants more. Here is the order we suggest.
@@ -85,7 +98,7 @@ Verification should cost you little until the evidence warrants more. Here is th
 
 ### 1. Ask for something a script cannot supply
 
-A free-text question such as "describe the hardest bug you fixed last quarter and what you changed" produces vague, generic text from a bot and specific detail from a person. A short video answer is harder to fake at scale. Zliptal's video application forms let candidates record answers on the form itself, so you hear a person before you spend time.
+An open-text question such as "describe the hardest bug you fixed last quarter and what you changed" produces vague, generic text from a bot and specific detail from a person. A short video answer is harder to fake at scale. Zliptal's video application forms let candidates record answers on the form itself, so you hear a person before you spend time.
 
 ### 2. Run a short live screen
 
@@ -151,7 +164,7 @@ An ATS can help in three ways: it scores every applicant on the same criteria so
 
 ## Try Zliptal for application forms with video answers
 
-Zliptal's video application forms let you hear candidates before you screen them, and every applicant gets a 0-10 score with a written summary, strengths and concerns. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. It does not do identity verification or fraud detection, and there is no free plan or trial. [Create a Zliptal account](/sign-up) to add a video question to your next posting.
+Zliptal's video application forms let you hear candidates before you screen them, and every applicant gets a 0-10 score with a written summary, strengths and concerns. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. It does not do identity verification or fraud detection, and it is paid only, with no trial. [Create a Zliptal account](/sign-up) to add a video question to your next posting.
 
 ## Frequently asked questions
 
@@ -178,3 +191,11 @@ No. Detectors estimate whether text looks machine-written, and they can wrongly 
 ### How common are fake applicants?
 
 There are no clean public numbers. Greenhouse's 2026 survey found 90% of employers believed they had rejected real candidates because applications looked fake or AI-generated, and a Gartner forecast quoted in a 2025 Greenhouse release said up to 25% of applicants could be fraudulent by 2028. Treat both as vendor-reported.
+
+### Do employers check if resumes are AI-generated?
+
+Some try detectors, but the scores are unreliable. More often they check specifics: they ask about the numbers behind a bullet, verify employment and ask for a work sample. Using AI to polish a resume is common and usually accepted. Inventing experience is not.
+
+### How do employers feel about AI-written resumes?
+
+Attitudes vary. Many recruiters do not mind AI editing and dislike resumes that are generic or cannot be backed up. A resume that reads like everyone else's is the real problem, whether a person or a model wrote it.
