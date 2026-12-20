@@ -51,10 +51,30 @@ There is no single correct number, and public benchmarks use different definitio
 | Greenhouse, Fall 2026 Hire Standard (reported November 2026) | 62 days | Average days to fill a US role, from Greenhouse customer data |
 | Greenhouse, same report | 19 days | Average wait for a shortlisted candidate to reach a first interview |
 | Ashby Talent Trends | 37 to 43 days | EMEA time to hire, which Ashby describes as holding steady |
+| Greenhouse, 2025 average | 46.2 days | Time to hire, up from 45.7 days in 2024; counted from pipeline entry to offer acceptance |
+| Manatal, citing JoinGenius | 44 days | Global average time to hire, up from 31 days in 2023 |
 
 Two cautions. First, SHRM reports a median and Greenhouse reports an average, so the gap between 39 and 62 is partly a statistical difference, not only a market one. A few roles that take many months raise an average. A median is the middle hire, so it is a fairer picture of a typical search. Second, vendor figures come from the vendor's own customers, who tend to be larger companies with more structured, slower processes than a 20-person startup.
 
 Use benchmarks as context, not targets. A better goal is to compare your own time to hire across roles and quarters. For a small team we suggest aiming for three to four weeks from first application to accepted offer for most roles, and longer for senior or rare ones.
+
+## How long does hiring take by industry and seniority?
+
+Industry and seniority figures vary widely, and the public ones are patchy. Manatal's 2026 benchmark article compiles figures from other sources, none dated by the original publisher, so read these as a rough order of magnitude and not as targets:
+
+| Group | Typical time to hire | Source as cited by Manatal |
+|---|---|---|
+| Hospitality | about 19 days | Genius |
+| Tech and media | about 20 days | Genius |
+| IT | about 41 days | Genius |
+| Investment banking | about 60 days | Genius |
+| Engineering | about 62 days | Genius |
+| Energy and defence | about 67 days | Genius |
+| Entry level | about 46 days | The Resource Company (October 2025) |
+| Manager | about 75 days | The Resource Company |
+| Executive | about 120 days | The Resource Company |
+
+The same article says in another section that a good entry-level time to hire is under 18 to 20 days, which contradicts its own entry-level figure of 46 days. That is typical of this metric: sources count from different start dates. Compare only like with like. If you hire in US federal government, the Office of Personnel Management publishes its own Time to Hire Dashboard.
 
 ## How to calculate time to hire: a worked example
 
@@ -69,6 +89,18 @@ The numbers below are illustrative, not real data. Imagine a 30-person company h
 The arithmetic is date subtraction. Hire A: from 15 September to 10 October is 25 days. The average time to hire is (25 + 35 + 33) divided by 3, which is 31 days. The median is the middle value, 33 days. The average time to fill is (37 + 36 + 57) divided by 3, about 43 days, and the median is 37 days.
 
 Reading it: hire C looks slow on time to fill (57 days) but ordinary on time to hire (33 days), because the job sat for 24 days before anyone applied. That points at the job posting and sourcing, not the interviews. With only three hires, treat any figure as a clue; a pattern needs about ten or more.
+
+## Where does the time go?
+
+Greenhouse's Fall 2026 Hire Standard report, drawn from its own customer data, shows the wait before the first interview: 19 days on average between application and first interview. By work arrangement, time to fill averaged 68.4 days for on-site roles, 57.4 for hybrid and 49 for remote. For company size, SMBs averaged 53 days, against 68.8 for enterprises.
+
+Definitions differ, and that explains many gaps between guides. Greenhouse and Manatal start the clock when a candidate enters your pipeline. Workable starts it when the requisition is approved, which is closer to time to fill. Check the start line before you compare any number to your own.
+
+## What is a good time to hire for a small team?
+
+A good number is one your best candidates will wait for. For most small-team roles that means roughly three to four weeks from application to accepted offer, as we suggest above, with longer for senior or rare roles. The sources above show averages of about 44 to 46 days, so a lean team that decides quickly can beat the benchmark without trying hard.
+
+The usual cause of slow hiring is not the search. It is waiting: for a hiring manager to review applications, for interview slots, for feedback and for approval. Greenhouse's Fall 2026 report puts the gap between application and first interview alone at 19 days on average. Fixing the waiting steps beats chasing more candidates.
 
 ## The 5 recruiting metrics a small team needs
 
@@ -146,3 +178,11 @@ Track five: time in stage, applicant-to-interview rate, source quality, offer ac
 ### Why is my time to hire longer than the benchmark?
 
 Check the definition first: a benchmark may measure time to fill, or a median, where you measure an average. Then look at time in stage. Delays are usually in one or two handoffs, such as first review, scheduling or the final decision. Fix the longest wait before changing anything else.
+
+### Is time to hire the same as temp-to-hire?
+
+No. Time to hire is a recruiting metric measured in days. Temp-to-hire is an arrangement where someone works as a temporary worker first and may be offered a permanent job later. The two phrases look alike but describe different things.
+
+### What is a good time to hire for an entry-level role?
+
+Sources disagree. One benchmark article lists about 46 days for entry-level roles and elsewhere calls under 18 to 20 days good. Rather than chase either number, track your own median for entry-level hires and try to cut the waiting steps between application and first interview.

@@ -1,9 +1,9 @@
 ---
-title: '10 useful tools that integrate with BambooHR'
-metaTitle: '10 best BambooHR integrations for recruiting'
+title: 'BambooHR integrations: 10 tools and ATS partners worth connecting'
+metaTitle: 'BambooHR integrations: 10 tools and ATS partners'
 description: 'Already on BambooHR? Here are 10 tools that integrate with it for AI screening, job boards, assessments, background checks, scheduling and onboarding.'
 date: '2026-09-18'
-updated: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
@@ -21,7 +21,7 @@ takeaways:
   - 'Zliptal can run the whole hiring workflow and hand hires to BambooHR through a webhook and an automation tool.'
 ---
 
-A **BambooHR integration** is a connection between BambooHR and another tool, listed in BambooHR's marketplace or built on its API, that shares applicant or employee data so nobody has to re-enter it. BambooHR's marketplace states over 150 integrations (checked November 2026). For hiring, they extend an applicant tracking system that is deliberately lightweight.
+BambooHR integrations number more than 150 in its marketplace, and the ones that matter for hiring fall into a few groups: job boards, assessments, background checks, interview scheduling and onboarding. Its built-in recruiting module is deliberately light, so most teams add one or two of these to cover what it leaves out. A BambooHR integration is a connection, listed in its marketplace or built on its API, that shares applicant or employee data so nobody retypes it. The marketplace figure is BambooHR's own claim, checked November 2026.
 
 BambooHR is built for small-to-mid-market companies that want HR, time tracking and basic recruiting in one platform. It does the core job well, with employee records, PTO and onboarding, but its recruiting module is intentionally simple. That is a feature, not a bug, as long as you connect the right tools to fill the gaps. This guide covers 10 BambooHR integrations that extend it into a fuller hiring stack. If you recruit in Greenhouse and run HR in BambooHR, our [Greenhouse integrations guide](/blog/tools-that-integrate-with-greenhouse) covers the recruiting side, and our guide to [improving your hiring process](/blog/how-to-improve-recruitment-process) covers the process itself.
 
@@ -131,6 +131,24 @@ BambooHR's Slack app is an HR tool more than a recruiting tool. According to its
 
 **Best for:** Teams that live in Slack and want HR self-service there. Treat it as an HR convenience, not part of the hiring workflow.
 
+## Which BambooHR integrations do most teams connect first?
+
+BambooHR's marketplace is organised by category: payroll, performance, applicant tracking systems, time tracking and scheduling, learning and training, and benefits administration. On its own marketplace page, the best sellers it lists are Checkr (background checks), Greenhouse (recruiting and onboarding), Culture Amp (engagement), Cronofy (interview scheduling), Remote (global payroll) and TalentLMS (learning).
+
+It also lists apps at no extra cost, including a Slack app, Google and Microsoft single sign-on, SAML and Indeed. So the first connections most small teams make are usually sign-on, Slack and a job board, then background checks once they hire. The hiring-specific ones are covered below.
+
+## How do you connect a tool BambooHR does not list?
+
+You have two routes. BambooHR has an API, and its own marketplace page invites customers to ask about custom integrations. Or you can use an automation tool such as Zapier, which connects BambooHR to other apps with triggers such as a new employee. Either way, decide before you start which system owns each field, because two systems that both write to the same field will overwrite each other.
+
+## Does BambooHR have its own ATS, or do you connect one?
+
+Both. BambooHR has a built-in applicant tracking system, and its own page says it comes with your BambooHR Advantage package, with a Hiring mobile app for iOS and Android. BambooHR's pricing page, checked November 2026, lists 5 open jobs on Core, 25 on Pro and 50 on Elite. If you need more jobs than that, or features it lacks such as video interviews or candidate texting, you can connect a separate ATS.
+
+BambooHR keeps an Applicant Tracking Comparison Matrix of its integrated ATS partners, nine in total. It compares them on twelve features, including resume parsing, interview scheduling, candidate texting, video interviews, a mobile app and GDPR compliance. The partners we saw on it, at BambooHR's Basic tier, were Hireology, JobScore and Jobvite. BambooHR also lists Pinpoint, HireQuotient and Spark Hire Recruit in its integrations directory. We could not see the matrix's other six entries or tiers.
+
+BambooHR says its marketplace has more than 150 integrations in all, not 150 for hiring. For job posting it names Indeed, ZipRecruiter and LinkedIn, and for hiring and onboarding it names Checkr, Cronofy and Enboarder. The page does not explain what data each integration syncs, so ask each vendor which fields move, in which direction.
+
 ## What to check before you connect a BambooHR integration
 
 Reading BambooHR's marketplace listings and the partners' own pages in November 2026, the useful details were in the small print. Run through this list before you connect anything.
@@ -167,6 +185,10 @@ Yes. Zliptal covers the full hiring workflow: sourcing on the Max plan, AI scree
 
 BambooHR's marketplace states over 150 integrations (checked November 2026), across recruiting, payroll, benefits, time tracking and performance management. The depth varies: some are two-way syncs, others are one-way data pushes.
 
-### How many open jobs can BambooHR's recruiting handle?
+### Does BambooHR have its own applicant tracking system?
 
-BambooHR's pricing page (checked November 2026) lists 5 open jobs on Core, 25 on Pro and 50 on Elite. If you hire in bursts, count your peak number of simultaneous roles before choosing a plan.
+Yes. BambooHR's built-in ATS covers job posting, candidate communications, interview scheduling, offer letters with e-signatures and hiring reports, and it has a hiring mobile app. Open jobs are limited by plan: 5 on Core, 25 on Pro and 50 on Elite, as of November 2026. If you hire in bursts, count your peak number of simultaneous roles before choosing a plan.
+
+### Which ATSs integrate with BambooHR?
+
+BambooHR's comparison matrix lists nine integrated ATS partners. Hireology, JobScore and Jobvite are among them, and Pinpoint, HireQuotient and Spark Hire Recruit have listings in its directory. Confirm the current list and tier on BambooHR's integrations page.
