@@ -25,6 +25,18 @@ takeaways:
 
 But depth has a price, in money and in setup time, and not every team needs it. If you are a startup or small team weighing Ashby alternatives, this guide compares nine of them on what they cost, what their AI actually does, and who each one suits. We make Zliptal, which is on this list; every other tool is described from its own pricing and product pages, checked in November 2026. If you are coming from a lighter startup ATS instead, see our [Binary alternatives](/blog/binary-alternatives), and for a pick by funding stage, [the best ATS for startups](/blog/best-ats-for-startups).
 
+## Which Ashby alternative is right for you?
+
+| If your reason is... | Start with | Why |
+|---|---|---|
+| Ashby's price after growth | Breezy HR or Zoho Recruit | Published prices that do not climb with headcount bands |
+| You want the closest like-for-like | Greenhouse or Lever | Same structured-hiring approach, quote-only pricing |
+| Sourcing is the main job | Gem | ATS, CRM and sourcing from one vendor |
+| A small team that needs applicants read and scored | Zliptal | AI scoring with reasoning, flat price |
+| Hiring inside a wider HR suite | Zoho Recruit | Sits in the Zoho ecosystem |
+
+Many people leave Ashby over cost, so it is worth understanding how its price works before you compare. Ashby's Foundations plan is priced by company headcount: $300 a month at 1 to 10 employees, rising to $900 at 76 to 100. That is three times the price across the range, and the rise tracks your headcount, not how many hires you make. A company that grows from 10 to 90 people while hiring slowly still pays the higher band. Past 100 employees the price is a quote. It is a fair model for a company that hires heavily, and an awkward one for a company that is simply growing.
+
 ## The 9 best Ashby alternatives at a glance
 
 | Tool | Best for | Starting price | Pricing basis |

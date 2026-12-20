@@ -30,6 +30,20 @@ An applicant tracking system is software that manages the hiring process from jo
 
 Small teams often start with an inbox and a spreadsheet. That works until the second or third open role, when applications go unread and candidates wait for a reply. An ATS replaces that with one shared view.
 
+## What happens to one application inside an ATS?
+
+Here is the path of a single application, from the employer's side:
+
+1. **A candidate applies** through the careers page or a job board. The ATS stores the form answers and the resume.
+2. **The resume is parsed.** Software pulls out name, contact details, job history and skills, so the profile is searchable. Parsers make mistakes, which is why a person should always be able to open the original file.
+3. **The candidate is sorted.** The ATS may apply knockout questions, rank by fit, or leave the order to a recruiter.
+4. **A recruiter reviews and moves the candidate** to a stage such as screen, interview or offer. Each move is recorded.
+5. **Interviewers add feedback** on the same record, and the team sees every opinion.
+6. **The candidate gets an email** at each step, or a decision, instead of silence.
+7. **An offer is sent** and accepted, and the hire's details move to payroll or the HR system.
+
+That record is what makes an ATS useful later: you can see where candidates dropped out, which source produced them and how long each step took.
+
 ## What does an ATS do?
 
 An ATS does six jobs, in roughly the order a hire happens.
@@ -120,6 +134,16 @@ There are real exceptions. A knockout question, such as "Are you authorised to w
 
 ### A note for job applicants
 
+The questions applicants ask most are about passing the system, so here are direct answers.
+
+**How do I get my resume through an ATS?** Make it easy to read for both software and people. Use one column, standard headings such as Experience and Education, a common file type such as .docx or PDF, and the same words the job posting uses where they honestly apply to you. Skip tables, text boxes and headers that hold key details, since parsers can misread them.
+
+**Is 80% a good ATS score?** Most employer systems do not show a pass mark that applicants can see. The percentage scores you get from resume-checker websites come from that tool's own method, not from the employer's ATS. A high score there says your resume matches the job text. It does not mean a recruiter's system gave you 80%.
+
+**What are ATS red flags?** Details that make a resume hard to read or hard to trust: contact information inside a header, important text inside an image, unusual fonts, a resume that does not mention the skills the job asks for, and keywords hidden in white text.
+
+**Does the ATS reject you, or does a person?** In most systems a person still decides who moves forward. Rejection usually comes from volume or from a knockout question, as above.
+
 If you are applying rather than hiring, a few habits help. Use a plain, single-column resume in a common file format. Answer every required question honestly, since a knockout answer may end the application. Use the job's own words where they are accurate. Do not hide keywords in white text, which reviewers see and dislike. A human is far more likely to read a clear resume than a clever one.
 
 ## What does an ATS cost?
@@ -175,6 +199,10 @@ An ATS publishes your job, collects applications, parses each resume into a prof
 ### Does an ATS reject resumes automatically?
 
 Usually not. Most rejections come from volume, or from a knockout question or rule an employer set on purpose. Some AI tools sort applicants so a few are read last, but in most systems a person decides. Plain formatting and honest answers to required questions are the safest approach.
+
+### What is an example of an ATS?
+
+Greenhouse, Lever, Ashby, Workable, BambooHR, iCIMS and Zliptal are all applicant tracking systems. Some are built only for hiring, and some are one module inside a wider HR system. Our [list of the best applicant tracking systems](/blog/best-applicant-tracking-systems) compares 14 of them with prices.
 
 ### Do small businesses need an ATS?
 

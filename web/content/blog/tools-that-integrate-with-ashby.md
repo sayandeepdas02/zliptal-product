@@ -21,7 +21,7 @@ takeaways:
   - 'Zliptal connects to Ashby through signed webhooks and an automation tool, not a native app.'
 ---
 
-An **Ashby integration** is a connection between Ashby and another tool that moves candidate, job or hire data automatically, either through a pre-built connector from Ashby's integrations directory or through Ashby's public API. The directory states 250+ integrations (checked November 2026), covering sourcing, assessments, background checks, HRIS, video interviewing and chat.
+Ashby integrations number more than 250 out of the box, by Ashby's own count, plus an open API for anything they do not cover. For hiring, the ones most teams connect are assessments (HackerRank, CodeSignal), background checks (Checkr, Sterling), an HRIS (Workday, Rippling) and Slack. An Ashby integration is a connection, from its directory or built on its API, that moves candidate, job or hire data without retyping. The directory figure is Ashby's own claim, checked November 2026, and its partner page says "more than 200", so treat the count as approximate.
 
 Ashby is a modern ATS with an API-first design and unusually strong native analytics, which makes it popular with high-growth tech companies. Its directory is smaller than Greenhouse's, and the API covers what the directory doesn't. This guide covers 10 Ashby integrations across five categories, chosen for the specific gap each one fills. Running Greenhouse or Lever instead? See our [Greenhouse integrations](/blog/tools-that-integrate-with-greenhouse) and [Lever integrations](/blog/tools-that-integrate-with-lever) guides.
 
@@ -175,10 +175,14 @@ It depends on the bottleneck. For hiring engineers, HackerRank or CodeSignal for
 
 Yes. Zliptal is a standalone AI-native ATS with pipeline management, a careers page, team collaboration and analytics. If you want AI screening built into the ATS rather than bolted on, Zliptal can be your primary hiring tool. Our [Ashby alternatives](/blog/ashby-alternatives) guide compares it with eight other options. [Get started →](/sign-up)
 
-### How many integrations does Ashby have?
-
-Ashby says more than 250 out-of-the-box integrations, and its directory lists them by category. The number does not say how deep each connection is, so check what syncs and in which direction.
-
 ### Can you connect Ashby to a tool that is not in its directory?
 
 Yes, in two ways. Ashby has an open API for custom work, and automation tools such as Zapier connect it to thousands of other apps without code.
+
+### Does Ashby have an open API?
+
+Yes. Ashby's integrations page describes an open API and a developer programme for partners, and its documentation covers API keys and permissions. If a tool is not in the directory, the API or an automation tool such as Zapier can connect it.
+
+### Does Ashby integrate with Workday?
+
+Yes. Ashby describes its Workday integration as API-based with a flexible, two-way sync. Rippling, by contrast, is a one-way push in our reading of Ashby's documentation. Confirm which plan includes the Workday connection before you plan around it, since third-party guides say it needs Ashby's top plan and we could not confirm that on Ashby's own pages.

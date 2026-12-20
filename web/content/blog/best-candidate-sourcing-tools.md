@@ -20,7 +20,9 @@ takeaways:
   - 'Zliptal Max includes TalentGPT sourcing next to the ATS at a flat price, but it has no free plan or trial and no native integrations, so it suits teams that want one tool, not the deepest search.'
 ---
 
-Sourcing means finding and contacting people who have not applied to you. For a small team it is usually the difference between a role that fills in weeks and one that sits open for months. The best candidate sourcing tools are not interchangeable, though: some search a database, some give you access to a candidate marketplace, some manage outreach, and some are free methods you run yourself.
+The best candidate sourcing tools depend on what you are missing. If you need names, use a people-search tool such as Juicebox or SeekOut. If you have names but lose them, you need a CRM such as Gem or Loxo. If you are hiring engineers or startup-minded people, a marketplace such as Wellfound reaches them for little money. If your budget is zero, Boolean search and GitHub still work.
+
+Sourcing means finding and contacting people who have not applied to you. For a small team it is often the difference between a role that fills in weeks and one that sits open for months. The tools are not interchangeable: some search a database, some give you a marketplace, some manage follow-up.
 
 This guide groups nine tools plus three do-it-yourself methods by the job they do. We make Zliptal, which is one of the nine, so we describe it last in its group and say where it falls short. Every other price and feature comes from the vendor's own page, checked in November 2026.
 
@@ -48,6 +50,18 @@ Start from how you actually find people today, not from a feature list. Four que
 - **How many hours a week will you spend sourcing?** If the answer is under five, a $500-a-month tool is hard to justify.
 
 If you are still choosing an ATS, our guide to the [best hiring tools for startups](/blog/best-hiring-tools-for-startups) covers the wider stack.
+
+## Which source works for which kind of role?
+
+Tools matter less than where your candidate actually spends time. A rough guide for a small team:
+
+| Role | Where to look first | Why |
+|---|---|---|
+| Software engineer | GitHub, Hacker News "Who is hiring?", Wellfound | People show their work and many are open to startups |
+| Sales or customer success | LinkedIn search or a people-search tool | Profiles are detailed and reachable |
+| Designer or marketer | Portfolios, communities, referrals | Work samples matter more than job titles |
+| Operations or finance | LinkedIn plus your own network | Few public signals, so referrals carry weight |
+| Hourly or local roles | Job boards and local groups | Candidates search for jobs rather than wait to be found |
 
 ## Job 1: search for people
 
@@ -92,6 +106,8 @@ hireEZ is an AI sourcing platform with a talent CRM, AI applicant review and sch
 **Cons:** The highest published entry price in this group; the impact figures on its site (such as 50% faster time to fill) are the vendor's own and uncited.
 
 ### 4. LinkedIn Recruiter
+
+One thing to check before you budget: sources disagree on LinkedIn's price. Lever's guide lists Recruiter Lite at about $170 a month, while Gem's guide says a full Recruiter seat costs $9,000 to $11,000 a year. Both can be true, because Lite is a limited plan for small teams and the full Recruiter licence is a different product. Get the exact plan quoted before you compare.
 
 LinkedIn Recruiter is LinkedIn's own search and messaging product. Its edge is simple: most professionals have a profile there, and it is current.
 
@@ -230,6 +246,12 @@ Zliptal is an AI-native applicant tracking system. Its Max plan adds TalentGPT: 
 
 G2 ratings were read from G2 on 21 December 2026. They reflect reviewer opinion, and review counts differ widely, so a 4.8 from 140 reviews is not directly comparable with a 4.4 from 4,000. Juicebox has too few G2 reviews to compare fairly.
 
+## Do you need a standalone sourcing tool, or an ATS with sourcing built in?
+
+If you hire a few times a year, an ATS with some sourcing built in is usually enough, and you avoid paying for two systems. Zliptal Max and Gem's all-in-one both work this way. If you hire continuously for hard roles, a standalone tool with a bigger database such as SeekOut or hireEZ finds more people, at a higher price and with an extra system to keep in sync.
+
+Ask one question: will the sourcing tool send candidates into your ATS without retyping? If not, the time you save searching is lost on admin.
+
 ## Sourcing tool or sourcing agent?
 
 A **sourcing tool** gives you search and a place to run outreach, and you do the work. A **sourcing agent** runs search, shortlisting and first outreach on its own, and you review the results. Agents save time and add risk: check what they send in your name, and keep a person approving messages before they go out.
@@ -244,6 +266,19 @@ A **sourcing tool** gives you search and a place to run outreach, and you do the
 | One system for sourcing, CRM and ATS | Gem (under 30 staff offer) or Zliptal Max | Both combine the three |
 | Run outbound as a recruiter | Loxo or Recruiterflow | Built around CRM work |
 | Spend nothing | Boolean, GitHub, communities | Time instead of money |
+
+## How do you source candidates in your first week?
+
+A plain routine works better than a tool you do not use:
+
+1. **Write the person in one sentence.** Role, stack or skill, and one thing they must have done before.
+2. **Pick two channels,** not five. One database or search tool, one community.
+3. **Build a list of 40 names** before you write any message.
+4. **Send short, specific messages.** Name what you saw of their work, say the pay range, and ask for 20 minutes.
+5. **Follow up once** after three or four days. More than two messages feels like spam.
+6. **Log every reply** in your ATS or a sheet, so you can see which channel works.
+
+At the end of the week count replies per message sent. That one ratio tells you whether to change the message, the targeting or the channel.
 
 ## A simple funnel to size your sourcing
 
@@ -263,7 +298,7 @@ If you want TalentGPT sourcing and scored applicants in one workspace at a flat 
 
 ### What are the best candidate sourcing tools?
 
-It depends on how you source. Juicebox and SeekOut are strong for people search, Wellfound for startup-minded candidates, Gem and Loxo for outreach and CRM, and Boolean search with GitHub for free. For one flat-priced tool combining sourcing and an ATS, consider Zliptal Max.
+It depends on how you source. Juicebox and SeekOut are strong for people search, Wellfound for startup-minded candidates, Gem and Loxo for outreach and CRM, and Boolean search with GitHub when the budget is zero. For one flat-priced tool combining sourcing and an ATS, consider Zliptal Max.
 
 ### How much do candidate sourcing tools cost?
 
@@ -279,7 +314,7 @@ For a handful of hires a year, LinkedIn plus Boolean search and referrals may be
 
 ### Can I source candidates without paying for a tool?
 
-Yes. Search GitHub and public communities, use Boolean strings, post in startup marketplaces with free listings (Wellfound job posts are $0), and ask your network for referrals. It costs time rather than money and works especially well for niche roles.
+Yes. Search GitHub and public communities, use Boolean strings, post in startup marketplaces with free listings (Wellfound job posts are $0), and ask your network for referrals. It costs time rather than money and works especially well for niche roles. Our guide to [Boolean search for recruiters](/blog/boolean-search-for-recruiters) shows how to build the search strings.
 
 ### What is AI candidate sourcing?
 
@@ -289,6 +324,10 @@ AI candidate sourcing means describing the person you want in plain language and
 
 Not always. An ATS with a built-in CRM, such as Lever, Ashby or Gem's all-in-one, can store and nurture prospects. You add a separate sourcing tool when you need more search reach than the ATS offers, for example deeper profile data for technical roles.
 
-### Are there free ways to source candidates?
+### What is the best way to source candidates?
 
-For full sourcing platforms, rarely. The free routes are LinkedIn search, GitHub, communities and Boolean searches on Google, which cost time instead of money. Our guide to [Boolean search for recruiters](/blog/boolean-search-for-recruiters) shows how.
+Start with a one-sentence description of the person, pick two channels, and send short messages that name something specific about their work. Track replies per message, because that ratio tells you whether to change the message, the targeting or the channel.
+
+### How many messages does it take to make one hire?
+
+It varies by role. In our worked example, about 36 targeted messages lead to one hire if one in three people replies and one in three of those moves on to an interview. Replace our numbers with your own after a month of tracking.

@@ -25,6 +25,20 @@ Greenhouse is the applicant tracking system most growing companies measure the o
 
 That rigour comes with a sales-led buying process and pricing that isn't published, and for a 20- or 50-person company it can be more system than the team needs. This guide compares ten Greenhouse alternatives on price, AI screening and how much of Greenhouse's structured-hiring toolkit each one covers. We make Zliptal, which is on this list; every other tool is described from its own pricing and product pages, checked in November 2026.
 
+## Which Greenhouse alternative is right for you?
+
+The short answer depends on why you are leaving:
+
+| If your reason is... | Start with | Why |
+|---|---|---|
+| Price and no published number | Breezy HR, Manatal or JazzHR | All publish prices, from $15 a user to $157 a month |
+| Wanting a similar structured-hiring tool for less | Ashby or Workable | Both offer interview kits and scorecards |
+| Hiring and HR in one platform | BambooHR (not reviewed here; see our [BambooHR integrations guide](/blog/tools-that-integrate-with-bamboohr)) | Recruiting sits beside employee records |
+| A small team that mainly needs applicants read and ranked | Zliptal | AI scoring with written reasons, flat price, no interview kits |
+| Candidate experience and employer branding | Teamtailor | Built around careers pages and branding |
+
+Not everyone should leave. In a Reddit thread asking whether anything beats Greenhouse, the top answer says it is the best system they have used. If your hiring managers rely on its scorecards, the switching cost is real, and the section on [when to stay](#when-greenhouse-is-still-the-right-choice) is for you.
+
 ## The 10 best Greenhouse alternatives at a glance
 
 | Tool | Best for | Starting price | Trial |
@@ -262,6 +276,7 @@ If interview kits, scorecards and approvals are the reason you bought Greenhouse
 
 1. **Get your data out.** Greenhouse's candidate reports export to a spreadsheet, so check the row limit per report, and its Harvest API exists for full exports. If you use Harvest, note that Greenhouse's documentation scheduled the removal of Harvest v1 and v2 for 31 August 2026 in favour of v3, so build any export on v3.
 2. **Write down your interview plans.** Copy each role's stages, focus areas and scorecard questions before you lose access; they are the most valuable part of a Greenhouse setup.
+3. **Check your contract before anything else.** Find the renewal date, the notice period and what the agreement says about exporting your data. Greenhouse sells by quote, so the terms are whatever you signed.
 3. **Run both for two to three weeks.** Open new roles in the new ATS and let roles already in Greenhouse finish there.
 4. **Close out before renewal.** Move anyone still active, archive the export, and give notice in line with your contract.
 

@@ -1,7 +1,7 @@
 ---
 title: 'ATS pricing in 2027: what 12 applicant tracking systems cost, and when we checked'
-metaTitle: 'ATS pricing in 2026: 12 systems compared'
-description: 'ATS pricing in 2026: published prices for 12 applicant tracking systems, the five that only quote, how each pricing model scales, and the date we checked.'
+metaTitle: 'ATS pricing 2027: what 12 systems cost'
+description: 'What an ATS costs for a small team, by tool, pricing model and team size. Published prices for 12 systems, the five that only quote, and hidden costs.'
 date: '2026-11-27'
 updated: '2026-12-21'
 author: 'Sayandeep Das'
@@ -20,9 +20,9 @@ takeaways:
   - 'Prices on calculator-driven pages are unstable. Workable, Ashby and Homerun each show figures that conflict with other parts of their own pages, so verify before you budget.'
 ---
 
-An applicant tracking system (ATS) is software that collects applications, moves candidates through hiring stages and keeps feedback in one place. Its price can be a flat fee, a fee by company size, a fee per user, or a number you only get after a sales call.
+ATS pricing for a small team runs roughly $15 to $500 a month for an applicant tracking system that publishes its price. Larger tools such as Greenhouse and Lever publish nothing, so you only learn the price after a sales call. The number on the pricing page matters less than how the vendor counts: per user, per company size, per open job, or one flat fee.
 
-This page lists what 12 ATS tools cost, where the price comes from, and which ones do not publish one. We make Zliptal, an ATS, so it appears in its own row, set apart from the 12. Every other price comes from the vendor's own pricing page, read in November 2026. Where a page contradicted itself, we say so.
+This page shows what 12 ATS tools cost, what each would bill you at 3, 10 and 25 logins, and what the price leaves out. We make Zliptal, an ATS, so it sits in its own row, apart from the 12. Every other price comes from the vendor's own pricing page, read in November 2026. Where a page contradicted itself, we say so.
 
 ## ATS pricing at a glance (checked November 2026)
 
@@ -44,6 +44,22 @@ This page lists what 12 ATS tools cost, where the price comes from, and which on
 Zliptal, for comparison: Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members. There is no trial.
 
 Two cautions. First, "from" prices are entry plans, and entry plans differ in features, job limits and AI. Second, none of these numbers include taxes, add-ons or the AI credits discussed below.
+
+## What will you actually pay at 3, 10 and 25 logins?
+
+The entry price is the cheapest plan. The number that decides your bill is what the vendor charges once your hiring managers need access. This table uses each vendor's published annual-billing price from November 2026 and counts only people who log in.
+
+| Tool | 3 logins | 10 logins | 25 logins | Why it moves (or doesn't) |
+|---|---|---|---|---|
+| Manatal Professional ($15 a user) | $45 a month | $150 a month | $375 a month | Rises with every user; job cap of 15 |
+| Recruiterflow ($149 a user) | $447 a month | $1,490 a month | $3,725 a month | Per user, built for agencies |
+| Breezy HR Startup | $157 a month | $157 a month | $157 a month | Flat, unlimited users |
+| Workable Standard | $299 a month | $299 a month | $419 a month | By company size, not logins: $299 up to 20 employees, $419 for 21 to 50 |
+| Ashby Foundations | $300 to $500 a month | $300 to $500 a month | $300 to $500 a month | By company size: $300 at 1 to 10 employees, $500 at 26 to 50 |
+| JazzHR Hero | about $83 a month | about $83 a month | about $83 a month | $1,000 a year, billed annually, with job limits |
+| Zliptal Pro | {{price:pro:annual}} a year | {{price:pro:annual}} a year | {{price:pro:annual}} a year | Flat, unlimited team members |
+
+Read it this way. A per-user tool wins at 3 logins and loses badly by 10. A flat or size-based tool costs the same whether 3 or 25 people log in, so it wins once hiring managers join. If only you will ever use the system, the per-user tools are cheapest.
 
 ## How much does an ATS cost for a small team?
 
@@ -149,12 +165,20 @@ What the price does not buy: there are no native integrations (signed webhooks a
 
 The headline price is rarely the whole cost. Six items move the total.
 
-1. **AI credits.** Workable, Ashby, Breezy and Recruitee all meter AI. A vendor that includes 1,500 credits a month, as Ashby does, may still charge more once you screen at volume. Ask what one applicant costs in credits.
-2. **Add-ons.** Ashby's AI Notetaker and AI Interviewer are paid add-ons, and Lever's quoted add-ons include AI Screening by VONQ.
-3. **Contract length.** Homerun's annual plan is a 12-month commitment, and Recruitee mentions a one-year minimum. A cheap monthly rate on a 12-month term is a larger commitment than it looks.
-4. **Seat growth.** Per-seat tools charge more as you add people, and the increase compounds with every hiring manager.
-6. **Renewal increases.** Third-party buyer data cited by G2 reports renewal uplifts of 8% for Greenhouse and 5 to 11% for Lever. We could not confirm these with the vendors, so ask for a cap on renewal increases in writing.
-5. **Job caps.** Manatal's Professional plan caps jobs at 15, JazzHR's lowest plan starts at three jobs a month, and Homerun sells job slots. A hiring burst can push you up a plan.
+- **AI credits.** Workable, Ashby, Breezy and Recruitee all meter AI. A vendor that includes 1,500 credits a month, as Ashby does, may still charge more once you screen at volume. Ask what one applicant costs in credits.
+- **Add-ons.** Ashby's AI Notetaker and AI Interviewer are paid add-ons, and Lever's quoted add-ons include AI Screening by VONQ.
+- **Contract length.** Homerun's annual plan is a 12-month commitment, and Recruitee mentions a one-year minimum. A cheap monthly rate on a 12-month term is a larger commitment than it looks.
+- **Seat growth.** Per-seat tools charge more as you add people, and the increase compounds with every hiring manager.
+- **Job caps.** Manatal's Professional plan caps jobs at 15, JazzHR's lowest plan starts at three jobs a month, and Homerun sells job slots. A hiring burst can push you up a plan.
+- **Renewal increases.** Third-party buyer data cited by G2 reports renewal uplifts of 8% for Greenhouse and 5 to 11% for Lever. We could not confirm these with the vendors, so ask for a cap in writing.
+
+Two more costs sit outside the ATS bill. Paid job-board posting is almost always billed separately, and implementation or data-migration help is where vendors that hide pricing most often add a fee.
+
+## Do you get a discount for paying annually?
+
+Yes, on every vendor we checked that shows both rates. Workable's Standard plan is $299 a month on annual billing against $360 monthly, and Breezy's Startup is $157 against $189. Both work out to about 17% off. Ashby offers 10% off for an annual commitment, and Recruitee says annual billing takes 20% off.
+
+The catch is the commitment. Paying monthly costs more but lets you stop after a hiring push. If you hire in bursts, one year of the monthly rate can be cheaper than a year you do not use.
 
 ## How to compare ATS prices on a like-for-like basis
 
@@ -198,6 +222,18 @@ The formula is ROI = (benefit − cost) ÷ cost. Benefit is the recruiter and ma
 
 The point: on time savings alone, a tool at this price barely pays back at 10 hires a year. It pays clearly when it replaces an agency fee or paid job-board spend, or when you hire more often. Run it with your own hire count and hourly cost.
 
+## What to ask an ATS vendor before you sign
+
+A quote is easy to compare when you ask the same questions of every vendor:
+
+1. What is the pricing unit: user, employee, job, or flat plan?
+2. Which people count as users? Do hiring managers and interviewers need paid seats?
+3. What is capped: active jobs, candidates, emails, or AI credits?
+4. What does a renewal cost, and can the increase be capped in the contract?
+5. Is the term 12 months or longer, and what is the notice period to cancel?
+6. Which features are add-ons: texting, video interviews, assessments, reporting?
+7. Is there a setup or migration fee, and can you export all your data if you leave?
+
 ## How we checked these prices
 
 We read each vendor's own pricing page in November 2026 and recorded what it showed on the day. We did not use reseller guides, review sites or sales quotes, and we did not talk to any vendor. Where a page showed conflicting figures (Workable, Homerun, Ashby) we say so. Pages that depend on a calculator or JavaScript can render differently by region and device, so confirm any price you plan to budget against.
@@ -236,9 +272,9 @@ Many do, in credits. Workable includes 3,000 credits per plan and sells bundles 
 
 Check the contract term, what happens at renewal, how many jobs and users the plan allows, which AI features use credits, and whether data export is included. A monthly price on a 12-month commitment is a yearly purchase, so read the cancellation notice period too.
 
-### Why do ATS pricing guides show different prices?
+### What is the cheapest ATS for a small business?
 
-Guides measure different scopes. An entry plan for a tiny team can cost a few hundred dollars a year, while a plan with add-ons, more jobs and AI credits for a growing team costs several thousand. Compare quotes on the same users, jobs, credits and add-ons.
+On published prices, the cheapest entry points are Manatal at $15 per user a month on annual billing and JazzHR at $1,000 a year. Both come with limits: Manatal's lowest plan caps jobs at 15, and JazzHR's lowest plan starts at three jobs a month. Cheapest for one recruiter is rarely cheapest for a team, so check the 3, 10 and 25-login table above.
 
 ### Do ATS prices go up at renewal?
 

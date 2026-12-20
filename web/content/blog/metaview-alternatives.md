@@ -20,7 +20,7 @@ takeaways:
   - 'Zliptal replaces the ATS and the screening layer together, with a flat price and unlimited team members. It does not record interviews.'
 ---
 
-The right Metaview alternatives depend on which part of Metaview you use, because it is several products under one name. **Metaview** is an AI recruiting platform that started as an interview note-taker and now describes itself as an agentic recruiting platform. Its site lists sourcing, application review, screening, notes, reports, outreach and job posts, plus fillmore, an autonomous outbound agent that finds candidates and books screening calls. It works on top of your ATS rather than replacing it, and for teams that run a lot of interviews it solves a real problem. It has also been growing quickly: in August 2026 it announced the acquisition of Reval, an AI recruiting firm, to accelerate fillmore, and it has announced a $60 million round led by Insight Partners.
+In short: BrightHire is the closest match if you want interview notes and scorecards, Fireflies.ai is the cheapest general note-taker, and an ATS with AI built in, such as Zliptal or Ashby, replaces the application-review part. The right Metaview alternatives depend on which part of Metaview you use, because it is several products under one name. **Metaview** is an AI recruiting platform that started as an interview note-taker and now describes itself as an agentic recruiting platform. Its site lists sourcing, application review, screening, notes, reports, outreach and job posts, plus fillmore, an autonomous outbound agent that finds candidates and books screening calls. It works on top of your ATS rather than replacing it, and for teams that run a lot of interviews it solves a real problem. It has also been growing quickly: in August 2026 it announced the acquisition of Reval, an AI recruiting firm, to accelerate fillmore, and it has announced a $60 million round led by Insight Partners.
 
 **Interview intelligence** is the category Metaview began in: software that joins an interview, transcribes it and drafts notes against your scorecard so the interviewer can listen instead of typing.
 
@@ -157,6 +157,10 @@ G2 ratings were read from G2 on 21 December 2026. They reflect reviewer opinion,
 | Async first-round screening | **Hireflix** | Eliminates the live interview entirely for early stages |
 | All-in-one ATS with interviewing | **Ashby** | Built-in scorecards and analytics, no bolt-on required |
 | Teams already on Zoom | **Zoom built-in AI** | Included with eligible paid Zoom plans, zero setup |
+
+## What else do people recommend instead of Metaview?
+
+Two more names come up in search results and community threads, and we have not tested either. CoRecruit, formerly called Quil, does AI note-taking for video, phone and in-person hiring calls and syncs to an ATS. Agency recruiters on Reddit mention it for phone-heavy work. SeekOut combines sourcing with applicant evaluation and publishes a Sourcing Core price of $149 a month billed annually. If your gap is sourcing rather than notes, SeekOut is a closer match than any note-taker. See our [Juicebox alternatives](/blog/juicebox-alternatives) for how it compares with similar tools.
 
 ## Which part of Metaview are you replacing?
 
