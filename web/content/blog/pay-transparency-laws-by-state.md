@@ -65,7 +65,7 @@ Check each row against its current statute before relying on it. Notes below exp
 
 **Illinois.** The Equal Pay Act amendment covers employers with 15 or more employees. Jobs are covered if they are performed at least partly in Illinois, or if the worker reports to a supervisor or office in Illinois. Records of postings must be kept for five years. A summary we read notes rule changes in 2026, so check the Department of Labor's current guidance.
 
-**Maine.** LD 54 took effect 29 July 2026 for employers with 10 or more employees. The statute does not say whether the count covers only Maine employees. The Maine Department of Labor says each violation can carry a civil penalty of $100 to $500.
+**Maine.** LD 54 took effect 29 July 2026 (one summary we read gives 28 July, so check the statute) for employers with 10 or more employees. The statute does not say whether the count covers only Maine employees. The Maine Department of Labor says each violation can carry a civil penalty of $100 to $500.
 
 **Massachusetts.** Covers employers with 25 or more employees for jobs whose primary place of work is Massachusetts, including postings placed by third-party recruiters, according to the state's guidance and law firm summaries.
 
@@ -82,6 +82,25 @@ Check each row against its current statute before relying on it. Notes below exp
 **Washington.** The Equal Pay and Opportunities Act applies to employers with 15 or more employees, including employers outside Washington that post Washington-based jobs. The Department of Labor and Industries adopted rules that took effect 22 May 2026, and they give an opportunity to correct a posting within five days.
 
 **Columbus, Ohio.** Ordinance 2898-2025 was signed 4 November 2025 and took effect 3 December 2025, but enforcement is delayed until 1 January 2027. It covers employers with 15 or more employees in the city and does not require non-monetary benefits to be listed.
+
+## Why do sources count a different number of states?
+
+Search results give different totals: one law firm counted 18 of 51 US jurisdictions with a statewide law as of October 2026, with 15 requiring the range in the posting, while other summaries say 14 or 16 states plus Washington, D.C. The gap comes from three choices. Some sources count only laws that put the range in the posting. Others add states that require disclosure on request or after an interview. And some include laws that are enacted but not yet in effect, such as Delaware's in 2027. When you compare lists, check which of these they use.
+
+## Which states require pay information later, not in the posting?
+
+Two states appear on most lists but work differently from the posting laws above. Neither makes you print a range in the job ad, so treat them as a separate category.
+
+| State | What the law asks | Effective |
+|---|---|---|
+| Nevada | Give the wage or salary range to an applicant who has completed an interview (NRS 613.133) | 1 October 2021 |
+| Rhode Island | Provide the wage range on an applicant's request, and do not ask about wage history (R.I. Gen. Laws section 28-6-22) | 1 January 2023 |
+
+Both dates come from GovDocs, and the requirements from the state sources and law firm summaries we read on 21 December 2026. Check the current statute before relying on them. If you post one job in many places, the simplest approach is to put the range in the posting everywhere.
+
+## Which states ban asking about salary history?
+
+A separate set of laws stops you asking applicants what they earned in past jobs. GovDocs lists these places for private employers, as read on 21 December 2026: Alabama, California, Colorado, Connecticut, Delaware, the District of Columbia, Hawaii, Illinois, Maine, Maryland, Massachusetts, Minnesota, Nevada, New Jersey, New York State, Oregon, Rhode Island, Vermont, Virginia (from 1 July 2026) and Washington, plus some cities and counties in Missouri, Ohio and Pennsylvania. You can usually ask what pay someone expects. You cannot ask what they were paid.
 
 ## Do I have to post a salary range for a remote job?
 
@@ -126,6 +145,10 @@ Pay transparency and AI hiring rules are separate laws, but small teams often me
 Zliptal gives you a careers page and job board with a flat price and unlimited jobs, so adding a range to every post costs nothing extra. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year. [Create your workspace](/sign-up) and publish your next role with the range in it.
 
 ## Frequently asked questions
+
+### Which states ban asking about salary history?
+
+More than twenty places bar asking about past pay. See the list above, and check your own state, since some bans also cover city and county employers.
 
 ### Which states require a salary range in job postings?
 

@@ -3,6 +3,7 @@ title: 'The best AI applicant tracking systems, and what their AI actually does'
 metaTitle: 'Best AI applicant tracking systems (2026)'
 description: 'Compare the best AI applicant tracking systems by what the AI outputs: scores, match categories, criteria checks or agents. Zliptal, Greenhouse, Ashby and more.'
 date: '2026-12-09'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -41,6 +42,17 @@ This is the table we couldn't find anywhere else. "Output" is what a reviewer se
 | Binary | Yes, no or maybe per criterion, with a tally such as 5/7 | Yes, a written reason per criterion | You set the criteria | Credits; $1 a month on the no-cost plan |
 | iCIMS | Candidate ranking, talent matching, agents | Not detailed publicly | Configured per customer | Quote only |
 | Pinpoint | AI Match Score with a criteria checklist | Yes, checklist beside the score | Configured per job | Not published |
+
+## Which AI ATS is best for which job?
+
+| If you need... | Look at | Why |
+|---|---|---|
+| Every applicant scored, with the reasoning written out, at a flat price | Zliptal | Scoring is built in, with no interview kits yet |
+| Structured interviews and scorecards | Greenhouse | The structured-hiring standard, quote-only pricing |
+| Criteria checks with citations and deep analytics | Ashby | Its AI checks criteria and never ranks people |
+| AI agents for sourcing and screening | Workable | Agents run on credits, so check volume costs |
+| A low entry price with AI scoring | Manatal | Scoring on every plan from $15 per user a month on annual billing |
+| Passive-candidate nurture and fraud checks | Lever | CRM workflows plus fraud signals |
 
 ## Score vs category vs criteria check vs agent
 
@@ -205,6 +217,16 @@ For small teams under 50 employees without a recruiter, Zliptal and Breezy HR ar
 | 50 to 500, structured interviews | Greenhouse | Matching inside a structured process |
 | Enterprise, high volume | iCIMS | Agents and ranking at scale |
 
+## Should you switch ATS, or add an AI layer?
+
+If you already like your ATS, you do not have to replace it. Some teams keep their system of record and add a separate AI tool for application review or interview notes, such as Metaview. The trade-off is a second vendor, a second bill and an integration to maintain. Our [Metaview alternatives](/blog/metaview-alternatives) guide shows which jobs each tool covers.
+
+Switching makes more sense when your current ATS has no AI worth using, or when you are small enough that one tool is simpler than two. Our [Greenhouse](/blog/greenhouse-alternatives) and [Ashby](/blog/ashby-alternatives) alternatives guides cover the move.
+
+## Can an ATS detect resumes written with ChatGPT?
+
+Not reliably. No ATS can tell with certainty whether a person or an AI wrote a resume, and detector scores produce false positives. What some systems offer instead is fraud signals, such as a mismatch between a candidate's location and where they say they live, which flag suspicious applications rather than AI-written text. The better defence is a human check on the facts: our guide on [how to spot AI-generated resumes](/blog/how-to-spot-ai-generated-resumes) covers it.
+
 ## Questions to ask any AI ATS vendor
 
 Copy these into your next demo or trial. They separate explainable AI from marketing.
@@ -259,3 +281,11 @@ It is accurate enough to sort a large pile, not to make final decisions. Accurac
 Published prices start at $15 per user a month for Manatal, $157 a month for Breezy HR, $299 a month billed annually for Workable and $300 a month for Ashby. Greenhouse, Lever and iCIMS are quote only. Check whether AI use is included or billed by credits.
 
 Zliptal Pro is {{price:pro:monthly}} a month with 300 screened applicants included.
+
+### Can an ATS detect ChatGPT?
+
+Not reliably. Some systems flag fraud signals such as mismatched locations, but none can prove a resume was written by AI, and detector scores produce false positives. Verify the facts in the resume instead.
+
+### What are the top 5 applicant tracking systems?
+
+It depends on company size, so a single top five does not exist. For small teams the common shortlist is Workable, Breezy HR, Manatal, Ashby and Zliptal. For larger structured hiring, Greenhouse and Lever. Our [best applicant tracking systems](/blog/best-applicant-tracking-systems) guide compares 14 with prices.

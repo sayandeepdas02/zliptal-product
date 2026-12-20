@@ -3,6 +3,7 @@ title: 'The best hiring tools for startups: full stacks priced for 1, 10 and 50 
 metaTitle: 'Best hiring tools for startups (2026)'
 description: 'The best hiring tools for startups in 2026: an ATS, sourcing, interview notes, skills tests and background checks, with real prices and three sample stacks.'
 date: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -266,6 +267,14 @@ Two recruiters. Sourcing becomes a real line item.
 
 Using Ashby's $500 Foundations band for a 26 to 50 person company instead of the Max plan raises the total to about $1,342. At this size, structured interviews and approvals may justify the larger ATS. The honest summary: "under $200" holds for the first two stacks and breaks at 50 people, mostly because of testing and sourcing seats.
 
+## What mistakes do startups make when buying hiring tools?
+
+- **Buying sourcing before you have a process.** A search tool gives you names, but you still need somewhere to track replies and a message worth replying to.
+- **Paying for seats you do not use.** Per-user tools charge for every hiring manager who needs a login, so count them before you compare prices.
+- **Choosing an enterprise ATS too early.** Structured-hiring systems pay off when many interviewers run many loops. A founder making four hires a year rarely needs them.
+- **Stacking tools that overlap.** An ATS with a CRM and sourcing, a separate CRM and a separate sourcing tool means three places for the same candidate.
+- **Skipping the contract terms.** A 12-month commitment on a tool you use in bursts is more expensive than the monthly price suggests.
+
 ## How to choose your hiring tools
 
 | If you are... | Start with | Because |
@@ -307,3 +316,11 @@ Not at first. Job posts and referrals fill many roles. Add sourcing when senior 
 ### Can I use one tool instead of several?
 
 Partly. An all-in-one ATS can cover posting, tracking, scheduling and some sourcing, which is Zliptal's approach on Max. It will not replace a transcript tool, skills tests or background checks, so most teams still use two or three tools.
+
+### What is the 70/30 rule in hiring?
+
+It is a rule of thumb: hire someone who meets about 70% of the job's requirements and let them grow into the other 30%. It helps startups avoid holding out for a perfect match. It works best when the missing 30% is learnable, not a core skill the role depends on from day one.
+
+### What are the best HR tools for startups beyond hiring?
+
+Hiring tools cover finding and choosing people. Once someone accepts, you also need payroll and an HR system for records, which are separate products from an ATS. Most startups pick them after the ATS, and connect the two with an automation tool or a native integration where one exists.

@@ -3,6 +3,7 @@ title: 'ATS vs CRM: what each does and which a small team needs'
 metaTitle: 'ATS vs CRM: what each does in hiring'
 description: 'ATS vs CRM explained: an applicant tracking system manages applicants for open roles, a recruiting CRM nurtures talent over time. Which one to buy.'
 date: '2026-12-07'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -31,6 +32,16 @@ We make Zliptal, an ATS, so we describe both fairly and say where ours stops. Fa
 | Typical data | Applications, resumes, scorecards, offers | Prospects, notes, outreach history |
 | Key features | Careers page, pipeline, screening, scheduling | Sourcing, email sequences, pools, reminders |
 | Success measure | Time to hire, offer acceptance | Pool size, re-engagement rate |
+
+## Which should you buy first?
+
+| Your situation | Start with | Why |
+|---|---|---|
+| Mostly inbound applicants, a few roles at a time | ATS | The problem is organising people who already applied |
+| Hard-to-fill or senior roles, mostly outbound | CRM, or an ATS with a CRM | The problem is finding and warming people |
+| Agency or search firm | CRM-first tool built for agencies | You manage clients, candidates and placements |
+| A small team hiring a few times a year | ATS with basic sourcing | One tool is easier to run than two |
+| Recurring roles with many silver-medalist candidates | Both, or a combined tool | Past applicants are the cheapest pipeline you have |
 
 ## What an ATS does
 
@@ -153,3 +164,11 @@ No. A sales CRM tracks deals. A recruiting CRM tracks candidates, pools and outr
 ### Can an ATS replace a CRM?
 
 For inbound hiring, yes. If you source passive candidates heavily, you need CRM features, either built into the ATS or separate. See [what is an applicant tracking system](/blog/what-is-an-applicant-tracking-system).
+
+### Is Salesforce an ATS or a CRM?
+
+Salesforce is a sales CRM. It can be configured for recruiting, but it is not an ATS, and it lacks job posting, application forms, structured stages and hiring-specific features unless you add them. Most small teams are better served by a recruiting tool built for the job.
+
+### Do all companies use an ATS?
+
+No. Small companies often start with a spreadsheet or an email inbox and move to an ATS once the second or third open role makes applications hard to track. Large employers almost always use one.

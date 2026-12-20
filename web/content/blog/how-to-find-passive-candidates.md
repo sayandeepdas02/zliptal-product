@@ -3,6 +3,7 @@ title: 'How to find passive candidates without LinkedIn: GitHub, communities and
 metaTitle: 'How to find passive candidates without LinkedIn'
 description: 'How to find passive candidates without LinkedIn: where builders spend time, a weekly sourcing routine, an outreach template and privacy basics.'
 date: '2026-12-17'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false
@@ -128,6 +129,10 @@ Would a 20-minute call next week be worth it? If it's not the right time, no pro
 
 Four habits matter more than the wording. Mention something only a person who looked could know. State the role and the problem in the first few lines. Offer an easy out. Send one follow-up after a week, and stop.
 
+## What does "referrals from people who said no" mean?
+
+In a recruiter thread about sourcing in a tight niche, one top answer said a referral from someone who turned the job down was worth more than any search. It is practical advice. A person who declines still knows people in the same field, and a short, respectful reply such as "thanks, who else should I talk to?" often returns a warm name. Keep a note of who said no and why, because circumstances change and they may be ready in six months.
+
 ## What should you know about etiquette and privacy?
 
 Passive sourcing involves personal data, so keep it professional and minimal. This is general information, not legal advice; check with counsel for your situation.
@@ -167,3 +172,15 @@ Start with about 25: five researched messages a day. At that pace, a founder spe
 ### Is it legal to contact candidates I find online?
 
 Often yes, but rules apply. In the EU and UK, the GDPR requires a lawful basis and that you tell people where you got their data. Email laws such as CAN-SPAM require clear sender details and an opt-out. Platforms also restrict scraping. This is not legal advice, so check with counsel.
+
+### What is the best way to attract passive candidates?
+
+Be specific and brief. Name something real about their work, state the pay range and the problem the job solves, and make the next step small, such as a 20-minute call. Passive candidates do not read job posts, so the message itself is the pitch.
+
+### What is the 70/30 hiring rule?
+
+It is a rule of thumb that you should hire someone who meets about 70% of the job's requirements and let them grow into the rest. It is relevant to passive candidates, who are often strong in most areas but not an exact match, and who may need to be persuaded that the stretch is worth it.
+
+### What is the 80/20 rule in recruiting?
+
+It is the Pareto idea applied to hiring: roughly 20% of your sources or channels tend to produce about 80% of your hires. Track where each hire came from for a quarter, then spend more time on the channels that work and less on the rest. It is a guide, not an exact split, and it breaks down when you hire only a few people a year.
