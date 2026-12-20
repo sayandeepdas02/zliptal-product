@@ -323,6 +323,13 @@ export const COVERS: Record<string, CoverSpec> = {
       <BarsScene v={v} title={'Cheapest first'} caption={'Entry price per month'} prefix={'$'} suffix={''} items={[{ label: 'Manatal', value: 15, note: 'per user' }, { label: 'Zliptal Pro', value: 39, note: 'flat, unlimited team' }, { label: 'Breezy HR', value: 157, note: 'billed annually' }, { label: 'Workable', value: 299, note: '1 to 20 employees' }, { label: 'Ashby', value: 300, note: '1 to 10 employees' }]} />
     ),
   },
+  'best-ats-for-small-business': {
+    lines: ['Small team,', 'right ATS.'],
+    sky: { x: 60, y: 0, zoom: 1.5 },
+    Scene: ({ v }) => (
+      <BarsScene v={v} title={'By company size'} caption={'Entry price per month'} prefix={'$'} suffix={''} items={[{ label: 'TalentHR', value: 0, note: 'up to 10 users' }, { label: 'Zliptal Pro', value: 39, note: 'flat, unlimited team' }, { label: 'Breezy HR', value: 157, note: 'billed annually' }, { label: 'BambooHR', value: 250, note: '25 or fewer staff' }, { label: 'Workable', value: 299, note: '1 to 20 employees' }]} />
+    ),
+  },
   'which-ats-do-yc-startups-use': {
     lines: ['What startups', 'really use.'],
     sky: { x: 50, y: 0, zoom: 1.5 },
