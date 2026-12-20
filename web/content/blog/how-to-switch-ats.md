@@ -159,7 +159,7 @@ Candidate profiles, jobs and basic stage history usually export. Resumes, notes,
 
 ### Should I import my old candidates into the new ATS?
 
-Only the ones you will use: active candidates and people you may contact again. Archive the rest as read-only files with a deletion date. A parallel run avoids moving live candidates, which is the riskiest part. Some tools offer bulk import; Zliptal does not offer a self-serve one yet.
+Only the ones you will use: active candidates and people you may contact again. Archive the rest as read-only files with a deletion date. Our guide to [importing candidates from a CSV](/blog/import-candidates-csv-ats) covers what to include and how to check the result. A parallel run avoids moving live candidates, which is the riskiest part. Some tools offer bulk import; Zliptal does not offer a self-serve one yet.
 
 ### What is a parallel run?
 

@@ -172,7 +172,7 @@ The headline price is rarely the whole cost. Six items move the total.
 - **Job caps.** Manatal's Professional plan caps jobs at 15, JazzHR's lowest plan starts at three jobs a month, and Homerun sells job slots. A hiring burst can push you up a plan.
 - **Renewal increases.** Third-party buyer data cited by G2 reports renewal uplifts of 8% for Greenhouse and 5 to 11% for Lever. We could not confirm these with the vendors, so ask for a cap in writing.
 
-Two more costs sit outside the ATS bill. Paid job-board posting is almost always billed separately, and implementation or data-migration help is where vendors that hide pricing most often add a fee.
+Our guide to [ATS hidden costs](/blog/ats-hidden-costs) goes through all ten, with the vendors that charge each. Two more costs sit outside the ATS bill. Paid job-board posting is almost always billed separately, and implementation or data-migration help is where vendors that hide pricing most often add a fee.
 
 ## Do you get a discount for paying annually?
 
