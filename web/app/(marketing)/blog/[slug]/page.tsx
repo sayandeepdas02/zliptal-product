@@ -13,9 +13,9 @@ import { GridBackdrop, Pill, TYPE } from '@/components/marketing/landing/primiti
 import { articleInter } from '@/components/marketing/blog/article-font';
 import { Prose } from '@/components/marketing/blog/prose';
 import { TocMinimap } from '@/components/marketing/blog/toc-minimap';
-import { PostCover } from '@/components/marketing/blog/covers/cover';
 import { ArticleToc, AuthorBox, KeyTakeaways } from '@/components/marketing/blog/article-aside';
 import { PostCard } from '@/components/marketing/blog/post-card';
+import { AskAiCard, BookACallCard } from '@/components/marketing/blog/article-sidebar';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -129,25 +129,21 @@ export default async function BlogPostPage({ params }: Params) {
           </Appear>
         </header>
 
-        {/* The post's cover as a banner, in the hero card's radius. */}
-        <div className="px-5 tablet:px-[50px] desktop:px-[70px]">
-          <Appear delay={0.15} className="mx-auto max-w-[1100px]">
-            <PostCover
-              slug={post.slug}
-              title={post.title}
-              sizes="(min-width: 1240px) 1100px, 100vw"
-              className="aspect-[16/10] rounded-[15px] tablet:aspect-[2/1] tablet:rounded-[20px] desktop:rounded-[27px]"
-            />
-          </Appear>
-        </div>
-
         <div className="relative px-5 pb-[70px] tablet:px-[50px] tablet:pb-[100px] desktop:px-[70px]">
           <TocMinimap headings={post.headings} />
-          <div className="mx-auto max-w-[680px] pt-[50px]">
-            <KeyTakeaways items={post.takeaways} />
-            <ArticleToc headings={post.headings} />
-            <Prose content={post.content} />
-            <AuthorBox author={post.author} />
+          {/* Article and a right-hand rail. The article gets the room tables need; its text stays a readable
+              width inside (see Prose). From xl the rail is sticky, so it stays in view while the article scrolls. */}
+          <div className="mx-auto grid max-w-[1200px] gap-10 pt-[50px] xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-12">
+            <div className="min-w-0">
+              <KeyTakeaways items={post.takeaways} />
+              <ArticleToc headings={post.headings} />
+              <Prose content={post.content} />
+              <AuthorBox author={post.author} />
+            </div>
+            <aside aria-label="Try Zliptal" className="flex flex-col gap-5 xl:sticky xl:top-28 xl:self-start">
+              <BookACallCard />
+              <AskAiCard />
+            </aside>
           </div>
         </div>
       </article>
