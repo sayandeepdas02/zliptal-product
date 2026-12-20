@@ -25,7 +25,7 @@ takeaways:
 
 We make Zliptal, an ATS with published flat pricing, so we have an interest here. Everything attributed to Greenhouse comes from its own pricing page, read in November 2026. Anything else is labelled as reported.
 
-## How much does Greenhouse cost?
+## Greenhouse ATS pricing: how much does it cost?
 
 Greenhouse does not state a price. Its pricing page says pricing is customised to your company's hiring needs, and every plan leads to "Get a demo". The page says cost depends on the plan, your hiring volume and organisational complexity, and the features you need. It does not mention a trial.
 
