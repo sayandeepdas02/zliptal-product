@@ -96,7 +96,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 - Not an enterprise suite: no high-volume tooling, text recruiting or agency portal
 - No native integrations or marketplace; hires reach other systems through webhooks and an automation tool
 - No interview kits, scorecards, approval workflows or offer e-signature
-- No trial
+- No self-serve trial
 
 **Switching note:** Zliptal imports candidates from a CSV, so ask iCIMS for a candidate export first. See [Zliptal vs iCIMS](/comparisons/zliptal-vs-icims) for the side-by-side.
 

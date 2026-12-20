@@ -275,7 +275,7 @@ If they decline, ask what tipped it. Keep their details and message them in six 
 
 ## Try Zliptal for your first engineering hire
 
-Zliptal scores every applicant against your role with the reasoning written out, so you open a ranked shortlist, and unlimited team members can follow the pipeline for one flat price. It has no interview scorecards, no native integrations and no trial, so keep your rubric in a document. See the [pricing page](/pricing) or [create a workspace](/sign-up), and read [what ATS pricing really costs](/blog/ats-pricing) before you commit.
+Zliptal scores every applicant against your role with the reasoning written out, so you open a ranked shortlist, and unlimited team members can follow the pipeline for one flat price. It has no interview scorecards, no native integrations and no self-serve trial, so keep your rubric in a document. See the [pricing page](/pricing) or [create a workspace](/sign-up), and read [what ATS pricing really costs](/blog/ats-pricing) before you commit.
 
 ## Frequently asked questions
 

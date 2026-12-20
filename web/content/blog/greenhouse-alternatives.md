@@ -96,7 +96,7 @@ Compared with Greenhouse, Zliptal is much lighter: it has no interview kits, sco
 - No structured interview kits, scorecards or approval workflows yet
 - Offers are sent as a link the candidate accepts online, without e-signature
 - No native integrations; hires reach other systems through signed webhooks and an automation tool
-- No free plan or trial, and no self-serve bulk import
+- No free plan and no self-serve trial, and no self-serve bulk import
 - AI screening is metered: a set number of applicants per billing period is included, then each applicant uses one AI credit from your monthly allowance
 
 **Pricing:** Pro is {{price:pro:monthly}}/month or {{price:pro:annual}}/year; Max, with talent sourcing and referrals, is {{price:max:monthly}}/month or {{price:max:annual}}/year.

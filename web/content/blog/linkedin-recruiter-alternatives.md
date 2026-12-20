@@ -80,7 +80,7 @@ Zliptal is an AI-native applicant tracking system with TalentGPT sourcing on the
 **Cons:**
 - Smaller sourcing reach than Juicebox, SeekOut or LinkedIn
 - No native integrations (signed webhooks and an automation tool such as Zapier instead), no interview recording or scorecards
-- No free plan or trial, and AI actions use a monthly credit allowance
+- No free plan and no self-serve trial, and AI actions use a monthly credit allowance
 
 **Pricing:** Max is {{price:max:monthly}}/month or {{price:max:annual}}/year and includes sourcing. Pro, without sourcing, is {{price:pro:monthly}}/month.
 
@@ -238,7 +238,7 @@ Stay if you recruit across many industries and regions, hire in volume, rely on 
 
 ## Try Zliptal if you want sourcing and an ATS together
 
-If you are a small team and want sourcing, applicant scoring and your pipeline in one place at a flat price, Zliptal Max includes TalentGPT. It is not a LinkedIn replacement for reach, and it has no trial. [Create your Zliptal workspace](/sign-up) and run it on one role.
+If you are a small team and want sourcing, applicant scoring and your pipeline in one place at a flat price, Zliptal Max includes TalentGPT. It is not a LinkedIn replacement for reach, and it has no self-serve trial. [Create your Zliptal workspace](/sign-up) and run it on one role.
 
 ## Frequently asked questions
 

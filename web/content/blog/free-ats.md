@@ -16,12 +16,12 @@ takeaways:
   - 'A few free ATS options are real: Zoho Recruit Free (one active job per recruiter licence), Wellfound (free job posts with a built-in ATS) and Dover, which says its ATS is free with unlimited seats and jobs.'
   - 'Most tools sold as free are trials: Workable, Breezy HR, Manatal and Homerun give 14 or 15 days, then charge.'
   - 'Every free plan caps something: jobs, AI features, candidate reach or support. Find the cap before you load candidates in.'
-  - 'Zliptal is paid-only with no trial, so it is not on the free list; it fits teams that have outgrown free plans and want a flat price.'
+  - 'Zliptal is paid-only with no self-serve trial, so it is not on the free list; it fits teams that have outgrown free plans and want a flat price.'
 ---
 
 **Free ATS** plans exist, and so do their limits. An applicant tracking system (ATS) is the software that collects applications, moves candidates through stages and keeps feedback in one place, and a handful of vendors give a version of it away. This guide covers the free applicant tracking system options we could verify in November 2026, where each one stops, and what happens when you hit the cap.
 
-We make Zliptal, which is paid-only with no trial, so it is not in the list. Each entry below comes from the vendor's own pages, checked in November 2026. Vendor claims are labelled as claims.
+We make Zliptal, which is paid-only with no self-serve trial, so it is not in the list. Each entry below comes from the vendor's own pages, checked in November 2026. Vendor claims are labelled as claims.
 
 ## Free ATS options at a glance
 
@@ -180,7 +180,7 @@ Whatever you pick, check how you export candidates, because a free plan you cann
 
 ## Where Zliptal fits
 
-Zliptal is paid-only, with no trial. Pro is {{price:pro:monthly}} a month, flat, with unlimited jobs, candidates and team members and 250 AI credits a month. Every applicant gets a 0-10 score with a written summary, strengths and concerns. It has no native integrations, interview scorecards or interview recording, and no self-serve bulk import yet. It suits teams that have outgrown a free plan and want predictable cost.
+Zliptal is paid-only, with no self-serve trial. A 7-day trial comes with a booked call. Pro is {{price:pro:monthly}} a month, flat, with unlimited jobs, candidates and team members and 250 AI credits a month. Every applicant gets a 0-10 score with a written summary, strengths and concerns. It has no native integrations, interview scorecards or interview recording, and no self-serve bulk import yet. It suits teams that have outgrown a free plan and want predictable cost.
 
 ## Try Zliptal once you outgrow free
 
@@ -210,4 +210,4 @@ Yes for occasional hiring. A spreadsheet works for one or two roles a year, but 
 
 ### Is Zliptal free?
 
-No. Zliptal is paid-only, with no free plan or trial. Pro is {{price:pro:monthly}} a month, flat, with unlimited jobs, candidates and team members. It suits teams that want a flat price after outgrowing free plans.
+No. Zliptal is paid-only, with no free plan and no self-serve trial. A booked call comes with a 7-day trial. Pro is {{price:pro:monthly}} a month, flat, with unlimited jobs, candidates and team members. It suits teams that want a flat price after outgrowing free plans.

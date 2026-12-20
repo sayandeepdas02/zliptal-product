@@ -15,7 +15,7 @@ takeaways:
   - 'Teamtailor leans toward employer branding and careers pages. It publishes no price, only Included and Premium labels and a form to request one (read November 2026).'
   - 'It lists 550+ integrations and AI as included, but we found no trial mentioned.'
   - 'Teams leave over quote-only pricing, or because a brand-led product is more than a small team needs.'
-  - 'Zliptal publishes a flat price and runs a custom careers page, but has no native integrations, interview scorecards or trial.'
+  - 'Zliptal publishes a flat price and runs a custom careers page, but has no native integrations, interview scorecards or self-serve trial.'
 ---
 
 **Teamtailor alternatives** make sense when you want a published price, or when a brand-led applicant tracking system (ATS) is more than your hiring needs. Teamtailor leans toward employer branding and careers pages, and it does not publish what it costs.
@@ -48,7 +48,7 @@ Teamtailor shows one feature set with "Included" and "Premium" labels and a form
 
 Zliptal runs a pipeline and a custom careers page, and scores every applicant against your job with written reasoning. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year, with unlimited jobs, candidates and team members.
 
-It has no native integrations, no interview scorecards, no interview recording and no trial, and AI scoring uses a monthly credit allowance. See the [pricing page](/pricing).
+It has no native integrations, no interview scorecards, no interview recording and no self-serve trial, and AI scoring uses a monthly credit allowance. See the [pricing page](/pricing).
 
 ## 2. Ashby
 

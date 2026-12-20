@@ -169,7 +169,7 @@ Write the answers next to the quote. Vendors that publish a price page answer mo
 
 ## Try Zliptal if seat counts worry you
 
-Zliptal charges one flat price whatever the number of hiring managers and interviewers, and scores every applicant with the reasoning written out. See the [pricing page](/pricing) or [create a workspace](/sign-up). It is paid-only with no trial, so if you are a one-person hiring team, a cheap per-user plan may cost less.
+Zliptal charges one flat price whatever the number of hiring managers and interviewers, and scores every applicant with the reasoning written out. See the [pricing page](/pricing) or [create a workspace](/sign-up). It is paid-only with no self-serve trial, so if you are a one-person hiring team, a cheap per-user plan may cost less.
 
 ## Frequently asked questions
 

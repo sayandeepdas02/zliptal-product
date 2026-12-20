@@ -71,7 +71,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 - Analytics on pipeline conversion, time in stage and source of hire, which shows whether referrals or job boards bring your hires
 - Careers page, job board, custom pipeline stages, Google Calendar interviews and offers accepted by link
 
-**Limits:** No interview kits, scorecards or approval workflows, which larger sales orgs rely on. No native integrations: hires reach your HRIS or CRM through webhooks and an automation tool. No trial.
+**Limits:** No interview kits, scorecards or approval workflows, which larger sales orgs rely on. No native integrations: hires reach your HRIS or CRM through webhooks and an automation tool. No self-serve trial.
 
 ### 2. Ashby
 

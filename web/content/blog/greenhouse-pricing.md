@@ -126,7 +126,7 @@ Prices below are published by each vendor as of November 2026.
 | Workable | $299 a month for 1 to 20 employees | 15 days | Priced by company size |
 | Zliptal | {{price:pro:monthly}} a month | None | Flat, unlimited team members, scored applicants |
 
-Zliptal has no interview kits, scorecards or approval chains, no native integrations (it uses signed webhooks and an automation tool such as Zapier), no interview recording, no free plan or trial and no self-serve bulk import, and it is a young product with no customer logos. If structured interviewing is your reason for choosing Greenhouse, it is the better fit. See our [Greenhouse alternatives](/blog/greenhouse-alternatives) guide, the [three-way comparison of Greenhouse, Lever and Ashby](/blog/greenhouse-vs-lever-vs-ashby) and the direct [Zliptal vs Greenhouse](/comparisons/zliptal-vs-greenhouse) page.
+Zliptal has no interview kits, scorecards or approval chains, no native integrations (it uses signed webhooks and an automation tool such as Zapier), no interview recording, no free plan and no self-serve trial and no self-serve bulk import, and it is a young product with no customer logos. If structured interviewing is your reason for choosing Greenhouse, it is the better fit. See our [Greenhouse alternatives](/blog/greenhouse-alternatives) guide, the [three-way comparison of Greenhouse, Lever and Ashby](/blog/greenhouse-vs-lever-vs-ashby) and the direct [Zliptal vs Greenhouse](/comparisons/zliptal-vs-greenhouse) page.
 
 ## Try Zliptal if you want a published price
 

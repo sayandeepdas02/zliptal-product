@@ -131,7 +131,7 @@ Zliptal's referrals feature, on the Max plan, does this inside the ATS. A team m
 
 ## Try Zliptal referrals on Max
 
-The Max plan at {{price:max:monthly}} a month ({{price:max:annual}} a month billed annually) includes candidate referrals, TalentGPT talent sourcing for roles where referrals fall short, 500 AI credits and priority support, with unlimited jobs, candidates and team members. Pro, at {{price:pro:monthly}} a month, does not include referrals. Zliptal is paid-only, with no trial. If you want referral tracking next to your pipeline and AI scoring, [create your account](/sign-up).
+The Max plan at {{price:max:monthly}} a month ({{price:max:annual}} a month billed annually) includes candidate referrals, TalentGPT talent sourcing for roles where referrals fall short, 500 AI credits and priority support, with unlimited jobs, candidates and team members. Pro, at {{price:pro:monthly}} a month, does not include referrals. Zliptal is paid-only, with no self-serve trial. If you want referral tracking next to your pipeline and AI scoring, [create your account](/sign-up).
 
 ## Frequently asked questions
 

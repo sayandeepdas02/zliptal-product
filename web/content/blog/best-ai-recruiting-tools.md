@@ -84,7 +84,7 @@ Zliptal is an AI-native ATS for founders and small teams. When an applicant appl
 **Cons:**
 - No native integrations; hires reach other systems through signed webhooks and an automation tool such as Zapier
 - No interview kits, scorecards, approval chains or interview recording
-- No free plan or trial, and no self-serve bulk import
+- No free plan and no self-serve trial, and no self-serve bulk import
 - AI screening is metered by credits: Pro includes 250 a month and Max 500
 - A young product without customer logos to point to
 

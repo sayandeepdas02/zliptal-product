@@ -72,7 +72,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Fit for a solo founder:** Pro includes 300 AI-screened applicants per billing period and 250 AI credits a month, which covers a few roles at a time. You get a careers page, custom pipeline stages, Google Calendar interviews, offers accepted via a link and CSV candidate import if you are moving from a spreadsheet.
 
-**Gaps to know:** no interview kits, scorecards, offer e-signature or native integrations, and no trial. Hires reach payroll or HR tools through webhooks and an automation tool.
+**Gaps to know:** no interview kits, scorecards, offer e-signature or native integrations, and no self-serve trial. Hires reach payroll or HR tools through webhooks and an automation tool.
 
 ## The no-recruiter hiring workflow
 

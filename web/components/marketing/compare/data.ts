@@ -40,7 +40,7 @@ const i = (t: string): Cell => ({ s: 'info', t });
 /** Zliptal's side of every table. Each line is true to the product and its plans (see lib/pricing). */
 export const ZLIPTAL_CELLS: Record<RowKey, Cell> = {
   price: y('{pro}/month (Pro), {max}/month (Max), or {lifetime} once (Lifetime). Flat, published, with unlimited jobs, candidates and team members.'),
-  trial: p('No free trial. Monthly billing, cancel any time.'),
+  trial: p('No self-serve trial; a 7-day trial comes with a booked call. Monthly billing, cancel any time.'),
   built: i('Founders and small, fast-hiring teams'),
   ats: y('Job board, your own pipeline stages, team notes and Google Calendar interviews.'),
   scoring: y('Every applicant scored against the job, with a written summary, strengths and concerns.'),
@@ -212,7 +212,7 @@ export const COMPETITORS: Competitor[] = [
     pricing:
       "Workable's Standard plan is $299 a month billed annually ($360 billed monthly) for 1 to 20 employees and $419 a month billed annually for 21 to 50, with texting, video and assessments as add-ons. Zliptal is {pro}/month on Pro and {max}/month on Max, whatever your headcount.",
     setup:
-      'Both are quick to start, and Workable offers a 15-day trial where Zliptal does not. Zliptal has fewer settings to configure, so a small team can post a job and have scored applicants the same day.',
+      'Both are quick to start, and Workable offers a 15-day self-serve trial, while the 7-day Zliptal trial comes with a booked call. Zliptal has fewer settings to configure, so a small team can post a job and have scored applicants the same day.',
     stay: "Stay with Workable if you need broad job-board posting, interview kits and scorecards, e-signed offers, a trial before buying, or its integration marketplace. Zliptal doesn't have those yet.",
     extra: {
       q: 'Does Zliptal post to job boards like Workable?',

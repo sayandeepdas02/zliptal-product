@@ -116,7 +116,7 @@ Our [Greenhouse vs Lever vs Ashby](/blog/greenhouse-vs-lever-vs-ashby) compariso
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It fits the early YC company that has outgrown email and YC's job board but has no recruiter yet: every applicant gets a 0 to 10 score against the job with a summary, strengths and concerns, so a founder reads the strongest first.
 
-It does not replace Ashby for a team that needs scorecards, interview kits, approval workflows or native integrations, none of which Zliptal has yet, and it has no trial.
+It does not replace Ashby for a team that needs scorecards, interview kits, approval workflows or native integrations, none of which Zliptal has yet, and it has no self-serve trial.
 
 ## Try Zliptal before you need a recruiter
 

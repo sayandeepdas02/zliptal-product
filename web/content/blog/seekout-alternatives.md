@@ -91,7 +91,7 @@ Zliptal is an AI-native applicant tracking system, and its Max plan adds TalentG
 **Cons:**
 - A smaller sourcing pool and fewer filters than SeekOut, hireEZ or Findem
 - No native integrations (signed webhooks and an automation tool such as Zapier instead), no interview recording or scorecards
-- No free plan or trial
+- No free plan and no self-serve trial
 
 **Pricing:** Max is {{price:max:monthly}}/month or {{price:max:annual}}/year and includes sourcing. Pro is {{price:pro:monthly}}/month without it.
 
@@ -164,7 +164,7 @@ Stay if you employ a full-time sourcer, hire in volume, need deep market intelli
 
 ## Try Zliptal if you want sourcing and an ATS together
 
-Zliptal Max puts TalentGPT sourcing, candidate referrals and an applicant pipeline with AI scoring in one product at a flat price. It is lighter than the three platforms above and has no trial, so it suits a small team sourcing for its own roles. [Create your Zliptal workspace](/sign-up) and test it on one role.
+Zliptal Max puts TalentGPT sourcing, candidate referrals and an applicant pipeline with AI scoring in one product at a flat price. It is lighter than the three platforms above and has no self-serve trial, so it suits a small team sourcing for its own roles. [Create your Zliptal workspace](/sign-up) and test it on one role.
 
 ## Frequently asked questions
 

@@ -15,7 +15,7 @@ takeaways:
   - 'Breezy HR is a flat-priced ATS: Startup is $189 a month, or $157 on annual billing, with unlimited users and positions (read November 2026).'
   - 'Its AI scores applicants from 0 to 10 using credits bought separately, at roughly $0.15 per applicant by its own rates, so AI cost grows with volume.'
   - 'Teams leave Breezy over AI credit costs, plan limits or a wish for deeper analytics. Manatal and Zliptal are cheaper for small teams; Ashby and Workable go further.'
-  - 'Zliptal has a flat price with AI credits included in the plan, but no trial, native integrations or interview scorecards.'
+  - 'Zliptal has a flat price with AI credits included in the plan, but no self-serve trial, native integrations or interview scorecards.'
 ---
 
 **Breezy HR alternatives** make sense when the flat price still adds up to more than you expected, usually because of AI credits, or when you outgrow the plan's features. Breezy is a solid applicant tracking system (ATS) for small teams, so the aim is to find what fits your reason for leaving.
@@ -50,7 +50,7 @@ Its AI scores applicants from 0 to 10 using credits you buy separately. Credits 
 
 Zliptal scores every applicant against your job with written reasoning, and runs a pipeline and careers page. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members. Pro includes 250 AI credits a month, and Max adds talent sourcing, candidate referrals and 500 credits.
 
-It has no native integrations, no interview scorecards, no interview recording and no trial. It is a young product with no customer logos yet. Plans are on the [pricing page](/pricing).
+It has no native integrations, no interview scorecards, no interview recording and no self-serve trial. It is a young product with no customer logos yet. Plans are on the [pricing page](/pricing).
 
 ## 2. Manatal
 

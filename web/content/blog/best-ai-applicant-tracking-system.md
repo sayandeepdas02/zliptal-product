@@ -88,7 +88,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** the weights are published, so a 6 and a 9 are explainable; nothing advances or rejects automatically; flat price with unlimited seats.
 
-**Limits:** weights aren't configurable per role; no interview kits, scorecards or approvals; no native integrations (hires reach other tools through webhooks and an automation tool); no trial.
+**Limits:** weights aren't configurable per role; no interview kits, scorecards or approvals; no native integrations (hires reach other tools through webhooks and an automation tool); no self-serve trial.
 
 ### 2. Greenhouse
 

@@ -65,7 +65,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** the screen stage is fastest here for a small team; custom stages for the take-home; every engineer gets a login; interviews booked on Google Calendar.
 
-**Limits:** no scorecards or interview kits, so feedback is free-form team notes; no coding test integrations (use webhooks and an automation tool, or record results by hand); no interview recording; no trial.
+**Limits:** no scorecards or interview kits, so feedback is free-form team notes; no coding test integrations (use webhooks and an automation tool, or record results by hand); no interview recording; no self-serve trial.
 
 ### 2. Greenhouse
 

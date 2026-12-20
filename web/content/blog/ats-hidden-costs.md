@@ -108,7 +108,7 @@ A vendor that cannot answer these in writing is telling you something. Compare t
 
 ## Where Zliptal's own price has limits
 
-Zliptal publishes two plans. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both include unlimited jobs, candidates and team members, so extra logins and job caps do not apply. There is no trial.
+Zliptal publishes two plans. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both include unlimited jobs, candidates and team members, so extra logins and job caps do not apply. There is no self-serve trial, but a booked call comes with a 7-day trial.
 
 The limits are elsewhere. AI scoring uses credits: Pro includes 250 a month and Max 500, so heavy screening can run out. There are no native integrations, and a Lifetime plan is non-refundable. See our [pricing page](/pricing) for the current terms.
 

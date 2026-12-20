@@ -141,7 +141,7 @@ Zliptal is an ATS, not an interview tool. It lets you add video questions to an 
 
 **Pros:** No separate subscription; video sits next to the applicant's score and summary.
 
-**Cons:** No live interview recording or notes; no interview kits or scorecards; no free plan or trial.
+**Cons:** No live interview recording or notes; no interview kits or scorecards; no free plan and no self-serve trial.
 
 ## AI interviewers
 

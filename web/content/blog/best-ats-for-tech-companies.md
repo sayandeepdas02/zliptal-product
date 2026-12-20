@@ -75,7 +75,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** custom pipeline stages per job, so engineering and sales roles run different loops; team notes for written feedback; every engineer gets a login at no extra cost; analytics on pipeline conversion, time in stage and source of hire.
 
-**Limits:** no interview kits or scorecards, no native coding test integrations (results reach Zliptal by hand, or through webhooks and an automation tool), no interview recording and no trial.
+**Limits:** no interview kits or scorecards, no native coding test integrations (results reach Zliptal by hand, or through webhooks and an automation tool), no interview recording and no self-serve trial.
 
 ### 2. Ashby
 

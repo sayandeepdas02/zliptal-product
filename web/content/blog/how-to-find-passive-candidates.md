@@ -149,7 +149,7 @@ Tools save time on the repetitive parts, such as finding matching profiles and t
 
 ## Try Zliptal for the sourcing and the shortlist
 
-Zliptal's Max plan puts TalentGPT sourcing, candidate referrals and your applicant pipeline in one place, so a person you find today becomes a candidate you can score and track tomorrow. It has no trial and its sourcing reach is smaller than dedicated platforms, so it suits a small team sourcing for its own roles. [Create your Zliptal workspace](/sign-up) and run your first role there.
+Zliptal's Max plan puts TalentGPT sourcing, candidate referrals and your applicant pipeline in one place, so a person you find today becomes a candidate you can score and track tomorrow. It has no self-serve trial and its sourcing reach is smaller than dedicated platforms, so it suits a small team sourcing for its own roles. [Create your Zliptal workspace](/sign-up) and run your first role there.
 
 ## Frequently asked questions
 

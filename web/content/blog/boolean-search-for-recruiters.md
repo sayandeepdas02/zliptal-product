@@ -183,7 +183,7 @@ Keep a record of where each person came from, collect only what you need, and de
 
 ## Try Zliptal for sourcing and screening
 
-If you want a plain-English search without managing a separate tool, Zliptal's Max plan includes TalentGPT sourcing next to your ATS, with every applicant scored from 0 to 10 and the reasoning written out. It is paid-only, with no trial, and it does not have the database depth of a dedicated sourcing platform. [Create your Zliptal workspace](/sign-up) and compare it with your own Boolean strings on a live role.
+If you want a plain-English search without managing a separate tool, Zliptal's Max plan includes TalentGPT sourcing next to your ATS, with every applicant scored from 0 to 10 and the reasoning written out. It is paid-only, with no self-serve trial, and it does not have the database depth of a dedicated sourcing platform. [Create your Zliptal workspace](/sign-up) and compare it with your own Boolean strings on a live role.
 
 ## Frequently asked questions
 

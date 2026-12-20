@@ -147,7 +147,7 @@ If volume is a regular problem, the job post and the channel are usually the cau
 
 ## Try Zliptal for high-volume roles
 
-Zliptal scores every applicant against your job as they apply and gives you a ranked shortlist with the reasoning written out, so tiers take minutes instead of hours. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. AI screening uses credits from a monthly allowance, there is no free plan or trial, and it has no interview scorecards yet. [Create a Zliptal account](/sign-up) to run your next high-volume posting.
+Zliptal scores every applicant against your job as they apply and gives you a ranked shortlist with the reasoning written out, so tiers take minutes instead of hours. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. AI screening uses credits from a monthly allowance, there is no free plan and no self-serve trial, and it has no interview scorecards yet. [Create a Zliptal account](/sign-up) to run your next high-volume posting.
 
 ## Frequently asked questions
 

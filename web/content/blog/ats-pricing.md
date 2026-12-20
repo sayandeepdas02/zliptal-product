@@ -41,7 +41,7 @@ This page shows what 12 ATS tools cost, what each would bill you at 3, 10 and 25
 | Pinpoint | Not published | Quote only | Unclear | Nov 2026 |
 | Recruitee | Plan names, no amounts | Plan, headcount, billing period | Offered, length not stated | Nov 2026 |
 
-Zliptal, for comparison: Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members. There is no trial.
+Zliptal, for comparison: Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members. There is no self-serve trial, but a booked call comes with a 7-day trial.
 
 Two cautions. First, "from" prices are entry plans, and entry plans differ in features, job limits and AI. Second, none of these numbers include taxes, add-ons or the AI credits discussed below.
 
@@ -159,7 +159,7 @@ Recruitee shows plan names (Start, Advance and Optimize) and a few details, with
 
 Zliptal publishes two plans. Pro ({{price:pro:monthly}} a month or {{price:pro:annual}} a year) includes the ATS, job board, a custom careers page, analytics, 250 AI credits a month, and unlimited team members and candidates. Max ({{price:max:monthly}} a month or {{price:max:annual}} a year) adds TalentGPT talent sourcing, candidate referrals, 500 credits and priority support. A Lifetime plan costs {{price:lifetime}} once, includes everything in Max and 10,000 AI credits, and is a launch offer for the first 1,000 users. It is non-refundable.
 
-What the price does not buy: there are no native integrations (signed webhooks and an automation tool such as Zapier connect it to other systems), no interview kits, scorecards or approval chains, no interview recording, and no self-serve bulk import. There is no trial or free plan. It is a young product with no customer logos to point to.
+What the price does not buy: there are no native integrations (signed webhooks and an automation tool such as Zapier connect it to other systems), no interview kits, scorecards or approval chains, no interview recording, and no self-serve bulk import. There is no free plan or self-serve trial; a booked call comes with a 7-day trial. It is a young product with no customer logos to point to.
 
 ## What the published price leaves out
 
@@ -258,7 +258,7 @@ Both say pricing is customised, which means they set it after a demo, from your 
 
 Some products include an ATS at no charge: Wellfound offers unlimited job posts with a built-in ATS, and Zoho Recruit has a Free edition limited to one active job per recruiter licence. Free tiers trade price for limits, such as job caps, so check what you lose.
 
-Zliptal is paid-only, with no trial.
+Zliptal is paid-only, with no self-serve trial. A 7-day trial comes with a booked call.
 
 ### What is the difference between per-seat and flat-price ATS pricing?
 

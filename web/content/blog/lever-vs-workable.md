@@ -104,7 +104,7 @@ Workable's Screening Agent scores each candidate on up to 14 job-specific criter
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. Every applicant gets a 0 to 10 score against the job with fixed weights, a summary, strengths and concerns, and Pro includes 300 AI-screened applicants per billing period and 250 AI credits a month. Max adds TalentGPT, a plain-English sourcing search with a transparent match score and outreach from the same screen.
 
-Zliptal is narrower than both. It has no recruiting CRM with nurture sequences like Lever's, no 200+ job board distribution like Workable's, no HR suite, no interview kits or scorecards, no offer e-signature, no native integrations (hires reach other tools through webhooks and an automation tool) and no trial. Compare it directly on our [Zliptal vs Lever](/comparisons/zliptal-vs-lever) and [Zliptal vs Workable](/comparisons/zliptal-vs-workable) pages, or see the wider field in our [Workable alternatives](/blog/workable-alternatives) guide.
+Zliptal is narrower than both. It has no recruiting CRM with nurture sequences like Lever's, no 200+ job board distribution like Workable's, no HR suite, no interview kits or scorecards, no offer e-signature, no native integrations (hires reach other tools through webhooks and an automation tool) and no self-serve trial. Compare it directly on our [Zliptal vs Lever](/comparisons/zliptal-vs-lever) and [Zliptal vs Workable](/comparisons/zliptal-vs-workable) pages, or see the wider field in our [Workable alternatives](/blog/workable-alternatives) guide.
 
 ## Try Zliptal if you mainly need applicants read and ranked
 

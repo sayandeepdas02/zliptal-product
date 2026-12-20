@@ -95,7 +95,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Admin it removes:** reading (ranked list with reasons), scheduling (Google Calendar interviews), record-keeping (custom stages, team notes) and offers accepted via a link. CSV import brings candidates over from a spreadsheet.
 
-**Limits:** no interview kits, scorecards, approval workflows or native integrations (webhooks and an automation tool instead); no trial.
+**Limits:** no interview kits, scorecards, approval workflows or native integrations (webhooks and an automation tool instead); no self-serve trial.
 
 ### 2. Breezy HR
 

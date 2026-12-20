@@ -131,7 +131,7 @@ Zliptal is an AI-native ATS with flat pricing, unlimited jobs, candidates and te
 - **Starting price:** Pro: {{price:pro:monthly}} a month, or {{price:pro:annual}} a year. Max costs {{price:max:monthly}} a month or {{price:max:annual}} a year.
 - **Pros:** every applicant gets a score with written reasoning. The product includes a public careers page, a kanban pipeline, Google Calendar interviews and offers.
 - **Cons:** native integrations are limited to email, webhooks, Google Calendar and careers-page embeds. There is no HRIS or payroll, no interview kits or scorecards yet, and it is a young product with no long track record.
-- **Who should skip it:** enterprise teams, agencies and recruiters running high-volume hourly hiring, and anyone who wants a trial before paying. There is no trial. See the [Zliptal recruiting software page](/product/recruiting-software) and the [pricing page](/pricing).
+- **Who should skip it:** enterprise teams, agencies and recruiters running high-volume hourly hiring, and anyone who wants a trial before paying. There is no self-serve trial, but a booked call comes with a 7-day trial. See the [Zliptal recruiting software page](/product/recruiting-software) and the [pricing page](/pricing).
 
 ### 2. Workable
 

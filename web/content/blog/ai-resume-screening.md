@@ -151,7 +151,7 @@ For tools and prices, see our guides to the [best applicant tracking systems](/b
 
 ## Try Zliptal to see a score explained
 
-If you want to test a scored, explained shortlist on a real role, Zliptal scores every applicant from fixed weights and writes the reasoning beside the score. [Create your Zliptal workspace](/sign-up) and compare its reasons against the resumes yourself, using the questions above. Zliptal offers no trial, so start with one role on the Pro plan.
+If you want to test a scored, explained shortlist on a real role, Zliptal scores every applicant from fixed weights and writes the reasoning beside the score. [Create your Zliptal workspace](/sign-up) and compare its reasons against the resumes yourself, using the questions above. Zliptal offers no self-serve trial, so start with one role on the Pro plan.
 
 ## Frequently asked questions
 

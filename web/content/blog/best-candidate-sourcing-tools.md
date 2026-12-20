@@ -17,7 +17,7 @@ takeaways:
   - 'Candidate sourcing tools do four different jobs: search for people, reach startup-minded candidates, run outreach and follow-up, or let you do it yourself. Choose the job first, then the tool.'
   - 'Published entry prices cluster around $99 to $150 per seat a month (Juicebox from $99, SeekOut Core $149, Wellfound Reach $135, Loxo Core $149), as of November 2026.'
   - 'LinkedIn Recruiter, hireEZ and Findem sit above that: LinkedIn lists Lite at $170 a month, hireEZ lists solo plans from $494 a month, and Findem and LinkedIn Corporate are quote-only.'
-  - 'Zliptal Max includes TalentGPT sourcing next to the ATS at a flat price, but it has no free plan or trial and no native integrations, so it suits teams that want one tool, not the deepest search.'
+  - 'Zliptal Max includes TalentGPT sourcing next to the ATS at a flat price, but it has no free plan and no self-serve trial and no native integrations, so it suits teams that want one tool, not the deepest search.'
 ---
 
 The best candidate sourcing tools depend on what you are missing. If you need names, use a people-search tool such as Juicebox or SeekOut. If you have names but lose them, you need a CRM such as Gem or Loxo. If you are hiring engineers or startup-minded people, a marketplace such as Wellfound reaches them for little money. If your budget is zero, Boolean search and GitHub still work.
@@ -231,7 +231,7 @@ Zliptal is an AI-native applicant tracking system. Its Max plan adds TalentGPT: 
 
 **Pros:** One tool and one price; the match score shows its reasoning; no per-seat charge for hiring managers.
 
-**Cons:** No free plan or trial; no native integrations (signed webhooks and an automation tool such as Zapier instead); no interview scorecards or recording; a young product with no customer logos. A dedicated search tool such as Juicebox or SeekOut may find more people for niche roles.
+**Cons:** No free plan and no self-serve trial; no native integrations (signed webhooks and an automation tool such as Zapier instead); no interview scorecards or recording; a young product with no customer logos. A dedicated search tool such as Juicebox or SeekOut may find more people for niche roles.
 
 ## How do users rate these sourcing tools?
 

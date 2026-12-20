@@ -149,7 +149,7 @@ Our posts on [Workable pricing](/blog/workable-pricing), [Greenhouse pricing](/b
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. Each applicant gets a 0 to 10 score against the job, with fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), a summary, strengths and concerns. Pro includes 300 AI-screened applicants per billing period; Max, at {{price:max:monthly}} a month, includes 750 and adds TalentGPT sourcing.
 
-It is not a SmartRecruiters replacement for an enterprise. Zliptal has no agency portal, no interview kits or scorecards, no approval workflows, no offer e-signature, no native integrations or marketplace (hires reach other tools through webhooks and an automation tool) and no trial. It suits a company that wants a careers page, a pipeline and an explained score on every applicant, at a price it can read before talking to anyone.
+It is not a SmartRecruiters replacement for an enterprise. Zliptal has no agency portal, no interview kits or scorecards, no approval workflows, no offer e-signature, no native integrations or marketplace (hires reach other tools through webhooks and an automation tool) and no self-serve trial. It suits a company that wants a careers page, a pipeline and an explained score on every applicant, at a price it can read before talking to anyone.
 
 ## Try Zliptal if you want a price you can see
 

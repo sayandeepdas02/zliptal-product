@@ -176,7 +176,7 @@ A short test beats a long demo: rebuild one real role in your top two choices an
 
 ### Where Zliptal fits and where it does not
 
-Zliptal is an AI-native ATS for founders and small teams: unlimited jobs, candidates and team members at a flat price, every applicant scored with the reasoning written out. It has no native integrations (it connects through signed webhooks and an automation tool), no interview scorecards or approval chains, no interview recording, no free plan or trial, and no self-serve bulk import. If you need structured interview kits or a large integration marketplace, a tool like Greenhouse fits better.
+Zliptal is an AI-native ATS for founders and small teams: unlimited jobs, candidates and team members at a flat price, every applicant scored with the reasoning written out. It has no native integrations (it connects through signed webhooks and an automation tool), no interview scorecards or approval chains, no interview recording, no free plan and no self-serve trial, and no self-serve bulk import. If you need structured interview kits or a large integration marketplace, a tool like Greenhouse fits better.
 
 ## Try Zliptal for your next role
 

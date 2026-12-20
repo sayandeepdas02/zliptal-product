@@ -16,7 +16,7 @@ takeaways:
   - 'Binary is an AI-first ATS for startups with unlimited seats on every plan, a no-cost plan and paid plans from $49 a month (Starter) and $149 a month (Business) billed yearly, or $69 and $199 billed monthly, as of December 2026.'
   - 'Teams look beyond Binary when they hit the no-cost plan caps (3 interview schedules and 1 offer letter a month, $1 of AI credits), need job-board posting without moving to the Business plan ($149 a month billed yearly), or want deeper analytics, sourcing or a CRM.'
   - 'Ashby is the step up for analytics and CRM; Workable for job-board reach and scorecards; Breezy HR and Manatal for low-cost plans with AI scoring; Dover for another $0 core ATS.'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no native integrations, scorecards or trial yet.'
+  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no native integrations, scorecards or self-serve trial yet.'
 ---
 
 **Binary** is an AI-first applicant tracking system (ATS) built for startups. It is quick to start, has unlimited team members on every plan and a no-cost plan, and connects to Claude and ChatGPT through its own MCP server. Binary says more than 600 startups use it. For a team making its first few hires, it is a strong choice.
@@ -72,7 +72,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **What it does better than Binary:** a visible score breakdown on every applicant; pipeline analytics by stage and source on Pro; plain-English talent sourcing and referral tracking on Max.
 
-**What you give up:** no no-cost plan or trial; no MCP server; no native integrations (hires reach other tools through webhooks and an automation tool); no interview kits or scorecards yet. See [Zliptal vs Binary](/comparisons/zliptal-vs-binary) for the side-by-side.
+**What you give up:** no no-cost plan or self-serve trial; no MCP server; no native integrations (hires reach other tools through webhooks and an automation tool); no interview kits or scorecards yet. See [Zliptal vs Binary](/comparisons/zliptal-vs-binary) for the side-by-side.
 
 ### 2. Ashby
 

@@ -17,7 +17,7 @@ takeaways:
   - 'The easiest ATS to use is the one you can sign up for, set up and publish a job in without a sales call: Zliptal, Workable, Breezy HR, Homerun, Manatal, Binary and Dover all allow that, while Greenhouse, iCIMS and Workday need a demo and an implementation.'
   - 'Setup effort comes from decisions, not software: pipeline stages, application questions, who reviews and which job boards. Have those ready and a self-serve ATS can have a role live on the day you sign up.'
   - 'Daily ease matters more than setup ease. Look for one pipeline view, applicants sorted for you, and hiring managers who can join without paid seats.'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no trial, scorecards or native integrations.'
+  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no self-serve trial, scorecards or native integrations.'
 ---
 
 **The short answer:** for a team with no recruiter that wants applicants read and ranked for it, **Zliptal**. For job-board reach with a trial first, **Workable**. For the simplest possible pipeline with a trial, **Homerun** or **Breezy HR**. For a $0 start, **Binary** or **Dover**.
@@ -34,7 +34,7 @@ Checked November to December 2026 on each vendor's own pages.
 
 | Tool | Self-serve sign-up | Trial or no-cost plan | Starting price | Pricing basis |
 |---|---|---|---|---|
-| Zliptal | Yes | No trial; pay at checkout | {{price:pro:monthly}}/month | Flat, unlimited team members |
+| Zliptal | Yes | No self-serve trial; 7-day trial on a booked call | {{price:pro:monthly}}/month | Flat, unlimited team members |
 | Workable | Yes | 15-day trial, no card | $299/month billed annually (1 to 20 employees) | Company headcount |
 | Breezy HR | Yes | 14-day trial with 100,000 AI credits | $157/month billed annually | Flat per plan |
 | Homerun | Yes | 15-day trial, no card | EUR 89/month billed annually | Flat per plan, job slots |
@@ -90,7 +90,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Why it's easy:** six steps to a live job; one pipeline with custom stages; every applicant arrives scored and explained; teammates join at no extra cost.
 
-**Where it's harder:** no trial, so you pay before you try; no native integrations (hires reach other tools through webhooks and an automation tool); no scorecards or interview kits, which is simpler but less structured.
+**Where it's harder:** no self-serve trial (a 7-day trial comes with a booked call); no native integrations (hires reach other tools through webhooks and an automation tool); no scorecards or interview kits, which is simpler but less structured.
 
 ### 2. Workable
 
@@ -209,7 +209,7 @@ Our guide on [how to write a job description](/blog/how-to-write-a-job-descripti
 | Factor | What to consider |
 |---|---|
 | Who hires | No recruiter: pick a tool that screens and sorts for you. A recruiter: pick one with structure. |
-| Trial | Want to try first: Workable, Breezy HR, Homerun or Manatal. Happy to pay to start: Zliptal. |
+| Trial | Want to try first: Workable, Breezy HR, Homerun or Manatal. A 7-day trial comes with a booked call: Zliptal. |
 | Seats | Many hiring managers: flat or unlimited seats (Zliptal, Breezy HR, Binary, Dover). |
 | Volume | Hundreds of applicants per role: AI screening matters more than interface polish. |
 | Job boards | Board reach matters: Workable or Breezy HR. |

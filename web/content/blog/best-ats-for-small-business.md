@@ -32,7 +32,7 @@ We scored each tool from 0 to 2 on five criteria that anyone can check on the ve
 | Criterion | 2 points | 1 point | 0 points |
 |---|---|---|---|
 | Published price | Full prices for small teams | A price for one tier, or a price that depends on company size | Quote only |
-| Easy to start | A trial or a plan that costs nothing | You can sign up and pay, but there is no trial | Demo only |
+| Easy to start | A trial or a plan that costs nothing | You can sign up and pay; a 7-day trial comes with a booked call | Demo only |
 | The ATS is the main product | A standalone ATS | An ATS inside a wider HR suite | Not stated |
 | Price does not grow with logins | Flat price with unlimited users | Priced per employee, or limited by caps | Priced per recruiter login |
 | Room to grow past 50 people | Unlimited jobs or candidates and deeper features | Caps or limited features | Built for very small teams |
@@ -124,7 +124,7 @@ Workable prices its plans by the number of employees in your company, and it bun
 
 ### 3. Zliptal
 
-Zliptal is an AI-native ATS with flat pricing, unlimited jobs, candidates and team members, and a written explanation for every applicant score. It is paid from the first day and has no trial.
+Zliptal is an AI-native ATS with flat pricing, unlimited jobs, candidates and team members, and a written explanation for every applicant score. It is paid from the first day and has no self-serve trial, though a booked call comes with a 7-day trial.
 
 - **Best for:** teams of 1 to 50 people who want AI scoring and a price that does not grow with logins.
 - **Starting price:** Pro costs {{price:pro:monthly}} a month or {{price:pro:annual}} a year. Max costs {{price:max:monthly}} a month or {{price:max:annual}} a year, and a Lifetime plan costs {{price:lifetime}} once.
