@@ -34,6 +34,9 @@ jobs:
       - run: npm ci
       - name: Check the environment contract
         run: npm run cf:check --workspace @zliptal/web
+      # lib/content.generated.ts is gitignored; the deploy script runs the Vite build directly, so the npm prebuild hook never fires.
+      - name: Generate content
+        run: npm run content:gen --workspace @zliptal/web
       - name: Deploy
         run: npm run cf:deploy --workspace @zliptal/web -- --target "${{ inputs.target }}" --message "${{ github.sha }}"
         env:
