@@ -95,14 +95,14 @@ export function Prose({ content }: { content: string }) {
               {children}
             </h3>
           ),
-          p: ({ node, children }) => (isImageOnly(node) ? <>{children}</> : <p className="mb-5 max-w-[800px]">{children}</p>),
+          p: ({ node, children }) => (isImageOnly(node) ? <>{children}</> : <p className="mb-5">{children}</p>),
           img: ({ src, alt, title }) =>
             typeof src === 'string' ? <Figure src={src} alt={alt ?? ''} title={title ?? undefined} /> : null,
           ul: ({ children }) => (
-            <ul className="mb-5 flex max-w-[800px] list-disc flex-col gap-2.5 pl-6 marker:text-lp-blue-400">{children}</ul>
+            <ul className="mb-5 flex list-disc flex-col gap-2.5 pl-6 marker:text-lp-blue-400">{children}</ul>
           ),
           ol: ({ children }) => (
-            <ol className="mb-5 flex max-w-[800px] list-decimal flex-col gap-2.5 pl-6 marker:font-manrope marker:font-semibold marker:text-lp-blue-400">
+            <ol className="mb-5 flex list-decimal flex-col gap-2.5 pl-6 marker:font-manrope marker:font-semibold marker:text-lp-blue-400">
               {children}
             </ol>
           ),
@@ -123,7 +123,7 @@ export function Prose({ content }: { content: string }) {
           },
           strong: ({ children }) => <strong className="font-semibold text-black">{children}</strong>,
           blockquote: ({ children }) => (
-            <blockquote className="my-8 max-w-[800px] border-l-2 border-lp-blue-400 py-1 pl-6 font-manrope text-[20px] font-medium not-italic leading-[1.45] tracking-[-0.005em] text-black [&>p]:mb-0">
+            <blockquote className="my-8 border-l-2 border-lp-blue-400 py-1 pl-6 font-manrope text-[20px] font-medium not-italic leading-[1.45] tracking-[-0.005em] text-black [&>p]:mb-0">
               {children}
             </blockquote>
           ),
