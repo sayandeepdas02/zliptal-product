@@ -96,7 +96,7 @@ Compared with Ashby, Zliptal is far narrower: there is no recruiting CRM with mu
 - No native integrations with other ATSs or HR systems yet; hires reach them through signed webhooks and an automation tool such as Zapier
 - No structured interview kits, scorecards or approval workflows yet
 - No interview recording or note-taking
-- No free plan or trial, and no self-serve bulk import yet
+- No free plan and no self-serve trial, and no self-serve bulk import yet
 - AI screening is metered: a set number of applicants per billing period is included, and after that each applicant uses one AI credit from your monthly allowance
 - A young product, without the depth of reporting Ashby has
 

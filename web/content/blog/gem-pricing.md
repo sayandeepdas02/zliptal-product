@@ -132,7 +132,7 @@ It is harder to justify if most of your hires come from inbound applicants and y
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. Every applicant gets a 0 to 10 score against the job (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%) with a summary, strengths and concerns. Pro includes 300 AI-screened applicants per billing period. Max, at {{price:max:monthly}} a month, includes 750 and adds TalentGPT sourcing: a plain-English search with a transparent match score, and outreach from the same screen.
 
-The gaps are plain. Zliptal has no multi-step outreach sequences like Gem's CRM, no interview scorecards or kits, no approval workflows, no native integrations (hires reach other tools through webhooks and an automation tool) and no trial; every plan is paid. If outbound sourcing at volume is your main job, Gem is the stronger tool. See our [Zliptal vs Gem](/comparisons/zliptal-vs-gem) page for the side-by-side, and our [ATS pricing guide](/blog/ats-pricing) for the wider market.
+The gaps are plain. Zliptal has no multi-step outreach sequences like Gem's CRM, no interview scorecards or kits, no approval workflows, no native integrations (hires reach other tools through webhooks and an automation tool) and no self-serve trial; every plan is paid. If outbound sourcing at volume is your main job, Gem is the stronger tool. See our [Zliptal vs Gem](/comparisons/zliptal-vs-gem) page for the side-by-side, and our [ATS pricing guide](/blog/ats-pricing) for the wider market.
 
 ## Try Zliptal if you want one price at every headcount
 

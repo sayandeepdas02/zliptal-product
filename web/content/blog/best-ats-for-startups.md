@@ -84,7 +84,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 **Limits:**
 - No interview kits, scorecards or approval workflows yet
 - No native integrations; hires reach other tools through webhooks and an automation tool
-- No trial; AI screening beyond the included applicants uses credits
+- No self-serve trial; AI screening beyond the included applicants uses credits
 
 ### 2. Dover
 

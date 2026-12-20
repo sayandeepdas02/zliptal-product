@@ -93,7 +93,7 @@ Zliptal is an AI-native applicant tracking system built for small teams. Each ap
 **Cons:**
 - No interview kits, scorecards or approval workflows yet
 - No native integrations; hires reach other tools through webhooks and an automation tool
-- No free plan or trial
+- No free plan and no self-serve trial
 - AI screening is metered: a set number of applicants per billing period is included, then each applicant uses one AI credit from your monthly allowance
 
 **Pricing:** Pro is {{price:pro:monthly}}/month or {{price:pro:annual}}/year. Max, with talent sourcing and referrals, is {{price:max:monthly}}/month or {{price:max:annual}}/year.

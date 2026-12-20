@@ -132,7 +132,7 @@ Explainability helps in each setting because you can show what the tool did. Our
 
 ## Try Zliptal if you want the reasoning on every score
 
-Zliptal scores every applicant from 0 to 10 with the weights and written reasons in view, at one flat price for the whole team. It has no trial, no interview scorecards and no native integrations, so read the limits above first. [Create your Zliptal workspace](/sign-up) when you are ready to test it on a live role.
+Zliptal scores every applicant from 0 to 10 with the weights and written reasons in view, at one flat price for the whole team. It has no self-serve trial, no interview scorecards and no native integrations, so read the limits above first. [Create your Zliptal workspace](/sign-up) when you are ready to test it on a live role.
 
 ## Frequently asked questions
 

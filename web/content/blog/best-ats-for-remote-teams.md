@@ -75,7 +75,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** unlimited team members, so every interviewer in every office gets a login; team notes on each candidate for async feedback; interviews booked on Google Calendar; a careers page and job board; custom pipeline stages.
 
-**Limits:** no interview kits or scorecards, no interview recording or async video answers, no native integrations (hires reach other tools through webhooks and an automation tool), and no trial.
+**Limits:** no interview kits or scorecards, no interview recording or async video answers, no native integrations (hires reach other tools through webhooks and an automation tool), and no self-serve trial.
 
 ### 2. Ashby
 

@@ -131,7 +131,7 @@ An independent auditor can test intersectional categories, use proper statistics
 
 ## Try Zliptal to see every score's reasoning
 
-If you want to audit a screening tool, you need to see why each candidate scored as they did. Zliptal shows the six sub-scores, the weights and the written strengths and concerns for every applicant, at one flat price for the whole team. It has no trial and no demographic reporting, so you would run the check above on exported data. [Create your Zliptal workspace](/sign-up) to test it on a live role.
+If you want to audit a screening tool, you need to see why each candidate scored as they did. Zliptal shows the six sub-scores, the weights and the written strengths and concerns for every applicant, at one flat price for the whole team. It has no self-serve trial and no demographic reporting, so you would run the check above on exported data. [Create your Zliptal workspace](/sign-up) to test it on a live role.
 
 ## Frequently asked questions
 

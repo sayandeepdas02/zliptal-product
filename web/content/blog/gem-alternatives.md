@@ -63,7 +63,7 @@ Zliptal is an AI-native ATS for founders and small teams. Every applicant is sco
 
 **Best for:** Small teams that want an ATS, AI scoring and sourcing in one product at a flat price.
 
-Compared with Gem, Zliptal is far narrower: no recruiting CRM with multi-step sequences, no deep analytics suite, and no 800-million-profile claim to match. It also has no native integrations (signed webhooks and an automation tool such as Zapier instead), no interview scorecards or recording, no self-serve bulk import, and no trial or no-cost plan. It is a young product with no customer logos to point to.
+Compared with Gem, Zliptal is far narrower: no recruiting CRM with multi-step sequences, no deep analytics suite, and no 800-million-profile claim to match. It also has no native integrations (signed webhooks and an automation tool such as Zapier instead), no interview scorecards or recording, no self-serve bulk import, and no self-serve trial or no-cost plan. It is a young product with no customer logos to point to.
 
 **Pros:**
 - Flat price, with unlimited jobs, candidates and team members
@@ -209,7 +209,7 @@ Stay if outbound sourcing, a CRM and an ATS in one place is how you hire, if you
 
 ## Try Zliptal as your Gem alternative
 
-If you want an ATS that scores every applicant and, on Max, lets you search for people in plain English from the same product, Zliptal does that at a flat price. It is not a full recruiting platform, and it has no trial. [Create your Zliptal workspace](/sign-up) and run your next role.
+If you want an ATS that scores every applicant and, on Max, lets you search for people in plain English from the same product, Zliptal does that at a flat price. It is not a full recruiting platform, and it has no self-serve trial. [Create your Zliptal workspace](/sign-up) and run your next role.
 
 ## Frequently asked questions
 

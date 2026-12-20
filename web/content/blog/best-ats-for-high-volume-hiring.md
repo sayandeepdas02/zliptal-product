@@ -88,7 +88,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** scoring is included up to the plan's allowance, so the cost per applicant is fixed until you pass it; unlimited team members means you can spread a flood across more reviewers; analytics on pipeline conversion, time in stage and source of hire show which boards send noise.
 
-**Limits:** built for hundreds a month, not thousands a week; no conversational chatbot, interview kits or scorecards; no native integrations (webhooks and an automation tool instead); no free plan or trial.
+**Limits:** built for hundreds a month, not thousands a week; no conversational chatbot, interview kits or scorecards; no native integrations (webhooks and an automation tool instead); no free plan and no self-serve trial.
 
 ### 2. Workable
 

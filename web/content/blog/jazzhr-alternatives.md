@@ -15,7 +15,7 @@ takeaways:
   - 'JazzHR publishes annual prices only: Hero $1,000, Plus $3,480 and Pro $5,508 a year, with job limits that start at three a month (read November 2026).'
   - 'AI candidate matching appears from the Plus plan, and standard pricing excludes agencies, franchises, multi-location businesses and companies of 250 or more employees.'
   - 'Teams leave over job limits, annual-only pricing or the lack of a published monthly rate. Breezy HR, Manatal and Zliptal publish monthly prices with no job caps on the entry plan.'
-  - 'Zliptal has no native integrations, interview scorecards or trial; check that before you switch.'
+  - 'Zliptal has no native integrations, interview scorecards or self-serve trial; check that before you switch.'
 ---
 
 **JazzHR alternatives** are worth a look when annual-only pricing or job limits get in the way. JazzHR, owned by Employ, is a basic, lower-cost applicant tracking system (ATS), and its entry plan caps how many jobs you can post, so a hiring burst can push you up a tier.
@@ -51,7 +51,7 @@ For comparison across 12 tools, see our [ATS pricing guide](/blog/ats-pricing).
 
 Zliptal scores every applicant against your job, with written reasoning, and runs a pipeline and a careers page. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year, both with unlimited jobs, candidates and team members. AI scoring is on every plan, using a monthly credit allowance.
 
-It has no native integrations (webhooks and an automation tool connect it), no interview scorecards or recording, and no trial. See the [pricing page](/pricing).
+It has no native integrations (webhooks and an automation tool connect it), no interview scorecards or recording, and no self-serve trial. See the [pricing page](/pricing).
 
 ## 2. Breezy HR
 

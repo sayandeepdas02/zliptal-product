@@ -16,7 +16,7 @@ takeaways:
   - 'A seed stage startup making its first 10 hires needs three things from an ATS: one place for every applicant, help reading them, and a price that stays under about $100 a month whoever joins the hiring team.'
   - 'Under $100 a month, the realistic options are Binary ($0 or $49), Dover ($0 core ATS), Wellfound ($0 job posts), Manatal ($15 per user billed annually), JazzHR Hero (about $83 a month billed annually) and Zliptal Pro at {{price:pro:monthly}} a month, as of November and December 2026.'
   - 'Flat pricing matters more than the entry price at seed: per-user tools cost more each time a founder, lead or interviewer joins, while flat plans stay level.'
-  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no trial, scorecards or native integrations.'
+  - 'Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It has no self-serve trial, scorecards or native integrations.'
 ---
 
 At seed stage, the founders still do most of the hiring, the budget for software is small, and the next 10 hires will shape the company. You don't need the ATS a Series B company runs. You need one that gets applicants out of the inbox, helps you read them, and costs less than a team lunch each month.
@@ -77,7 +77,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 - Analytics on pipeline conversion, time in stage and source of hire
 
 **Limits:**
-- No trial and no no-cost plan
+- No self-serve trial and no no-cost plan
 - No scorecards, interview kits or approval workflows
 - No native integrations; hires reach other tools through webhooks and an automation tool
 

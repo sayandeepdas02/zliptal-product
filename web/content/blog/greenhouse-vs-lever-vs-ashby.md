@@ -144,7 +144,7 @@ Greenhouse, Lever and Ashby are built for teams that hire continuously and have 
 - **Breezy HR:** from $157 a month billed annually ($189 monthly), unlimited users, 14-day trial, AI scoring of applicants.
 - **Workable:** from $299 a month for 1 to 20 employees, 15-day trial.
 - **Manatal:** from $15 per user a month billed annually, 14-day trial.
-- **Zliptal:** Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, flat, with unlimited jobs, candidates and team members. Every applicant is scored 0 to 10 with a written summary, strengths and concerns. It has no free plan or trial, no native integrations (webhooks and an automation tool such as Zapier instead), no interview kits or scorecards, no interview recording and no self-serve bulk import, and it is a young product with no customer logos.
+- **Zliptal:** Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, flat, with unlimited jobs, candidates and team members. Every applicant is scored 0 to 10 with a written summary, strengths and concerns. It has no free plan and no self-serve trial, no native integrations (webhooks and an automation tool such as Zapier instead), no interview kits or scorecards, no interview recording and no self-serve bulk import, and it is a young product with no customer logos.
 
 If you need structured interviewing and pre-built integrations, the three above are the better choice. If you mainly need to read applications quickly at a predictable price, see our guide to the [best hiring tools for startups](/blog/best-hiring-tools-for-startups), or compare Zliptal directly with [Greenhouse](/comparisons/zliptal-vs-greenhouse), [Ashby](/comparisons/zliptal-vs-ashby) and [Lever](/comparisons/zliptal-vs-lever).
 

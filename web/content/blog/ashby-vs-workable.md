@@ -106,7 +106,7 @@ For the wider field, our [Ashby alternatives](/blog/ashby-alternatives) and [Wor
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. Each applicant gets a 0 to 10 score with fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), a summary, strengths and concerns. Pro includes 300 AI-screened applicants per billing period; analytics cover pipeline conversion, time in stage and source of hire. The price does not change at 10, 25 or 50 employees.
 
-It is narrower than either. Zliptal has no HR suite, no job-board distribution to 200+ boards, no interview kits or scorecards, no approval workflows, no offer e-signature, no native integrations (hires reach other tools through webhooks and an automation tool) and no trial; every plan is paid. See [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) and [Zliptal vs Workable](/comparisons/zliptal-vs-workable) for the details.
+It is narrower than either. Zliptal has no HR suite, no job-board distribution to 200+ boards, no interview kits or scorecards, no approval workflows, no offer e-signature, no native integrations (hires reach other tools through webhooks and an automation tool) and no self-serve trial; every plan is paid. See [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) and [Zliptal vs Workable](/comparisons/zliptal-vs-workable) for the details.
 
 ## Try Zliptal if you want one price at every headcount
 

@@ -136,7 +136,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 Every applicant is scored 0 to 10 against the job from fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%) with a summary, strengths and concerns. Pro includes 300 AI-screened applicants per billing period, pipeline analytics (conversion, time in stage, source of hire) and Google Calendar interviews. Max, at {{price:max:monthly}}/month, adds TalentGPT sourcing with a transparent match score, outreach and referrals.
 
-What it lacks: there is no no-cost plan or trial, no MCP server, no interview kits or scorecards, no offer e-signature and no native integrations; hires reach other tools through webhooks and an automation tool. See [Zliptal vs Binary](/comparisons/zliptal-vs-binary) and [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) for the details.
+What it lacks: there is no no-cost plan or self-serve trial, no MCP server, no interview kits or scorecards, no offer e-signature and no native integrations; hires reach other tools through webhooks and an automation tool. See [Zliptal vs Binary](/comparisons/zliptal-vs-binary) and [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) for the details.
 
 ## Try Zliptal if you are between Binary and Ashby
 

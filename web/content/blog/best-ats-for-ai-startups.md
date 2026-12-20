@@ -60,7 +60,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** visible reasoning on every score; unlimited hiring managers at no extra cost; sourcing and inbound in one pipeline on Max.
 
-**Limits:** no interview kits, scorecards or native integrations yet; no trial.
+**Limits:** no interview kits, scorecards or native integrations yet; no self-serve trial.
 
 ### 2. Ashby
 

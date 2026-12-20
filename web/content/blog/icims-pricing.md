@@ -159,7 +159,7 @@ For a smaller company, here is how iCIMS compares with tools that publish their 
 
 Zliptal is an AI applicant tracking system for startups and small teams that scores every applicant with written reasoning, at a flat {{price:pro:monthly}}/month with unlimited team members. It includes a careers page, a job board, custom pipeline stages, team notes, Google Calendar interviews, offers accepted via a link, analytics on pipeline conversion, time in stage and source of hire, and CSV candidate import. There is no implementation project or contract to negotiate.
 
-It is not an iCIMS replacement for an enterprise. Zliptal has no approval workflows, no offer e-signature, no onboarding module, no interview kits or scorecards, no native integrations or marketplace (hires reach other tools through webhooks and an automation tool) and no trial. If you need those, iCIMS or a similar suite is the better fit.
+It is not an iCIMS replacement for an enterprise. Zliptal has no approval workflows, no offer e-signature, no onboarding module, no interview kits or scorecards, no native integrations or marketplace (hires reach other tools through webhooks and an automation tool) and no self-serve trial. If you need those, iCIMS or a similar suite is the better fit.
 
 ## Try Zliptal if you are not ready for an enterprise contract
 

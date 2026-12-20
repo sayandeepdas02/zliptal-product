@@ -58,7 +58,7 @@ Before comparing prices, find the limit on each plan. These are the five that ma
 | Users | Is every hiring manager a paid seat? | Manatal, Recruiterflow (per user) |
 | Candidates | Is there a stored candidate limit? | Manatal Professional (10,000) |
 | AI usage | Is AI credit-based or tier-gated? | Breezy, Workable, Zliptal, Zoho |
-| Trial | Can you test on a real job first? | Everyone except JazzHR, Recruiterflow and Zliptal |
+| Trial | Can you test on a real job first? | Everyone except JazzHR and Recruiterflow; Zliptal's 7-day trial comes with a booked call |
 
 ## The cheapest ATS with AI screening, in detail
 
@@ -74,7 +74,7 @@ Zliptal is an AI-native ATS for founders and small teams. Every applicant is sco
 - Careers page, analytics and Google Calendar scheduling included
 
 **Cons:**
-- No trial and no permanent plan at no cost
+- No self-serve trial and no permanent plan at no cost
 - AI screening uses credits (250 a month on Pro)
 - No native integrations (signed webhooks and an automation tool such as Zapier), no interview scorecards, no interview recording, no self-serve bulk import
 - A young product with no customer logos
@@ -202,7 +202,7 @@ If a plan at no cost is your priority, read our guide to the [free ATS options](
 
 ## Try Zliptal for this
 
-If your team has several people involved in hiring and you want every applicant scored with reasons at one flat price, Zliptal is built for that. It costs more than Manatal for a single recruiter, it has no trial, and it lacks interview scorecards. [Create your Zliptal workspace](/sign-up) to run your next role.
+If your team has several people involved in hiring and you want every applicant scored with reasons at one flat price, Zliptal is built for that. It costs more than Manatal for a single recruiter, it has no self-serve trial, and it lacks interview scorecards. [Create your Zliptal workspace](/sign-up) to run your next role.
 
 ## Frequently asked questions
 

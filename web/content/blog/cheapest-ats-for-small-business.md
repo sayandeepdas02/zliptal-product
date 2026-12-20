@@ -124,7 +124,7 @@ Five things change the real cost. Our November 2026 [ATS pricing guide](/blog/at
 
 ## Free and trial options
 
-Several tools offer trials: Manatal and Breezy HR (14 days), Homerun and Workable (15 days). Zliptal has no trial or free plan. Trials are a cheap way to test fit, but compare the paid plan, because limits on a trial often differ from the plan you buy.
+Several tools offer trials: Manatal and Breezy HR (14 days), Homerun and Workable (15 days). Zliptal has no free plan or self-serve trial; a 7-day trial comes with a booked call. Trials are a cheap way to test fit, but compare the paid plan, because limits on a trial often differ from the plan you buy.
 
 ## A buying checklist for a small team
 

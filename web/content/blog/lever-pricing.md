@@ -70,7 +70,7 @@ It is a weaker fit if you want to know the price before you talk to anyone, or i
 
 ## A cheaper way to start
 
-If budget is the deciding factor, start from published prices. Breezy HR and Manatal publish low prices, and Zliptal is a flat {{price:pro:monthly}} a month with unlimited team members. Zliptal scores every applicant with written reasoning. It has no native integrations, no interview scorecards and no interview recording yet, and there is no trial. Plans are on the [pricing page](/pricing).
+If budget is the deciding factor, start from published prices. Breezy HR and Manatal publish low prices, and Zliptal is a flat {{price:pro:monthly}} a month with unlimited team members. Zliptal scores every applicant with written reasoning. It has no native integrations, no interview scorecards and no interview recording yet, and there is no self-serve trial. Plans are on the [pricing page](/pricing).
 
 ## What else Lever's pages show
 

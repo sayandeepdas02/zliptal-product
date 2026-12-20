@@ -164,7 +164,7 @@ An ATS can help in three ways: it scores every applicant on the same criteria so
 
 ## Try Zliptal for application forms with video answers
 
-Zliptal's video application forms let you hear candidates before you screen them, and every applicant gets a 0-10 score with a written summary, strengths and concerns. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. It does not do identity verification or fraud detection, and it is paid only, with no trial. [Create a Zliptal account](/sign-up) to add a video question to your next posting.
+Zliptal's video application forms let you hear candidates before you screen them, and every applicant gets a 0-10 score with a written summary, strengths and concerns. Pro is {{price:pro:monthly}} a month with unlimited jobs, candidates and team members. It does not do identity verification or fraud detection, and it is paid only, with no self-serve trial. [Create a Zliptal account](/sign-up) to add a video question to your next posting.
 
 ## Frequently asked questions
 

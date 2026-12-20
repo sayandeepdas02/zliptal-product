@@ -16,7 +16,7 @@ takeaways:
   - 'SmartRecruiters is an enterprise recruiting platform, now owned by SAP, built for skilled and high-volume hiring. Its pricing page publishes no prices and routes every plan to a demo (checked December 2026).'
   - 'Smaller teams look for SmartRecruiters alternatives because of quote-only pricing, an enterprise rollout and features such as an agency portal and SAP integration that a 30-person company rarely needs.'
   - 'Workable and Ashby are the closest all-round alternatives with published prices; Greenhouse and Lever suit teams that still want an enterprise-grade tool; Breezy HR, Manatal and Zliptal are the low-cost options.'
-  - 'Zliptal suits teams under 50 people: it publishes a flat {{price:pro:monthly}}/month price with unlimited team members and scores every applicant with reasoning, but has no trial, scorecards or native integrations.'
+  - 'Zliptal suits teams under 50 people: it publishes a flat {{price:pro:monthly}}/month price with unlimited team members and scores every applicant with reasoning, but has no self-serve trial, scorecards or native integrations.'
 ---
 
 **SmartRecruiters** is an enterprise recruiting platform that combines an applicant tracking system (ATS), a recruiting CRM, AI talent matching, scheduling, job distribution and an agency portal. SAP completed its acquisition of SmartRecruiters in September 2025, and the product is now sold both on its own and inside SAP SuccessFactors. For a large employer hiring at volume across many locations, it is a serious option.
@@ -99,7 +99,7 @@ Compared with SmartRecruiters, Zliptal is far narrower, with no agency portal, s
 - TalentGPT sourcing, outreach and referrals on Max
 
 **Cons:**
-- No trial
+- No self-serve trial
 - No interview kits, scorecards, approval workflows or offer e-signature (offers are accepted through a link)
 - No native integrations; hires reach other tools through webhooks and an automation tool
 - Not built for high-volume, multi-location hiring

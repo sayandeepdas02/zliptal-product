@@ -123,7 +123,7 @@ The page opens on annual billing and labels it "save 20%": Standard is $299 a mo
 
 ## Workable pricing compared with flat-price tools
 
-Workable's model ties price to headcount and meters AI by credit. Flat-price tools charge one price however big your company is. For comparison, Zliptal Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, with unlimited jobs, candidates and team members and 250 AI credits a month. Max, which adds talent sourcing and referrals, is {{price:max:monthly}} a month or {{price:max:annual}} a year. These plans are narrower than Workable: Zliptal has no native integrations, no interview scorecards, no interview recording, no trial and no self-serve bulk import. If you are exploring options, see our [guide to the best applicant tracking systems](/blog/best-applicant-tracking-systems).
+Workable's model ties price to headcount and meters AI by credit. Flat-price tools charge one price however big your company is. For comparison, Zliptal Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, with unlimited jobs, candidates and team members and 250 AI credits a month. Max, which adds talent sourcing and referrals, is {{price:max:monthly}} a month or {{price:max:annual}} a year. These plans are narrower than Workable: Zliptal has no native integrations, no interview scorecards, no interview recording, no self-serve trial and no self-serve bulk import. If you are exploring options, see our [guide to the best applicant tracking systems](/blog/best-applicant-tracking-systems).
 
 ## Try Zliptal if Workable's bill is the problem
 

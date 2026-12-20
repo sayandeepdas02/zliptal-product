@@ -70,7 +70,7 @@ TalentGPT is the sourcing feature inside Zliptal, an AI-native ATS for founders 
 **Cons:**
 - Sourcing is on the Max plan, not Pro
 - Built for a small team's own roles; it has less depth than a dedicated sourcing tool, with no automated outreach agents
-- A young product with no customer logos, no native integrations (it connects through signed webhooks and an automation tool such as Zapier) and no free plan or trial
+- A young product with no customer logos, no native integrations (it connects through signed webhooks and an automation tool such as Zapier) and no free plan and no self-serve trial
 - Searches and AI screening draw on a monthly credit allowance
 
 **Pricing:** Max is {{price:max:monthly}}/month or {{price:max:annual}}/year and includes 500 AI credits a month, candidate referrals and priority support. Pro, without sourcing, is {{price:pro:monthly}}/month.

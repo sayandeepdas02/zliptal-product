@@ -77,7 +77,7 @@ Teamtailor leans toward employer branding and careers pages. Its price is quote 
 
 Zliptal scores every applicant against your job, with written reasoning, and runs a pipeline and a careers page. Pro is {{price:pro:monthly}} a month or {{price:pro:annual}} a year, and Max is {{price:max:monthly}} a month or {{price:max:annual}} a year. Both are flat, with unlimited jobs, candidates and team members.
 
-What it lacks: native integrations (signed webhooks and an automation tool connect it to other systems), interview scorecards, interview recording and fraud signals. There is no trial, and AI screening uses a monthly credit allowance. It also has no customer logos to show yet.
+What it lacks: native integrations (signed webhooks and an automation tool connect it to other systems), interview scorecards, interview recording and fraud signals. There is no self-serve trial, and AI screening uses a monthly credit allowance. It also has no customer logos to show yet.
 
 ## How to choose
 

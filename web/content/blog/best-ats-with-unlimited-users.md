@@ -80,7 +80,7 @@ Zliptal is an AI applicant tracking system for startups and small teams that sco
 
 **Strengths:** every teammate gets a login for team notes, interviews on Google Calendar and analytics; careers page, job board, custom pipeline stages and CSV candidate import are on every plan.
 
-**Limits:** no interview kits, scorecards or approval workflows; no native integrations (hires reach other tools through webhooks and an automation tool); no free plan or trial.
+**Limits:** no interview kits, scorecards or approval workflows; no native integrations (hires reach other tools through webhooks and an automation tool); no free plan and no self-serve trial.
 
 ### 2. Breezy HR
 
@@ -234,7 +234,7 @@ For startups without a recruiter, Zliptal, which scores every applicant with wri
 
 ### Is there a $0 ATS with unlimited users?
 
-Yes. Binary has a no-cost plan with unlimited seats, capped at $1 of AI credits, 3 interview schedules and 1 offer letter a month. Dover's core ATS costs $0 with unlimited users, jobs and candidates. Zliptal is a paid plan only, with no trial.
+Yes. Binary has a no-cost plan with unlimited seats, capped at $1 of AI credits, 3 interview schedules and 1 offer letter a month. Dover's core ATS costs $0 with unlimited users, jobs and candidates. Zliptal is a paid plan only, with no self-serve trial.
 
 ### Why do some ATS vendors charge per user?
 

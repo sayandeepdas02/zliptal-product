@@ -152,7 +152,7 @@ Zliptal is an AI-native ATS for small teams. Every applicant is scored 0 to 10 f
 - No separate CRM with long automated nurture sequences or talent-pool segmentation
 - No native integrations, only signed webhooks and an automation tool such as Zapier
 - No interview kits, scorecards or recording
-- No trial and no self-serve bulk import
+- No self-serve trial and no self-serve bulk import
 - A young product with no customer logos
 
 ## What is a recruiting database, and is it the same as a CRM?

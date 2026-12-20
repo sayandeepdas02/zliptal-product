@@ -93,7 +93,7 @@ Startups often skip the middle stages. Recruiting from Scratch found Ashby on 39
 
 Free ATS options exist, and each has a ceiling. Zoho Recruit has a Free edition limited to one active job per recruiter licence. Wellfound lists free job posts with a built-in ATS. Dover says its ATS is free with unlimited seats and jobs, which is a vendor claim. Our guide to [free ATS options](/blog/free-ats) shows where each one caps and what the upgrade costs.
 
-Trials are different from free plans. Workable, Breezy HR and Manatal offer short trials, after which you pay. Zliptal is paid-only, with no trial, so we are not an option for a pilot at no cost; our Pro plan is {{price:pro:monthly}} a month, flat, for unlimited jobs, candidates and team members.
+Trials are different from free plans. Workable, Breezy HR and Manatal offer short trials, after which you pay. Zliptal is paid-only, with no self-serve trial (a booked call comes with a 7-day trial), so we are not an option for a pilot at no cost; our Pro plan is {{price:pro:monthly}} a month, flat, for unlimited jobs, candidates and team members.
 
 ## What should you look for in a first ATS?
 

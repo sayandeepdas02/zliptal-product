@@ -110,7 +110,7 @@ Ashby and Greenhouse assume you hire continuously and have someone running recru
 
 Each applicant gets a 0 to 10 score against the job with fixed weights (skills 35%, experience 20%, relevance 20%, location 10%, compensation 10%, education 5%), plus a summary, strengths and concerns. Pro includes 300 AI-screened applicants per billing period; Max ({{price:max:monthly}}/month) raises that to 750 and adds TalentGPT sourcing and referrals.
 
-Be clear about the gaps: Zliptal has no interview kits, scorecards or approval workflows, no native integrations (hires reach other tools through webhooks and an automation tool), no interview recording and no trial. If you need those, Ashby or Greenhouse is the better buy. Compare directly with [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) and [Zliptal vs Greenhouse](/comparisons/zliptal-vs-greenhouse).
+Be clear about the gaps: Zliptal has no interview kits, scorecards or approval workflows, no native integrations (hires reach other tools through webhooks and an automation tool), no interview recording and no self-serve trial. If you need those, Ashby or Greenhouse is the better buy. Compare directly with [Zliptal vs Ashby](/comparisons/zliptal-vs-ashby) and [Zliptal vs Greenhouse](/comparisons/zliptal-vs-greenhouse).
 
 ## Try Zliptal if both are more than you need
 

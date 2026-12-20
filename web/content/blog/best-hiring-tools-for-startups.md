@@ -17,7 +17,7 @@ takeaways:
   - 'A startup needs four kinds of hiring tool, not seven: an applicant tracking system (ATS), a way to find people, a way to run and record interviews, and a way to check skills and background.'
   - 'A solo founder can run a full hiring stack for roughly $60 a month, and a 10-person team for roughly $130 to $210 a month, at November 2026 list prices.'
   - 'Free options win in some cases: Wellfound posts jobs and tracks applicants at no charge, and Otter, TestGorilla and Juicebox each have a limited free tier.'
-  - 'Zliptal is one of the ATS options: flat pricing, unlimited team members, AI scoring on every applicant. It has no native integrations, interview scorecards or trial, so it is not the right pick for everyone.'
+  - 'Zliptal is one of the ATS options: flat pricing, unlimited team members, AI scoring on every applicant. It has no native integrations, interview scorecards or self-serve trial, so it is not the right pick for everyone.'
 ---
 
 You do not need seven hiring tools. Most startups need four: somewhere to collect and track applicants, a way to find people who have not applied, a way to run interviews consistently, and a way to check skills and background before an offer.
@@ -69,7 +69,7 @@ Zliptal is an AI-native ATS for founders and small teams. Every applicant is sco
 
 **Pros:** Flat pricing with no per-user charge; every applicant scored with reasoning; sourcing and outreach in the same product on Max.
 
-**Cons:** No native integrations (signed webhooks and an automation tool such as Zapier connect it to other systems); no interview kits, scorecards or approval chains; no interview recording; no trial; no self-serve bulk import; a young product without customer logos.
+**Cons:** No native integrations (signed webhooks and an automation tool such as Zapier connect it to other systems); no interview kits, scorecards or approval chains; no interview recording; no self-serve trial; no self-serve bulk import; a young product without customer logos.
 
 ### 2. Breezy HR
 
@@ -289,7 +289,7 @@ Before you buy, ask four questions of every vendor: what does it cost at 3, 10 a
 
 ## Try Zliptal as your startup ATS
 
-If you want applicants scored with the reasoning written out, one flat price and no charge for adding hiring managers, Zliptal is built for that. [Create a workspace](/sign-up) and run it on your next role. It has no trial, so read the [pricing page](/pricing) first, and consider a no-charge ATS if you hire rarely.
+If you want applicants scored with the reasoning written out, one flat price and no charge for adding hiring managers, Zliptal is built for that. [Create a workspace](/sign-up) and run it on your next role. It has no self-serve trial, so read the [pricing page](/pricing) first, and consider a no-charge ATS if you hire rarely.
 
 ## Frequently asked questions
 

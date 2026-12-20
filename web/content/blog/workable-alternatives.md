@@ -16,7 +16,7 @@ takeaways:
   - 'Workable is a capable all-round ATS with 200+ job boards and a 15-day trial, but its published price starts at $299 a month for 1 to 20 employees and rises with company headcount, not with how much you hire.'
   - 'Breezy HR, Manatal, JazzHR and Homerun all publish lower entry prices than Workable, and Breezy and Manatal include AI applicant scoring.'
   - 'Ashby and Teamtailor are the closer like-for-like replacements for growing companies, though both need a sales conversation for full pricing.'
-  - 'Zliptal suits small teams that want every applicant scored with written reasoning at one flat price. It has no native integrations, no interview scorecards and no trial yet.'
+  - 'Zliptal suits small teams that want every applicant scored with written reasoning at one flat price. It has no native integrations, no interview scorecards and no self-serve trial yet.'
   - 'Stay on Workable if you value its job-board reach, an HR suite bundled with recruiting and a real trial more than a lower bill.'
 ---
 
@@ -77,7 +77,7 @@ Compared with Workable, Zliptal is narrower: fewer integrations, no job-board ma
 **Cons:**
 - No native integrations; hires reach other systems through signed webhooks and an automation tool such as Zapier
 - No interview kits, scorecards or approval chains, and no interview recording
-- No free plan or trial, and no self-serve bulk import
+- No free plan and no self-serve trial, and no self-serve bulk import
 - AI screening is metered by credits (250 a month on Pro)
 - A young product with no customer logos to point to
 

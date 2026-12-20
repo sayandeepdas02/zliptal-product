@@ -15,7 +15,7 @@ takeaways:
   - "Dover's core ATS costs $0 with unlimited users, jobs and candidates. Premium is $199 a month flat and adds AI resume scoring, an AI notetaker, offers with e-signing, and API, webhooks and data export (checked December 2026)."
   - "A $0 plan stops working when you need AI help reading applicants, more than 5 interview scorecards, external team members, an API or webhooks, or an export of your own data. All of these sit on Dover's Premium plan."
   - 'Binary and Wellfound are the closest $0 alternatives. Zliptal, Breezy HR and Binary Business are flat-priced upgrade paths below $200 a month. Ashby and Workable suit teams that need more depth.'
-  - 'Zliptal puts AI scoring with written reasoning on its entry plan, {{price:pro:monthly}}/month flat for unlimited team members, but has no trial, scorecards, e-signing or native integrations.'
+  - 'Zliptal puts AI scoring with written reasoning on its entry plan, {{price:pro:monthly}}/month flat for unlimited team members, but has no self-serve trial, scorecards, e-signing or native integrations.'
 ---
 
 **Dover** is a common first applicant tracking system (ATS) for startups, and for a good reason: its core ATS costs $0, with unlimited users, jobs and candidates, a careers page, sourcing and a CRM. It also runs a marketplace of fractional recruiters you can hire by the hour or per placement. For a founder making the first few hires, it is hard to beat on price.
