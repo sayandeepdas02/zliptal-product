@@ -44,7 +44,7 @@ The tools are grouped by use case, not ranked. For prices at small-team size, se
 | Gem | Sourcing-heavy teams | AI sourcing across 800M+ profiles | $130/month, billed yearly (1–10 employees) | Company headcount  4.7 (317) |
 | Breezy HR | Tight budgets | Flat plans with AI scoring | $157/month, billed annually | Flat per plan  4.4 (704) |
 | Zoho Recruit | Zoho users | Deep customisation | $25 per recruiter/month, billed annually (September 2026) | Per recruiter  4.4 (1,878) |
-| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published  Not captured |
+| SmartRecruiters | Enterprise corporate hiring | AI matching and agent, part of SAP SuccessFactors | Quote only | Not published  Not available |
 | iCIMS | Large, high-volume employers | Enterprise ATS with CRM and employer branding | Quote only | Not published  4.2 (1,032) |
 | Jobvite | Mid-sized and enterprise teams | Modular suite with 60+ dashboards | Quote only | Modules added as needed  4.0 (681) |
 | Bullhorn | Staffing agencies | ATS and CRM built for agencies | $99 per user/month (Starter) | Per user  4.2 (1,233) |
