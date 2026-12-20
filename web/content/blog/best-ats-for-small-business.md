@@ -1,5 +1,5 @@
 ---
-title: 'The 10 best ATS for small business in 2027: reviewed, priced and scored'
+title: 'The 10 best ATS for small business in 2027'
 metaTitle: 'Best ATS for small business in 2027: 10 reviewed'
 description: 'We reviewed 10 ATS tools for small business, with prices read from vendor pages on 20 December 2026, and sorted the picks by company size from 1 to 200 people.'
 date: '2026-12-20'

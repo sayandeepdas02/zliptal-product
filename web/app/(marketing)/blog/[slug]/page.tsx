@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: Params) {
         {/* Header in the landing's language: grid backdrop, pill, centred heading. */}
         <header className="relative px-5 pb-[50px] pt-[140px] tablet:px-[50px] tablet:pb-[60px] tablet:pt-[200px] desktop:px-[70px]">
           <GridBackdrop />
-          <Appear className="relative mx-auto flex max-w-[760px] flex-col items-center text-center">
+          <Appear className="relative mx-auto flex max-w-[1100px] flex-col items-center text-center">
             <Link
               href="/blog"
               className={cn(
@@ -94,8 +94,10 @@ export default async function BlogPostPage({ params }: Params) {
               Back to blog
             </Link>
             <Pill className="mt-6">{post.category}</Pill>
-            <h1 className={cn('mt-2.5 text-balance text-black', TYPE.h2)}>{post.title}</h1>
-            <p className={cn('mt-5 max-w-[620px] text-balance text-lp-gray-700', TYPE.body)}>{post.description}</p>
+            <h1 className="mt-2.5 text-balance font-manrope text-[28px] font-semibold leading-[1.15] tracking-[-0.028em] text-black tablet:text-[36px] desktop:text-[42px]">
+              {post.title}
+            </h1>
+            <p className={cn('mt-5 max-w-[880px] text-balance text-lp-gray-700', TYPE.body)}>{post.description}</p>
             <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2 font-inter text-[14px] leading-5 text-lp-gray-500">
               {post.author === FOUNDER.name ? (
                 <a
@@ -121,7 +123,7 @@ export default async function BlogPostPage({ params }: Params) {
               <span>{post.readingTime} min read</span>
             </p>
             {listsZliptal && (
-              <p className="mt-3 max-w-[560px] text-balance font-inter text-[14px] leading-5 text-lp-gray-500">
+              <p className="mt-3 max-w-[760px] text-balance font-inter text-[14px] leading-5 text-lp-gray-500">
                 Zliptal is our product and is on this list. Check each vendor&rsquo;s pricing and features before you
                 buy.
               </p>
@@ -133,7 +135,7 @@ export default async function BlogPostPage({ params }: Params) {
           <TocMinimap headings={post.headings} />
           {/* Article and a right-hand rail. The article gets the room tables need; its text stays a readable
               width inside (see Prose). From xl the rail is sticky, so it stays in view while the article scrolls. */}
-          <div className="mx-auto grid max-w-[1200px] gap-10 pt-[50px] xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-12">
+          <div className="mx-auto grid max-w-[1360px] gap-10 pt-[50px] xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-12">
             <div className="min-w-0">
               <KeyTakeaways items={post.takeaways} />
               <ArticleToc headings={post.headings} />
