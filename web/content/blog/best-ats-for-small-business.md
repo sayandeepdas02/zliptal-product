@@ -37,22 +37,22 @@ We scored each tool from 0 to 2 on five criteria that anyone can check on the ve
 | Price does not grow with logins | Flat price with unlimited users | Priced per employee, or limited by caps | Priced per recruiter login |
 | Room to grow past 50 people | Unlimited jobs or candidates and deeper features | Caps or limited features | Built for very small teams |
 
-We included Greenhouse and Ashby even though most of their pricing is quote-only, because small teams often ask about them, and their scores show what that costs you in clarity. We left out Zoho Recruit because its price numbers did not load on the page we read, and Pinpoint because its pricing page returned an error.
+We included Greenhouse and Ashby even though most of their pricing is quote-only, because small teams often ask about them, and their scores show what that costs you in clarity.
 
 ## Best ATS for small business at a glance
 
 | Tool | Best for | Published entry price | Trial or free plan | Standout | Score |
 |---|---|---|---|---|---|
-| Breezy HR | 10 to 50 people who want a flat price | $157 a month (annual billing) | 14-day trial | Unlimited users and positions | 10 of 10 |
-| Workable | 10 to 200 people | $299 a month (1 to 20 employees) | 15-day trial | Sourcing and AI credits built in | 8 of 10 |
-| Zliptal | 1 to 50 people | {{price:pro:monthly}} a month | None | Every applicant scored with written reasons | 8 of 10 |
-| Manatal | 1 to 2 recruiters | $15 per user a month (annual billing) | 14-day trial | Lowest price per user | 8 of 10 |
-| JazzHR | 10 to 50 people who want a fixed yearly cost | $1,000 a year | Not stated | Yearly plans with job limits | 8 of 10 |
-| TalentHR | Under 10 people | $0 for up to 10 users | Free plan | Applicant tracking inside an HR suite | 7 of 10 |
-| BambooHR | 25 to 200 people who want HR and hiring together | $250 a month (25 employees or fewer) | Not stated | Hiring included in every HR plan | 7 of 10 |
-| Homebase | Hourly teams of 1 to 20 people | $0 for basic hiring | Free plan | Posting to many job boards at once | 6 of 10 |
-| Ashby | 50 to 200 people | Foundations from about $400 a month | Demo | Analytics and included AI credits | 6 of 10 |
-| Greenhouse | 50 to 200 people | Quote only | Demo | Structured hiring process | 5 of 10 |
+| Breezy HR | 10 to 50 people who want a flat price | $157 a month (annual billing) | 14-day trial | Unlimited users and positions | 10/10 |
+| Workable | 10 to 200 people | $299 a month (1 to 20 employees) | 15-day trial | Sourcing and AI credits built in | 8/10 |
+| Zliptal | 1 to 50 people | {{price:pro:monthly}} a month | None | Every applicant scored with written reasons | 8/10 |
+| Manatal | 1 to 2 recruiters | $15 per user a month (annual billing) | 14-day trial | Lowest price per user | 8/10 |
+| JazzHR | 10 to 50 people who want a fixed yearly cost | $1,000 a year | Not stated | Yearly plans with job limits | 8/10 |
+| TalentHR | Under 10 people | $0 for up to 10 users | Free plan | Applicant tracking inside an HR suite | 7/10 |
+| BambooHR | 25 to 200 people who want HR and hiring together | $250 a month (25 employees or fewer) | Not stated | Hiring included in every HR plan | 7/10 |
+| Homebase | Hourly teams of 1 to 20 people | $0 for basic hiring | Free plan | Posting to many job boards at once | 6/10 |
+| Ashby | 50 to 200 people | Foundations from about $400 a month | Demo | Analytics and included AI credits | 6/10 |
+| Greenhouse | 50 to 200 people | Quote only | Demo | Structured hiring process | 5/10 |
 
 ## Best ATS by company size
 
