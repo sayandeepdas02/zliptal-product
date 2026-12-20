@@ -683,6 +683,16 @@ export const COVERS: Record<string, CoverSpec> = {
     sky: { x: 85, y: 0, zoom: 1.45, flip: true },
     Scene: ({ v }) => <DocScene v={v} icon={FileSearch} heading={'Applicant check'} sub={'Verify in layers'} sections={['Signals to check', 'Cheapest checks first', 'Detector scores', 'One-page checklist']} />,
   },
+  'ats-hidden-costs': {
+    lines: ['The price', 'behind the price.'],
+    sky: { x: 45, y: 0, zoom: 1.5 },
+    Scene: ({ v }) => <DocScene v={v} icon={Banknote} heading={'Hidden costs'} sub={'Ten to check'} sections={['AI credits', 'Add-ons', 'Renewals', 'Exit fees']} />,
+  },
+  'import-candidates-csv-ats': {
+    lines: ['Import', 'without the mess.'],
+    sky: { x: 45, y: 0, zoom: 1.5 },
+    Scene: ({ v }) => <DocScene v={v} icon={ClipboardList} heading={'CSV import'} sub={'Step by step'} sections={['Clean the file', 'Map columns', 'Test batch', 'Check counts']} />,
+  },
   'how-to-switch-ats': {
     lines: ['Switch ATS,', 'keep the pipeline.'],
     sky: { x: 45, y: 0, zoom: 1.5 },
