@@ -135,14 +135,14 @@ export default async function BlogPostPage({ params }: Params) {
           <TocMinimap headings={post.headings} />
           {/* Article and a right-hand rail. The article gets the room tables need; its text stays a readable
               width inside (see Prose). From xl the rail is sticky, so it stays in view while the article scrolls. */}
-          <div className="mx-auto grid max-w-[1280px] gap-10 pt-[50px] xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-12">
+          <div className="mx-auto grid max-w-[1280px] gap-10 pt-[50px] desktop:grid-cols-[minmax(0,1fr)_320px] desktop:gap-12">
             <div className="min-w-0">
               <KeyTakeaways items={post.takeaways} />
               <ArticleToc headings={post.headings} />
               <Prose content={post.content} />
               <AuthorBox author={post.author} />
             </div>
-            <aside aria-label="Try Zliptal" className="flex flex-col gap-5 xl:sticky xl:top-28 xl:self-start">
+            <aside aria-label="Try Zliptal" className="flex flex-col gap-5 desktop:sticky desktop:top-28 desktop:self-start">
               <BookACallCard />
               <AskAiCard />
             </aside>
