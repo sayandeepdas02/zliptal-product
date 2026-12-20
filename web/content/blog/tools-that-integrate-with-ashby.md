@@ -1,9 +1,9 @@
 ---
-title: '10 tools that integrate with Ashby to streamline hiring'
-metaTitle: '10 best Ashby integrations for hiring teams'
+title: 'Ashby integrations: 10 tools worth connecting'
+metaTitle: 'Ashby integrations: 10 tools worth connecting'
 description: "Ashby lists 250+ integrations and has a public API. Here are 10 that fill real gaps in sourcing, assessment, background checks, HRIS and chat."
 date: '2026-09-15'
-updated: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Integrations'
 featured: false
@@ -128,6 +128,14 @@ Ashby's Zoom integration adds a Zoom link when you schedule an interview in Ashb
 
 **Best for:** Teams that run video interviews and want links created automatically instead of pasted into invites.
 
+## How Ashby integrations connect
+
+Ashby says it offers more than 250 out-of-the-box integrations, plus an open API and a partner marketplace. Its directory groups them into assessments, candidate experience, e-signature, external workflows, job boards, platform, post-hire, sourcing and video interviewing. The directory loads with JavaScript, so most listings are not visible in search results. Open it in a browser to see the full list.
+
+Ashby names three featured integrations. Workday is "API-based to allow for a flexible, bi-directional sync", Zapier reaches thousands of other apps, and Slack connects pipeline alerts.
+
+One third-party guide says the Workday sync is available only on Ashby's Enterprise plan, and that LinkedIn Recruiter has no direct native connection and works through Ashby's outreach features plus an automation tool. We could not confirm either on Ashby's own pages, so ask Ashby whether an integration is included on your plan before you plan around it.
+
 ## What to check before you connect an Ashby integration
 
 Our November 2026 read of Ashby's and its partners' documentation turned up the same pattern: the connector exists, but the details decide whether it saves time. Check these before you sign a contract.
@@ -166,3 +174,11 @@ It depends on the bottleneck. For hiring engineers, HackerRank or CodeSignal for
 ### Can I use Zliptal instead of Ashby?
 
 Yes. Zliptal is a standalone AI-native ATS with pipeline management, a careers page, team collaboration and analytics. If you want AI screening built into the ATS rather than bolted on, Zliptal can be your primary hiring tool. Our [Ashby alternatives](/blog/ashby-alternatives) guide compares it with eight other options. [Get started →](/sign-up)
+
+### How many integrations does Ashby have?
+
+Ashby says more than 250 out-of-the-box integrations, and its directory lists them by category. The number does not say how deep each connection is, so check what syncs and in which direction.
+
+### Can you connect Ashby to a tool that is not in its directory?
+
+Yes, in two ways. Ashby has an open API for custom work, and automation tools such as Zapier connect it to thousands of other apps without code.

@@ -1,9 +1,9 @@
 ---
-title: 'The 10 best Greenhouse alternatives for small and growing teams'
-metaTitle: '10 best Greenhouse alternatives (2026)'
+title: 'Greenhouse alternatives: the 10 best ATS options for small and growing teams'
+metaTitle: '10 best Greenhouse ATS alternatives'
 description: 'Greenhouse is the structured-hiring standard, with quote-only pricing. Compare 10 Greenhouse alternatives by price, AI screening and fit for smaller teams.'
 date: '2026-09-20'
-updated: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -212,6 +212,20 @@ Compared with Greenhouse, Manatal publishes a low per-user price that suits one 
 **Cons:** Priced per user; Professional is capped at 15 jobs and 10,000 candidates; API access and SSO need Enterprise Plus.
 
 **Pricing:** Professional is $15 per user/month billed annually ($19 monthly); Enterprise $35 ($39 monthly); Enterprise Plus $55 ($59 monthly), as of November 2026.
+
+## How do users rate Greenhouse and its alternatives?
+
+| Tool | G2 rating (December 2026) |
+|---|---|
+| Greenhouse | 4.4 from 4,099 reviews |
+| Ashby | 4.7 from 328 reviews |
+| Lever | 4.3 from 2,130 reviews |
+| Workable | 4.4 from 724 reviews |
+| Teamtailor | 4.6 from 584 reviews |
+| Breezy HR | 4.4 from 704 reviews |
+| Manatal | 4.8 from 147 reviews |
+
+G2 ratings were read from G2 on 21 December 2026. They reflect reviewer opinion, and review counts differ widely, so a 4.8 from 140 reviews is not directly comparable with a 4.4 from 4,000.
 
 ## What the alternatives cost at 10, 25 and 50 employees
 

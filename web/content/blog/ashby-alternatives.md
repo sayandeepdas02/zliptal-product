@@ -3,7 +3,7 @@ title: 'The 9 best Ashby alternatives for startups and small teams'
 metaTitle: '9 best Ashby alternatives (2026)'
 description: 'Ashby is powerful but priced and built for scaling teams. Compare 9 Ashby alternatives, including Zliptal, Greenhouse, Lever and Workable, by price and fit.'
 date: '2026-09-17'
-updated: '2026-11-27'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -211,6 +211,21 @@ Compared with Ashby, Zoho Recruit is cheaper and more configurable, but less pol
 **Cons:** Priced per recruiter with active-job caps per licence (10 on Standard, 20 on Enterprise); AI candidate matching, custom reports and automation are Enterprise-only.
 
 **Pricing:** When we checked in September 2026, Standard was $25 per recruiter per month billed annually ($30 monthly) and Enterprise $50. Zoho shows prices in your local currency, so we could not re-confirm the dollar figures in November; check the rate for your region.
+
+## How do users rate Ashby and its alternatives?
+
+| Tool | G2 rating (December 2026) |
+|---|---|
+| Ashby | 4.7 from 328 reviews |
+| Greenhouse | 4.4 from 4,099 reviews |
+| Lever | 4.3 from 2,130 reviews |
+| Gem | 4.7 from 317 reviews |
+| Workable | 4.4 from 724 reviews |
+| Teamtailor | 4.6 from 584 reviews |
+| Breezy HR | 4.4 from 704 reviews |
+| Zoho Recruit | 4.4 from 1,878 reviews |
+
+G2 ratings were read from G2 on 21 December 2026. They reflect reviewer opinion, and review counts differ widely, so a 4.8 from 140 reviews is not directly comparable with a 4.4 from 4,000. Ashby's high score is a reason to compare carefully before leaving it.
 
 ## What Ashby alternatives cost at 10, 25 and 50 employees
 

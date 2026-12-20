@@ -1,8 +1,9 @@
 ---
-title: 'What is an applicant tracking system? A plain-English guide for 2026'
-metaTitle: 'What is an applicant tracking system? (2026)'
+title: 'What is an applicant tracking system (ATS)? A plain-English guide for 2027'
+metaTitle: 'What is an applicant tracking system (ATS)?'
 description: 'What is an applicant tracking system? A plain-English guide to what an ATS does, how it works, ATS vs CRM vs HRIS, what AI adds, and how to choose one.'
 date: '2026-11-29'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Guides'
 featured: false
@@ -57,6 +58,20 @@ An ATS follows a candidate through seven steps, and knowing them explains most o
 7. **Offer and close.** The chosen candidate gets an offer. The rest are told no, and the record is kept for reporting.
 
 Each step leaves a record. That record is the value: when someone asks why a candidate was rejected, the answer is on the page.
+
+## What are examples of applicant tracking systems?
+
+ATSs come in three kinds:
+
+- **Standalone ATSs** built for hiring: Greenhouse, Lever, Ashby, Workable, Breezy HR, Jobvite, iCIMS and Zliptal.
+- **ATS modules inside HR suites:** BambooHR, SAP SuccessFactors Recruiting, Oracle Recruiting and UKG. These suit companies that want hiring and HR records in one system.
+- **Enterprise platforms** for high-volume hiring: iCIMS and SmartRecruiters, which sell by quote.
+
+Our [guide to the best applicant tracking systems](/blog/best-applicant-tracking-systems) compares 14 of them with prices.
+
+## Why an ATS matters: what the hiring funnel looks like
+
+Most applicants never reach an interview. Greenhouse's Fall 2026 Hire Standard report, based on its own customer data, found US employers averaged about 195 applications per hire. Per 1,000 applications, 75 reach an assessment, 32 reach a first interview and 5 become hires. Without a system, a small team reads every one of those applications by hand. That is the problem an ATS solves.
 
 ## ATS vs CRM vs HRIS: what is the difference?
 

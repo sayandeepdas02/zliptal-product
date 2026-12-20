@@ -51,6 +51,8 @@ There is no single correct number, and public benchmarks use different definitio
 | Greenhouse, Fall 2026 Hire Standard (reported November 2026) | 62 days | Average days to fill a US role, from Greenhouse customer data |
 | Greenhouse, same report | 19 days | Average wait for a shortlisted candidate to reach a first interview |
 | Ashby Talent Trends | 37 to 43 days | EMEA time to hire, which Ashby describes as holding steady |
+| Greenhouse, 2025 average | 46.2 days | Time to hire, up from 45.7 days in 2024; counted from pipeline entry to offer acceptance |
+| Manatal, citing JoinGenius | 44 days | Global average time to hire, up from 31 days in 2023 |
 
 Two cautions. First, SHRM reports a median and Greenhouse reports an average, so the gap between 39 and 62 is partly a statistical difference, not only a market one. A few roles that take many months raise an average. A median is the middle hire, so it is a fairer picture of a typical search. Second, vendor figures come from the vendor's own customers, who tend to be larger companies with more structured, slower processes than a 20-person startup.
 
@@ -69,6 +71,12 @@ The numbers below are illustrative, not real data. Imagine a 30-person company h
 The arithmetic is date subtraction. Hire A: from 15 September to 10 October is 25 days. The average time to hire is (25 + 35 + 33) divided by 3, which is 31 days. The median is the middle value, 33 days. The average time to fill is (37 + 36 + 57) divided by 3, about 43 days, and the median is 37 days.
 
 Reading it: hire C looks slow on time to fill (57 days) but ordinary on time to hire (33 days), because the job sat for 24 days before anyone applied. That points at the job posting and sourcing, not the interviews. With only three hires, treat any figure as a clue; a pattern needs about ten or more.
+
+## Where does the time go?
+
+Greenhouse's Fall 2026 Hire Standard report, drawn from its own customer data, shows the wait before the first interview: 19 days on average between application and first interview. By work arrangement, time to fill averaged 68.4 days for on-site roles, 57.4 for hybrid and 49 for remote. For company size, SMBs averaged 53 days, against 68.8 for enterprises.
+
+Definitions differ, and that explains many gaps between guides. Greenhouse and Manatal start the clock when a candidate enters your pipeline. Workable starts it when the requisition is approved, which is closer to time to fill. Check the start line before you compare any number to your own.
 
 ## The 5 recruiting metrics a small team needs
 

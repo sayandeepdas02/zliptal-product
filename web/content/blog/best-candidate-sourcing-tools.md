@@ -1,8 +1,9 @@
 ---
-title: 'The best candidate sourcing tools for small teams, by how you actually source'
-metaTitle: 'Best candidate sourcing tools (2026)'
+title: 'The best candidate sourcing tools in 2027, by the job they do'
+metaTitle: 'Best candidate sourcing tools in 2027, by job'
 description: 'The best candidate sourcing tools for small teams, grouped by job: people search, startup marketplaces, outreach CRMs and DIY. Prices checked November 2026.'
 date: '2026-12-01'
+updated: '2026-12-21'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
@@ -216,6 +217,23 @@ Zliptal is an AI-native applicant tracking system. Its Max plan adds TalentGPT: 
 
 **Cons:** No free plan or trial; no native integrations (signed webhooks and an automation tool such as Zapier instead); no interview scorecards or recording; a young product with no customer logos. A dedicated search tool such as Juicebox or SeekOut may find more people for niche roles.
 
+## How do users rate these sourcing tools?
+
+| Tool | G2 rating (December 2026) |
+|---|---|
+| Gem | 4.7 from 317 reviews |
+| Loxo | 4.6 from 210 reviews |
+| Recruiterflow | 4.6 from 209 reviews |
+| hireEZ | 4.6 from 264 reviews |
+| Findem | 4.6 from 48 reviews |
+| SeekOut | 4.5 from 799 reviews |
+
+G2 ratings were read from G2 on 21 December 2026. They reflect reviewer opinion, and review counts differ widely, so a 4.8 from 140 reviews is not directly comparable with a 4.4 from 4,000. Juicebox has too few G2 reviews to compare fairly.
+
+## Sourcing tool or sourcing agent?
+
+A **sourcing tool** gives you search and a place to run outreach, and you do the work. A **sourcing agent** runs search, shortlisting and first outreach on its own, and you review the results. Agents save time and add risk: check what they send in your name, and keep a person approving messages before they go out.
+
 ## Which sourcing tool should you choose?
 
 | If you want to... | Pick | Why |
@@ -266,3 +284,11 @@ Yes. Search GitHub and public communities, use Boolean strings, post in startup 
 ### What is AI candidate sourcing?
 
 AI candidate sourcing means describing the person you want in plain language and letting software find and rank matching profiles, often drafting the outreach too. Juicebox, SeekOut, hireEZ and Zliptal's TalentGPT work this way. Check how each shows why a person matched before you trust the ranking.
+
+### Do you need a separate sourcing tool if your ATS has a CRM?
+
+Not always. An ATS with a built-in CRM, such as Lever, Ashby or Gem's all-in-one, can store and nurture prospects. You add a separate sourcing tool when you need more search reach than the ATS offers, for example deeper profile data for technical roles.
+
+### Are there free ways to source candidates?
+
+For full sourcing platforms, rarely. The free routes are LinkedIn search, GitHub, communities and Boolean searches on Google, which cost time instead of money. Our guide to [Boolean search for recruiters](/blog/boolean-search-for-recruiters) shows how.
