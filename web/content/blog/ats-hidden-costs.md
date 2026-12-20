@@ -63,7 +63,7 @@ The headline plan is $3,588 a year, and the same plan with the add-ons costs $6,
 
 ## 3. Extra logins
 
-Per-user pricing looks cheap for one recruiter. Manatal's Professional plan is $15 per user a month on annual billing, which is $15 for one person but $150 for ten. Recruiterflow shows $149 per user a month, so ten logins is $1,490 a month. Hiring managers and interviewers often need a login to leave feedback, so count them. Our [per-seat vs flat-price breakdown](/blog/per-seat-vs-flat-price-ats) works through the numbers at 3, 10 and 25 users.
+Per-user pricing looks cheap for one recruiter. Manatal's Professional plan is $15 per user a month on annual billing, which is $15 for one person but $150 for ten. Recruiterflow shows $149 per user a month, so ten logins is $1,490 a month. Hiring managers and interviewers often need a login to leave feedback, so count them. Zoho Recruit's in-house editions, for example, sell hiring-manager and employee licences separately, in packs of 10, on top of the per-recruiter price. Our [per-seat vs flat-price breakdown](/blog/per-seat-vs-flat-price-ats) works through the numbers at 3, 10 and 25 users.
 
 ## 4. Job and candidate caps
 
