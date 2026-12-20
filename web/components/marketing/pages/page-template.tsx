@@ -94,6 +94,42 @@ export function MarketingPage({ page }: { page: PageContent }) {
         </Reveal>
       </section>
 
+      {page.sections && page.sections.length > 0 && (
+        <section className={cn(SECTION, 'pt-0')} aria-label={`More about ${page.name.toLowerCase()}`}>
+          <div className="mx-auto flex max-w-[760px] flex-col gap-12">
+            {page.sections.map((sec) => (
+              <Reveal key={sec.title} className="flex flex-col gap-4">
+                <h2 className={cn('text-balance text-black', TYPE.title)}>{sec.title}</h2>
+                {sec.paragraphs?.map((para) => (
+                  <p key={para} className={cn('text-pretty text-lp-gray-700', TYPE.body)}>{para}</p>
+                ))}
+                {sec.bullets && (
+                  <ul className="flex flex-col gap-3">
+                    {sec.bullets.map((b) => (
+                      <li key={b} className={cn('flex gap-3 text-pretty text-lp-gray-700', TYPE.body)}>
+                        <span aria-hidden className="mt-[3px] flex size-5 shrink-0 items-center justify-center rounded-full bg-lp-blue-50 text-lp-blue-500">
+                          <Check className="size-3.5" strokeWidth={2.5} />
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {sec.closing && <p className={cn('text-pretty text-lp-gray-700', TYPE.body)}>{sec.closing}</p>}
+                {sec.link && (
+                  <Link
+                    href={sec.link.href}
+                    className={cn('w-fit rounded-sm text-lp-blue-500 underline underline-offset-4 outline-none hover:text-lp-blue-600 focus-visible:ring-2 focus-visible:ring-lp-blue-400', TYPE.label)}
+                  >
+                    {sec.link.label}
+                  </Link>
+                )}
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className={cn(SECTION, 'bg-lp-blue-50/60')} aria-labelledby="steps">
         <Reveal className="mx-auto flex max-w-[1060px] flex-col gap-10">
           <SectionHeader
