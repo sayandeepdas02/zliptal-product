@@ -31,6 +31,16 @@ export interface PageItem {
   body: string;
 }
 
+/** A reading section: a heading, short paragraphs, an optional bullet list and an optional link. */
+export interface PageSection {
+  title: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  /** Shown after the bullets, as a closing paragraph. */
+  closing?: string;
+  link?: { label: string; href: string };
+}
+
 export interface PageFaq {
   q: string;
   a: string;
@@ -54,6 +64,8 @@ export interface PageContent {
   plan?: 'Max';
   highlightsTitle: string;
   highlights: PageItem[];
+  /** Optional longer copy shown under the highlights. */
+  sections?: PageSection[];
   stepsTitle: string;
   steps: PageItem[];
   /** "group/slug" keys of the pages to link under "Keep exploring". */
@@ -87,6 +99,56 @@ const PRODUCT_PAGES: PageContent[] = [
       { title: 'Interviews and offers', body: 'Schedule interviews, collect feedback and send an offer that the candidate accepts online.' },
       { title: 'Sourcing and referrals', body: 'On the Max plan, find people who have not applied with plain English search, and track referrals from your network.' },
       { title: 'Unlimited team members', body: 'Invite every hiring manager. Every plan includes unlimited jobs, candidates and team members.' },
+    ],
+    sections: [
+      {
+        title: 'Do you actually need recruiting software?',
+        paragraphs: [
+          'If you hire one or two people a year, probably not. A spreadsheet and a shared inbox will do the job, and buying software for it is a distraction.',
+          'It starts to pay for itself when hiring stops being a side task. These are the signs that you have outgrown the spreadsheet:',
+        ],
+        bullets: [
+          'Several roles are open at the same time, and you lose track of who is at which stage.',
+          'More than two people interview, and feedback ends up scattered across email, chat and sticky notes.',
+          'Applicants wait more than a week for a reply because nobody has time to read the pile.',
+          'A hiring manager asks why you passed on someone, and you cannot remember.',
+          'You keep rediscovering good people you spoke to months ago.',
+        ],
+        closing: 'If two or three of those sound familiar, one tool that holds the whole process will save you more time than it costs.',
+      },
+      {
+        title: 'What Zliptal covers, stage by stage',
+        paragraphs: ['Recruiting software is a wide category, so here is exactly what you get and where it sits in the hiring process.'],
+        bullets: [
+          'Attract: a job board and careers page in your brand color, custom application questions (including recorded video answers), and an embed for your own website.',
+          'Screen: every applicant is scored against the job when they apply, so you read the strongest ones first.',
+          'Interview: schedule interviews on Google Calendar, add team notes and collect feedback on the candidate in one place.',
+          'Decide and hire: send an offer and see whether it was accepted, declined or expired.',
+          'Find people who have not applied: on the Max plan, search in plain English, save people to lists and send outreach that ends in your pipeline.',
+          'Learn what works: see where candidates wait longest and which sources bring the people you hire.',
+        ],
+      },
+      {
+        title: 'How the AI screening works',
+        paragraphs: [
+          'When someone applies, Zliptal reads the application against the job and gives it a score from 0 to 10. Next to the score you get a short written summary, the strengths it found and the concerns it noticed.',
+          'The reasons matter more than the number. They let you check the reading yourself, explain a decision to a hiring manager and catch the cases where the score is wrong.',
+          'The score is a starting point for your review. It does not reject anyone for you, and the decision stays with your team.',
+        ],
+      },
+      {
+        title: 'Who it suits, and who should look elsewhere',
+        paragraphs: ['Zliptal is built for small teams, and it is honest about the edges of that.'],
+        bullets: [
+          'A good fit: teams of roughly 1 to 50 people, founders and office managers who hire without a recruiter, and hiring managers who want one simple place to work.',
+          'A good fit: teams that want a flat plan with unlimited jobs, candidates and team members, so adding a hiring manager costs nothing extra.',
+          'Look elsewhere if you need an HRIS or payroll. Zliptal does not hold employee records.',
+          'Look elsewhere if you rely on deep native integrations. Today they are limited to email, webhooks and Google Calendar.',
+          'Look elsewhere if you run a recruitment agency, hire for a large enterprise or fill hourly roles in high volume.',
+        ],
+        closing: 'If you are weighing it against other tools, our guide compares ten of them side by side, with prices read from each vendor.',
+        link: { label: 'Read the best recruiting software guide', href: '/blog/recruiting-software' },
+      },
     ],
     stepsTitle: 'How hiring works in Zliptal',
     steps: [
