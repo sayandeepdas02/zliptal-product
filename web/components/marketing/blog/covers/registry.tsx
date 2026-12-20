@@ -122,6 +122,11 @@ export const COVERS: Record<string, CoverSpec> = {
     sky: { x: 100, y: 0, zoom: 1.5 },
     Scene: HubScene,
   },
+  'greenhouse-hris-integrations': {
+    lines: ['Greenhouse', 'to your HRIS.'],
+    sky: { x: 95, y: 5, zoom: 1.45 },
+    Scene: HubScene,
+  },
   'tools-that-integrate-with-lever': {
     lines: ['Lever, across', 'the whole funnel.'],
     sky: { x: 30, y: 0, zoom: 1.45, flip: true },
