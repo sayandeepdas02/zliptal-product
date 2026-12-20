@@ -99,7 +99,7 @@ Each entry gives the published price, the basis, and one thing the price does no
 
 ### Workable
 
-Workable lists Standard at $299 a month with annual billing ($3,588 a year) or $360 a month billed monthly (1 to 20 employees), with a 15-day trial and no card. For 21 to 50 employees Standard is $419 a month billed annually or $500 billed monthly. Premier ($599) and Enterprise ($719) are shown on annual billing only.
+Workable lists Standard at $299 a month with annual billing ($3,588 a year) or $360 a month billed monthly (1 to 20 employees), with a 15-day trial and no card. For 21 to 50 employees Standard is $419 a month billed annually or $500 billed monthly. Premier and Enterprise are shown on annual billing only: $599 and $719 a month at 1 to 20 employees, and $829 and $989 at 21 to 50 (read from Workable's pricing page in December 2026).
 
 Workable's AI agents are metered. Each plan includes 3,000 credits; its own page prices bundles at 5,000 credits for $600, 10,000 for $1,000 and 50,000 for $4,750, and says credits expire after a year. The trial does not include Workable Agent. If you want AI screening at volume, the credit bundle is part of the price.
 
