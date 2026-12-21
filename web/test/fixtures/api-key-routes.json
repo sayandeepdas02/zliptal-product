@@ -20,6 +20,11 @@
     "scope": "read"
   },
   {
+    "method": "POST",
+    "path": "/api/v1/mcp",
+    "scope": "read"
+  },
+  {
     "method": "GET",
     "path": "/api/v1/sourcing/campaigns/:campaignId/recipients",
     "scope": "read"

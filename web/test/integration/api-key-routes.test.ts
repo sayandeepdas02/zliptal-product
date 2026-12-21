@@ -50,7 +50,10 @@ describe('API key route allowlist', () => {
   });
 
   it('keeps state-changing routes behind a write scope', () => {
-    const readWrites = actual.filter((r) => r.scope === 'read' && r.method !== 'GET' && !r.path.endsWith('/sourcing/estimate'));
+    // /estimate is a free calculation. /mcp only connects: every tool inside it calls one of the routes above,
+    // which enforces its own scope, plan and spend rules (covered by mcp.test.ts).
+    const FREE_POSTS = ['/sourcing/estimate', '/mcp'];
+    const readWrites = actual.filter((r) => r.scope === 'read' && r.method !== 'GET' && !FREE_POSTS.some((p) => r.path.endsWith(p)));
     expect(readWrites).toEqual([]);
   });
 });

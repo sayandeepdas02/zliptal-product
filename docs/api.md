@@ -29,6 +29,15 @@ Only the SHA-256 of the token is stored; the token is shown once.
 - `GET /usage` — balance, plan, and for a key its scopes and spend today. Free.
 - `POST /sourcing/estimate` — free; worst-case credits for the next page, balance, and whether the account can run it.
 
+**Hosted MCP server** — `POST /api/v1/mcp` (streamable HTTP, stateless JSON-RPC; no sessions, no streaming). Authenticate with an API key that has
+`read`: `Authorization: Bearer zlp_live_…`. Browser sessions are refused. 18 tools (`zliptal_status`, `zliptal_estimate_cost`, `zliptal_search_talent`, …;
+list them with `tools/list`). Each tool calls the existing route it names, in-process and with the caller's own credentials, so scopes, plan and credit
+guards, rate limits and the spend ceiling are exactly the REST ones and the allowlist stays the single source of truth. Spending tools **require**
+`max_credits`; the tool descriptions tell the agent to estimate and ask first. There is no send-campaign tool: an agent can draft and send a test, a person
+sends. Connect Claude Code with
+`claude mcp add --transport http zliptal https://zliptal.com/api/v1/mcp --header "Authorization: Bearer $ZLIPTAL_API_KEY"`.
+Code: `web/server/mcp/` (tools, protocol, in-process caller), `web/server/controllers/mcp.controller.ts`. Tests: `test/integration/mcp.test.ts`.
+
 **Spend safety on sourcing calls** (`search`, `…/more`, `…/criteria`, `…/enrich`, `…/compensation/unlock`):
 `X-Max-Credits: <n>` refuses (`403 SPEND_LIMIT_EXCEEDED`, nothing charged) when the worst case is higher; a key's `dailyCreditLimit` does the same;
 `Idempotency-Key: <string>` on `POST /sourcing/search` makes a retry return the first search without charging again.

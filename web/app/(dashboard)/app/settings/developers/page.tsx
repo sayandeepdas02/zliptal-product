@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { formatDistanceToNow } from 'date-fns';
 import { Copy, Plus } from 'lucide-react';
 import { API_SCOPE_LABELS, type ApiKeyDto, type CreatedApiKeyDto } from '@/lib/shared';
@@ -15,12 +15,18 @@ import { toast } from '@/components/ui/sonner';
 
 const ago = (iso: string | null) => (iso ? formatDistanceToNow(new Date(iso), { addSuffix: true }) : 'never');
 
-const CLI_SNIPPET = `npx -y @zliptal/cli login`;
-const MCP_SNIPPET = `{
+const mcpUrl = (origin: string) => `${origin}/api/v1/mcp`;
+const claudeCode = (origin: string, key: string) => `claude mcp add --transport http zliptal ${mcpUrl(origin)} --header "Authorization: Bearer ${key}"`;
+const mcpJson = (origin: string, key: string) => `{
   "mcpServers": {
-    "zliptal": { "command": "npx", "args": ["-y", "@zliptal/cli", "mcp"] }
+    "zliptal": {
+      "url": "${mcpUrl(origin)}",
+      "headers": { "Authorization": "Bearer ${key}" }
+    }
   }
 }`;
+const curlSnippet = (origin: string) => `curl -H "Authorization: Bearer $ZLIPTAL_API_KEY" ${origin}/api/v1/usage`;
+const PLACEHOLDER = 'YOUR_KEY';
 
 export default function DevelopersPage() {
   const { data: keys, isLoading } = useApiKeys();
@@ -28,6 +34,8 @@ export default function DevelopersPage() {
   const [creating, setCreating] = useState(false);
   const [token, setToken] = useState<CreatedApiKeyDto | null>(null);
   const [confirm, setConfirm] = useState<ApiKeyDto | null>(null);
+  const [origin, setOrigin] = useState('https://zliptal.com');
+  useEffect(() => setOrigin(window.location.origin), []);
 
   const copy = async (text: string, label: string) => {
     try {
@@ -44,21 +52,26 @@ export default function DevelopersPage() {
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle as="h2">Use Zliptal from your terminal and AI tools</CardTitle>
+          <CardTitle as="h2">Use Zliptal from your AI tools</CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">
-            Sign in once from the command line (no key to copy), then let Claude Code, Codex or Cursor search for talent through your account.
-            Every spend shows its cost first, and you can set a daily limit.
+            Create a key below, then add Zliptal as a remote MCP server in Claude Code, Cursor or any tool that supports one. Nothing to install.
+            Every search shows its cost first, and you can set a daily credit limit on the key.
           </p>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           <div>
-            <p className="mb-1 font-medium">1. Sign in</p>
-            <code className="block rounded-lg bg-secondary px-3 py-2 font-mono text-xs">{CLI_SNIPPET}</code>
+            <p className="mb-1 font-medium">Claude Code</p>
+            <pre className="overflow-x-auto whitespace-pre-wrap break-all rounded-lg bg-secondary px-3 py-2 font-mono text-xs">{claudeCode(origin, PLACEHOLDER)}</pre>
           </div>
           <div>
-            <p className="mb-1 font-medium">2. Optional: add it as an MCP server in your AI tool</p>
-            <pre className="overflow-x-auto rounded-lg bg-secondary px-3 py-2 font-mono text-xs">{MCP_SNIPPET}</pre>
+            <p className="mb-1 font-medium">Other tools (Cursor, Windsurf, VS Code…)</p>
+            <pre className="overflow-x-auto rounded-lg bg-secondary px-3 py-2 font-mono text-xs">{mcpJson(origin, PLACEHOLDER)}</pre>
           </div>
+          <div>
+            <p className="mb-1 font-medium">Or call the API directly</p>
+            <pre className="overflow-x-auto rounded-lg bg-secondary px-3 py-2 font-mono text-xs">{curlSnippet(origin)}</pre>
+          </div>
+          <p className="text-xs text-muted-foreground">Replace {PLACEHOLDER} with your key. Keep it out of code and chat. The server cannot send email: it drafts and tests only.</p>
         </CardContent>
       </Card>
 
@@ -66,7 +79,7 @@ export default function DevelopersPage() {
         <CardHeader className="flex-row items-start justify-between gap-4 space-y-0">
           <div>
             <CardTitle as="h2">API keys</CardTitle>
-            <p className="mt-1 text-sm text-muted-foreground">Keys for scripts and servers. Logins from the CLI appear here too.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Keys for AI tools, scripts and servers. Each acts as you, in this workspace only.</p>
           </div>
           <Button size="sm" onClick={() => setCreating(true)}><Plus className="size-3.5" />New key</Button>
         </CardHeader>
@@ -115,8 +128,15 @@ export default function DevelopersPage() {
             <DialogDescription>This is the only time we show it. If you lose it, revoke it and make a new one. Keep it out of code and chat.</DialogDescription>
           </DialogHeader>
           <code className="block break-all rounded-lg bg-secondary px-3 py-2.5 font-mono text-xs">{token?.token}</code>
+          {token && (
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">To connect Claude Code in one step:</p>
+              <code className="block break-all rounded-lg bg-secondary px-3 py-2.5 font-mono text-xs">{claudeCode(origin, token.token)}</code>
+            </div>
+          )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => copy(token?.token ?? '', 'Key')}><Copy className="size-3.5" />Copy</Button>
+            {token && <Button variant="outline" onClick={() => copy(claudeCode(origin, token.token), 'Command')}><Copy className="size-3.5" />Copy command</Button>}
+            <Button variant="outline" onClick={() => copy(token?.token ?? '', 'Key')}><Copy className="size-3.5" />Copy key</Button>
             <Button onClick={() => setToken(null)}>I have saved it</Button>
           </DialogFooter>
         </DialogContent>
