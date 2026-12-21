@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils';
 import { ComingSoon, Logo } from './site-header';
 import { SummarizeWithAI } from './summarize-with-ai';
 import { GoodAiToolsBadge } from './landing/good-ai-tools-badge';
+import { NickLaunchesBadge } from './landing/nick-launches-badge';
 import { PeerPushBadge } from './landing/peerpush-badge';
 import { ProductHuntBadge } from './landing/product-hunt-badge';
 import { Reveal } from './landing/motion';
@@ -131,6 +132,7 @@ export function SiteFooter() {
                     <ProductHuntBadge small />
                     <GoodAiToolsBadge />
                     <PeerPushBadge />
+                    <NickLaunchesBadge />
                   </div>
                 </div>
                 <SummarizeWithAI />
