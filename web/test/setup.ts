@@ -10,6 +10,7 @@ process.env.FEATURE_OUTBOUND_WEBHOOKS = 'true';
 process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/zliptal_test';
 process.env.INBOUND_EMAIL_SECRET = 'test-inbound-secret';
 process.env.CRON_SECRET = 'test-cron-secret';
+process.env.SOURCING_STARTER_GRANT_CREDITS = '38';
 process.env.CLERK_WEBHOOK_SECRET = 'whsec_' + Buffer.from('test-clerk-webhook-signing-secret').toString('base64');
 process.env.INBOUND_EMAIL_DOMAIN = 'reply.test.zliptal.dev';
 

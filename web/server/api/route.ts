@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import qs from 'qs';
 import type { ZodType } from 'zod';
+import type { ApiScope } from '../../lib/shared';
 import { config } from '../config/env';
 import { withDatabase } from '../db/connect';
 import { ensureEventSubscribers } from '../events/bootstrap';
@@ -9,7 +10,7 @@ import { setEnqueueHook } from '../queue/job-queue';
 import { runDrainPass } from '../queue/trigger';
 import { consumeRateLimit } from '../ratelimit/mongo-limiter';
 import type { AuthContext } from '../types/auth-context';
-import { badRequest, payloadTooLarge, validationError } from '../utils/errors';
+import { apiKeyNotAllowed, badRequest, forbidden, payloadTooLarge, validationError } from '../utils/errors';
 import { runAfter } from '../utils/after';
 import { logger } from '../utils/logger';
 import { HandlerResult } from './context';
@@ -39,6 +40,11 @@ export interface RouteOptions<B = any, Q = any, P = any> {
   cors?: 'public';
   /** Skip the global per-IP limiter (provider webhooks). */
   skipGeneralLimit?: boolean;
+  /**
+   * Opens the route to API keys (`zlp_live_…`) that hold this scope. Routes without it refuse every
+   * API key with 403 `API_KEY_NOT_ALLOWED`; browser sessions are unaffected. Deny by default.
+   */
+  apiKey?: ApiScope;
 }
 
 type RouteCtx = { params: Promise<Record<string, string>> };
@@ -173,8 +179,18 @@ export function route<B = any, Q = any, P = any>(opts: RouteOptions<B, Q, P>, ha
         if (authMode !== 'public') {
           auth = await authenticateRequest(req);
           state.userId = auth.user.id;
+          if (auth.apiKey) {
+            // An API key is pinned to its workspace and limited to the scope the route declares.
+            if (!opts.apiKey) throw apiKeyNotAllowed();
+            if (!auth.apiKey.scopes.includes(opts.apiKey)) {
+              throw apiKeyNotAllowed(`This API key needs the "${opts.apiKey}" scope for this request`, { requiredScope: opts.apiKey });
+            }
+            const asked = (req.headers.get('x-workspace-id') ?? '').trim();
+            if (asked && asked !== auth.workspaceId) throw forbidden('This API key belongs to a different workspace');
+            await consumeRateLimit('apiKey', auth.apiKey.id);
+          }
           if (authMode === 'workspace') {
-            await resolveWorkspace(auth, req, params);
+            if (!auth.apiKey) await resolveWorkspace(auth, req, params);
             requireWorkspace(auth);
             state.workspaceId = auth.workspaceId;
           }

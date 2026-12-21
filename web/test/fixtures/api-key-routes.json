@@ -1,0 +1,182 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/candidates/:candidateId",
+    "scope": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/candidates",
+    "scope": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs/:jobId",
+    "scope": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/jobs",
+    "scope": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/recipients",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/send",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/:campaignId/test",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "scope": "read"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/campaigns/:campaignId",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns/draft",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/campaigns",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/campaigns",
+    "scope": "outreach:send"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/compensation/unlock",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts/:contactId/compensation",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/convert",
+    "scope": "pipeline:write"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/:contactId/enrich",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts/:contactId",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/contacts/export",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/contacts",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/estimate",
+    "scope": "read"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/lists/:listId/contacts/:contactId",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists/:listId/contacts",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/lists/:listId/contacts",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "scope": "read"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/lists/:listId",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/lists",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/lists",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/parse",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/sourcing/searches/:searchId/criteria",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/searches/:searchId/more",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/searches/:searchId",
+    "scope": "read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/sourcing/searches",
+    "scope": "read"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/sourcing/search",
+    "scope": "sourcing:use"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/usage",
+    "scope": "read"
+  }
+]

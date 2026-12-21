@@ -26,11 +26,17 @@ const sourcingSearchSchema = new Schema(
     /** Ordered contact ids surfaced by this search (best fit first, capped). */
     contactIds: { type: [Schema.Types.ObjectId], ref: 'SourcedContact', default: [] },
     lastRunAt: { type: Date, default: null },
+    /** Client-supplied `Idempotency-Key`: a retried search with the same key returns this one instead of charging again. */
+    idempotencyKey: { type: String, default: null },
   },
   { timestamps: true, collection: 'sourcing_searches' },
 );
 
 sourcingSearchSchema.index({ workspaceId: 1, createdAt: -1 });
+sourcingSearchSchema.index(
+  { workspaceId: 1, idempotencyKey: 1 },
+  { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } },
+);
 
 export type SourcingSearchDoc = InferSchemaType<typeof sourcingSearchSchema>;
 export const SourcingSearchModel =

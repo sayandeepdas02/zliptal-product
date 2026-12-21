@@ -1,4 +1,4 @@
 import { feature, plan, role, route } from '@/server/api';
 import { sourcingController } from '@/server/controllers/sourcing.controller';
 
-export const DELETE = route({ auth: 'workspace', guards: ['subscription', feature('TALENT_SOURCING'), plan('TALENT_SOURCING'), role('recruiter')] }, sourcingController.removeFromList);
+export const DELETE = route({ auth: 'workspace', apiKey: 'sourcing:use', guards: ['sourcingAccess', role('recruiter')] }, sourcingController.removeFromList);

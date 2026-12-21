@@ -129,6 +129,24 @@ export const credits = {
 
   findAccount: (accountId: string) => AccountModel.findById(accountId),
 
+  /**
+   * Marks the account as having received the starter grant, once. Returns false when it already had
+   * one, or when another account already took the grant for the same normalised email (duplicate key).
+   */
+  async claimStarterGrant(accountId: string, key: string): Promise<boolean> {
+    try {
+      const claimed = await AccountModel.findOneAndUpdate(
+        { _id: accountId, starterGrantAt: null },
+        { starterGrantAt: new Date(), starterGrantKey: key },
+        { new: true },
+      );
+      return claimed != null;
+    } catch (err) {
+      if ((err as { code?: number }).code === 11000) return false;
+      throw err;
+    }
+  },
+
   // ---- Ledger --------------------------------------------------------------
 
   ledgerExists: async (idempotencyKey: string) =>

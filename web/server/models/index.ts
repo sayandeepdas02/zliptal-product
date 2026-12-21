@@ -7,6 +7,7 @@
 import './account-member.model';
 import './account.model';
 import './analytics-cache.model';
+import './api-key.model';
 import './application-answers.model';
 import './application-form.model';
 import './application.model';
@@ -18,6 +19,7 @@ import './candidate.model';
 import './careers-page.model';
 import './compensation-band-cache.model';
 import './credit-transaction.model';
+import './device-authorization.model';
 import './event.model';
 import './gdpr-request.model';
 import './interview-feedback.model';

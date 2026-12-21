@@ -99,6 +99,10 @@ const accountSchema = new Schema(
      * redirected to the survivor instead of being lost.
      */
     mergedIntoAccountId: { type: Schema.Types.ObjectId, ref: 'Account', default: null },
+    /** When the one-time sourcing starter grant was given to this account (null: never). Doubles as the idempotency guard. */
+    starterGrantAt: { type: Date, default: null },
+    /** Normalised owner email the starter grant was given for; unique, so aliases of one address get it once. */
+    starterGrantKey: { type: String, default: null },
     /** Accounts merged into this one whose purchased credits were already moved here (idempotency guard). */
     mergedFromAccountIds: { type: [Schema.Types.ObjectId], default: [] },
   },
@@ -108,6 +112,7 @@ const accountSchema = new Schema(
 // Partial (not sparse) so multiple accounts with clerkOrgId === null never
 // collide — only real string org ids are indexed for uniqueness.
 accountSchema.index({ clerkOrgId: 1 }, { unique: true, partialFilterExpression: { clerkOrgId: { $type: 'string' } } });
+accountSchema.index({ starterGrantKey: 1 }, { unique: true, partialFilterExpression: { starterGrantKey: { $type: 'string' } } });
 // One careers URL per account, unique across accounts (partial so unset slugs never collide).
 accountSchema.index({ 'company.careersSlug': 1 }, { unique: true, partialFilterExpression: { 'company.careersSlug': { $type: 'string' } } });
 accountSchema.index({ 'company.careersSlugAliases': 1 });

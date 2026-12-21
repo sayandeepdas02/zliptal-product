@@ -143,6 +143,24 @@ export const creditsService = {
     await creditsRepo.setLifetimeAllowance(accountId, resetAt);
   },
 
+  /**
+   * One-time starter credits so a new user can try sourcing. Goes into the never-expiring purchased bucket,
+   * recorded as a GRANT. Returns whether credits were given (false: already taken, or the grant is off).
+   */
+  async grantStarter(accountId: string, amount: number, key: string): Promise<boolean> {
+    if (amount <= 0) return false;
+    if (!(await creditsRepo.claimStarterGrant(accountId, key))) return false;
+    const updated = await creditsRepo.addPurchased(accountId, amount);
+    await this.recordLedger(accountId, {
+      delta: amount,
+      reason: 'GRANT',
+      balanceAfter: totalOf(updated),
+      idempotencyKey: `starter-grant-${accountId}`,
+      meta: { source: 'starter-grant' },
+    });
+    return true;
+  },
+
   /** Grant purchased (never-expiring) credits from a top-up pack. Idempotent per event key. */
   async grantPurchase(
     accountId: string,

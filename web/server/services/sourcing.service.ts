@@ -19,7 +19,7 @@ import type {
   CampaignDraftDto,
   CompensationBandDto,
 } from '../../lib/shared';
-import { SOURCING_PAGE_SIZE, SOURCING_MAX_PAGE_SIZE, PLAN_DAILY_OUTREACH_CAP } from '../../lib/shared';
+import { SOURCING_PAGE_SIZE, SOURCING_MAX_PAGE_SIZE, PLAN_DAILY_OUTREACH_CAP, CREDIT_CATALOG, creditsFor } from '../../lib/shared';
 import type { WorkspacePlan } from '../../lib/shared';
 import {
   sourcingSearchRepository,
@@ -212,17 +212,40 @@ export const sourcingService = {
     workspaceId: string,
     createdBy: string | null,
     input: { prompt: string; criteria?: SourcingCriteria; size?: number },
+    opts: { idempotencyKey?: string | null } = {},
   ): Promise<SourcingSearchResultDto> {
+    const idemKey = opts.idempotencyKey?.trim() || null;
+    if (idemKey) {
+      // A retry (timeout, dropped connection) with the same key must not charge or search again.
+      const prior = await sourcingSearchRepository.findByIdempotencyKey(workspaceId, idemKey);
+      if (prior) {
+        if (prior.status === 'COMPLETED') return { ...(await this.getSearch(workspaceId, String(prior._id), prior)), creditsCharged: 0 };
+        if (prior.status === 'RUNNING') throw conflict('A search with this Idempotency-Key is still running. Retry in a few seconds.');
+        // FAILED: its credits were refunded, so free the key and run it again.
+        await sourcingSearchRepository.update(String(prior._id), { idempotencyKey: null });
+      }
+    }
+
     const criteria = input.criteria ?? (await this.parse(input.prompt));
     const size = pageSize(input.size);
 
-    const search = await sourcingSearchRepository.create({
-      workspaceId,
-      createdBy: createdBy ? new Types.ObjectId(createdBy) : null,
-      prompt: input.prompt,
-      criteria,
-      status: 'RUNNING',
-    });
+    let search;
+    try {
+      search = await sourcingSearchRepository.create({
+        workspaceId,
+        createdBy: createdBy ? new Types.ObjectId(createdBy) : null,
+        prompt: input.prompt,
+        criteria,
+        status: 'RUNNING',
+        idempotencyKey: idemKey,
+      });
+    } catch (err) {
+      // Two identical requests raced; the other one owns the key.
+      if (idemKey && (err as { code?: number }).code === 11000) {
+        throw conflict('A search with this Idempotency-Key is already running. Retry in a few seconds.');
+      }
+      throw err;
+    }
     const searchId = String(search._id);
 
     let page;
@@ -249,7 +272,13 @@ export const sourcingService = {
     return {
       search: toSourcingSearchDto(updated ?? search),
       contacts: page.contacts.map((c) => toSourcedContactDto(c, { reveal: false })),
+      creditsCharged: page.creditsCharged,
     };
+  },
+
+  /** Worst-case credits for one search or load-more page of `size` profiles (people you already have cost nothing). */
+  worstCaseCredits(size?: number): number {
+    return creditsFor('SOURCING_PROFILE', pageSize(size));
   },
 
   /** Fetch the next page for an existing search (costs credits per new profile); appends + re-ranks. */
@@ -283,7 +312,7 @@ export const sourcingService = {
       lastRunAt: new Date(),
     });
 
-    return this.getSearch(workspaceId, searchId, updated);
+    return { ...(await this.getSearch(workspaceId, searchId, updated)), creditsCharged: page.creditsCharged };
   },
 
   /** Re-run a search with recruiter-edited criteria — no AI re-parse; costs credits per new profile. */
@@ -317,6 +346,7 @@ export const sourcingService = {
     return {
       search: toSourcingSearchDto(updated ?? search),
       contacts: page.contacts.map((c) => toSourcedContactDto(c, { reveal: false })),
+      creditsCharged: page.creditsCharged,
     };
   },
 

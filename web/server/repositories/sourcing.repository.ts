@@ -19,6 +19,8 @@ export const sourcingSearchRepository = {
     SourcingSearchModel.findOne({ _id: id, workspaceId }),
   update: (id: string, patch: Record<string, any>) =>
     SourcingSearchModel.findByIdAndUpdate(id, patch, { new: true }),
+  findByIdempotencyKey: (workspaceId: string, idempotencyKey: string) =>
+    SourcingSearchModel.findOne({ workspaceId, idempotencyKey }),
   listByWorkspace: (workspaceId: string, limit = 30) =>
     SourcingSearchModel.find({ workspaceId }).sort({ createdAt: -1 }).limit(limit).lean(),
 };

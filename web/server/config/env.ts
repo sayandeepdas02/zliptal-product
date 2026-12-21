@@ -121,6 +121,14 @@ const envSchema = z.object({
 
   CAREERS_PREVIEW_SECRET: z.string().optional().default(''),
 
+  /**
+   * Credits given once to an account the first time it approves a CLI/MCP login, so it can try sourcing
+   * without a paid plan. 0 (default) turns the grant off. 38 is about 25 new profiles.
+   */
+  SOURCING_STARTER_GRANT_CREDITS: z.coerce.number().int().min(0).max(1000).default(0),
+  /** Most API-key requests per minute per key. */
+  API_KEY_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(10).max(10000).default(120),
+
   WORKER_MAX_ATTEMPTS: z.coerce.number().int().default(4),
 });
 
@@ -219,6 +227,11 @@ function buildConfig() {
     },
 
     careersPreviewSecret: e.CAREERS_PREVIEW_SECRET || 'dev-preview-secret',
+
+    apiAccess: {
+      starterGrantCredits: e.SOURCING_STARTER_GRANT_CREDITS,
+      keyRateLimitPerMin: e.API_KEY_RATE_LIMIT_PER_MIN,
+    },
 
     observability: {
       sentryDsn: e.SENTRY_DSN,
