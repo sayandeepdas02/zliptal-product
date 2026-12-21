@@ -6,6 +6,7 @@ import { GoodAiToolsBadge } from './landing/good-ai-tools-badge';
 import { NickLaunchesBadge } from './landing/nick-launches-badge';
 import { PeerPushBadge } from './landing/peerpush-badge';
 import { ProductHuntBadge } from './landing/product-hunt-badge';
+import { TwelveToolsBadge } from './landing/twelve-tools-badge';
 import { Reveal } from './landing/motion';
 import { TYPE } from './landing/primitives';
 import { BRAND, FOOTER, type FooterItem } from './landing/content';
@@ -133,6 +134,7 @@ export function SiteFooter() {
                     <GoodAiToolsBadge />
                     <PeerPushBadge />
                     <NickLaunchesBadge />
+                    <TwelveToolsBadge />
                   </div>
                 </div>
                 <SummarizeWithAI />
