@@ -7,7 +7,7 @@ import { Providers } from './providers';
 import { publicConfig } from '@/lib/config';
 
 const description =
-  'Zliptal AI is the AI-native hiring platform for small teams — screen, interview, and hire faster without the bloat of a legacy ATS.';
+  'Zliptal is the AI-native hiring platform for small teams — screen, interview, and hire faster without the bloat of a legacy ATS.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicConfig.appUrl),
