@@ -14,6 +14,7 @@ const TABS = [
   { href: '/app/settings/integrations', label: 'Integrations' },
   { href: '/app/settings/data-requests', label: 'Data requests' },
   { href: '/app/settings/webhooks', label: 'Webhooks' },
+  { href: '/app/settings/developers', label: 'Developers' },
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {

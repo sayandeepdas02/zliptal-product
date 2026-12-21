@@ -3,6 +3,8 @@ import { forbidden } from '../utils/errors';
 import { created, noContent, sendRaw } from '../api';
 import { config } from '../config/env';
 import { sourcingService } from '../services/sourcing.service';
+import { apiKeyService, parseMaxCredits } from '../services/api-key.service';
+import { creditsFor } from '../../lib/shared';
 import type {
   SourcingSearchInput,
   SourcingParseInput,
@@ -20,6 +22,10 @@ import type {
   DraftCampaignInput,
 } from '../../lib/shared';
 
+/** Optional spend controls an agent sends as headers: `X-Max-Credits` (refuse above this) and `Idempotency-Key`. */
+const maxCreditsOf = (c: HandlerContext) => parseMaxCredits(c.req.headers.get('x-max-credits'));
+const idempotencyKeyOf = (c: HandlerContext) => c.req.headers.get('idempotency-key')?.slice(0, 120) || null;
+
 export const sourcingController = {
   /** Free: prompt → editable criteria (no PDL spend). */
   parse: async (c: HandlerContext) => {
@@ -31,18 +37,24 @@ export const sourcingController = {
   /** Run a search (spends credits). Accepts a prompt and optional edited criteria. */
   search: async (c: HandlerContext) => {
     const body = c.body as SourcingSearchInput;
-    const result = await sourcingService.search(c.auth.workspaceId!, c.auth.user.id, body);
+    apiKeyService.assertCanSpend(c.auth, sourcingService.worstCaseCredits(body.size), maxCreditsOf(c));
+    const result = await sourcingService.search(c.auth.workspaceId!, c.auth.user.id, body, { idempotencyKey: idempotencyKeyOf(c) });
+    await apiKeyService.recordSpend(c.auth, result.creditsCharged ?? 0);
     return (result);
   },
 
   loadMore: async (c: HandlerContext) => {
+    apiKeyService.assertCanSpend(c.auth, sourcingService.worstCaseCredits(), maxCreditsOf(c));
     const result = await sourcingService.loadMore(c.auth.workspaceId!, c.params.searchId, c.auth.user.id);
+    await apiKeyService.recordSpend(c.auth, result.creditsCharged ?? 0);
     return (result);
   },
 
   updateCriteria: async (c: HandlerContext) => {
     const { criteria } = c.body as UpdateSearchCriteriaInput;
+    apiKeyService.assertCanSpend(c.auth, sourcingService.worstCaseCredits(), maxCreditsOf(c));
     const result = await sourcingService.updateCriteria(c.auth.workspaceId!, c.params.searchId, criteria, c.auth.user.id);
+    await apiKeyService.recordSpend(c.auth, result.creditsCharged ?? 0);
     return (result);
   },
 
@@ -63,7 +75,12 @@ export const sourcingController = {
 
   /** Paid PDL enrichment (PROFILE_ENRICH credits, refunded on no-match). */
   enrichContact: async (c: HandlerContext) => {
-    return (await sourcingService.enrichContact(c.auth.workspaceId!, c.params.contactId, c.auth.user.id));
+    const worst = creditsFor('PROFILE_ENRICH', 1);
+    apiKeyService.assertCanSpend(c.auth, worst, maxCreditsOf(c));
+    const result = await sourcingService.enrichContact(c.auth.workspaceId!, c.params.contactId, c.auth.user.id);
+    // Charged at most once per contact and refunded on no match, so this is an upper bound for the daily total.
+    await apiKeyService.recordSpend(c.auth, worst);
+    return result;
   },
 
   /** Estimated market compensation band (Levels.fyi) — free once unlocked; null band = no coverage, not an error. */
@@ -73,7 +90,11 @@ export const sourcingController = {
 
   /** First view of a contact's band — spends COMPENSATION_LOOKUP credits (refunded when there's no coverage). */
   unlockCompensation: async (c: HandlerContext) => {
-    return (await sourcingService.getCompensationBand(c.auth.workspaceId!, c.params.contactId, { unlock: true, userId: c.auth.user.id }));
+    const worst = creditsFor('COMPENSATION_LOOKUP', 1);
+    apiKeyService.assertCanSpend(c.auth, worst, maxCreditsOf(c));
+    const result = await sourcingService.getCompensationBand(c.auth.workspaceId!, c.params.contactId, { unlock: true, userId: c.auth.user.id });
+    await apiKeyService.recordSpend(c.auth, worst);
+    return result;
   },
 
   exportContacts: async (c: HandlerContext) => {

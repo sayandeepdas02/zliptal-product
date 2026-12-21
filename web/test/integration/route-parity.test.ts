@@ -33,6 +33,18 @@ function expectedGuardTokens(guards: any[]): string[] {
   return tokens;
 }
 
+/**
+ * Sourcing routes that API keys use swap the paid-plan trio for one `'sourcingAccess'` guard, which allows
+ * everything the trio did plus accounts holding the one-time starter grant. It is a deliberate superset.
+ */
+const SOURCING_TRIO = ["'subscription'", "feature('TALENT_SOURCING')", "plan('TALENT_SOURCING')"];
+function collapseSourcingTrio(tokens: string[], line: string): string[] {
+  if (!line.includes("'sourcingAccess'")) return tokens;
+  const at = tokens.findIndex((t, i) => SOURCING_TRIO.every((x, j) => tokens[i + j] === x));
+  if (at < 0) return tokens;
+  return [...tokens.slice(0, at), "'sourcingAccess'", ...tokens.slice(at + SOURCING_TRIO.length)];
+}
+
 describe('route parity with the retired Express API', () => {
   const files = listRouteFiles();
   const byPattern = new Map(files.map((f) => [f.pattern, f]));
@@ -55,7 +67,7 @@ describe('route parity with the retired Express API', () => {
 
     // Guards appear in the same order as in Express.
     let from = 0;
-    for (const token of expectedGuardTokens(m.guards)) {
+    for (const token of collapseSourcingTrio(expectedGuardTokens(m.guards), line!)) {
       const at = line!.indexOf(token, from);
       expect(at, `${m.method} ${m.path}: missing/misordered guard ${token}`).toBeGreaterThanOrEqual(0);
       from = at + token.length;

@@ -24,6 +24,12 @@ export const BUCKETS = {
   publicApply: { name: 'apply', windowMs: 60_000, max: 10, message: 'Too many applications from this network' },
   upload: { name: 'upload', windowMs: 60_000, max: 20, message: DEFAULT_MESSAGE },
   ai: { name: 'ai', windowMs: 60_000, max: 20, message: 'AI is busy, try again shortly' },
+  /** Per API key (keyed by key id), on top of the per-IP general limit. */
+  apiKey: { name: 'api-key', windowMs: 60_000, max: config.apiAccess.keyRateLimitPerMin, message: 'API key rate limit reached, slow down' },
+  /** Creating device codes, per IP. */
+  deviceCode: { name: 'device-code', windowMs: 15 * 60_000, max: 20, message: 'Too many login attempts, try again later' },
+  /** Entering device user codes, per user: stops guessing someone else's pending code. */
+  deviceApprove: { name: 'device-approve', windowMs: 15 * 60_000, max: 10, message: 'Too many code attempts, try again later' },
   /** Campaign test sends: members' own inboxes only, never a bulk channel. */
   testEmail: { name: 'test-email', windowMs: 60 * 60_000, max: 10, message: 'Test email limit reached — try again in an hour' },
 } satisfies Record<string, Bucket>;

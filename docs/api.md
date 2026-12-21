@@ -9,6 +9,35 @@ Base URL: `/api/v1` (same origin as the web app). All responses use one envelope
 
 Authenticated requests send `Authorization: Bearer <token>` and, for workspace-scoped routes, `X-Workspace-Id: <id>`. Validation is Zod on body/query/params.
 
+## API keys, CLI login and agents
+Non-browser clients (the `@zliptal/cli`, the MCP server, scripts) authenticate with an API key instead of a Clerk session:
+`Authorization: Bearer zlp_live_…`. A key is **pinned to one workspace** (no `X-Workspace-Id` needed; a different one is a 403), **acts as the
+user who created it**, and holds **scopes**: `read`, `sourcing:use` (spends credits), `pipeline:write`, `outreach:send` (sends email).
+Only the SHA-256 of the token is stored; the token is shown once.
+
+**Closed by default.** A route is reachable with a key only if it declares `apiKey: '<scope>'` in `route({…})`. Every other route answers
+`403 API_KEY_NOT_ALLOWED`, including keys, members, billing, workspaces and privacy tools. The reviewed list is
+`web/test/fixtures/api-key-routes.json`; `api-key-routes.test.ts` fails when it drifts. Keys are rate limited per key
+(`API_KEY_RATE_LIMIT_PER_MIN`, default 120) on top of the per-IP limit.
+
+- `GET/POST /api-keys` · `DELETE /api-keys/:keyId` — manage keys (browser session only; a key cannot mint keys). Settings → Developers is the UI.
+- `POST /oauth/device/code` (public) → `{ deviceCode, userCode, verificationUri… }` · `POST /oauth/token` (public, poll with `deviceCode`) —
+  the CLI login (RFC 8628 style). While waiting: `400` with `error.details.error` of `authorization_pending` or `slow_down`; then `access_denied`,
+  `expired_token`, `invalid_grant`, or `200` with `{ token, scopes, workspaceId }` (handed over exactly once, the token is never stored).
+- `GET /oauth/device/lookup?userCode=` · `POST /oauth/device/approve` · `POST /oauth/device/deny` — the browser side (`/app/connect`); approving
+  chooses the workspace and scopes (never more than the client asked for) and an optional daily credit limit.
+- `GET /usage` — balance, plan, and for a key its scopes and spend today. Free.
+- `POST /sourcing/estimate` — free; worst-case credits for the next page, balance, and whether the account can run it.
+
+**Spend safety on sourcing calls** (`search`, `…/more`, `…/criteria`, `…/enrich`, `…/compensation/unlock`):
+`X-Max-Credits: <n>` refuses (`403 SPEND_LIMIT_EXCEEDED`, nothing charged) when the worst case is higher; a key's `dailyCreditLimit` does the same;
+`Idempotency-Key: <string>` on `POST /sourcing/search` makes a retry return the first search without charging again.
+Search responses include `creditsCharged`.
+
+**Starter grant.** With `SOURCING_STARTER_GRANT_CREDITS` > 0 (default 0 = off), the first approved CLI/MCP login on an account that is not on a
+paid plan adds that many credits once (never for throwaway-mail domains, never twice for the same mailbox, Gmail dots/`+tags` normalised). Such an
+account may use the sourcing routes while it holds purchased/granted credits (`sourcingAccess` guard); email campaigns stay on the paid plan.
+
 ## Auth
 - `GET /auth/me` — session (user + workspaces + needsOnboarding)
 - `PATCH /auth/profile`

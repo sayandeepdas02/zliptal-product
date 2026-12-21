@@ -30,3 +30,4 @@ export * from './schemas/offer';
 export * from './schemas/bulk-import';
 export * from './schemas/sourcing';
 export * from './schemas/interview';
+export * from './schemas/api-key';

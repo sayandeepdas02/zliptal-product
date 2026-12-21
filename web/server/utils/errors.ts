@@ -17,6 +17,8 @@ export type ErrorCode =
   | 'PAYLOAD_TOO_LARGE'
   | 'UNSUPPORTED_MEDIA_TYPE'
   | 'PROVIDER_ERROR'
+  | 'API_KEY_NOT_ALLOWED'
+  | 'SPEND_LIMIT_EXCEEDED'
   | 'INTERNAL';
 
 export class AppError extends Error {
@@ -84,3 +86,11 @@ export const unsupportedMediaType = (message = 'Unsupported file type') =>
 
 export const providerError = (message = 'Upstream provider failed', details?: unknown) =>
   new AppError('PROVIDER_ERROR', message, 502, { expose: true, details });
+
+/** An API key reached a route that is closed to keys, or lacks the scope the route needs. */
+export const apiKeyNotAllowed = (message = 'This API key cannot be used for this request', details?: unknown) =>
+  new AppError('API_KEY_NOT_ALLOWED', message, 403, { details });
+
+/** A call would spend more credits than the caller allowed (maxCredits) or than the key's daily limit. Nothing was charged. */
+export const spendLimitExceeded = (message: string, details?: unknown) =>
+  new AppError('SPEND_LIMIT_EXCEEDED', message, 403, { details });

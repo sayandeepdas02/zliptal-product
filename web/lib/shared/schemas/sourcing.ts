@@ -195,6 +195,8 @@ export type SourcingSearchDto = {
 export type SourcingSearchResultDto = {
   search: SourcingSearchDto;
   contacts: SourcedContactDto[];
+  /** Credits this call charged (0 when it replayed an earlier call or found only people you already have). */
+  creditsCharged?: number;
 };
 
 // ---- Contacts list (durable people store) --------------------------------
