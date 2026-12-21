@@ -65,6 +65,8 @@ export const OPTIONAL_SETTINGS = [
   'FEATURE_TALENT_SOURCING',
   'FEATURE_REFERRALS',
   'WORKER_MAX_ATTEMPTS',
+  'SOURCING_STARTER_GRANT_CREDITS',
+  'API_KEY_RATE_LIMIT_PER_MIN',
   'CLERK_PUBLISHABLE_KEY',
   // Staging only: never set these on production (cf-deploy refuses).
   'MOCK_EXTERNAL_SERVICES',
