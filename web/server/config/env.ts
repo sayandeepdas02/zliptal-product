@@ -17,7 +17,7 @@ const bool = (def: boolean) =>
     .transform((v) => (v == null || v === '' ? def : v === 'true' || v === '1'));
 
 const envSchema = z.object({
-  APP_NAME: z.string().default('Zliptal AI'),
+  APP_NAME: z.string().default('Zliptal'),
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   /** Public base URL of the app (API and web share one origin): candidate-facing links in emails, mock download links, OAuth redirects. */
   PUBLIC_APP_URL: z.string().default('http://localhost:3000'),

@@ -3,7 +3,7 @@ export const publicConfig = {
   /** The API is served by this same Next.js app, so requests are always same-origin (`/api/v1/...`). */
   apiUrl: '',
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
-  appName: process.env.NEXT_PUBLIC_APP_NAME ?? 'Zliptal AI',
+  appName: process.env.NEXT_PUBLIC_APP_NAME ?? 'Zliptal',
   allowTestTokens: (process.env.NEXT_PUBLIC_AUTH_ALLOW_TEST_TOKENS ?? 'true') === 'true',
   posthogKey: process.env.NEXT_PUBLIC_POSTHOG_KEY ?? '',
   posthogHost: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.i.posthog.com',
