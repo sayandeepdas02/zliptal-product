@@ -2,7 +2,7 @@
 title: 'ChatGPT prompts for recruiters: 30 prompts that work and 6 you should not use'
 metaTitle: 'ChatGPT prompts for recruiters (30 that work)'
 description: '30 copy-paste ChatGPT prompts for recruiters: job posts, outreach, interview questions, scorecards and rejections, plus 6 prompts to avoid and why.'
-date: '2026-12-25'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Guides'
 featured: false

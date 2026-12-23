@@ -2,7 +2,7 @@
 title: 'Recruitment CRM vs ATS: do small teams need both?'
 metaTitle: 'Recruitment CRM vs ATS: do you need both?'
 description: 'A recruitment CRM tracks people you want to hire; an ATS tracks people who applied. See the differences, when a CRM pays off and what small teams can skip.'
-date: '2026-12-26'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false

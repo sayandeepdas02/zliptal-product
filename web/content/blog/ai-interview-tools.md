@@ -2,7 +2,7 @@
 title: 'AI interview tools for small teams: what they do, what they cost and when not to bother'
 metaTitle: 'AI interview tools for small teams (2026)'
 description: 'AI interview tools fall into three types: notetakers, async video and AI interviewers. See what each does, what it costs and when a small team can skip them.'
-date: '2026-12-25'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Hiring Tools'
 featured: false
