@@ -2,7 +2,7 @@
 title: 'When to hire your first recruiter, and when an ATS or an agency is enough'
 metaTitle: 'When to hire your first recruiter at a startup'
 description: 'When to hire your first recruiter: a decision framework using hires per year, founder time and cost, compared with an ATS, agencies and fractional help.'
-date: '2026-12-26'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false

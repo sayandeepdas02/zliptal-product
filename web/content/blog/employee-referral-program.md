@@ -2,7 +2,7 @@
 title: 'Employee referral program: a policy template and what small companies pay'
 metaTitle: 'Employee referral program: policy template'
 description: 'How to start an employee referral program: a copy-paste policy template, how to set referral bonus amounts from your own costs, and how to track rewards.'
-date: '2026-12-24'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false

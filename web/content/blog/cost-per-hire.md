@@ -2,7 +2,7 @@
 title: 'Cost per hire: how to calculate it, 2026 benchmarks and why median beats average'
 metaTitle: 'Cost per hire: formula, benchmarks and tips'
 description: 'Cost per hire is total recruiting spend divided by hires. See the formula, a worked example, 2026 SHRM benchmarks and why the median beats the average.'
-date: '2026-12-24'
+date: '2026-12-23'
 author: 'Sayandeep Das'
 category: 'Hiring Tips'
 featured: false
