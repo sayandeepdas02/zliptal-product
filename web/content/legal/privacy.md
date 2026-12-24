@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 description: What personal data Zliptal collects, why we use it, who we share it with, and the choices and rights you have.
-updated: '2026-11-29'
+updated: '2026-12-24'
 ---
 
 This Privacy Policy explains how Zliptal ("we", "us") handles personal data when you visit zliptal.com, create an account, or apply for a job through a careers page or application form that runs on Zliptal.
@@ -45,7 +45,7 @@ Customers on the Max plan can search for potential candidates who have not appli
 
 ### When you visit our website
 
-Our marketing pages do not use advertising or analytics cookies. We set cookies needed to keep you signed in, and public careers pages use product analytics. Our [Cookie Policy](/cookies) lists them.
+Our marketing, sign-in and sign-up pages use Google Analytics to measure visits. We do not use advertising cookies. We also set cookies needed to keep you signed in, and public careers pages use product analytics. Our [Cookie Policy](/cookies) lists them.
 
 ## How we use AI
 

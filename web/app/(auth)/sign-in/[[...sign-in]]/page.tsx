@@ -3,6 +3,7 @@ import { SignIn } from '@clerk/nextjs';
 import { noIndexMetadata } from '@/lib/seo';
 import { safeNextPath } from '@/lib/safe-path';
 import { AuthShell, clerkAppearance } from '@/components/marketing/auth-shell';
+import { GoogleTag } from '@/components/marketing/google-tag';
 
 export const metadata: Metadata = { title: 'Sign in', ...noIndexMetadata };
 
@@ -21,6 +22,8 @@ export default async function SignInPage({
         {...(next ? { forceRedirectUrl: next } : {})}
         {...(params.email ? { initialValues: { emailAddress: params.email } } : {})}
       />
+      {/* `next` and `email` can carry an invite token or an address, which Google must not receive. */}
+      {!params.next && !params.email && <GoogleTag />}
     </AuthShell>
   );
 }
