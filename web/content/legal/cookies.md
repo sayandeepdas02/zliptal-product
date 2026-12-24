@@ -1,7 +1,7 @@
 ---
 title: Cookie Policy
 description: The cookies and similar technologies Zliptal uses, what each one is for, and how to control them.
-updated: '2026-11-29'
+updated: '2026-12-24'
 ---
 
 This Cookie Policy explains how Zliptal ("we", "us") uses cookies and similar technologies, such as browser local storage, on zliptal.com. It should be read together with our [Privacy Policy](/privacy).
@@ -41,13 +41,15 @@ Public careers pages hosted on Zliptal use PostHog, a product analytics service,
 
 Careers pages that a company embeds on its own website through our embed code do not use PostHog.
 
+Our marketing, sign-in and sign-up pages use Google Analytics, loaded through Google Tag Manager, to measure visits and how people find us. It sets the first-party cookies `_ga` and `_ga_<property id>`, which last up to 2 years. Google receives details such as the page address, referring page, browser, device and approximate location. We do not load it on careers pages, application forms, offer pages or invite links; if you move from one of our marketing or sign-in pages into the app without reloading, it can stay active until the page is reloaded.
+
 ## Emails
 
 Recruiting outreach emails sent through Zliptal's Talent Sourcing contain a small image that tells the sender whether the email was opened. You can block this by turning off automatic image loading in your email app.
 
 ## How to control cookies
 
-You can block or delete cookies in your browser settings. If you block the strictly necessary cookies, you will not be able to sign in. Blocking the PostHog cookie does not affect how careers pages work. You can also clear local storage by clearing your browser's site data for zliptal.com.
+You can block or delete cookies in your browser settings. If you block the strictly necessary cookies, you will not be able to sign in. Blocking the PostHog or Google Analytics cookies does not affect how the site works. Google also offers a [browser add-on that opts you out of Google Analytics](https://tools.google.com/dlpage/gaoptout). You can also clear local storage by clearing your browser's site data for zliptal.com.
 
 ## Changes
 

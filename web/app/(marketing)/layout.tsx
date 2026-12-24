@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
+import { GoogleTag } from '@/components/marketing/google-tag';
 import { MotionProvider } from '@/components/marketing/landing/motion-provider';
 import { landingFonts } from '@/components/marketing/landing/fonts';
 import { BRAND } from '@/components/marketing/landing/content';
@@ -30,6 +31,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         <main className="flex-1 overflow-x-clip">{children}</main>
         <SiteFooter />
       </MotionProvider>
+      <GoogleTag />
     </div>
   );
 }
